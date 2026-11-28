@@ -349,6 +349,12 @@ try {
       const top=document.querySelector('.practice-top').getBoundingClientRect(), arena=__ARCANE_GAME__.canvas.getBoundingClientRect();
       return top.bottom<=arena.top && getComputedStyle(document.getElementById('level-transition-banner')).display==='none';
     })()`);
+    row.checks.practiceDrawingSurfaceClear = await page.eval(`(() => {
+      const arena=__ARCANE_GAME__.canvas.getBoundingClientRect();
+      const clear=r=>r.right<=arena.left+1 || r.left>=arena.right-1 || r.bottom<=arena.top+1 || r.top>=arena.bottom-1;
+      return [...document.querySelectorAll('.practice-rune,.practice-bottom')].every(e=>clear(e.getBoundingClientRect()))
+        && [...document.querySelectorAll('.practice-rune')].every(e=>{const r=e.getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight;});
+    })()`);
     if (
       ([320, 390, 768, 1440].includes(width) && height > width) ||
       width === 844
@@ -364,8 +370,12 @@ try {
     );
   }
   // Resize a captured stroke, then draw again across density and safe-area changes.
+  await page.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await page.eval('__ARCANE_GAME__.quitToMenu();__bench.play()');
   await viewport(page, 390, 844, 3);
+  await sleep(450); // Let both delayed orientation-layout passes finish before starting a stroke.
+  // Rotation itself pauses a running game. Resume explicitly before capturing the test stroke.
+  await page.eval('__bench.play();__ARCANE_GAME__.tickResumeCountdown(10)');
   const p = await page.eval(
     `(() => {const r=__ARCANE_GAME__.canvas.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`,
   );
@@ -376,6 +386,21 @@ try {
     buttons: 1,
     clickCount: 1,
   });
+  report.resize.strokeStartedBeforeRotation = await page.eval('__ARCANE_GAME__.inputHandler.isDrawing');
+  await page.eval('window.__rotationProgress = {score:__ARCANE_GAME__.score,hp:__ARCANE_GAME__.player.hp}');
+  await viewport(page, 844, 390, 3);
+  await sleep(450);
+  report.resize.rotationPausesAndPreservesRun = await page.eval(`(() => {
+    const g=__ARCANE_GAME__;
+    return __bench.state()==='PAUSE' && g.score===__rotationProgress.score && g.player.hp===__rotationProgress.hp
+      && !g.inputHandler.isDrawing && g.inputHandler.currentPoints.length===0;
+  })()`);
+  await viewport(page, 390, 844, 3);
+  await sleep(450);
+  report.resize.rotationBackPreservesRun = await page.eval(`(() => {
+    const g=__ARCANE_GAME__;
+    return __bench.state()==='PAUSE' && g.score===__rotationProgress.score && g.player.hp===__rotationProgress.hp;
+  })()`);
   await viewport(page, 768, 1024, 1);
   report.resize.interruptedStrokeCancelled = await page.eval(
     '!__ARCANE_GAME__.inputHandler.isDrawing && __ARCANE_GAME__.inputHandler.currentPoints.length === 0',
@@ -388,7 +413,7 @@ try {
     clickCount: 1,
   });
   await page.eval(
-    "__ARCANE_GAME__.resumeCountdown=0;__bench.play();document.documentElement.style.setProperty('--sat','24px');document.documentElement.style.setProperty('--sab','34px');document.documentElement.style.setProperty('--sal','20px');document.documentElement.style.setProperty('--sar','20px')",
+    "__bench.play();__ARCANE_GAME__.tickResumeCountdown(10);document.documentElement.style.setProperty('--sat','24px');document.documentElement.style.setProperty('--sab','34px');document.documentElement.style.setProperty('--sal','20px');document.documentElement.style.setProperty('--sar','20px')",
   );
   await settle(page);
   report.resize.safeInsets = await page.eval(

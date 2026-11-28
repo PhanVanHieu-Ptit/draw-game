@@ -425,7 +425,8 @@ button:focus-visible {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-@container game (min-width: 740px) {
+@media (min-width: 740px), (orientation: landscape) and (max-height: 520px) {
+@container game (min-width: 540px) {
   .menu-card {
     max-width: 1000px;
     display: grid;
@@ -440,9 +441,11 @@ button:focus-visible {
   }
   .menu-card > .game-title {
     grid-area: title;
+    grid-column: 1 / -1;
   }
   .menu-card > .game-subtitle {
     grid-area: subtitle;
+    grid-column: 1 / -1;
     margin-bottom: 4px;
   }
   .menu-card > .stage-selector-container {
@@ -500,6 +503,27 @@ button:focus-visible {
   .menu-card .stage-name {
     font-size: 0.68rem;
   }
+}
+}
+
+.screen-mode-control {
+  display: none;
+  width: 100%;
+  text-align: center;
+}
+.screen-mode-control > button {
+  width: 100%;
+  min-height: 44px;
+}
+.screen-mode-hint {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+.screen-mode-hint:empty { display: none; }
+@media (any-pointer: coarse), (max-width: 1024px) {
+  .screen-mode-control { display: block; }
 }
 
 @container settings (min-width: 520px) {
@@ -741,8 +765,36 @@ button:focus-visible {
     grid-template-columns: repeat(8, minmax(44px, 56px));
   }
   #game-wrapper:has(#practice-screen.active) {
-    --hud-height: 112px;
+    --hud-height: 60px;
     --feedback-height: 96px;
+  }
+  #game-wrapper:has(#practice-screen.active) #game-arena {
+    right: calc(max(var(--edge), var(--sar)) + 112px);
+  }
+  #practice-screen.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px;
+    grid-template-rows: 44px minmax(0, 1fr) 84px;
+    gap: 8px 12px;
+  }
+  .practice-top { grid-column: 1 / -1; }
+  .practice-runes {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    grid-template-columns: repeat(2, 44px);
+    align-content: center;
+    margin-top: 0;
+  }
+  .practice-rune { height: 44px; }
+  .practice-bottom {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+    max-height: 84px;
+    margin: 0;
+    overflow-y: auto;
+    pointer-events: auto;
+    touch-action: pan-y;
   }
   .tutorial-overlay {
     top: calc(var(--sat) + var(--hud-height));

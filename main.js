@@ -7,6 +7,7 @@ import { loadPublishedStory, setStoryLocale } from './shared/story/runtime.js';
 import { SettingsStore } from './src/core/Settings.js';
 import { RemoteConfiguration } from './src/core/RemoteConfiguration.js';
 import { Game } from './src/core/Game.js';
+import { ScreenMode } from './src/ui/ScreenMode.js';
 
 window.addEventListener('DOMContentLoaded', async () => {
   const canvas = document.getElementById('gameCanvas');
@@ -15,6 +16,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  new ScreenMode();
   const game = new Game(canvas);
   game.remoteConfiguration = new RemoteConfiguration();
   // Opt-in deployment settings; file:// standalone never needs a server.

@@ -116,6 +116,31 @@ try {
     assert.ok(boss.bossHeight <= 170 * 0.88 + 0.01);
     assert.ok(Math.abs(boss.bossHeight / boss.radius - 3.1) < 0.001);
   });
+  check('phone rotation pauses once per flip and preserves progress and entity coordinates on a round trip', () => {
+    let pauses = 0, cancelled = 0;
+    window.ontouchstart = null;
+    window.innerWidth = 390; window.innerHeight = 844;
+    const parent = { clientWidth: 368, clientHeight: 400 };
+    const enemy = { x: 92, y: 100, radius: 24 };
+    const projectile = { x: 184, y: 200, history: [{ x: 46, y: 50 }] };
+    const g = Object.create(Game.prototype);
+    Object.assign(g, { width: 368, height: 400, lightScale: 0.5, _wasPortrait: true, score: 1200,
+      canvas: { parentElement: parent, style: {} }, player: { hp: 3, resize() {} },
+      enemies: [enemy], projectiles: [projectile], inputHandler: { cancelStroke() { cancelled++; } },
+      _pauseIfPlaying() { pauses++; }, quality: { getDprCap: () => 1 }
+    });
+    window.innerWidth = 844; window.innerHeight = 390;
+    parent.clientWidth = 818; parent.clientHeight = 220;
+    g.resize(); g.resize();
+    assert.equal(pauses, 1); assert.equal(cancelled, 1);
+    window.innerWidth = 390; window.innerHeight = 844;
+    parent.clientWidth = 368; parent.clientHeight = 400; g.resize();
+    assert.equal(pauses, 2); assert.equal(cancelled, 2);
+    assert.equal(g.score, 1200); assert.equal(g.player.hp, 3);
+    assert.ok(Math.abs(enemy.x - 92) < 0.001 && Math.abs(enemy.y - 100) < 0.001);
+    assert.equal(enemy.radius, 24);
+    assert.ok(Math.abs(projectile.history[0].x - 46) < 0.001 && Math.abs(projectile.history[0].y - 50) < 0.001);
+  });
 } finally {
   for (const [key, desc] of Object.entries(saved)) { if (desc) Object.defineProperty(globalThis, key, desc); else delete globalThis[key]; }
 }
