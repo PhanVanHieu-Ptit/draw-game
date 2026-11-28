@@ -4,6 +4,8 @@ The purple glass panels, antique gold trim, rune colors, typography and characte
 
 ## Layout changes
 
+- Phones and tablets have a “Chơi ngang” button in the main menu and pause dialog. It requests fullscreen and landscape orientation after a tap, offers manual-rotation instructions when the browser rejects or lacks those APIs, and allows fullscreen exit. The game does not force orientation at startup. Rotating during a run pauses play and keeps score, health and entity positions.
+- Short landscape menus use two columns from 540px. Landscape practice places its eight 44px rune targets in a separate right rail, keeping both the picker and accuracy panel outside the drawing surface.
 - Health, score, elapsed playing time, combo and controls share a grid. Narrow screens use two rows; short landscape screens use one row. Pause, help, mute, practice controls and alternative rune buttons have targets of at least 44px.
 - The companion and upgrade status occupy their own row. Safe-area padding protects the arena and its controls. Canvas touch gestures stay blocked while menus retain native scrolling and browser zoom.
 - Main-menu modes appear near the title. Container queries create a two-column menu on wider screens. Chapters, difficulty choices, companion cards, achievements, settings and other dialogs scroll within the available height without clipping their buttons.
