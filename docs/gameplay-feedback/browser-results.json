@@ -9,11 +9,19 @@
       "pass": true
     },
     {
-      "name": "320x568 standard: readable combo and 44px controls",
+      "name": "320x568 standard: visible combo and 44px controls",
       "pass": true
     },
     {
       "name": "320x568 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "320x568 standard: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "320x568 standard: mobile hides secondary information",
       "pass": true
     },
     {
@@ -25,11 +33,19 @@
       "pass": true
     },
     {
-      "name": "320x568 compact: readable combo and 44px controls",
+      "name": "320x568 compact: visible combo and 44px controls",
       "pass": true
     },
     {
       "name": "320x568 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "320x568 compact: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "320x568 compact: mobile hides secondary information",
       "pass": true
     },
     {
@@ -41,11 +57,19 @@
       "pass": true
     },
     {
-      "name": "390x844 standard: readable combo and 44px controls",
+      "name": "390x844 standard: visible combo and 44px controls",
       "pass": true
     },
     {
       "name": "390x844 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "390x844 standard: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "390x844 standard: mobile hides secondary information",
       "pass": true
     },
     {
@@ -57,11 +81,19 @@
       "pass": true
     },
     {
-      "name": "390x844 compact: readable combo and 44px controls",
+      "name": "390x844 compact: visible combo and 44px controls",
       "pass": true
     },
     {
       "name": "390x844 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "390x844 compact: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "390x844 compact: mobile hides secondary information",
       "pass": true
     },
     {
@@ -73,7 +105,7 @@
       "pass": true
     },
     {
-      "name": "768x1024 standard: readable combo and 44px controls",
+      "name": "768x1024 standard: visible combo and 44px controls",
       "pass": true
     },
     {
@@ -89,7 +121,7 @@
       "pass": true
     },
     {
-      "name": "768x1024 compact: readable combo and 44px controls",
+      "name": "768x1024 compact: visible combo and 44px controls",
       "pass": true
     },
     {
@@ -105,7 +137,7 @@
       "pass": true
     },
     {
-      "name": "1024x768 standard: readable combo and 44px controls",
+      "name": "1024x768 standard: visible combo and 44px controls",
       "pass": true
     },
     {
@@ -121,7 +153,7 @@
       "pass": true
     },
     {
-      "name": "1024x768 compact: readable combo and 44px controls",
+      "name": "1024x768 compact: visible combo and 44px controls",
       "pass": true
     },
     {
@@ -137,7 +169,7 @@
       "pass": true
     },
     {
-      "name": "1440x900 standard: readable combo and 44px controls",
+      "name": "1440x900 standard: visible combo and 44px controls",
       "pass": true
     },
     {
@@ -153,7 +185,7 @@
       "pass": true
     },
     {
-      "name": "1440x900 compact: readable combo and 44px controls",
+      "name": "1440x900 compact: visible combo and 44px controls",
       "pass": true
     },
     {
@@ -169,7 +201,7 @@
       "pass": true
     },
     {
-      "name": "1920x1080 standard: readable combo and 44px controls",
+      "name": "1920x1080 standard: visible combo and 44px controls",
       "pass": true
     },
     {
@@ -185,7 +217,7 @@
       "pass": true
     },
     {
-      "name": "1920x1080 compact: readable combo and 44px controls",
+      "name": "1920x1080 compact: visible combo and 44px controls",
       "pass": true
     },
     {
@@ -201,11 +233,19 @@
       "pass": true
     },
     {
-      "name": "568x320 standard: readable combo and 44px controls",
+      "name": "568x320 standard: visible combo and 44px controls",
       "pass": true
     },
     {
       "name": "568x320 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "568x320 standard: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "568x320 standard: mobile hides secondary information",
       "pass": true
     },
     {
@@ -217,11 +257,19 @@
       "pass": true
     },
     {
-      "name": "568x320 compact: readable combo and 44px controls",
+      "name": "568x320 compact: visible combo and 44px controls",
       "pass": true
     },
     {
       "name": "568x320 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "568x320 compact: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "568x320 compact: mobile hides secondary information",
       "pass": true
     },
     {
@@ -233,11 +281,19 @@
       "pass": true
     },
     {
-      "name": "844x390 standard: readable combo and 44px controls",
+      "name": "844x390 standard: visible combo and 44px controls",
       "pass": true
     },
     {
       "name": "844x390 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "844x390 standard: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "844x390 standard: mobile hides secondary information",
       "pass": true
     },
     {
@@ -249,11 +305,19 @@
       "pass": true
     },
     {
-      "name": "844x390 compact: readable combo and 44px controls",
+      "name": "844x390 compact: visible combo and 44px controls",
       "pass": true
     },
     {
       "name": "844x390 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "844x390 compact: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "844x390 compact: mobile hides secondary information",
       "pass": true
     },
     {
@@ -304,57 +368,52 @@
         568
       ],
       "arena": {
-        "x": 10,
-        "y": 272,
-        "right": 310,
-        "bottom": 472,
-        "width": 300,
-        "height": 200,
+        "x": 6,
+        "y": 104,
+        "right": 314,
+        "bottom": 528,
+        "width": 308,
+        "height": 424,
         "overflow": false
       },
       "rail": {
-        "x": 10,
-        "y": 172,
-        "right": 310,
-        "bottom": 268,
-        "width": 300,
-        "height": 96,
+        "x": 6,
+        "y": 56,
+        "right": 314,
+        "bottom": 102,
+        "width": 308,
+        "height": 46,
         "overflow": false
       },
-      "hudBottom": 168,
+      "hudBottom": 55,
       "cast": {
-        "x": 44.65625,
-        "y": 528,
-        "right": 275.328125,
-        "bottom": 556,
-        "width": 230.671875,
+        "x": 59.578125,
+        "y": 536,
+        "right": 256.40625,
+        "bottom": 564,
+        "width": 196.828125,
         "height": 28,
         "overflow": false
       },
       "combo": {
-        "x": 146.078125,
-        "y": 66,
-        "right": 228.84375,
-        "bottom": 98,
-        "width": 82.765625,
-        "height": 32,
+        "x": 117.828125,
+        "y": 15,
+        "right": 198.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
         "overflow": false
       },
       "controls": [
         {
           "width": 44,
           "height": 44,
-          "right": 210
+          "right": 266
         },
         {
           "width": 44,
           "height": 44,
-          "right": 260
-        },
-        {
-          "width": 44,
-          "height": 44,
-          "right": 310
+          "right": 314
         }
       ],
       "noPageOverflow": true,
@@ -370,57 +429,52 @@
         568
       ],
       "arena": {
-        "x": 10,
-        "y": 252,
-        "right": 310,
-        "bottom": 472,
-        "width": 300,
-        "height": 220,
+        "x": 6,
+        "y": 104,
+        "right": 314,
+        "bottom": 528,
+        "width": 308,
+        "height": 424,
         "overflow": false
       },
       "rail": {
-        "x": 10,
-        "y": 152,
-        "right": 310,
-        "bottom": 248,
-        "width": 300,
-        "height": 96,
+        "x": 6,
+        "y": 56,
+        "right": 314,
+        "bottom": 102,
+        "width": 308,
+        "height": 46,
         "overflow": false
       },
-      "hudBottom": 145,
+      "hudBottom": 55,
       "cast": {
-        "x": 44.65625,
-        "y": 528,
-        "right": 275.328125,
-        "bottom": 556,
-        "width": 230.671875,
+        "x": 59.578125,
+        "y": 536,
+        "right": 256.40625,
+        "bottom": 564,
+        "width": 196.828125,
         "height": 28,
         "overflow": false
       },
       "combo": {
-        "x": 128.5,
-        "y": 66,
-        "right": 211.265625,
-        "bottom": 98,
-        "width": 82.765625,
-        "height": 32,
+        "x": 117.828125,
+        "y": 15,
+        "right": 198.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
         "overflow": false
       },
       "controls": [
         {
           "width": 44,
           "height": 44,
-          "right": 210
+          "right": 266
         },
         {
           "width": 44,
           "height": 44,
-          "right": 260
-        },
-        {
-          "width": 44,
-          "height": 44,
-          "right": 310
+          "right": 314
         }
       ],
       "noPageOverflow": true,
@@ -436,57 +490,52 @@
         844
       ],
       "arena": {
-        "x": 10,
-        "y": 272,
-        "right": 380,
-        "bottom": 748,
-        "width": 370,
-        "height": 476,
+        "x": 6,
+        "y": 104,
+        "right": 384,
+        "bottom": 804,
+        "width": 378,
+        "height": 700,
         "overflow": false
       },
       "rail": {
-        "x": 10,
-        "y": 172,
-        "right": 380,
-        "bottom": 268,
-        "width": 370,
-        "height": 96,
+        "x": 6,
+        "y": 56,
+        "right": 384,
+        "bottom": 102,
+        "width": 378,
+        "height": 46,
         "overflow": false
       },
-      "hudBottom": 158,
+      "hudBottom": 55,
       "cast": {
-        "x": 79.65625,
-        "y": 804,
-        "right": 310.328125,
-        "bottom": 832,
-        "width": 230.671875,
+        "x": 94.578125,
+        "y": 812,
+        "right": 291.40625,
+        "bottom": 840,
+        "width": 196.828125,
         "height": 28,
         "overflow": false
       },
       "combo": {
-        "x": 181.078125,
-        "y": 56,
-        "right": 263.84375,
-        "bottom": 88,
-        "width": 82.765625,
-        "height": 32,
+        "x": 152.828125,
+        "y": 15,
+        "right": 233.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
         "overflow": false
       },
       "controls": [
         {
           "width": 44,
           "height": 44,
-          "right": 280
+          "right": 336
         },
         {
           "width": 44,
           "height": 44,
-          "right": 330
-        },
-        {
-          "width": 44,
-          "height": 44,
-          "right": 380
+          "right": 384
         }
       ],
       "noPageOverflow": true,
@@ -502,57 +551,52 @@
         844
       ],
       "arena": {
-        "x": 10,
-        "y": 252,
-        "right": 380,
-        "bottom": 748,
-        "width": 370,
-        "height": 496,
+        "x": 6,
+        "y": 104,
+        "right": 384,
+        "bottom": 804,
+        "width": 378,
+        "height": 700,
         "overflow": false
       },
       "rail": {
-        "x": 10,
-        "y": 152,
-        "right": 380,
-        "bottom": 248,
-        "width": 370,
-        "height": 96,
+        "x": 6,
+        "y": 56,
+        "right": 384,
+        "bottom": 102,
+        "width": 378,
+        "height": 46,
         "overflow": false
       },
-      "hudBottom": 135,
+      "hudBottom": 55,
       "cast": {
-        "x": 79.65625,
-        "y": 804,
-        "right": 310.328125,
-        "bottom": 832,
-        "width": 230.671875,
+        "x": 94.578125,
+        "y": 812,
+        "right": 291.40625,
+        "bottom": 840,
+        "width": 196.828125,
         "height": 28,
         "overflow": false
       },
       "combo": {
-        "x": 163.5,
-        "y": 56,
-        "right": 246.265625,
-        "bottom": 88,
-        "width": 82.765625,
-        "height": 32,
+        "x": 152.828125,
+        "y": 15,
+        "right": 233.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
         "overflow": false
       },
       "controls": [
         {
           "width": 44,
           "height": 44,
-          "right": 280
+          "right": 336
         },
         {
           "width": 44,
           "height": 44,
-          "right": 330
-        },
-        {
-          "width": 44,
-          "height": 44,
-          "right": 380
+          "right": 384
         }
       ],
       "noPageOverflow": true,
@@ -1096,57 +1140,52 @@
         320
       ],
       "arena": {
-        "x": 12,
-        "y": 116,
-        "right": 556,
-        "bottom": 268,
-        "width": 544,
-        "height": 152,
+        "x": 6,
+        "y": 104,
+        "right": 562,
+        "bottom": 280,
+        "width": 556,
+        "height": 176,
         "overflow": false
       },
       "rail": {
-        "x": 12,
-        "y": 58,
-        "right": 556,
-        "bottom": 114,
-        "width": 544,
-        "height": 56,
+        "x": 6,
+        "y": 56,
+        "right": 562,
+        "bottom": 102,
+        "width": 556,
+        "height": 46,
         "overflow": false
       },
-      "hudBottom": 52,
+      "hudBottom": 55,
       "cast": {
-        "x": 168.65625,
-        "y": 280,
-        "right": 399.328125,
-        "bottom": 308,
-        "width": 230.671875,
+        "x": 183.578125,
+        "y": 288,
+        "right": 380.40625,
+        "bottom": 316,
+        "width": 196.828125,
         "height": 28,
         "overflow": false
       },
       "combo": {
-        "x": 260.59375,
-        "y": 14,
-        "right": 343.359375,
-        "bottom": 46,
-        "width": 82.765625,
-        "height": 32,
+        "x": 241.828125,
+        "y": 15,
+        "right": 322.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
         "overflow": false
       },
       "controls": [
         {
           "width": 44,
           "height": 44,
-          "right": 456
+          "right": 514
         },
         {
           "width": 44,
           "height": 44,
-          "right": 506
-        },
-        {
-          "width": 44,
-          "height": 44,
-          "right": 556
+          "right": 562
         }
       ],
       "noPageOverflow": true,
@@ -1162,57 +1201,52 @@
         320
       ],
       "arena": {
-        "x": 12,
-        "y": 116,
-        "right": 556,
-        "bottom": 268,
-        "width": 544,
-        "height": 152,
+        "x": 6,
+        "y": 104,
+        "right": 562,
+        "bottom": 280,
+        "width": 556,
+        "height": 176,
         "overflow": false
       },
       "rail": {
-        "x": 12,
-        "y": 58,
-        "right": 556,
-        "bottom": 114,
-        "width": 544,
-        "height": 56,
+        "x": 6,
+        "y": 56,
+        "right": 562,
+        "bottom": 102,
+        "width": 556,
+        "height": 46,
         "overflow": false
       },
-      "hudBottom": 52,
+      "hudBottom": 55,
       "cast": {
-        "x": 168.65625,
-        "y": 280,
-        "right": 399.328125,
-        "bottom": 308,
-        "width": 230.671875,
+        "x": 183.578125,
+        "y": 288,
+        "right": 380.40625,
+        "bottom": 316,
+        "width": 196.828125,
         "height": 28,
         "overflow": false
       },
       "combo": {
-        "x": 244.25,
-        "y": 14,
-        "right": 327.015625,
-        "bottom": 46,
-        "width": 82.765625,
-        "height": 32,
+        "x": 241.828125,
+        "y": 15,
+        "right": 322.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
         "overflow": false
       },
       "controls": [
         {
           "width": 44,
           "height": 44,
-          "right": 456
+          "right": 514
         },
         {
           "width": 44,
           "height": 44,
-          "right": 506
-        },
-        {
-          "width": 44,
-          "height": 44,
-          "right": 556
+          "right": 562
         }
       ],
       "noPageOverflow": true,
@@ -1228,57 +1262,52 @@
         390
       ],
       "arena": {
-        "x": 12,
-        "y": 116,
-        "right": 832,
-        "bottom": 338,
-        "width": 820,
-        "height": 222,
+        "x": 6,
+        "y": 104,
+        "right": 838,
+        "bottom": 350,
+        "width": 832,
+        "height": 246,
         "overflow": false
       },
       "rail": {
-        "x": 12,
-        "y": 58,
-        "right": 832,
-        "bottom": 114,
-        "width": 820,
-        "height": 56,
+        "x": 6,
+        "y": 56,
+        "right": 838,
+        "bottom": 102,
+        "width": 832,
+        "height": 46,
         "overflow": false
       },
-      "hudBottom": 52,
+      "hudBottom": 56,
       "cast": {
-        "x": 289.265625,
-        "y": 349.375,
-        "right": 554.71875,
-        "bottom": 378,
-        "width": 265.453125,
-        "height": 28.625,
+        "x": 321.578125,
+        "y": 358,
+        "right": 518.40625,
+        "bottom": 386,
+        "width": 196.828125,
+        "height": 28,
         "overflow": false
       },
       "combo": {
-        "x": 458.046875,
-        "y": 12.5,
-        "right": 549.53125,
-        "bottom": 47.5,
-        "width": 91.484375,
-        "height": 35,
+        "x": 380.328125,
+        "y": 15.5,
+        "right": 460.875,
+        "bottom": 27.5,
+        "width": 80.546875,
+        "height": 12,
         "overflow": false
       },
       "controls": [
         {
           "width": 44,
           "height": 44,
-          "right": 732
+          "right": 790
         },
         {
           "width": 44,
           "height": 44,
-          "right": 782
-        },
-        {
-          "width": 44,
-          "height": 44,
-          "right": 832
+          "right": 838
         }
       ],
       "noPageOverflow": true,
@@ -1294,57 +1323,52 @@
         390
       ],
       "arena": {
-        "x": 12,
-        "y": 116,
-        "right": 832,
-        "bottom": 338,
-        "width": 820,
-        "height": 222,
+        "x": 6,
+        "y": 104,
+        "right": 838,
+        "bottom": 350,
+        "width": 832,
+        "height": 246,
         "overflow": false
       },
       "rail": {
-        "x": 12,
-        "y": 58,
-        "right": 832,
-        "bottom": 114,
-        "width": 820,
-        "height": 56,
+        "x": 6,
+        "y": 56,
+        "right": 838,
+        "bottom": 102,
+        "width": 832,
+        "height": 46,
         "overflow": false
       },
-      "hudBottom": 52,
+      "hudBottom": 56,
       "cast": {
-        "x": 289.265625,
-        "y": 349.375,
-        "right": 554.71875,
-        "bottom": 378,
-        "width": 265.453125,
-        "height": 28.625,
+        "x": 321.578125,
+        "y": 358,
+        "right": 518.40625,
+        "bottom": 386,
+        "width": 196.828125,
+        "height": 28,
         "overflow": false
       },
       "combo": {
-        "x": 423.890625,
-        "y": 12.5,
-        "right": 515.375,
-        "bottom": 47.5,
-        "width": 91.484375,
-        "height": 35,
+        "x": 380.328125,
+        "y": 15.5,
+        "right": 460.875,
+        "bottom": 27.5,
+        "width": 80.546875,
+        "height": 12,
         "overflow": false
       },
       "controls": [
         {
           "width": 44,
           "height": 44,
-          "right": 732
+          "right": 790
         },
         {
           "width": 44,
           "height": 44,
-          "right": 782
-        },
-        {
-          "width": 44,
-          "height": 44,
-          "right": 832
+          "right": 838
         }
       ],
       "noPageOverflow": true,
@@ -1364,88 +1388,80 @@
         320,
         568
       ],
-      "arenaBottom": 384,
-      "arenaHeight": 132,
+      "arenaBottom": 432,
+      "arenaHeight": 328,
       "items": [
         {
-          "width": 114.375,
+          "width": 97.828125,
           "height": 28,
-          "top": 399.8125,
-          "left": 102.8125,
-          "right": 217.1875,
-          "bottom": 427.8125
-        },
-        {
-          "width": 195.453125,
-          "height": 26.1875,
-          "top": 431.8125,
-          "left": 62.265625,
-          "right": 257.71875,
-          "bottom": 458
+          "top": 440,
+          "left": 109.078125,
+          "right": 206.90625,
+          "bottom": 468
         },
         {
           "width": 56,
           "height": 44,
-          "top": 462,
-          "left": 39,
-          "right": 95,
-          "bottom": 506
+          "top": 472,
+          "left": 42,
+          "right": 98,
+          "bottom": 516
         },
         {
           "width": 56,
           "height": 44,
-          "top": 462,
-          "left": 101,
-          "right": 157,
-          "bottom": 506
+          "top": 472,
+          "left": 102,
+          "right": 158,
+          "bottom": 516
         },
         {
           "width": 56,
           "height": 44,
-          "top": 462,
-          "left": 163,
-          "right": 219,
-          "bottom": 506
+          "top": 472,
+          "left": 162,
+          "right": 218,
+          "bottom": 516
         },
         {
           "width": 56,
           "height": 44,
-          "top": 462,
-          "left": 225,
-          "right": 281,
-          "bottom": 506
+          "top": 472,
+          "left": 222,
+          "right": 278,
+          "bottom": 516
         },
         {
           "width": 56,
           "height": 44,
-          "top": 512,
-          "left": 39,
-          "right": 95,
-          "bottom": 556
+          "top": 520,
+          "left": 42,
+          "right": 98,
+          "bottom": 564
         },
         {
           "width": 56,
           "height": 44,
-          "top": 512,
-          "left": 101,
-          "right": 157,
-          "bottom": 556
+          "top": 520,
+          "left": 102,
+          "right": 158,
+          "bottom": 564
         },
         {
           "width": 56,
           "height": 44,
-          "top": 512,
-          "left": 163,
-          "right": 219,
-          "bottom": 556
+          "top": 520,
+          "left": 162,
+          "right": 218,
+          "bottom": 564
         },
         {
           "width": 56,
           "height": 44,
-          "top": 512,
-          "left": 225,
-          "right": 281,
-          "bottom": 556
+          "top": 520,
+          "left": 222,
+          "right": 278,
+          "bottom": 564
         }
       ],
       "buttons": 8
@@ -1455,88 +1471,80 @@
         568,
         320
       ],
-      "arenaBottom": 224,
-      "arenaHeight": 108,
+      "arenaBottom": 232,
+      "arenaHeight": 128,
       "items": [
         {
-          "width": 114.375,
+          "width": 97.828125,
           "height": 28,
-          "top": 232,
-          "left": 134.109375,
-          "right": 248.484375,
-          "bottom": 260
-        },
-        {
-          "width": 181.40625,
-          "height": 24.671875,
-          "top": 233.65625,
-          "left": 252.484375,
-          "right": 433.890625,
-          "bottom": 258.328125
+          "top": 240,
+          "left": 233.078125,
+          "right": 330.90625,
+          "bottom": 268
         },
         {
           "width": 50,
           "height": 44,
-          "top": 264,
-          "left": 63,
-          "right": 113,
-          "bottom": 308
+          "top": 272,
+          "left": 70,
+          "right": 120,
+          "bottom": 316
         },
         {
           "width": 50,
           "height": 44,
-          "top": 264,
-          "left": 119,
-          "right": 169,
-          "bottom": 308
+          "top": 272,
+          "left": 124,
+          "right": 174,
+          "bottom": 316
         },
         {
           "width": 50,
           "height": 44,
-          "top": 264,
-          "left": 175,
-          "right": 225,
-          "bottom": 308
+          "top": 272,
+          "left": 178,
+          "right": 228,
+          "bottom": 316
         },
         {
           "width": 50,
           "height": 44,
-          "top": 264,
-          "left": 231,
-          "right": 281,
-          "bottom": 308
+          "top": 272,
+          "left": 232,
+          "right": 282,
+          "bottom": 316
         },
         {
           "width": 50,
           "height": 44,
-          "top": 264,
-          "left": 287,
-          "right": 337,
-          "bottom": 308
+          "top": 272,
+          "left": 286,
+          "right": 336,
+          "bottom": 316
         },
         {
           "width": 50,
           "height": 44,
-          "top": 264,
-          "left": 343,
-          "right": 393,
-          "bottom": 308
+          "top": 272,
+          "left": 340,
+          "right": 390,
+          "bottom": 316
         },
         {
           "width": 50,
           "height": 44,
-          "top": 264,
-          "left": 399,
-          "right": 449,
-          "bottom": 308
+          "top": 272,
+          "left": 394,
+          "right": 444,
+          "bottom": 316
         },
         {
           "width": 50,
           "height": 44,
-          "top": 264,
-          "left": 455,
-          "right": 505,
-          "bottom": 308
+          "top": 272,
+          "left": 448,
+          "right": 498,
+          "bottom": 316
         }
       ],
       "buttons": 8
@@ -1546,88 +1554,80 @@
         844,
         390
       ],
-      "arenaBottom": 294,
-      "arenaHeight": 178,
+      "arenaBottom": 302,
+      "arenaHeight": 198,
       "items": [
         {
-          "width": 134.703125,
-          "height": 28.625,
-          "top": 341.6875,
-          "left": 38.9375,
-          "right": 173.640625,
-          "bottom": 370.3125
-        },
-        {
-          "width": 181.40625,
-          "height": 24.671875,
-          "top": 343.65625,
-          "left": 177.640625,
-          "right": 359.046875,
-          "bottom": 368.328125
+          "width": 97.828125,
+          "height": 28,
+          "top": 310,
+          "left": 371.078125,
+          "right": 468.90625,
+          "bottom": 338
         },
         {
           "width": 50,
           "height": 44,
-          "top": 334,
-          "left": 363.046875,
-          "right": 413.046875,
-          "bottom": 378
+          "top": 342,
+          "left": 208,
+          "right": 258,
+          "bottom": 386
         },
         {
           "width": 50,
           "height": 44,
-          "top": 334,
-          "left": 419.046875,
-          "right": 469.046875,
-          "bottom": 378
+          "top": 342,
+          "left": 262,
+          "right": 312,
+          "bottom": 386
         },
         {
           "width": 50,
           "height": 44,
-          "top": 334,
-          "left": 475.046875,
-          "right": 525.046875,
-          "bottom": 378
+          "top": 342,
+          "left": 316,
+          "right": 366,
+          "bottom": 386
         },
         {
           "width": 50,
           "height": 44,
-          "top": 334,
-          "left": 531.046875,
-          "right": 581.046875,
-          "bottom": 378
+          "top": 342,
+          "left": 370,
+          "right": 420,
+          "bottom": 386
         },
         {
           "width": 50,
           "height": 44,
-          "top": 334,
-          "left": 587.046875,
-          "right": 637.046875,
-          "bottom": 378
+          "top": 342,
+          "left": 424,
+          "right": 474,
+          "bottom": 386
         },
         {
           "width": 50,
           "height": 44,
-          "top": 334,
-          "left": 643.046875,
-          "right": 693.046875,
-          "bottom": 378
+          "top": 342,
+          "left": 478,
+          "right": 528,
+          "bottom": 386
         },
         {
           "width": 50,
           "height": 44,
-          "top": 334,
-          "left": 699.046875,
-          "right": 749.046875,
-          "bottom": 378
+          "top": 342,
+          "left": 532,
+          "right": 582,
+          "bottom": 386
         },
         {
           "width": 50,
           "height": 44,
-          "top": 334,
-          "left": 755.046875,
-          "right": 805.046875,
-          "bottom": 378
+          "top": 342,
+          "left": 586,
+          "right": 636,
+          "bottom": 386
         }
       ],
       "buttons": 8

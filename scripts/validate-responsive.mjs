@@ -63,7 +63,7 @@ const measure = `(() => {
     .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.className);
   return {width:innerWidth,height:innerHeight, scrollWidth:document.documentElement.scrollWidth,overflow,
     arena: bounds(document.getElementById('gameCanvas')),
-    controls: [...document.querySelectorAll('#hud-playing .icon-btn')].map(e => ({id:e.id,...bounds(e)}))};
+    controls: [...document.querySelectorAll('#hud-playing .icon-btn')].filter(visible).map(e => ({id:e.id,...bounds(e)}))};
 })()`;
 
 async function viewport(page, width, height, dpr = 2) {
@@ -76,6 +76,12 @@ async function viewport(page, width, height, dpr = 2) {
       type: height > width ? 'portraitPrimary' : 'landscapePrimary',
       angle: height > width ? 0 : 90,
     },
+  });
+  // Input capabilities affect mobile media queries too; settle both together
+  // before measuring docks or mapping the first stroke into arena coordinates.
+  await page.send('Emulation.setTouchEmulationEnabled', {
+    enabled: width <= 1024,
+    maxTouchPoints: 5,
   });
   await settle(page);
 }
@@ -314,10 +320,6 @@ try {
     row.checks.canvasAndDprMatch = await page.eval(
       `(() => { const g=__ARCANE_GAME__,r=g.canvas.getBoundingClientRect();return Math.abs(g.width-r.width)<1 && Math.abs(g.height-r.height)<1 && g.canvas.width===Math.round(g.width*g.dpr) && g.canvas.height===Math.round(g.height*g.dpr);})()`,
     );
-    await page.send('Emulation.setTouchEmulationEnabled', {
-      enabled: width <= 1024,
-      maxTouchPoints: 5,
-    });
     row.checks.pointerCoordinatesAccurate = await stroke(
       page,
       templates,

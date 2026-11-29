@@ -2,12 +2,18 @@
 
 The purple glass panels, antique gold trim, rune colors, typography and character artwork remain in place. The game now has a bounded arena with separate HUD and feedback docks. The arena uses logical CSS pixels; devicePixelRatio changes its rendering density. Its maximum desktop width is 1600px, including the surrounding docks.
 
+### Mobile gameplay space
+
+Phones, short landscape viewports and touch devices up to 1024px now use a single 56px header with numerical health, score, active combo, chapter, help and pause. Companion details, buffs, timer, difficulty, routine dialogue, announcements and gesture tips are hidden during play. Audio remains available through pause → settings. The threat/boss rail uses 28px, expanding to 48px only when cooldowns are enabled; cast feedback uses 40px. Safe areas are added separately, and both standard and compact HUD settings use these mobile reservations. Practice retains its own docks.
+
+Alternative rune input reserves 136px below portrait play or 88px in short landscape, keeping all eight 44px buttons outside the arena. On a 320 × 568 screen with boss information and cooldowns enabled, the arena is now 308 × 424 instead of 300 × 200. `npm run test:feedback:browser` checks the mobile reservations, hidden secondary information, controls, cooldowns and alternative input in both HUD settings. Screenshots and results are recorded in `docs/gameplay-feedback/`.
+
 ## Layout changes
 
 - Phones and tablets have a “Chơi ngang” button in the main menu and pause dialog. It requests fullscreen and landscape orientation after a tap, offers manual-rotation instructions when the browser rejects or lacks those APIs, and allows fullscreen exit. The game does not force orientation at startup. Rotating during a run pauses play and keeps score, health and entity positions.
 - Short landscape menus use two columns from 540px. Landscape practice places its eight 44px rune targets in a separate right rail, keeping both the picker and accuracy panel outside the drawing surface.
-- Health, score, elapsed playing time, combo and controls share a grid. Narrow screens use two rows; short landscape screens use one row. Pause, help, mute, practice controls and alternative rune buttons have targets of at least 44px.
-- The companion and upgrade status occupy their own row. Safe-area padding protects the arena and its controls. Canvas touch gestures stay blocked while menus retain native scrolling and browser zoom.
+- Health, score, elapsed playing time, combo and controls share a grid on desktop. Mobile uses the single-row header described above. Visible pause, help, mute, practice controls and alternative rune buttons have targets of at least 44px.
+- The companion and upgrade status occupy their own row on desktop and are hidden during mobile play. Safe-area padding protects the arena and its controls. Canvas touch gestures stay blocked while menus retain native scrolling and browser zoom.
 - Main-menu modes appear near the title. Container queries create a two-column menu on wider screens. Chapters, difficulty choices, companion cards, achievements, settings and other dialogs scroll within the available height without clipping their buttons.
 - Practice has a four-by-two rune picker on narrow screens, an eight-rune row on wider screens, and an accuracy panel outside the drawing surface.
 - ResizeObserver follows the actual arena. Resize cancels an interrupted stroke, relocates enemies and projectiles, preserves sprite proportions, and recomputes pointer mapping. Density changes preserve a stroke. Final-boss sizing is limited uniformly by short arenas.
