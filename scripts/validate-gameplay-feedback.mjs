@@ -10,6 +10,10 @@ const report = { checks: [], layouts: [], limitations: ['Chrome emulation; physi
 const check = (name, pass) => { report.checks.push({ name, pass: !!pass }); if (!pass) console.error(`FAIL: ${name}`); };
 const settle = p => p.eval('new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))');
 async function screenshot(page, name) {
+  // The simulation is stopped for fixtures. Paint again after ResizeObserver settles,
+  // otherwise a viewport change can clear the canvas between render and capture.
+  await settle(page);
+  await page.eval('__ARCANE_GAME__.render()');
   const { data } = await page.send('Page.captureScreenshot', { format: 'png' });
   fs.writeFileSync(`${out}/screenshots/${name}.png`, Buffer.from(data, 'base64'));
 }
@@ -17,7 +21,7 @@ const measure = `(() => {
   const bounds = id => { const e = document.getElementById(id), r = e.getBoundingClientRect(); return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height,overflow:e.scrollWidth > e.clientWidth + 1}; };
   const arena = bounds('game-arena'), rail = bounds('game-notices'), hud = document.querySelector('.hud-dock').getBoundingClientRect();
   const cast = bounds('gesture-feedback'), combo = bounds('combo-badge');
-  const controls = [...document.querySelectorAll('#hud-playing .icon-btn')].map(e => {const r=e.getBoundingClientRect();return {width:r.width,height:r.height,right:r.right}});
+  const controls = [...document.querySelectorAll('#hud-playing .icon-btn')].filter(e => e.getClientRects().length).map(e => {const r=e.getBoundingClientRect();return {width:r.width,height:r.height,right:r.right}});
   const cooldown = document.getElementById('spell-cooldowns');
   return {viewport:[innerWidth,innerHeight],arena,rail,hudBottom:hud.bottom,cast,combo,controls,
     noPageOverflow:document.documentElement.scrollWidth <= innerWidth,
@@ -67,8 +71,12 @@ try {
       const label=`${width}x${height} ${compact?'compact':'standard'}`;
       check(`${label}: no horizontal overflow`,layout.noPageOverflow&&!layout.cooldownOverflow&&!layout.readoutOverflow);
       check(`${label}: rails stay outside arena and header`,layout.hudBottom<=layout.rail.y+1&&layout.rail.bottom<=layout.arena.y+1&&layout.cast.y>=layout.arena.bottom-1);
-      check(`${label}: readable combo and 44px controls`,layout.combo.width>60&&layout.controls.every(c=>c.width>=44&&c.height>=44&&c.right<=width));
+      check(`${label}: visible combo and 44px controls`,layout.combo.width>0&&!layout.combo.overflow&&layout.controls.every(c=>c.width>=44&&c.height>=44&&c.right<=width));
       check(`${label}: all eight cooldowns and no runtime errors`,layout.cooldowns===8&&layout.errors.length===0);
+      if (width <= 767 || (width > height && height <= 520)) {
+        check(`${label}: mobile reserves most of the screen for play`, layout.arena.height >= height - 146);
+        check(`${label}: mobile hides secondary information`, await page.eval(`['.hud-status-bar','.hud-timer','.hud-diff-pill','#btn-mute','.notice-messages'].every(s => !document.querySelector(s).getClientRects().length)`));
+      }
       if ([[320,568],[1440,900],[568,320]].some(([w,h])=>w===width&&h===height)) await screenshot(page,`${width}x${height}-${compact?'compact':'standard'}`);
     }
   }
@@ -83,7 +91,7 @@ try {
     await page.eval(`(() => {const g=__ARCANE_GAME__;if(g.stateMachine.getCurrentStateName()!=='PLAYING')g.stateMachine.changeState('PLAYING');g.cancelResumeCountdown();g.uiManager.showGestureFeedback(null,.3,false,'Vẽ ấn ký đầu tiên của đối thủ.',{reason:'unrecognized'});g.uiManager.updateGameplayFeedback(0);g.render();})()`);
     const m=await page.eval(`(() => {
       const arena=document.getElementById('game-arena').getBoundingClientRect();
-      const items=[...document.querySelectorAll('#rune-pad button,#gesture-feedback,.gesture-hint.show')].map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height,top:r.top,left:r.left,right:r.right,bottom:r.bottom};});
+      const items=[...document.querySelectorAll('#rune-pad button,#gesture-feedback,.gesture-hint.show')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height,top:r.top,left:r.left,right:r.right,bottom:r.bottom};});
       return {arenaBottom:arena.bottom,arenaHeight:arena.height,items,buttons:document.querySelectorAll('#rune-pad button').length};
     })()`);
     (report.altLayouts ||= []).push({viewport:[width,height],...m});

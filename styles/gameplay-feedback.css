@@ -92,3 +92,135 @@
   .countdown-num, #gesture-feedback { animation: none; }
   #boss-fill, .combo-container { transition: none; }
 }
+
+/* Mobile play reserves only a compact header, threat rail and cast feedback.
+   Keep these in real docks: neither notices nor controls may cover the arena.
+   Scope the reservations to play/pause so practice keeps its own layout. */
+@media (max-width: 767px), (orientation: landscape) and (max-height: 520px), (max-width: 1024px) and (any-pointer: coarse) {
+  #game-wrapper:has(#hud-playing.active, #pause-screen.active) {
+    --edge: 6px;
+    --hud-height: 56px;
+    --notice-height: 28px;
+    --feedback-height: 40px;
+  }
+  #game-wrapper:has(#hud-playing.active, #pause-screen.active) #game-arena {
+    border-radius: 12px;
+  }
+  #hud-playing {
+    padding-top: calc(var(--sat) + 4px);
+    padding-bottom: calc(var(--sab) + 4px);
+  }
+  #hud-playing .hud-top-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'hearts center controls';
+    gap: 6px;
+    min-height: 44px;
+  }
+  #hud-playing .health-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  #hud-playing .hud-hearts-panel {
+    padding: 5px 6px;
+    flex-wrap: nowrap;
+  }
+  #hud-playing .heart-icon:not(:first-child) { display: none; }
+  #hud-playing .health-value { margin-left: 3px; font-size: 0.65rem; }
+  #hud-playing .player-protection { font-size: 0.6rem; }
+  #hud-playing .hud-center-panel {
+    display: flex;
+    min-width: 0;
+    gap: 2px;
+  }
+  #hud-playing .hud-score-row { gap: 6px; }
+  #hud-playing .score-counter {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1.05rem;
+  }
+  #hud-playing .wave-badge-row {
+    display: flex;
+    max-width: 100%;
+  }
+  #hud-playing .wave-badge { padding: 1px 5px; font-size: 0.55rem; }
+  #hud-playing .hud-right-panel { gap: 4px; }
+  #hud-playing .combo-container { flex: 0 0 auto; }
+  #hud-playing .combo-mult { font-size: 0.65rem; }
+  #hud-playing :is(.hud-status-bar, .hud-timer, .hud-diff-pill, .score-label,
+    .combo-time, .combo-bar-wrap, .combo-container:not(.active), #btn-mute,
+    .assist-badge, .gesture-hint) { display: none; }
+
+  #game-wrapper:has(#hud-playing.active) .game-notices {
+    top: calc(var(--sat) + var(--hud-height));
+    left: max(var(--edge), var(--sal));
+    right: max(var(--edge), var(--sar));
+    height: calc(var(--notice-height) - 2px);
+    max-height: calc(var(--notice-height) - 2px);
+    gap: 2px;
+    pointer-events: none;
+  }
+  /* Chapter names remain in the header; dialogue and celebrations wait for roomy screens. */
+  #hud-playing.active ~ .game-notices .notice-messages { display: none; }
+  .combat-readout { padding: 2px 6px; border-radius: 7px; }
+  .combat-summary { flex-wrap: nowrap; gap: 6px; min-height: 20px; }
+  .combat-readout .wave-progress { display: none; }
+  .combat-readout .boss-status[data-visible='true'] {
+    order: 0;
+    flex: 0 1 48%;
+    min-width: 0;
+    max-width: 180px;
+    font-size: 0.58rem;
+  }
+  #boss-label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .boss-meter { height: 3px; margin-top: 2px; }
+  .threat-cue { min-width: 0; margin-left: auto; overflow: hidden; text-overflow: ellipsis; font-size: 0.63rem; }
+  /* Cooldowns are actionable: reserve a second line only when this rule is enabled. */
+  #game-wrapper:has(#hud-playing.active, #pause-screen.active):has(.spell-cooldowns[data-visible='true']) {
+    --notice-height: 48px;
+  }
+  .spell-cooldowns { margin-top: 2px; }
+  .cooldown-chip { min-width: 0; padding: 1px 0; font-size: 0.57rem; }
+
+  #hud-playing .hud-bottom-bar {
+    height: calc(var(--feedback-height) - 8px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: end;
+    justify-content: center;
+    gap: 4px;
+    overflow: hidden;
+  }
+  #hud-playing #gesture-feedback {
+    min-width: 0;
+    max-width: 100%;
+    justify-self: center;
+    font-size: 0.65rem;
+    padding: 4px 6px;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform: none;
+  }
+  #hud-playing .phrase-chain { font-size: 0.7rem; padding: 4px 6px; grid-column: 2; grid-row: 1; }
+  #hud-playing #rune-pad {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(4, minmax(44px, 56px));
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+  }
+  #game-wrapper:has(#hud-playing.active, #pause-screen.active):has(#rune-pad:not(.hidden)) {
+    --feedback-height: 136px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #hud-playing #rune-pad { grid-template-columns: repeat(8, minmax(44px, 50px)); }
+  #game-wrapper:has(#hud-playing.active, #pause-screen.active):has(#rune-pad:not(.hidden)) {
+    --feedback-height: 88px;
+  }
+}
