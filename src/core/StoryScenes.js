@@ -43,15 +43,15 @@ export const STORY_SCENES = {
   1: {
     intro: [
       { who: 'barnaby', quote: 'storyIntroQuote' },
-      { who: 'momo', once: true, text: 'Con sẽ vẽ lại từng ấn ký, thưa thầy. Từng nét một.' },
-      { who: 'grimoire', once: true, text: '…đừng… để… họ… quên… ta…' }
+      { who: 'momo', once: true, text: 'Oliver nhớ lại rồi. Con sẽ đưa những người khác trở về nữa. Từng nét một.' },
+      { who: 'grimoire', once: true, text: '…trang cuối… đừng để họ… xóa lần nữa…' }
     ],
     mid: [
-      { who: 'barnaby', once: true, text: 'Lạ thật… những con ma này khóc nhiều hơn là tấn công. Chúng không muốn hại ai. Chúng đang sợ bị quên.' }
+      { who: 'barnaby', once: true, text: 'Trang giấy này có hai dấu chân… một hiệp sĩ và một học trò. Ta… không nhớ. Con hãy giữ nó.' }
     ],
     bossSpawn: [{ who: 'boss', quote: 'bossSpawnQuote' }],
     bossHurtFirst: [
-      { who: 'boss', once: true, text: 'Đừng gập góc trang đó! Ồ… cháu mở sách nhẹ tay quá. Đã lâu lắm rồi không ai đọc như thế.' }
+      { who: 'boss', once: true, text: 'Tên ta… cháu vừa đọc tên ta? Khoan, đừng đóng sách. Ta còn nhớ một trang nữa!' }
     ],
     bossHurtLast: [],
     bossDefeat: [{ who: 'freed', quote: 'bossDefeatQuote' }]
@@ -59,14 +59,14 @@ export const STORY_SCENES = {
   2: {
     intro: [
       { who: 'oliver', quote: 'storyIntroQuote' },
-      { who: 'momo', once: true, text: 'Cảm ơn Oliver. Mà lạ nhỉ, bếp lạnh ngắt, chẳng có lấy một mùi khét.' }
+      { who: 'momo', once: true, text: 'Bàn nào cũng phủ bụi, chỉ chiếc ghế kia có bát súp nóng. Ai vẫn đến ăn ở đây?' }
     ],
     mid: [
-      { who: 'oliver', once: true, text: 'Bếp trưởng Bouillon nấu cho cả trường suốt bốn mươi năm. Rồi ai cũng quen ăn đồ đóng hộp, ông chẳng còn ai để nấu cho nữa.' }
+      { who: 'oliver', once: true, text: 'Ông ấy dọn hai bát mỗi đêm. Như tớ luôn để dành hai chiếc bánh cho cậu… Ơ, tớ vừa nhớ ra rồi!' }
     ],
     bossSpawn: [{ who: 'boss', quote: 'bossSpawnQuote' }],
     bossHurtFirst: [
-      { who: 'boss', once: true, text: 'Ăn đi! Làm ơn, ăn đi! Chỉ một muỗng thôi cũng được!' }
+      { who: 'boss', once: true, text: 'Đừng dọn chiếc bát ấy! Ngài hứa sẽ về… ta chỉ không nhớ ngài là ai nữa.' }
     ],
     bossHurtLast: [],
     bossDefeat: [{ who: 'freed', quote: 'bossDefeatQuote' }]
@@ -74,14 +74,14 @@ export const STORY_SCENES = {
   3: {
     intro: [
       { who: 'luna', quote: 'storyIntroQuote' },
-      { who: 'luna', once: true, text: 'Còn một điều lạ nữa, Momo: bản đồ sao cổ có một khoảng trống hình chú mèo ngồi, như ai đó tẩy mất cả một chòm sao.' }
+      { who: 'luna', once: true, text: 'Chòm sao biến mất, nhưng vết kim trên bản đồ còn đây. Giữ trang này nhé, tớ sẽ tìm cách đọc lại.' }
     ],
     mid: [
-      { who: 'grimoire', once: true, text: '…hãy ngước nhìn lên… ta sẽ viết tên mình… ở đó…' }
+      { who: 'grimoire', once: true, text: '…nếu quên đường về… hãy nhìn lên… ta đã hẹn…' }
     ],
     bossSpawn: [{ who: 'boss', quote: 'bossSpawnQuote' }],
     bossHurtFirst: [
-      { who: 'boss', once: true, text: 'Ta đếm sao mỗi đêm, và đêm nào cũng thiếu một ngôi. Tại sao lại thiếu?' }
+      { who: 'boss', once: true, text: 'Không phải sao tắt… có ai đang xóa tên chòm sao! Ta phải giữ lại nét cuối này!' }
     ],
     bossHurtLast: [],
     bossDefeat: [{ who: 'freed', quote: 'bossDefeatQuote' }]
@@ -89,14 +89,14 @@ export const STORY_SCENES = {
   4: {
     intro: [
       { who: 'nyx', quote: 'storyIntroQuote' },
-      { who: 'nyx', once: true, text: 'Mà nhanh chưa đủ đâu. Thầy Striker hay nói: giỏi chạy là biết chạy chậm lại khi có người đang theo sau.' }
+      { who: 'nyx', once: true, text: 'Nếu tớ chạy xa quá thì gọi nhé. Hôm nay tớ sẽ quay lại. Hứa đấy.' }
     ],
     mid: [
-      { who: 'momo', once: true, text: 'Nyx, cậu có thấy không? Mấy con ma này cứ lượn vòng vòng như đang tìm đường về nhà.' }
+      { who: 'momo', once: true, text: 'Họ không đuổi theo mình. Họ đang chạy về một chỗ trống trong đội hình!' }
     ],
     bossSpawn: [{ who: 'boss', quote: 'bossSpawnQuote' }],
     bossHurtFirst: [
-      { who: 'boss', once: true, text: 'Từng có một người chạy chậm lại để chờ ta kịp đội hình. Ta nhớ rõ bước chân ấy, mà không nhớ nổi mặt người đó!' }
+      { who: 'boss', once: true, text: 'Huy hiệu này có một chiếc lông cú nhỏ… người học trò ấy vẫn chưa đến đón thầy mình sao?' }
     ],
     bossHurtLast: [],
     bossDefeat: [{ who: 'freed', quote: 'bossDefeatQuote' }]
@@ -104,17 +104,19 @@ export const STORY_SCENES = {
   5: {
     intro: [
       { who: 'allies', quote: 'storyIntroQuote' },
-      { who: 'momo', once: true, text: 'Con không đánh để thắng đâu, thưa thầy. Con đánh để ngài ấy nghe được ai đó gọi tên mình.' },
-      { who: 'barnaby', once: true, text: '…Ừ. Con cứ làm điều con thấy đúng. Còn ta… ta sẽ ở đây, nhìn con.' }
+      { who: 'momo', once: true, text: 'Thưa thầy, dấu chân nhỏ và chiếc lông cú… thầy biết người trong cuốn sách, phải không?' },
+      { who: 'barnaby', once: true, text: 'Ta đã quay lưng một lần rồi. Đêm nay ta ở lại, dù sương có hóa đá cả tiếng nói.' }
     ],
-    mid: [],
+    mid: [
+      { who: 'momo', once: true, text: 'Vết cào trên cửa đều hướng vào trong… Umbra đang giữ thứ gì ở phía bên kia?' }
+    ],
     bossSpawn: [{ who: 'boss', quote: 'bossSpawnQuote' }],
     bossHurtFirst: [
-      { who: 'umbra', once: true, text: 'Đừng gọi ta là kẻ xấu… mà thật ra, ta cũng chẳng còn nhớ mình là ai. Chẳng ai gọi ta, nên tên ta tan mất rồi!' }
+      { who: 'umbra', once: true, text: 'Ta không mang sách đi để hại các con. Ta nghe thứ bị nhốt bên trong… gọi bằng giọng của ta.' }
     ],
     bossHurtLast: [
-      { who: 'barnaby', once: true, text: 'Momo… tay cầm kiếm của ngài ấy đang run. Ngài ấy không muốn đánh nữa.' },
-      { who: 'umbra', once: true, text: 'Giọng nào… quen thế… như cậu học trò nhỏ năm xưa cầm bút…' }
+      { who: 'barnaby', once: true, text: 'Thưa thầy… con đến muộn. Momo, hãy tách sương khỏi ngài ấy!' },
+      { who: 'umbra', once: true, text: 'Cậu học trò cầm bút… con vẫn ở đây sao?' }
     ],
     bossDefeat: [{ who: 'freed', quote: 'bossDefeatQuote' }]
   }
@@ -127,11 +129,11 @@ export const STORY_SCENES = {
 export const BARKS = {
   momo: {
     combo: ['Nét vẽ đang chảy như nước! Tiếp nào!', 'Mình cảm nhận được nhịp rồi!'],
-    lowHp: ['Còn một trái tim thôi… nhưng mình chưa bỏ cuộc!', 'Thở sâu nào, Momo. Từng nét một.']
+    lowHp: ['Một trái tim vẫn đủ để vẽ nét tiếp theo. Bình tĩnh nào.', 'Thở sâu nào, Momo. Từng nét một.']
   },
   oliver: {
-    combo: ['Ôi chao, combo đẹp như bánh vừa ra lò!', 'Momo giỏi quá, tớ suýt làm rơi cả khay bánh!'],
-    lowHp: ['Momo! Vẽ trái tim [❤️] đi, tớ đang giữ súp ấm cho cậu!', 'Cố lên! Chỉ còn một ❤️ thôi, đừng để nguội!']
+    combo: ['Ôi chao, combo đẹp như bánh vừa ra lò!', 'Đẹp quá! Thêm nét nữa, rồi mình về ăn bánh nhé!'],
+    lowHp: ['Momo! Vẽ trái tim [❤️] đi, tớ đang giữ súp ấm cho cậu!', 'Momo, tớ nhớ tên cậu! Vẽ [❤️] nào, rồi mình cùng về!']
   },
   luna: {
     combo: ['Các vì sao đang xếp thẳng hàng theo nét bút của cậu!', 'Quỹ đạo hoàn hảo, Momo!'],
@@ -139,7 +141,7 @@ export const BARKS = {
   },
   nyx: {
     combo: ['Hê, nhanh phết đấy! Suýt đuổi kịp tớ rồi!', 'Combo kìa! Tớ không trêu cậu nữa đâu… hôm nay thôi.'],
-    lowHp: ['Né đi Momo! Đừng đứng yên giữa đường bay của chúng!', 'Còn một ❤️! Tớ canh chừng cho cậu đây.']
+    lowHp: ['Tớ ở ngay đây, Momo. Bình tĩnh nhìn nét tiếp theo!', 'Còn một ❤️! Tớ canh chừng cho cậu đây.']
   },
   barnaby: {
     combo: ['Nét bút vững vàng. Ta rất tự hào, Momo.', 'Lòng can đảm đang hiện rõ trong từng nét vẽ.'],

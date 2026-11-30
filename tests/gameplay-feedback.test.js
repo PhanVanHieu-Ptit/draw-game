@@ -138,5 +138,30 @@ check('enemy pool reuse clears the selected urgent marker', () => {
   e.feedbackUrgent = true; e.feedbackCompact = true; e.init({ type: 'REGULAR', symbolQueue: ['vertical'] });
   assert.equal(e.feedbackUrgent, false); assert.equal(e.feedbackCompact, false);
 });
+check('rune rows remain inside portrait and short landscape arenas, including visual bob and urgent marker', () => {
+  for (const [width, height] of [[306, 420], [554, 174], [1406, 662]]) {
+    for (const type of ['REGULAR', 'BOSS_MASTER']) {
+      const e = new Enemy({ type, canvasWidth: width, canvasHeight: height,
+        symbolQueue: ['horizontal', 'vertical', 'caret', 'v_shape', 'lightning', 'circle', 'spiral', 'heart'] });
+      e.feedbackUrgent = true;
+      for (const [x, y] of [[1, 1], [width - 1, 1], [1, height - 1], [width - 1, height - 1]]) {
+        const visualX = x + 2, visualY = y + 8;
+        const l = e._getSymbolLayout(visualX, visualY);
+        assert(l.badgeSize >= 28);
+        assert(visualX + l.x - 18 >= 12);
+        assert(visualX + l.x + l.width <= width - 12);
+        assert(visualY + l.y >= 16);
+        assert(visualY + l.y + l.height <= height - 12);
+      }
+      if (type === 'BOSS_MASTER' && width === 306) assert(e._getSymbolLayout().height > 30, 'long boss phrase wraps without shrinking runes');
+    }
+  }
+});
+check('fully offscreen enemies do not leave detached rune indicators in the arena', () => {
+  const e = new Enemy({ type: 'REGULAR', x: -100, y: 100, canvasWidth: 320, canvasHeight: 440, symbolQueue: ['horizontal'] });
+  let draws = 0;
+  e._renderSymbols({ save() {}, restore() {}, fillText() { draws++; } });
+  assert.equal(draws, 0);
+});
 delete globalThis.document;
 console.log(`${checks} passed`);
