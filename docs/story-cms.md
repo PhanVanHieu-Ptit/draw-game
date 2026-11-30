@@ -4,7 +4,7 @@ Open **Content Management** (`/content`) in the existing admin. The Content Edit
 
 ## Model and migration
 
-`shared/story/seed.json` is the deterministic migration of the five chapters, every in-run beat and companion reaction, chapter presentation, intro and both ending slide sequences, memory shards and pledge descriptions. `node scripts/migrate-story.mjs` regenerates it from the unchanged source exports. It does not translate or rewrite content. Existing English translations are retained; absent translations remain pending and fall back to Vietnamese. Scene quotes share localization keys with their chapter review quotes.
+`shared/story/seed.json` is the deterministic migration of the five chapters, every in-run beat and companion reaction, chapter presentation, intro and both ending slide sequences, memory shards and pledge descriptions. After editing narrative source exports in `Constants.js`, `StoryScenes.js` or `Lore.js`, run `node scripts/migrate-story.mjs` to regenerate the bundled story, then rebuild the game. The script extracts content without translating or rewriting it. Existing English translations are retained; absent translations remain pending and fall back to Vietnamese. Scene quotes share localization keys with their chapter review quotes. An already published CMS snapshot is separate from this bundled fallback; updating the source does not publish or replace it.
 
 A story contains `schemaVersion`, `chapters`, `nodes`, named `entries`, `locales.vi`, `locales.en`, presentation `documents`, and `endings`. Localization keys hold text; graph topology and state transitions are shared across languages. Document text is represented by `{ "key": "..." }` references. IDs are stable across draft revisions and published snapshots.
 

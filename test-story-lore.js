@@ -357,7 +357,7 @@ console.log('\n--- 6. Game integration ---');
   assert(said.length === 0, 'nothing is said before half of the ghosts have appeared');
   ws.enemiesSpawnedInWave = Math.ceil(ws.totalEnemiesInWave / 2);
   tick(0.2);
-  assert(said.length === 1 && said[0].name.includes('Barnaby') && said[0].text.includes('sợ bị quên'), 'at half-way Barnaby makes his remark');
+  assert(said.length === 1 && said[0].name.includes('Barnaby') && said[0].text === buildScene(1, 'mid')[0].text, 'at half-way Barnaby makes his remark');
   tick(10);
   assert(said.length === 1, 'and it is said only once per level');
 
@@ -369,16 +369,16 @@ console.log('\n--- 6. Game integration ---');
   tick(0.2);
   fakeBoss.bossLives = 4;
   tick(0.2);
-  assert(said.length === 1 && said[0].name === 'Lord Umbra' && said[0].text.includes('tên ta tan mất'), "Umbra's first lost life makes him falter");
+  assert(said.length === 1 && said[0].name === 'Lord Umbra' && said[0].text === buildScene(5, 'bossHurtFirst')[0].text, "Umbra's first lost life triggers his warning");
   fakeBoss.bossLives = 3; fakeBoss.bossLives = 2;
   tick(0.2);
   assert(said.length === 1, 'lives in between say nothing');
   tick(8);
   fakeBoss.bossLives = 1;
   tick(0.2);
-  assert(said.some(l => l.name.includes('Barnaby') && l.text.includes('đang run')), 'on the last life Barnaby notices the knight\'s hand shaking');
+  assert(said.some(l => l.name.includes('Barnaby') && l.text === buildScene(5, 'bossHurtLast')[0].text), 'on the last life Barnaby addresses his teacher');
   tick(8);
-  assert(said.some(l => l.name === 'Lord Umbra' && l.text.includes('cậu học trò')), 'and Umbra half-remembers his apprentice');
+  assert(said.some(l => l.name === 'Lord Umbra' && l.text === buildScene(5, 'bossHurtLast')[1].text), 'and Umbra recognizes his apprentice');
   game.enemies.length = 0;
 
   // --- the memory shard and the pledges

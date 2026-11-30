@@ -55,7 +55,7 @@ export const MEMORY_SHARDS = [
   {
     level: 1, letter: 'L', icon: '📚', keeper: 'Madame Libraria',
     title: 'Trang Sách Bị Xé',
-    shard: 'Cổ Thư không do một bàn chân viết. Có hai: một dấu chân to của hiệp sĩ, và một dấu chân nhỏ run run của cậu học trò ngồi cạnh. Ở cuối trang phong ấn, tên người hiệp sĩ bị gạch đi, bằng chính thứ mực của sương mù.',
+    shard: 'Trang giấy có hai dấu chân: một hiệp sĩ, một học trò nhỏ. Mực đen nuốt tên người thầy, nhưng dấu chân học trò vẫn in bên cạnh. Ở lề trang là dòng dặn: “Nếu quên, hãy tìm ta ở chỗ mọi người ngồi ăn.” Libraria đã giữ trang này suốt những năm không ai mở sách.',
     pledge: {
       virtue: 'Học', enVirtue: 'Learn', title: 'Trang Sách Nguyên Vẹn',
       riddle: '“Sách quý không chỉ để cất đi, mà để được đọc, trang nào cũng nguyên vẹn.”',
@@ -66,7 +66,7 @@ export const MEMORY_SHARDS = [
   {
     level: 2, letter: 'U', icon: '🍲', keeper: 'Chef Bouillon',
     title: 'Ổ Bánh Cháy Lúc Nửa Đêm',
-    shard: 'Đêm nào hiệp sĩ cũng ghé nhà bếp lúc canh khuya, xin ổ bánh mì cháy mà chẳng ai muốn ăn. “Ngon nhất đời,” ngài nói rồi cười. Hóa ra ngài không thích món cháy, ngài chỉ không thích ăn một mình.',
+    shard: 'Bouillon nhớ một hiệp sĩ luôn xin phần bánh cháy để cậu học trò được ăn phần mềm. “Ngon nhất đời,” ngài nói. Chiếc ghế đối diện chưa từng để trống. Có lần ngài chỉ ra cửa sổ: “Stella đang vẽ cho chúng ta một dấu đường về trên trời.”',
     pledge: {
       virtue: 'Sẻ chia', enVirtue: 'Unite', title: 'Bữa Ăn Liền Mạch',
       riddle: '“Một bữa ăn trọn vẹn là một bữa liền mạch, không ai bỏ giữa chừng.”',
@@ -77,7 +77,7 @@ export const MEMORY_SHARDS = [
   {
     level: 3, letter: 'M', icon: '🔭', keeper: 'Professor Stella',
     title: 'Chòm Sao Bị Tẩy',
-    shard: 'Trước khi tự ràng mình vào phong ấn, hiệp sĩ dặn cậu học trò: “Nếu một ngày ta bị lãng quên, hãy ngước nhìn trời. Ta sẽ viết tên mình ở đó.” Nhưng sương đã tẩy cả chòm sao ấy khỏi mọi tấm bản đồ.',
+    shard: 'Stella từng vẽ chòm sao hình hiệp sĩ mèo. “Nếu ta quên đường về, con hãy gọi dưới chòm sao này,” người thầy dặn học trò. Sương xóa hình vẽ khỏi trời và giấy, nhưng không xóa được vết kim ghim tấm huy hiệu lên bản đồ. Striker đã mang huy hiệu ấy đi giữ.',
     pledge: {
       virtue: 'Ngước nhìn', enVirtue: 'Marvel', title: 'Đọc Sao Bằng Lời Chú',
       riddle: '“Muốn đọc sao phải bằng lời, không chỉ bằng mắt.”',
@@ -88,18 +88,18 @@ export const MEMORY_SHARDS = [
   {
     level: 4, letter: 'E', icon: '🏀', keeper: 'Coach Striker',
     title: 'Người Chạy Chậm Lại',
-    shard: 'Hiệp sĩ huấn luyện lứa học trò đầu tiên của học viện, và luôn chạy chậm lại để chờ đứa nhỏ nhất. “Nhanh để về nhà,” ngài bảo, “đâu phải để bỏ ai lại phía sau.”',
+    shard: 'Trong buổi chạy cuối, hiệp sĩ quay lại đón cậu học trò nhỏ nhất. Một chiếc lông cú mắc vào huy hiệu trên áo giáp. Striker giữ cả hai suốt ba trăm năm. Khi Momo chạm vào chiếc lông, giọng Barnaby chợt vang lên: “Thưa thầy, chờ con với.”',
     pledge: {
       virtue: 'Kiên trì', enVirtue: 'Endure', title: 'Chạy Mà Không Vội',
       riddle: '“Nhanh mà vội thì lạc đường. Hãy chạy chậm lại để không ai bị bỏ lại.”',
-      objective: `Giữ độ chính xác từ ${Math.round(PLEDGE_ACCURACY * 100)}% trở lên trong màn này (nét vẽ trúng / tổng số nét).`,
+      objective: `Giữ độ chính xác từ ${Math.round(PLEDGE_ACCURACY * 100)}% trở lên trong màn này (ít nhất ${PLEDGE_MIN_CASTS} nét; nét vẽ trúng / tổng số nét).`,
       reveal: 'Chữ thứ tư: E. Chạy nhanh không khó. Chạy chậm lại để chờ người sau mới khó, và đó là kiên trì.'
     }
   },
   {
     level: 5, letter: 'N', icon: '🏰', keeper: 'Lord Umbra',
     title: 'Lời Dặn Cuối Cùng',
-    shard: 'Đêm Trăng Máu ba trăm năm trước, hiệp sĩ bước vào Cổ Thư để giữ chân Màn Sương Quên Lãng. “Hãy gọi tên ta mỗi kỳ trăng máu,” ngài dặn. Cậu học trò gật đầu, rồi sương trắng phủ xuống và cái tên tan vào gió.',
+    shard: 'Đêm Trăng Máu đầu tiên, hiệp sĩ bước vào Cổ Thư giữ cánh cửa cho học trò chạy thoát. “Hãy gọi tên ta mỗi kỳ Trăng Máu.” Cậu học trò cú gật đầu. Mỗi lần cậu thử gọi, sương hóa đá cổ họng. Đêm nay, hiệp sĩ giành lại cuốn sách đang mở để thứ bên trong không tràn xuống trường lần nữa.',
     pledge: {
       virtue: 'Ghi nhớ', enVirtue: 'Never forget', title: 'Giữ Trọn Lời Thề',
       riddle: '“Giữ trọn lời thề là bước tới cuối cùng mà vẫn còn đủ những người thân yêu bên mình.”',
@@ -193,10 +193,11 @@ export function loreSummary(store) {
  */
 export function mysteryHint(store) {
   if (store.pledgeCount() >= storyContent.memories.length) {
-    return 'Đủ năm chữ cái rồi. Cái tên đã được gọi lại.';
+    if (store.isEndingSeen('true')) return 'Lumen đã về nhà. Cảm ơn người đã giữ trọn năm Lời Hứa.';
+    return 'Đủ năm chữ cái rồi. Thắng trận Cốt Truyện ở Sân Thượng để gọi tên hiệp sĩ và mở kết thúc thật.';
   }
   if (store.shardCount() === 0) {
-    return 'Có một cái tên đã bị sương mù xóa khỏi lịch sử. Hạ các trùm để lần theo dấu vết.';
+    return 'Oliver đã suýt quên tên Momo. Hạ các trùm để cứu ký ức và tìm người đang gọi từ Cổ Thư.';
   }
   // The first pledge that is still open on a level whose shard we already hold
   const open = storyContent.memories.find(s => store.hasShard(s.level) && !store.hasPledge(s.level));

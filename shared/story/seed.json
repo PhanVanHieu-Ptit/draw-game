@@ -416,6 +416,19 @@
       "edges": []
     },
     {
+      "id": "chapter.5.mid.0",
+      "chapter": 5,
+      "type": "Dialogue",
+      "textKey": "chapter.5.mid.0.text",
+      "who": "momo",
+      "once": true,
+      "position": {
+        "x": 30,
+        "y": 2460
+      },
+      "edges": []
+    },
+    {
       "id": "chapter.5.bossSpawn.0",
       "chapter": 5,
       "type": "Dialogue",
@@ -424,7 +437,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 2460
+        "y": 2570
       },
       "edges": []
     },
@@ -437,7 +450,7 @@
       "once": true,
       "position": {
         "x": 30,
-        "y": 2570
+        "y": 2680
       },
       "edges": []
     },
@@ -450,7 +463,7 @@
       "once": true,
       "position": {
         "x": 30,
-        "y": 2680
+        "y": 2790
       },
       "edges": [
         {
@@ -467,7 +480,7 @@
       "once": true,
       "position": {
         "x": 280,
-        "y": 2680
+        "y": 2790
       },
       "edges": []
     },
@@ -480,7 +493,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 2790
+        "y": 2900
       },
       "edges": []
     },
@@ -493,7 +506,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 2900
+        "y": 3010
       },
       "edges": []
     },
@@ -506,7 +519,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 3010
+        "y": 3120
       },
       "edges": []
     },
@@ -519,7 +532,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 3120
+        "y": 3230
       },
       "edges": []
     },
@@ -532,7 +545,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 3230
+        "y": 3340
       },
       "edges": []
     },
@@ -545,7 +558,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 3340
+        "y": 3450
       },
       "edges": []
     },
@@ -558,7 +571,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 3450
+        "y": 3560
       },
       "edges": []
     },
@@ -571,7 +584,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 3560
+        "y": 3670
       },
       "edges": []
     },
@@ -584,7 +597,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 3670
+        "y": 3780
       },
       "edges": []
     },
@@ -597,7 +610,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 3780
+        "y": 3890
       },
       "edges": []
     },
@@ -610,7 +623,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 3890
+        "y": 4000
       },
       "edges": []
     },
@@ -623,7 +636,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 4000
+        "y": 4110
       },
       "edges": []
     },
@@ -636,7 +649,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 4110
+        "y": 4220
       },
       "edges": []
     },
@@ -649,7 +662,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 4220
+        "y": 4330
       },
       "edges": []
     },
@@ -662,7 +675,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 4330
+        "y": 4440
       },
       "edges": []
     },
@@ -675,7 +688,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 4440
+        "y": 4550
       },
       "edges": []
     },
@@ -688,7 +701,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 4550
+        "y": 4660
       },
       "edges": []
     },
@@ -701,7 +714,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 4660
+        "y": 4770
       },
       "edges": []
     },
@@ -714,7 +727,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 4770
+        "y": 4880
       },
       "edges": []
     },
@@ -727,7 +740,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 4880
+        "y": 4990
       },
       "edges": []
     },
@@ -740,7 +753,7 @@
       "once": false,
       "position": {
         "x": 30,
-        "y": 4990
+        "y": 5100
       },
       "edges": []
     },
@@ -915,6 +928,7 @@
     "chapter.4.bossHurtFirst": "chapter.4.bossHurtFirst.0",
     "chapter.4.bossDefeat": "chapter.4.bossDefeat.0",
     "chapter.5.intro": "chapter.5.intro.0",
+    "chapter.5.mid": "chapter.5.mid.0",
     "chapter.5.bossSpawn": "chapter.5.bossSpawn.0",
     "chapter.5.bossHurtFirst": "chapter.5.bossHurtFirst.0",
     "chapter.5.bossHurtLast": "chapter.5.bossHurtLast.0",
@@ -1659,130 +1673,130 @@
   "locales": {
     "vi": {
       "chapters.0.badge": "CHƯƠNG 1 • THƯ VIỆN CỔ KÍNH",
-      "chapters.0.title": "Màn Đêm Buông Xuống Thư Viện Cổ Kính",
+      "chapters.0.title": "Trang Cuối Không Có Tên",
       "chapters.0.companion.name": "Viện Trưởng Barnaby",
       "chapters.0.companion.role": "Đại Pháp Sư Cú Già",
       "chapters.0.bossName": "Bóng Ma Thủ Thư (Madame Libraria)",
       "chapters.0.runes": "Ngang [—] và Dọc [|]",
-      "chapters.0.text": "Cổ Thư Nhật Thực vừa bị cướp mất! Sương mù bao trùm thư viện, khiến Madame Libraria, người thủ thư hai trăm năm chưa ai mở sách của bà, cuồng nộ điều khiển hàng ngàn kệ sách bay. Viện Trưởng Barnaby dạy Momo hai nét ma pháp cơ bản [—] và [|], rồi khẽ lảng đi khi Momo hỏi về cái tên bị gạch trong sách.",
-      "chapters.0.quotes.intro": "Momo, cẩn thận! Sương mù này nuốt chữ trên gáy sách, rồi nuốt cả ký ức người đọc. Dùng nét [—] và [|] giải trừ tà khí!",
-      "chapters.0.quotes.boss": "Ai dám gây náo loạn trong thánh địa tri thức của ta?! Hai trăm năm không ai mở sách, thì kệ sách cũng chẳng cần chủ nữa!",
-      "chapters.0.quotes.defeat": "Kính của ta trong sáng trở lại rồi. Cảm ơn Momo! Kẻ cướp Cổ Thư vừa chạy xuống Nhà Bếp, mau đuổi theo!",
+      "chapters.0.text": "Tên Oliver vừa trở lại, nhưng cả thư viện đang mất chữ. Barnaby dẫn Momo tìm Madame Libraria bằng hai nét [—] và [|]. Giữa những kệ sách nổi giận, một trang giấy có hai dấu chân vẫn chưa bị sương nuốt. Vì sao viện trưởng nhất quyết không nhìn vào nó?",
+      "chapters.0.quotes.intro": "Momo, sương đang xóa tên trên gáy sách! Vẽ [—] và [|] để mở đường tới Libraria. Bà ấy giữ trang sách cuối cùng.",
+      "chapters.0.quotes.boss": "Im lặng! Sách không còn tên thì không được rời khỏi đây. Cả các ngươi cũng vậy!",
+      "chapters.0.quotes.defeat": "Trang này có dấu bột mì… hãy xuống Nhà Bếp! Hiệp sĩ trong tranh luôn để dành một chỗ ở bàn ăn.",
       "chapters.1.badge": "CHƯƠNG 2 • NHÀ ĂN & BẾP MA",
-      "chapters.1.title": "Hương Vị Ma Quái & Vạc Súp Lãng Quên",
+      "chapters.1.title": "Bàn Ăn Dành Cho Người Vắng Mặt",
       "chapters.1.companion.name": "Oliver Cam Cam",
       "chapters.1.companion.role": "Dược Sĩ Bánh Quy",
       "chapters.1.bossName": "Bóng Ma Đầu Bếp (Chef Bouillon)",
       "chapters.1.runes": "Caret [∧], V-Shape [∨] & Hồi Máu [❤️]",
-      "chapters.1.text": "Dưới hầm bếp, Bếp Trưởng Bouillon khuấy ngọn lửa ma thuật, ép mọi người nếm món súp lãng quên vì ông đã quá lâu không có ai ngồi ăn cùng. Oliver lăn xả tiếp tế súp hồi sinh lực [❤️]. Cùng nhau, họ vẽ ấn ký nhọn [∧] và [∨] dập tắt nồi súp ma, và Momo nhặt được một mảnh ký ức về ổ bánh cháy lúc nửa đêm.",
-      "chapters.1.quotes.intro": "Momo ơi! Tớ đem bánh quy và súp hồi máu [❤️] tới đây! Cẩn thận các nét [∧] và [∨] nhé!",
-      "chapters.1.quotes.boss": "Món súp lãng quên 100 năm của ta... không một kẻ phàm trần nào được phép chối từ!",
-      "chapters.1.quotes.defeat": "Mùi thơm này... hóa ra món ngon nhất là có người ngồi ăn cùng. Lên Tháp Thiên Văn đi, hắn vừa chạy qua đó!",
+      "chapters.1.text": "Trang sách dẫn tới một chiếc ghế được dọn sẵn mỗi đêm. Bouillon giam cả gian bếp trong bữa tối không kết thúc. Oliver mang súp hồi máu [❤️], Momo chuẩn bị [∧] và [∨]. Họ cần cứu bếp trưởng để biết ông đang chờ ai, trước khi chính Oliver quên mất lời hẹn bánh quy.",
+      "chapters.1.quotes.intro": "Tớ mang súp hồi máu [❤️] đây! Dùng [∧] và [∨] mở đường nhé. Tớ còn nợ cậu một bữa bánh quy.",
+      "chapters.1.quotes.boss": "Ngồi xuống! Chừng nào chiếc ghế kia còn trống, không ai được rời bàn ăn!",
+      "chapters.1.quotes.defeat": "Người ngồi ghế ấy từng nhờ Stella vẽ một chòm sao. Hãy lên Tháp Thiên Văn, trước khi bà quên mất.",
       "chapters.2.badge": "CHƯƠNG 3 • LỚP HỌC THIÊN VĂN",
-      "chapters.2.title": "Quỹ Đạo Thiên Thể & Ấn Ký Sét Giáng",
+      "chapters.2.title": "Khoảng Trống Giữa Những Vì Sao",
       "chapters.2.companion.name": "Luna Bạch Miêu",
       "chapters.2.companion.role": "Chiêm Tinh Học Giả",
       "chapters.2.bossName": "Bóng Ma Thiên Văn (Professor Stella)",
       "chapters.2.runes": "Ấn Ký Sấm Sét [⚡]",
-      "chapters.2.text": "Giáo sư Stella bị các vòng xoay hành tinh giam cầm trong ảo ảnh tận thế, vì suốt bao năm chẳng ai còn ngước nhìn bầu trời. Luna chỉ cho Momo một khoảng trống hình mèo trên bản đồ sao cổ, và truyền dạy Ấn Ký Sét [⚡] để đập tan quỹ đạo lạc lối.",
-      "chapters.2.quotes.intro": "Các chòm sao đang hỗn loạn! Hãy vẽ Ấn Ký Sét [⚡] để đập tan lớp giáp ma của các hành tinh lạc lối!",
-      "chapters.2.quotes.boss": "Quỹ đạo vũ trụ đã an bài! Chẳng ai ngước nhìn trời nữa, vậy thì để trời rơi xuống đầu các ngươi!",
-      "chapters.2.quotes.defeat": "Ánh sao phương bắc đã chỉ lối. Kẻ thao túng đang mượn sức mạnh thể thao ở Nhà Đấu để gom năng lượng!",
+      "chapters.2.text": "Người khách của Bouillon từng đặt vẽ một chòm sao, nhưng bản đồ của Stella chỉ còn khoảng trống hình mèo. Luna tin đó là dấu vết có thể đọc lại. Dùng Ấn Ký Sét [⚡] xuyên qua lớp giáp u linh và đưa giáo sư ra khỏi những quỹ đạo đang giam bà. Ai đã xóa cả một lời hẹn khỏi bầu trời?",
+      "chapters.2.quotes.intro": "Bản đồ sao đang mất nét! Dùng [⚡] phá giáp u linh. Tớ sẽ giữ lại đường tới chòm sao bị xóa.",
+      "chapters.2.quotes.boss": "Ta đã đếm đủ mọi vì sao… tại sao chỗ ấy vẫn trống? Trả bầu trời lại cho ta!",
+      "chapters.2.quotes.defeat": "Chòm sao ấy là một lời hẹn. Striker giữ huy hiệu của người đã hẹn… hãy tìm ông ở Nhà Đấu.",
       "chapters.3.badge": "CHƯƠNG 4 • NHÀ THI ĐẤU MA ÁM",
-      "chapters.3.title": "Tiếng Còi Bão Táp & Lũ Ma Siêu Tốc",
+      "chapters.3.title": "Người Cuối Cùng Chưa Về Đích",
       "chapters.3.companion.name": "Nyx Tam Thể",
       "chapters.3.companion.role": "Đạo Tặc Tốc Độ",
       "chapters.3.bossName": "Bóng Ma Huấn Luyện Viên (Coach Striker)",
       "chapters.3.runes": "Phản Xạ Cực Nhanh & Ấn Ký Hỗn Hợp",
-      "chapters.3.text": "Sàn gỗ rực lửa bốc khói! Hàng loạt u linh siêu tốc lao vụt qua dưới tiếng còi thịnh nộ của Coach Striker, người thầy chỉ còn nhớ bước chân của một ai đó đã từng chạy chậm lại để chờ ông. Nhờ Nyx chỉ điểm, Momo vượt qua bài kiểm tra phản xạ và đoạt chìa khóa lên sân thượng.",
-      "chapters.3.quotes.intro": "Xem ai nhanh hơn nào Momo! Lũ ma siêu tốc lượn lách ghê lắm, vung đũa thật dứt khoát vào nhé!",
-      "chapters.3.quotes.boss": "Tuýt! Không ai được bỏ qua bài tập kỷ luật thép! 100 vòng quanh sân đấu ma thuật ngay!",
-      "chapters.3.quotes.defeat": "Tuýt! Hết giờ! Phản xạ xuất sắc, Momo! Cửa lên Sân Thượng đã mở. Hãy cứu lấy người đang đợi ở trên đó.",
+      "chapters.3.text": "Striker giữ huy hiệu của người trong bản đồ sao và chìa khóa lên Sân Thượng. Ông bắt các u linh chạy mãi, đợi đủ một đội hình không ai còn nhớ. Nyx vốn luôn về nhất phải học cách chờ Momo. Vượt qua lũ ma siêu tốc để tìm người đang thiếu trong tiếng còi điểm danh.",
+      "chapters.3.quotes.intro": "Bám theo tớ, Momo! Vẽ dứt khoát, đừng vội. Mình còn phải lấy huy hiệu và chìa khóa lên Sân Thượng.",
+      "chapters.3.quotes.boss": "Tuýt! Đội hình còn thiếu một người. Không ai được về trước khi ta tìm thấy người ấy!",
+      "chapters.3.quotes.defeat": "Huy hiệu này là của người gác tháp. Đi đi, Momo. Lần này, đừng để ai phải chờ một mình.",
       "chapters.4.badge": "CHƯƠNG 5 • SÂN THƯỢNG LÂU ĐÀI",
-      "chapters.4.title": "Đêm Trăng Máu & Sự Thật Về Chúa Tể Umbra",
+      "chapters.4.title": "Kẻ Cướp Hay Người Giữ Cửa?",
       "chapters.4.companion.name": "Liên Minh Mèo Phép Thuật",
       "chapters.4.companion.role": "Momo & Những Người Bạn",
       "chapters.4.bossName": "Chúa Tể Bóng Ma (Lord Umbra)",
       "chapters.4.runes": "Phối Hợp Toàn Bộ Ấn Ký Cổ Ngữ",
-      "chapters.4.text": "Dưới Trăng Máu trên đỉnh tháp chuông, Chúa Tể Umbra giáng đòn bão lốc từ Cổ Thư. Sự thật hé lộ: ngài là chú mèo hiệp sĩ đã tự ràng mình vào phong ấn cách đây ba trăm năm rồi bị lãng quên, và “Umbra” chỉ là cái tên sương mù đặt cho ngài. Bằng sự cảm thông, Momo đã giải thoát cho ngài.",
-      "chapters.4.quotes.intro": "Oliver, Luna, Nyx và Viện Trưởng Barnaby cùng truyền sức mạnh! Đỉnh tháp trăng máu - trận chiến định mệnh!",
-      "chapters.4.quotes.boss": "300 năm qua các ngươi đã lãng quên ta! Đêm nay, ranh giới hai cõi sẽ vĩnh viễn hòa làm một!",
-      "chapters.4.quotes.defeat": "Ánh sáng ấm áp này... Ta nhớ ra rồi... Ta từng là chú mèo hiệp sĩ bảo vệ ngôi trường này...",
-      "slides.INTRO.0.title": "Cổ Thư Nhật Thực Trong Đêm Yên Tĩnh",
-      "slides.INTRO.0.text": "Tại Thư Viện Học Viện Mèo Arcane, Momo đang cùng bạn thân Oliver nghiên cứu Cổ Thư Nhật Thực, phong ấn bảo hộ học viện suốt ba trăm năm. Cô bé thắc mắc mãi: ở trang cuối có một chỗ bị gạch xóa, như thể ai đó đã cố quên một cái tên.",
-      "slides.INTRO.0.actionPrompt": "Tiếp Tục ➜",
-      "slides.INTRO.1.title": "Phong Ấn Bị Phá Vỡ! Lời Nguyền Trăng Máu",
-      "slides.INTRO.1.text": "Bất thình lình Trăng Máu lên, một bóng ma khổng lồ xé toạc ô kính màu và cướp lấy Cổ Thư! Làn sương u linh tràn khắp học viện, nuốt chữ trên gáy sách và nuốt cả ký ức của các thầy cô. Ai bị sương chạm vào đều nổi giận, vì cảm thấy mình đã bị lãng quên.",
-      "slides.INTRO.1.actionPrompt": "Tiếp Tục ➜",
-      "slides.INTRO.2.title": "Hội Mèo Xuất Kích: Cầm Đũa Phép Lên!",
-      "slides.INTRO.2.text": "Được Oliver, Luna, Nyx và Viện Trưởng Barnaby tiếp thêm dũng khí, Momo vung đũa phép thần kỳ, vẽ nên các ấn ký cổ ngữ. Mỗi nét vẽ không chỉ đánh tan u linh, mà còn là một lời nhắn: “Tớ vẫn nhớ cậu.”",
-      "slides.INTRO.2.actionPrompt": "VÀO TRẬN NGAY! ⚡",
-      "slides.VICTORY.0.title": "Linh Hồn Hiệp Sĩ Umbra Được Giải Thoát!",
-      "slides.VICTORY.0.text": "Đòn ma pháp thanh tẩy chan chứa tình bạn của Momo xé tan màn sương. Chúa Tể Bóng Ma gục xuống, hiện nguyên hình là Hộ Vệ Umbra cổ xưa: một hiệp sĩ mèo, kiếm run run trong tay, mắt rưng rưng như người vừa tỉnh sau cơn ác mộng ba trăm năm.",
-      "slides.VICTORY.1.title": "Cổ Thư Trở Về, Nhưng Cái Tên Vẫn Còn Lạc",
-      "slides.VICTORY.1.text": "Cổ Thư Nhật Thực nhẹ nhàng đáp xuống tay Momo, phong ấn sáng lại. “Cảm ơn con,” hiệp sĩ thì thầm. “Nhưng Umbra chỉ là cái tên sương mù đặt cho ta. Tên thật của ta… ta cũng không nhớ nữa.” Trên bìa sách hiện ra năm ô trống, chờ được lấp đầy.",
-      "slides.VICTORY.2.title": "Bữa Tiệc Tưng Bừng, Và Một Lời Hứa Nhỏ",
-      "slides.VICTORY.2.text": "Học viện rực rỡ pháo hoa! Oliver bưng đĩa bánh nướng, Luna chỉ lên bầu trời sao, Nyx cùng các thầy cô hân hoan ăn mừng. Chỉ Momo đứng lặng bên cửa sổ, nắm chặt đũa phép: “Nhất định tớ sẽ tìm ra cái tên ấy.” (Mở Nhật Ký Ký Ức để lần theo manh mối.)",
-      "slides.TRUE_ENDING.0.title": "Năm Chữ Cái, Một Cái Tên",
-      "slides.TRUE_ENDING.0.text": "Momo đặt năm mảnh sáng lên bìa Cổ Thư: L, U, M, E, N. Từng chữ bừng lên như đom đóm rồi ghép lại. “Lumen,” Momo gọi khẽ. “Ánh sáng.” Màn sương đã đặt cho ngài cái tên Umbra, “bóng tối”, để ngài tin rằng mình vốn là thứ đáng bị quên.",
-      "slides.TRUE_ENDING.1.title": "Lời Thú Nhận Của Viện Trưởng Barnaby",
-      "slides.TRUE_ENDING.1.text": "Tượng đá của Barnaby nứt ra, đôi mắt cú già ngân ngấn. “Ta là cậu học trò nhỏ của ngài ấy. Ta nhớ tên ngài suốt ba trăm năm, nhưng mỗi lần thốt ra, sương lại cắn đau, nên ta chọn im lặng.” Momo ôm lấy ông: “Nhớ là một việc, dám gọi là một việc khác. Hôm nay mình cùng gọi, thầy nhé.”",
-      "slides.TRUE_ENDING.2.title": "Chòm Sao Hiệp Sĩ Lumen",
-      "slides.TRUE_ENDING.2.text": "Cả học viện cùng cất tiếng gọi “Lumen!”, và trên bầu trời, chòm sao bị tẩy mất ba trăm năm sáng lên: một chú mèo hiệp sĩ ngồi gác. Từ nay, mỗi kỳ Trăng Máu ai cũng gọi tên ngài. Nhưng ngoài kia, còn biết bao cái tên khác đang chờ được gọi…",
+      "chapters.4.text": "Mọi manh mối dẫn đến Umbra và Cổ Thư trên đỉnh tháp. Nhưng thanh kiếm của hắn hướng vào màn sương phía sau, còn Barnaby run rẩy khi nhìn chiếc huy hiệu. Oliver, Luna và Nyx sát cánh cùng Momo. Hãy dùng toàn bộ ấn ký mở đường tới hiệp sĩ: hắn đang đe dọa học viện, hay cố cảnh báo điều gì?",
+      "chapters.4.quotes.intro": "Oliver, Luna, Nyx và Barnaby đều ở đây! Momo, bọn mình sẽ gọi tên cậu nếu sương lại tràn tới!",
+      "chapters.4.quotes.boss": "Đừng bước thêm! Nếu ta buông cuốn sách này… thứ bên trong sẽ thoát ra!",
+      "chapters.4.quotes.defeat": "Các con… vẫn nhớ nhau sao? Ta đã giữ cánh cửa ấy lâu đến mức quên cả đường về.",
+      "slides.INTRO.0.title": "Oliver Vừa Quên Tên Bạn",
+      "slides.INTRO.0.text": "“Cậu… là ai nhỉ?” Oliver hỏi. Momo bật cười, rồi khựng lại: tên mình trên thẻ thư viện đang nhạt đi. Giữa Cổ Thư Nhật Thực, một cái tên khác đã bị gạch xóa từ ba trăm năm trước. Dưới vết mực, có ai đang viết: “Đừng để chuyện ấy xảy ra lần nữa.”",
+      "slides.INTRO.0.actionPrompt": "Ai Đang Viết Trong Sách? ➜",
+      "slides.INTRO.1.title": "Kẻ Cướp Sách Và Lời Cảnh Báo",
+      "slides.INTRO.1.text": "Trăng Máu ló qua ô kính. Một bóng hiệp sĩ xé màn đêm, ôm lấy Cổ Thư rồi biến lên đỉnh tháp. “Đừng đi theo ta!” Sương trắng tràn vào; tên sách, khuôn mặt trong tranh, cả tiếng gọi của Oliver đều nhòe đi. Barnaby hóa đá khi cố thốt ra một cái tên.",
+      "slides.INTRO.1.actionPrompt": "Làm Sao Cứu Mọi Người? ➜",
+      "slides.INTRO.2.title": "Từng Nét Vẽ, Giữ Lại Một Người",
+      "slides.INTRO.2.text": "Momo vẽ tên Oliver lên bàn tay bạn. “Tớ là Momo. Cậu còn nợ tớ bánh quy.” Oliver chớp mắt: “Hai chiếc, đúng không?” Luna và Nyx mở đường; ý niệm của Barnaby dẫn lối. Năm nơi đã chìm trong sương. Mỗi người được cứu có thể giữ một mảnh của cái tên trong sách.",
+      "slides.INTRO.2.actionPrompt": "VẼ NÉT ĐẦU TIÊN! ⚡",
+      "slides.VICTORY.0.title": "Thanh Kiếm Hạ Xuống",
+      "slides.VICTORY.0.text": "Momo vẽ nét cuối. Màn sương tách khỏi Umbra; thanh kiếm rơi xuống nền đá. Cổ Thư khép lại, tiếng các bạn vang lên từ cầu thang. Hiệp sĩ nhìn những bàn tay đang níu lấy nhau: “Tốt rồi. Lần này, không ai phải ở lại một mình.” Momo chìa tay về phía ngài.",
+      "slides.VICTORY.1.title": "Cứu Được Ngài, Chưa Tìm Được Tên",
+      "slides.VICTORY.1.text": "Cổ Thư trở về, ánh đèn khắp học viện sáng lại. “Umbra là tên màn sương đặt cho ta,” hiệp sĩ nói. “Tên trước đó… ta không tìm thấy nữa.” Dưới nét mực đen là năm ô trống. Những ký ức đã cứu được còn đó, nhưng phải giữ những Lời Hứa trong chúng mới đọc được cái tên.",
+      "slides.VICTORY.2.title": "Chiếc Ghế Không Còn Trống",
+      "slides.VICTORY.2.text": "Bouillon mang thêm một chiếc bát. Libraria mở sách, Stella kéo rèm ngắm sao, Striker thôi đếm người thiếu. Oliver dúi hai bánh quy vào tay Momo. Học viện đã được cứu. Còn một lời hẹn: mở Nhật Ký Ký Ức, giữ đủ năm Lời Hứa rồi trở lại Sân Thượng để gọi hiệp sĩ về bằng tên thật.",
+      "slides.TRUE_ENDING.0.title": "Một Cái Tên Không Thể Bị Xóa",
+      "slides.TRUE_ENDING.0.text": "Năm Lời Hứa sáng lên trên Cổ Thư: L, U, M, E, N. Momo khẽ gọi: “Lumen.” Sương đen cố nuốt tiếng gọi, nhưng Oliver nhắc lại, rồi Luna, Nyx và các thầy cô. Một cái tên có thể bị xóa khỏi trang giấy. Đêm nay, nó được giữ trong tiếng nói của cả học viện.",
+      "slides.TRUE_ENDING.1.title": "Lần Này, Người Học Trò Lên Tiếng",
+      "slides.TRUE_ENDING.1.text": "“Thưa thầy Lumen…” Barnaby cất tiếng. Tượng đá rạn nứt. “Con là đứa học trò đã hứa gọi tên thầy. Mỗi lần con thử, sương lại hóa đá cổ họng. Rồi con sợ đến mức thôi thử.” Momo nắm cánh ông. Barnaby ngẩng lên: “Con xin lỗi vì đã để thầy chờ. Lần này, con sẽ gọi cùng mọi người.”",
+      "slides.TRUE_ENDING.2.title": "Người Gác Tháp Được Về Nhà",
+      "slides.TRUE_ENDING.2.text": "Chòm sao hiệp sĩ sáng lại. Lumen đặt kiếm bên cửa, ngồi xuống chiếc ghế Bouillon đã kéo sẵn. Oliver chia đôi ổ bánh; lần đầu sau ba trăm năm, người gác tháp không ăn một mình. Momo viết tên ngài vào trang đầu Cổ Thư. Dưới đó, một dòng chữ mới hiện lên: “Có mặt.”",
       "slides.TRUE_ENDING.2.actionPrompt": "Về Kết Quả ➜",
       "slides.CHAPTERS.0.badge": "CHƯƠNG 1 • THƯ VIỆN CỔ KÍNH",
-      "slides.CHAPTERS.0.title": "Màn Đêm Buông Xuống Thư Viện Cổ Kính",
+      "slides.CHAPTERS.0.title": "Trang Cuối Không Có Tên",
       "slides.CHAPTERS.0.companion.name": "Viện Trưởng Barnaby",
       "slides.CHAPTERS.0.companion.role": "Đại Pháp Sư Cú Già",
       "slides.CHAPTERS.0.bossName": "Bóng Ma Thủ Thư (Madame Libraria)",
       "slides.CHAPTERS.0.runes": "Ngang [—] và Dọc [|]",
-      "slides.CHAPTERS.0.text": "Cổ Thư Nhật Thực vừa bị cướp mất! Sương mù bao trùm thư viện, khiến Madame Libraria, người thủ thư hai trăm năm chưa ai mở sách của bà, cuồng nộ điều khiển hàng ngàn kệ sách bay. Viện Trưởng Barnaby dạy Momo hai nét ma pháp cơ bản [—] và [|], rồi khẽ lảng đi khi Momo hỏi về cái tên bị gạch trong sách.",
-      "slides.CHAPTERS.0.quotes.intro": "Momo, cẩn thận! Sương mù này nuốt chữ trên gáy sách, rồi nuốt cả ký ức người đọc. Dùng nét [—] và [|] giải trừ tà khí!",
-      "slides.CHAPTERS.0.quotes.boss": "Ai dám gây náo loạn trong thánh địa tri thức của ta?! Hai trăm năm không ai mở sách, thì kệ sách cũng chẳng cần chủ nữa!",
-      "slides.CHAPTERS.0.quotes.defeat": "Kính của ta trong sáng trở lại rồi. Cảm ơn Momo! Kẻ cướp Cổ Thư vừa chạy xuống Nhà Bếp, mau đuổi theo!",
+      "slides.CHAPTERS.0.text": "Tên Oliver vừa trở lại, nhưng cả thư viện đang mất chữ. Barnaby dẫn Momo tìm Madame Libraria bằng hai nét [—] và [|]. Giữa những kệ sách nổi giận, một trang giấy có hai dấu chân vẫn chưa bị sương nuốt. Vì sao viện trưởng nhất quyết không nhìn vào nó?",
+      "slides.CHAPTERS.0.quotes.intro": "Momo, sương đang xóa tên trên gáy sách! Vẽ [—] và [|] để mở đường tới Libraria. Bà ấy giữ trang sách cuối cùng.",
+      "slides.CHAPTERS.0.quotes.boss": "Im lặng! Sách không còn tên thì không được rời khỏi đây. Cả các ngươi cũng vậy!",
+      "slides.CHAPTERS.0.quotes.defeat": "Trang này có dấu bột mì… hãy xuống Nhà Bếp! Hiệp sĩ trong tranh luôn để dành một chỗ ở bàn ăn.",
       "slides.CHAPTERS.1.badge": "CHƯƠNG 2 • NHÀ ĂN & BẾP MA",
-      "slides.CHAPTERS.1.title": "Hương Vị Ma Quái & Vạc Súp Lãng Quên",
+      "slides.CHAPTERS.1.title": "Bàn Ăn Dành Cho Người Vắng Mặt",
       "slides.CHAPTERS.1.companion.name": "Oliver Cam Cam",
       "slides.CHAPTERS.1.companion.role": "Dược Sĩ Bánh Quy",
       "slides.CHAPTERS.1.bossName": "Bóng Ma Đầu Bếp (Chef Bouillon)",
       "slides.CHAPTERS.1.runes": "Caret [∧], V-Shape [∨] & Hồi Máu [❤️]",
-      "slides.CHAPTERS.1.text": "Dưới hầm bếp, Bếp Trưởng Bouillon khuấy ngọn lửa ma thuật, ép mọi người nếm món súp lãng quên vì ông đã quá lâu không có ai ngồi ăn cùng. Oliver lăn xả tiếp tế súp hồi sinh lực [❤️]. Cùng nhau, họ vẽ ấn ký nhọn [∧] và [∨] dập tắt nồi súp ma, và Momo nhặt được một mảnh ký ức về ổ bánh cháy lúc nửa đêm.",
-      "slides.CHAPTERS.1.quotes.intro": "Momo ơi! Tớ đem bánh quy và súp hồi máu [❤️] tới đây! Cẩn thận các nét [∧] và [∨] nhé!",
-      "slides.CHAPTERS.1.quotes.boss": "Món súp lãng quên 100 năm của ta... không một kẻ phàm trần nào được phép chối từ!",
-      "slides.CHAPTERS.1.quotes.defeat": "Mùi thơm này... hóa ra món ngon nhất là có người ngồi ăn cùng. Lên Tháp Thiên Văn đi, hắn vừa chạy qua đó!",
+      "slides.CHAPTERS.1.text": "Trang sách dẫn tới một chiếc ghế được dọn sẵn mỗi đêm. Bouillon giam cả gian bếp trong bữa tối không kết thúc. Oliver mang súp hồi máu [❤️], Momo chuẩn bị [∧] và [∨]. Họ cần cứu bếp trưởng để biết ông đang chờ ai, trước khi chính Oliver quên mất lời hẹn bánh quy.",
+      "slides.CHAPTERS.1.quotes.intro": "Tớ mang súp hồi máu [❤️] đây! Dùng [∧] và [∨] mở đường nhé. Tớ còn nợ cậu một bữa bánh quy.",
+      "slides.CHAPTERS.1.quotes.boss": "Ngồi xuống! Chừng nào chiếc ghế kia còn trống, không ai được rời bàn ăn!",
+      "slides.CHAPTERS.1.quotes.defeat": "Người ngồi ghế ấy từng nhờ Stella vẽ một chòm sao. Hãy lên Tháp Thiên Văn, trước khi bà quên mất.",
       "slides.CHAPTERS.2.badge": "CHƯƠNG 3 • LỚP HỌC THIÊN VĂN",
-      "slides.CHAPTERS.2.title": "Quỹ Đạo Thiên Thể & Ấn Ký Sét Giáng",
+      "slides.CHAPTERS.2.title": "Khoảng Trống Giữa Những Vì Sao",
       "slides.CHAPTERS.2.companion.name": "Luna Bạch Miêu",
       "slides.CHAPTERS.2.companion.role": "Chiêm Tinh Học Giả",
       "slides.CHAPTERS.2.bossName": "Bóng Ma Thiên Văn (Professor Stella)",
       "slides.CHAPTERS.2.runes": "Ấn Ký Sấm Sét [⚡]",
-      "slides.CHAPTERS.2.text": "Giáo sư Stella bị các vòng xoay hành tinh giam cầm trong ảo ảnh tận thế, vì suốt bao năm chẳng ai còn ngước nhìn bầu trời. Luna chỉ cho Momo một khoảng trống hình mèo trên bản đồ sao cổ, và truyền dạy Ấn Ký Sét [⚡] để đập tan quỹ đạo lạc lối.",
-      "slides.CHAPTERS.2.quotes.intro": "Các chòm sao đang hỗn loạn! Hãy vẽ Ấn Ký Sét [⚡] để đập tan lớp giáp ma của các hành tinh lạc lối!",
-      "slides.CHAPTERS.2.quotes.boss": "Quỹ đạo vũ trụ đã an bài! Chẳng ai ngước nhìn trời nữa, vậy thì để trời rơi xuống đầu các ngươi!",
-      "slides.CHAPTERS.2.quotes.defeat": "Ánh sao phương bắc đã chỉ lối. Kẻ thao túng đang mượn sức mạnh thể thao ở Nhà Đấu để gom năng lượng!",
+      "slides.CHAPTERS.2.text": "Người khách của Bouillon từng đặt vẽ một chòm sao, nhưng bản đồ của Stella chỉ còn khoảng trống hình mèo. Luna tin đó là dấu vết có thể đọc lại. Dùng Ấn Ký Sét [⚡] xuyên qua lớp giáp u linh và đưa giáo sư ra khỏi những quỹ đạo đang giam bà. Ai đã xóa cả một lời hẹn khỏi bầu trời?",
+      "slides.CHAPTERS.2.quotes.intro": "Bản đồ sao đang mất nét! Dùng [⚡] phá giáp u linh. Tớ sẽ giữ lại đường tới chòm sao bị xóa.",
+      "slides.CHAPTERS.2.quotes.boss": "Ta đã đếm đủ mọi vì sao… tại sao chỗ ấy vẫn trống? Trả bầu trời lại cho ta!",
+      "slides.CHAPTERS.2.quotes.defeat": "Chòm sao ấy là một lời hẹn. Striker giữ huy hiệu của người đã hẹn… hãy tìm ông ở Nhà Đấu.",
       "slides.CHAPTERS.3.badge": "CHƯƠNG 4 • NHÀ THI ĐẤU MA ÁM",
-      "slides.CHAPTERS.3.title": "Tiếng Còi Bão Táp & Lũ Ma Siêu Tốc",
+      "slides.CHAPTERS.3.title": "Người Cuối Cùng Chưa Về Đích",
       "slides.CHAPTERS.3.companion.name": "Nyx Tam Thể",
       "slides.CHAPTERS.3.companion.role": "Đạo Tặc Tốc Độ",
       "slides.CHAPTERS.3.bossName": "Bóng Ma Huấn Luyện Viên (Coach Striker)",
       "slides.CHAPTERS.3.runes": "Phản Xạ Cực Nhanh & Ấn Ký Hỗn Hợp",
-      "slides.CHAPTERS.3.text": "Sàn gỗ rực lửa bốc khói! Hàng loạt u linh siêu tốc lao vụt qua dưới tiếng còi thịnh nộ của Coach Striker, người thầy chỉ còn nhớ bước chân của một ai đó đã từng chạy chậm lại để chờ ông. Nhờ Nyx chỉ điểm, Momo vượt qua bài kiểm tra phản xạ và đoạt chìa khóa lên sân thượng.",
-      "slides.CHAPTERS.3.quotes.intro": "Xem ai nhanh hơn nào Momo! Lũ ma siêu tốc lượn lách ghê lắm, vung đũa thật dứt khoát vào nhé!",
-      "slides.CHAPTERS.3.quotes.boss": "Tuýt! Không ai được bỏ qua bài tập kỷ luật thép! 100 vòng quanh sân đấu ma thuật ngay!",
-      "slides.CHAPTERS.3.quotes.defeat": "Tuýt! Hết giờ! Phản xạ xuất sắc, Momo! Cửa lên Sân Thượng đã mở. Hãy cứu lấy người đang đợi ở trên đó.",
+      "slides.CHAPTERS.3.text": "Striker giữ huy hiệu của người trong bản đồ sao và chìa khóa lên Sân Thượng. Ông bắt các u linh chạy mãi, đợi đủ một đội hình không ai còn nhớ. Nyx vốn luôn về nhất phải học cách chờ Momo. Vượt qua lũ ma siêu tốc để tìm người đang thiếu trong tiếng còi điểm danh.",
+      "slides.CHAPTERS.3.quotes.intro": "Bám theo tớ, Momo! Vẽ dứt khoát, đừng vội. Mình còn phải lấy huy hiệu và chìa khóa lên Sân Thượng.",
+      "slides.CHAPTERS.3.quotes.boss": "Tuýt! Đội hình còn thiếu một người. Không ai được về trước khi ta tìm thấy người ấy!",
+      "slides.CHAPTERS.3.quotes.defeat": "Huy hiệu này là của người gác tháp. Đi đi, Momo. Lần này, đừng để ai phải chờ một mình.",
       "slides.CHAPTERS.4.badge": "CHƯƠNG 5 • SÂN THƯỢNG LÂU ĐÀI",
-      "slides.CHAPTERS.4.title": "Đêm Trăng Máu & Sự Thật Về Chúa Tể Umbra",
+      "slides.CHAPTERS.4.title": "Kẻ Cướp Hay Người Giữ Cửa?",
       "slides.CHAPTERS.4.companion.name": "Liên Minh Mèo Phép Thuật",
       "slides.CHAPTERS.4.companion.role": "Momo & Những Người Bạn",
       "slides.CHAPTERS.4.bossName": "Chúa Tể Bóng Ma (Lord Umbra)",
       "slides.CHAPTERS.4.runes": "Phối Hợp Toàn Bộ Ấn Ký Cổ Ngữ",
-      "slides.CHAPTERS.4.text": "Dưới Trăng Máu trên đỉnh tháp chuông, Chúa Tể Umbra giáng đòn bão lốc từ Cổ Thư. Sự thật hé lộ: ngài là chú mèo hiệp sĩ đã tự ràng mình vào phong ấn cách đây ba trăm năm rồi bị lãng quên, và “Umbra” chỉ là cái tên sương mù đặt cho ngài. Bằng sự cảm thông, Momo đã giải thoát cho ngài.",
-      "slides.CHAPTERS.4.quotes.intro": "Oliver, Luna, Nyx và Viện Trưởng Barnaby cùng truyền sức mạnh! Đỉnh tháp trăng máu - trận chiến định mệnh!",
-      "slides.CHAPTERS.4.quotes.boss": "300 năm qua các ngươi đã lãng quên ta! Đêm nay, ranh giới hai cõi sẽ vĩnh viễn hòa làm một!",
-      "slides.CHAPTERS.4.quotes.defeat": "Ánh sáng ấm áp này... Ta nhớ ra rồi... Ta từng là chú mèo hiệp sĩ bảo vệ ngôi trường này...",
+      "slides.CHAPTERS.4.text": "Mọi manh mối dẫn đến Umbra và Cổ Thư trên đỉnh tháp. Nhưng thanh kiếm của hắn hướng vào màn sương phía sau, còn Barnaby run rẩy khi nhìn chiếc huy hiệu. Oliver, Luna và Nyx sát cánh cùng Momo. Hãy dùng toàn bộ ấn ký mở đường tới hiệp sĩ: hắn đang đe dọa học viện, hay cố cảnh báo điều gì?",
+      "slides.CHAPTERS.4.quotes.intro": "Oliver, Luna, Nyx và Barnaby đều ở đây! Momo, bọn mình sẽ gọi tên cậu nếu sương lại tràn tới!",
+      "slides.CHAPTERS.4.quotes.boss": "Đừng bước thêm! Nếu ta buông cuốn sách này… thứ bên trong sẽ thoát ra!",
+      "slides.CHAPTERS.4.quotes.defeat": "Các con… vẫn nhớ nhau sao? Ta đã giữ cánh cửa ấy lâu đến mức quên cả đường về.",
       "memories.0.keeper": "Madame Libraria",
       "memories.0.title": "Trang Sách Bị Xé",
-      "memories.0.shard": "Cổ Thư không do một bàn chân viết. Có hai: một dấu chân to của hiệp sĩ, và một dấu chân nhỏ run run của cậu học trò ngồi cạnh. Ở cuối trang phong ấn, tên người hiệp sĩ bị gạch đi, bằng chính thứ mực của sương mù.",
+      "memories.0.shard": "Trang giấy có hai dấu chân: một hiệp sĩ, một học trò nhỏ. Mực đen nuốt tên người thầy, nhưng dấu chân học trò vẫn in bên cạnh. Ở lề trang là dòng dặn: “Nếu quên, hãy tìm ta ở chỗ mọi người ngồi ăn.” Libraria đã giữ trang này suốt những năm không ai mở sách.",
       "memories.0.pledge.virtue": "Học",
       "memories.0.pledge.enVirtue": "Learn",
       "memories.0.pledge.title": "Trang Sách Nguyên Vẹn",
@@ -1791,7 +1805,7 @@
       "memories.0.pledge.reveal": "Chữ thứ nhất: L. Điều đầu tiên ta dạy các em là Học: phải hiểu mình đang bảo vệ điều gì.",
       "memories.1.keeper": "Chef Bouillon",
       "memories.1.title": "Ổ Bánh Cháy Lúc Nửa Đêm",
-      "memories.1.shard": "Đêm nào hiệp sĩ cũng ghé nhà bếp lúc canh khuya, xin ổ bánh mì cháy mà chẳng ai muốn ăn. “Ngon nhất đời,” ngài nói rồi cười. Hóa ra ngài không thích món cháy, ngài chỉ không thích ăn một mình.",
+      "memories.1.shard": "Bouillon nhớ một hiệp sĩ luôn xin phần bánh cháy để cậu học trò được ăn phần mềm. “Ngon nhất đời,” ngài nói. Chiếc ghế đối diện chưa từng để trống. Có lần ngài chỉ ra cửa sổ: “Stella đang vẽ cho chúng ta một dấu đường về trên trời.”",
       "memories.1.pledge.virtue": "Sẻ chia",
       "memories.1.pledge.enVirtue": "Unite",
       "memories.1.pledge.title": "Bữa Ăn Liền Mạch",
@@ -1800,7 +1814,7 @@
       "memories.1.pledge.reveal": "Chữ thứ hai: U. Ổ bánh cháy ngon nhất đời vì có người ngồi cùng. Sẻ chia là điều gắn mọi người lại.",
       "memories.2.keeper": "Professor Stella",
       "memories.2.title": "Chòm Sao Bị Tẩy",
-      "memories.2.shard": "Trước khi tự ràng mình vào phong ấn, hiệp sĩ dặn cậu học trò: “Nếu một ngày ta bị lãng quên, hãy ngước nhìn trời. Ta sẽ viết tên mình ở đó.” Nhưng sương đã tẩy cả chòm sao ấy khỏi mọi tấm bản đồ.",
+      "memories.2.shard": "Stella từng vẽ chòm sao hình hiệp sĩ mèo. “Nếu ta quên đường về, con hãy gọi dưới chòm sao này,” người thầy dặn học trò. Sương xóa hình vẽ khỏi trời và giấy, nhưng không xóa được vết kim ghim tấm huy hiệu lên bản đồ. Striker đã mang huy hiệu ấy đi giữ.",
       "memories.2.pledge.virtue": "Ngước nhìn",
       "memories.2.pledge.enVirtue": "Marvel",
       "memories.2.pledge.title": "Đọc Sao Bằng Lời Chú",
@@ -1809,55 +1823,56 @@
       "memories.2.pledge.reveal": "Chữ thứ ba: M. Hãy ngước lên mà ngạc nhiên về trời đất, đừng để mắt chỉ nhìn xuống chân mình.",
       "memories.3.keeper": "Coach Striker",
       "memories.3.title": "Người Chạy Chậm Lại",
-      "memories.3.shard": "Hiệp sĩ huấn luyện lứa học trò đầu tiên của học viện, và luôn chạy chậm lại để chờ đứa nhỏ nhất. “Nhanh để về nhà,” ngài bảo, “đâu phải để bỏ ai lại phía sau.”",
+      "memories.3.shard": "Trong buổi chạy cuối, hiệp sĩ quay lại đón cậu học trò nhỏ nhất. Một chiếc lông cú mắc vào huy hiệu trên áo giáp. Striker giữ cả hai suốt ba trăm năm. Khi Momo chạm vào chiếc lông, giọng Barnaby chợt vang lên: “Thưa thầy, chờ con với.”",
       "memories.3.pledge.virtue": "Kiên trì",
       "memories.3.pledge.enVirtue": "Endure",
       "memories.3.pledge.title": "Chạy Mà Không Vội",
       "memories.3.pledge.riddle": "“Nhanh mà vội thì lạc đường. Hãy chạy chậm lại để không ai bị bỏ lại.”",
-      "memories.3.pledge.objective": "Giữ độ chính xác từ 80% trở lên trong màn này (nét vẽ trúng / tổng số nét).",
+      "memories.3.pledge.objective": "Giữ độ chính xác từ 80% trở lên trong màn này (ít nhất 10 nét; nét vẽ trúng / tổng số nét).",
       "memories.3.pledge.reveal": "Chữ thứ tư: E. Chạy nhanh không khó. Chạy chậm lại để chờ người sau mới khó, và đó là kiên trì.",
       "memories.4.keeper": "Lord Umbra",
       "memories.4.title": "Lời Dặn Cuối Cùng",
-      "memories.4.shard": "Đêm Trăng Máu ba trăm năm trước, hiệp sĩ bước vào Cổ Thư để giữ chân Màn Sương Quên Lãng. “Hãy gọi tên ta mỗi kỳ trăng máu,” ngài dặn. Cậu học trò gật đầu, rồi sương trắng phủ xuống và cái tên tan vào gió.",
+      "memories.4.shard": "Đêm Trăng Máu đầu tiên, hiệp sĩ bước vào Cổ Thư giữ cánh cửa cho học trò chạy thoát. “Hãy gọi tên ta mỗi kỳ Trăng Máu.” Cậu học trò cú gật đầu. Mỗi lần cậu thử gọi, sương hóa đá cổ họng. Đêm nay, hiệp sĩ giành lại cuốn sách đang mở để thứ bên trong không tràn xuống trường lần nữa.",
       "memories.4.pledge.virtue": "Ghi nhớ",
       "memories.4.pledge.enVirtue": "Never forget",
       "memories.4.pledge.title": "Giữ Trọn Lời Thề",
       "memories.4.pledge.riddle": "“Giữ trọn lời thề là bước tới cuối cùng mà vẫn còn đủ những người thân yêu bên mình.”",
       "memories.4.pledge.objective": "Hạ Lord Umbra khi Momo còn từ 3 ❤️ trở lên.",
       "memories.4.pledge.reveal": "Chữ cuối: N. Sẽ không ai bị bỏ lại, chừng nào còn người nhớ tên mình.",
-      "chapter.1.intro.1.text": "Con sẽ vẽ lại từng ấn ký, thưa thầy. Từng nét một.",
-      "chapter.1.intro.2.text": "…đừng… để… họ… quên… ta…",
-      "chapter.1.mid.0.text": "Lạ thật… những con ma này khóc nhiều hơn là tấn công. Chúng không muốn hại ai. Chúng đang sợ bị quên.",
-      "chapter.1.bossHurtFirst.0.text": "Đừng gập góc trang đó! Ồ… cháu mở sách nhẹ tay quá. Đã lâu lắm rồi không ai đọc như thế.",
-      "chapter.2.intro.1.text": "Cảm ơn Oliver. Mà lạ nhỉ, bếp lạnh ngắt, chẳng có lấy một mùi khét.",
-      "chapter.2.mid.0.text": "Bếp trưởng Bouillon nấu cho cả trường suốt bốn mươi năm. Rồi ai cũng quen ăn đồ đóng hộp, ông chẳng còn ai để nấu cho nữa.",
-      "chapter.2.bossHurtFirst.0.text": "Ăn đi! Làm ơn, ăn đi! Chỉ một muỗng thôi cũng được!",
-      "chapter.3.intro.1.text": "Còn một điều lạ nữa, Momo: bản đồ sao cổ có một khoảng trống hình chú mèo ngồi, như ai đó tẩy mất cả một chòm sao.",
-      "chapter.3.mid.0.text": "…hãy ngước nhìn lên… ta sẽ viết tên mình… ở đó…",
-      "chapter.3.bossHurtFirst.0.text": "Ta đếm sao mỗi đêm, và đêm nào cũng thiếu một ngôi. Tại sao lại thiếu?",
-      "chapter.4.intro.1.text": "Mà nhanh chưa đủ đâu. Thầy Striker hay nói: giỏi chạy là biết chạy chậm lại khi có người đang theo sau.",
-      "chapter.4.mid.0.text": "Nyx, cậu có thấy không? Mấy con ma này cứ lượn vòng vòng như đang tìm đường về nhà.",
-      "chapter.4.bossHurtFirst.0.text": "Từng có một người chạy chậm lại để chờ ta kịp đội hình. Ta nhớ rõ bước chân ấy, mà không nhớ nổi mặt người đó!",
-      "chapter.5.intro.1.text": "Con không đánh để thắng đâu, thưa thầy. Con đánh để ngài ấy nghe được ai đó gọi tên mình.",
-      "chapter.5.intro.2.text": "…Ừ. Con cứ làm điều con thấy đúng. Còn ta… ta sẽ ở đây, nhìn con.",
-      "chapter.5.bossHurtFirst.0.text": "Đừng gọi ta là kẻ xấu… mà thật ra, ta cũng chẳng còn nhớ mình là ai. Chẳng ai gọi ta, nên tên ta tan mất rồi!",
-      "chapter.5.bossHurtLast.0.text": "Momo… tay cầm kiếm của ngài ấy đang run. Ngài ấy không muốn đánh nữa.",
-      "chapter.5.bossHurtLast.1.text": "Giọng nào… quen thế… như cậu học trò nhỏ năm xưa cầm bút…",
+      "chapter.1.intro.1.text": "Oliver nhớ lại rồi. Con sẽ đưa những người khác trở về nữa. Từng nét một.",
+      "chapter.1.intro.2.text": "…trang cuối… đừng để họ… xóa lần nữa…",
+      "chapter.1.mid.0.text": "Trang giấy này có hai dấu chân… một hiệp sĩ và một học trò. Ta… không nhớ. Con hãy giữ nó.",
+      "chapter.1.bossHurtFirst.0.text": "Tên ta… cháu vừa đọc tên ta? Khoan, đừng đóng sách. Ta còn nhớ một trang nữa!",
+      "chapter.2.intro.1.text": "Bàn nào cũng phủ bụi, chỉ chiếc ghế kia có bát súp nóng. Ai vẫn đến ăn ở đây?",
+      "chapter.2.mid.0.text": "Ông ấy dọn hai bát mỗi đêm. Như tớ luôn để dành hai chiếc bánh cho cậu… Ơ, tớ vừa nhớ ra rồi!",
+      "chapter.2.bossHurtFirst.0.text": "Đừng dọn chiếc bát ấy! Ngài hứa sẽ về… ta chỉ không nhớ ngài là ai nữa.",
+      "chapter.3.intro.1.text": "Chòm sao biến mất, nhưng vết kim trên bản đồ còn đây. Giữ trang này nhé, tớ sẽ tìm cách đọc lại.",
+      "chapter.3.mid.0.text": "…nếu quên đường về… hãy nhìn lên… ta đã hẹn…",
+      "chapter.3.bossHurtFirst.0.text": "Không phải sao tắt… có ai đang xóa tên chòm sao! Ta phải giữ lại nét cuối này!",
+      "chapter.4.intro.1.text": "Nếu tớ chạy xa quá thì gọi nhé. Hôm nay tớ sẽ quay lại. Hứa đấy.",
+      "chapter.4.mid.0.text": "Họ không đuổi theo mình. Họ đang chạy về một chỗ trống trong đội hình!",
+      "chapter.4.bossHurtFirst.0.text": "Huy hiệu này có một chiếc lông cú nhỏ… người học trò ấy vẫn chưa đến đón thầy mình sao?",
+      "chapter.5.intro.1.text": "Thưa thầy, dấu chân nhỏ và chiếc lông cú… thầy biết người trong cuốn sách, phải không?",
+      "chapter.5.intro.2.text": "Ta đã quay lưng một lần rồi. Đêm nay ta ở lại, dù sương có hóa đá cả tiếng nói.",
+      "chapter.5.mid.0.text": "Vết cào trên cửa đều hướng vào trong… Umbra đang giữ thứ gì ở phía bên kia?",
+      "chapter.5.bossHurtFirst.0.text": "Ta không mang sách đi để hại các con. Ta nghe thứ bị nhốt bên trong… gọi bằng giọng của ta.",
+      "chapter.5.bossHurtLast.0.text": "Thưa thầy… con đến muộn. Momo, hãy tách sương khỏi ngài ấy!",
+      "chapter.5.bossHurtLast.1.text": "Cậu học trò cầm bút… con vẫn ở đây sao?",
       "reaction.momo.combo.0.0.text": "Nét vẽ đang chảy như nước! Tiếp nào!",
       "reaction.momo.combo.1.0.text": "Mình cảm nhận được nhịp rồi!",
-      "reaction.momo.lowHp.0.0.text": "Còn một trái tim thôi… nhưng mình chưa bỏ cuộc!",
+      "reaction.momo.lowHp.0.0.text": "Một trái tim vẫn đủ để vẽ nét tiếp theo. Bình tĩnh nào.",
       "reaction.momo.lowHp.1.0.text": "Thở sâu nào, Momo. Từng nét một.",
       "reaction.oliver.combo.0.0.text": "Ôi chao, combo đẹp như bánh vừa ra lò!",
-      "reaction.oliver.combo.1.0.text": "Momo giỏi quá, tớ suýt làm rơi cả khay bánh!",
+      "reaction.oliver.combo.1.0.text": "Đẹp quá! Thêm nét nữa, rồi mình về ăn bánh nhé!",
       "reaction.oliver.lowHp.0.0.text": "Momo! Vẽ trái tim [❤️] đi, tớ đang giữ súp ấm cho cậu!",
-      "reaction.oliver.lowHp.1.0.text": "Cố lên! Chỉ còn một ❤️ thôi, đừng để nguội!",
+      "reaction.oliver.lowHp.1.0.text": "Momo, tớ nhớ tên cậu! Vẽ [❤️] nào, rồi mình cùng về!",
       "reaction.luna.combo.0.0.text": "Các vì sao đang xếp thẳng hàng theo nét bút của cậu!",
       "reaction.luna.combo.1.0.text": "Quỹ đạo hoàn hảo, Momo!",
       "reaction.luna.lowHp.0.0.text": "Trăng máu đang lên, đừng hoảng. Ánh sao vẫn ở phía cậu.",
       "reaction.luna.lowHp.1.0.text": "Một ❤️ thôi. Hít sâu, vẽ chậm và chính xác.",
       "reaction.nyx.combo.0.0.text": "Hê, nhanh phết đấy! Suýt đuổi kịp tớ rồi!",
       "reaction.nyx.combo.1.0.text": "Combo kìa! Tớ không trêu cậu nữa đâu… hôm nay thôi.",
-      "reaction.nyx.lowHp.0.0.text": "Né đi Momo! Đừng đứng yên giữa đường bay của chúng!",
+      "reaction.nyx.lowHp.0.0.text": "Tớ ở ngay đây, Momo. Bình tĩnh nhìn nét tiếp theo!",
       "reaction.nyx.lowHp.1.0.text": "Còn một ❤️! Tớ canh chừng cho cậu đây.",
       "reaction.barnaby.combo.0.0.text": "Nét bút vững vàng. Ta rất tự hào, Momo.",
       "reaction.barnaby.combo.1.0.text": "Lòng can đảm đang hiện rõ trong từng nét vẽ.",
@@ -1865,44 +1880,44 @@
       "reaction.barnaby.lowHp.1.0.text": "Đừng sợ. Ta vẫn ở trong từng ấn ký của con."
     },
     "en": {
-      "chapters.0.title": "Chapter 1: Shadows in the Ancient Library",
-      "chapters.0.text": "The Grimoire is stolen! Dark mist fills the library and Madame Libraria, whose books nobody has opened in 200 years, flings possessed book stacks. Barnaby teaches Momo the horizontal [—] and vertical [|] runes, and quietly changes the subject when she asks about the scratched-out name.",
-      "chapters.1.title": "Chapter 2: The Haunted Feast & Bubbling Cauldron",
-      "chapters.1.text": "Down in the kitchen, Chef Bouillon forces everyone to taste the Soup of Oblivion because nobody has eaten with him in ages. Oliver rushes in with healing [❤️] soup as Momo casts the wedge runes [∧] [∨], and finds a memory of a burnt loaf shared at midnight.",
-      "chapters.2.title": "Chapter 3: Celestial Orbits & Thunder Runes",
-      "chapters.2.text": "Professor Stella is trapped in cosmic illusions because nobody looks up at the sky anymore. Luna shows Momo a cat-shaped gap on the old star chart and teaches her the Lightning Rune [⚡] to shatter the stray orbits.",
-      "chapters.3.title": "Chapter 4: The Whistle of Storms & Speedster Trials",
-      "chapters.3.text": "The gym floor blazes as speedster ghosts dart past Coach Striker's fierce whistle. He only remembers the footsteps of someone who once ran slower to wait for him. Guided by Nyx, Momo aces the agility trial and takes the key to the rooftop.",
-      "chapters.4.title": "Chapter 5: Blood Moon Destiny & Lord Umbra",
-      "chapters.4.text": "Under the Blood Moon on the bell tower, Lord Umbra unleashes the Grimoire. He is the knight cat who bound himself into the seal 300 years ago and was forgotten, and 'Umbra' is just the name the fog gave him. Momo frees him with compassion.",
-      "slides.INTRO.0.title": "The Whispering Grimoire",
-      "slides.INTRO.0.text": "In the quiet Arcane Paws library, wizard cat Momo and foodie pal Oliver study the Grimoire of Whispering Eclipse, the seal that has guarded the academy for 300 years. One name on the last page has been scratched out.",
-      "slides.INTRO.1.title": "The Blood Moon Eclipse!",
-      "slides.INTRO.1.text": "Suddenly the Blood Moon rises and a colossal phantom smashes through the stained glass, seizing the Grimoire! A fog of oblivion floods the academy, and everyone it touches rages because they feel forgotten.",
-      "slides.INTRO.2.title": "Unite The Arcane Paws!",
-      "slides.INTRO.2.text": "Empowered by Oliver, Luna, Nyx and Archmage Barnaby, Momo raises the Obsidian Wand to draw sacred runes. Every stroke does more than banish a ghost: it says, \"I still remember you.\"",
-      "slides.VICTORY.0.title": "Lord Umbra Redeemed!",
-      "slides.VICTORY.0.text": "Momo's brilliant light spell tears the fog apart. The Dark Lord kneels and turns back into the ancient knight guardian Umbra, trembling and teary-eyed after a 300-year nightmare.",
-      "slides.VICTORY.1.title": "The Grimoire Returns, The Name Is Still Lost",
-      "slides.VICTORY.1.text": "The Grimoire floats into Momo's paws and the seal glows again. \"Umbra is only the name the fog gave me,\" the knight whispers. \"I no longer remember my own.\" Five empty blanks appear on the cover.",
-      "slides.VICTORY.2.title": "A Grand Celebration, and a Small Promise",
-      "slides.VICTORY.2.text": "Fireworks light the midnight sky! Oliver brings pastries, Luna points at the stars, Nyx and the teachers cheer. Only Momo stands quietly at the window: \"I will find that name.\" (Open the Memory Journal for clues.)",
-      "slides.TRUE_ENDING.0.title": "Five Letters, One Name",
-      "slides.TRUE_ENDING.0.text": "Momo places five glowing shards on the Grimoire: L, U, M, E, N. \"Lumen,\" she whispers. \"Light.\" The fog had named him Umbra, \"shadow\", so he would believe he deserved to be forgotten.",
-      "slides.TRUE_ENDING.1.title": "Barnaby's Confession",
-      "slides.TRUE_ENDING.1.text": "Barnaby's stone shell cracks. \"I was his little apprentice. I remembered his name for 300 years, but the fog bit me whenever I spoke it, so I stayed silent.\" Momo hugs him: \"Remembering is one thing, daring to say it is another. Let's say it together.\"",
-      "slides.TRUE_ENDING.2.title": "The Constellation of Knight Lumen",
-      "slides.TRUE_ENDING.2.text": "The whole academy calls out \"Lumen!\" and the constellation erased for 300 years blazes back: a knight cat keeping watch. But out there, so many other names are still waiting to be called...",
-      "slides.CHAPTERS.0.title": "Chapter 1: Shadows in the Ancient Library",
-      "slides.CHAPTERS.0.text": "The Grimoire is stolen! Dark mist fills the library and Madame Libraria, whose books nobody has opened in 200 years, flings possessed book stacks. Barnaby teaches Momo the horizontal [—] and vertical [|] runes, and quietly changes the subject when she asks about the scratched-out name.",
-      "slides.CHAPTERS.1.title": "Chapter 2: The Haunted Feast & Bubbling Cauldron",
-      "slides.CHAPTERS.1.text": "Down in the kitchen, Chef Bouillon forces everyone to taste the Soup of Oblivion because nobody has eaten with him in ages. Oliver rushes in with healing [❤️] soup as Momo casts the wedge runes [∧] [∨], and finds a memory of a burnt loaf shared at midnight.",
-      "slides.CHAPTERS.2.title": "Chapter 3: Celestial Orbits & Thunder Runes",
-      "slides.CHAPTERS.2.text": "Professor Stella is trapped in cosmic illusions because nobody looks up at the sky anymore. Luna shows Momo a cat-shaped gap on the old star chart and teaches her the Lightning Rune [⚡] to shatter the stray orbits.",
-      "slides.CHAPTERS.3.title": "Chapter 4: The Whistle of Storms & Speedster Trials",
-      "slides.CHAPTERS.3.text": "The gym floor blazes as speedster ghosts dart past Coach Striker's fierce whistle. He only remembers the footsteps of someone who once ran slower to wait for him. Guided by Nyx, Momo aces the agility trial and takes the key to the rooftop.",
-      "slides.CHAPTERS.4.title": "Chapter 5: Blood Moon Destiny & Lord Umbra",
-      "slides.CHAPTERS.4.text": "Under the Blood Moon on the bell tower, Lord Umbra unleashes the Grimoire. He is the knight cat who bound himself into the seal 300 years ago and was forgotten, and 'Umbra' is just the name the fog gave him. Momo frees him with compassion."
+      "chapters.0.title": "The Nameless Last Page",
+      "chapters.0.text": "Oliver remembers again, but words are vanishing across the library. Barnaby guides Momo toward Madame Libraria with [—] and [|]. Among the raging shelves, a page bearing two pawprints still resists the fog. Why will the headmaster not look at it?",
+      "chapters.1.title": "A Place Set for Someone Missing",
+      "chapters.1.text": "The page leads to a chair set out every night. Bouillon has trapped the kitchen in a dinner that never ends. Oliver brings healing [❤️] soup while Momo readies [∧] and [∨]. They must save the chef to learn whom he awaits, before Oliver forgets his own cookie promise.",
+      "chapters.2.title": "The Gap Between the Stars",
+      "chapters.2.text": "Bouillon’s guest once commissioned a constellation, yet Stella’s chart shows only a cat-shaped gap. Luna believes the trace can still be read. Use [⚡] to break ghost armor and free the professor from her orbiting prison. Who erased an entire promise from the sky?",
+      "chapters.3.title": "The Teammate Still Missing",
+      "chapters.3.text": "Striker holds the star knight’s badge and the Rooftop key. He makes the ghosts run endlessly, waiting for a team no one remembers. Nyx, always first to finish, must learn to wait for Momo. Face the speedster ghosts and discover whom the coach is still calling for.",
+      "chapters.4.title": "Thief or Keeper of the Door?",
+      "chapters.4.text": "Every clue leads to Umbra and the Grimoire atop the tower. Yet his sword points toward the fog behind him, and Barnaby trembles at the badge. Oliver, Luna and Nyx stand with Momo. Use every rune to reach the knight: is he threatening the academy, or trying to warn it?",
+      "slides.INTRO.0.title": "Oliver Just Forgot Your Name",
+      "slides.INTRO.0.text": "“Who… are you?” Oliver asks. Momo laughs, then freezes: her name is fading from her library card. In the Eclipse Grimoire, another name was scratched out three hundred years ago. Beneath the ink, someone is writing: “Do not let it happen again.”",
+      "slides.INTRO.1.title": "The Thief and the Warning",
+      "slides.INTRO.1.text": "The Blood Moon rises. A spectral knight bursts through the window, seizes the Grimoire and vanishes toward the tower. “Do not follow me!” White fog pours in, blurring book titles, painted faces and even Oliver’s voice. Barnaby turns to stone as he tries to speak a name.",
+      "slides.INTRO.2.title": "Every Stroke Holds Someone Close",
+      "slides.INTRO.2.text": "Momo traces Oliver’s name on his paw. “I am Momo. You owe me cookies.” Oliver blinks. “Two, right?” Luna and Nyx clear a path while Barnaby’s thoughts guide them. Five places have fallen to the fog. Each person they save may hold a piece of the name in the book.",
+      "slides.VICTORY.0.title": "The Sword Comes Down",
+      "slides.VICTORY.0.text": "Momo draws the final stroke. The fog releases Umbra and his sword falls to the stone floor. The Grimoire closes; her friends call from the stairs. The knight watches them hold one another close. “Good. This time, no one has to stay behind alone.” Momo offers him her paw.",
+      "slides.VICTORY.1.title": "A Guardian Saved, a Name Still Missing",
+      "slides.VICTORY.1.text": "The Grimoire returns and the academy lights come back on. “Umbra is the name the fog gave me,” the knight says. “The one before that… I cannot find it.” Five empty spaces lie beneath the black ink. The rescued memories remain, but their pledges must be kept to read the name.",
+      "slides.VICTORY.2.title": "No More Empty Chairs",
+      "slides.VICTORY.2.text": "Bouillon brings another bowl. Libraria opens a book, Stella draws the curtains for stargazing, and Striker stops counting missing teammates. Oliver hands Momo two cookies. The academy is safe. One promise remains: open the Memory Journal, keep all five pledges, then win at the Rooftop again to call the knight home by his real name.",
+      "slides.TRUE_ENDING.0.title": "A Name the Fog Cannot Erase",
+      "slides.TRUE_ENDING.0.text": "Five kept pledges shine on the Grimoire: L, U, M, E, N. “Lumen,” Momo whispers. The fog tries to swallow the sound, but Oliver repeats it, then Luna, Nyx and the teachers. A name can be erased from a page. Tonight, the whole academy carries it in their voices.",
+      "slides.TRUE_ENDING.1.title": "This Time, the Apprentice Speaks",
+      "slides.TRUE_ENDING.1.text": "“Master Lumen…” Barnaby says, his stone shell cracking. “I was the apprentice who promised to call your name. Each time I tried, the fog turned my throat to stone. Then I grew too afraid to try.” Momo holds his wing. “I am sorry I kept you waiting. This time, I will call with everyone.”",
+      "slides.TRUE_ENDING.2.title": "The Watcher Comes Home",
+      "slides.TRUE_ENDING.2.text": "The knight’s constellation returns. Lumen leaves his sword by the door and takes the chair Bouillon has set out. Oliver breaks a loaf in two; for the first time in three hundred years, the watcher does not eat alone. Momo writes his name on the Grimoire’s first page. Beneath it, a new word appears: “Present.”",
+      "slides.CHAPTERS.0.title": "The Nameless Last Page",
+      "slides.CHAPTERS.0.text": "Oliver remembers again, but words are vanishing across the library. Barnaby guides Momo toward Madame Libraria with [—] and [|]. Among the raging shelves, a page bearing two pawprints still resists the fog. Why will the headmaster not look at it?",
+      "slides.CHAPTERS.1.title": "A Place Set for Someone Missing",
+      "slides.CHAPTERS.1.text": "The page leads to a chair set out every night. Bouillon has trapped the kitchen in a dinner that never ends. Oliver brings healing [❤️] soup while Momo readies [∧] and [∨]. They must save the chef to learn whom he awaits, before Oliver forgets his own cookie promise.",
+      "slides.CHAPTERS.2.title": "The Gap Between the Stars",
+      "slides.CHAPTERS.2.text": "Bouillon’s guest once commissioned a constellation, yet Stella’s chart shows only a cat-shaped gap. Luna believes the trace can still be read. Use [⚡] to break ghost armor and free the professor from her orbiting prison. Who erased an entire promise from the sky?",
+      "slides.CHAPTERS.3.title": "The Teammate Still Missing",
+      "slides.CHAPTERS.3.text": "Striker holds the star knight’s badge and the Rooftop key. He makes the ghosts run endlessly, waiting for a team no one remembers. Nyx, always first to finish, must learn to wait for Momo. Face the speedster ghosts and discover whom the coach is still calling for.",
+      "slides.CHAPTERS.4.title": "Thief or Keeper of the Door?",
+      "slides.CHAPTERS.4.text": "Every clue leads to Umbra and the Grimoire atop the tower. Yet his sword points toward the fog behind him, and Barnaby trembles at the badge. Oliver, Luna and Nyx stand with Momo. Use every rune to reach the knight: is he threatening the academy, or trying to warn it?"
     }
   },
   "endings": {

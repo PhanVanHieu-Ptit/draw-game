@@ -305,9 +305,9 @@ export const LEVEL_CONFIGS = [
       icon: '🦉',
       color: '#60a5fa'
     },
-    storyIntroQuote: 'Momo, cẩn thận! Sương mù này nuốt chữ trên gáy sách, rồi nuốt cả ký ức người đọc. Dùng nét [—] và [|] giải trừ tà khí!',
-    bossSpawnQuote: 'Ai dám gây náo loạn trong thánh địa tri thức của ta?! Hai trăm năm không ai mở sách, thì kệ sách cũng chẳng cần chủ nữa!',
-    bossDefeatQuote: 'Kính của ta trong sáng trở lại rồi. Cảm ơn Momo! Kẻ cướp Cổ Thư vừa chạy xuống Nhà Bếp, mau đuổi theo!'
+    storyIntroQuote: 'Momo, sương đang xóa tên trên gáy sách! Vẽ [—] và [|] để mở đường tới Libraria. Bà ấy giữ trang sách cuối cùng.',
+    bossSpawnQuote: 'Im lặng! Sách không còn tên thì không được rời khỏi đây. Cả các ngươi cũng vậy!',
+    bossDefeatQuote: 'Trang này có dấu bột mì… hãy xuống Nhà Bếp! Hiệp sĩ trong tranh luôn để dành một chỗ ở bàn ăn.'
   },
   {
     level: 2,
@@ -339,9 +339,9 @@ export const LEVEL_CONFIGS = [
       icon: '🐱🥐',
       color: '#fb923c'
     },
-    storyIntroQuote: 'Momo ơi! Tớ đem bánh quy và súp hồi máu [❤️] tới đây! Cẩn thận các nét [∧] và [∨] nhé!',
-    bossSpawnQuote: 'Món súp lãng quên 100 năm của ta... không một kẻ phàm trần nào được phép chối từ!',
-    bossDefeatQuote: 'Mùi thơm này... hóa ra món ngon nhất là có người ngồi ăn cùng. Lên Tháp Thiên Văn đi, hắn vừa chạy qua đó!'
+    storyIntroQuote: 'Tớ mang súp hồi máu [❤️] đây! Dùng [∧] và [∨] mở đường nhé. Tớ còn nợ cậu một bữa bánh quy.',
+    bossSpawnQuote: 'Ngồi xuống! Chừng nào chiếc ghế kia còn trống, không ai được rời bàn ăn!',
+    bossDefeatQuote: 'Người ngồi ghế ấy từng nhờ Stella vẽ một chòm sao. Hãy lên Tháp Thiên Văn, trước khi bà quên mất.'
   },
   {
     level: 3,
@@ -374,9 +374,9 @@ export const LEVEL_CONFIGS = [
       icon: '🐱✨',
       color: '#c084fc'
     },
-    storyIntroQuote: 'Các chòm sao đang hỗn loạn! Hãy vẽ Ấn Ký Sét [⚡] để đập tan lớp giáp ma của các hành tinh lạc lối!',
-    bossSpawnQuote: 'Quỹ đạo vũ trụ đã an bài! Chẳng ai ngước nhìn trời nữa, vậy thì để trời rơi xuống đầu các ngươi!',
-    bossDefeatQuote: 'Ánh sao phương bắc đã chỉ lối. Kẻ thao túng đang mượn sức mạnh thể thao ở Nhà Đấu để gom năng lượng!'
+    storyIntroQuote: 'Bản đồ sao đang mất nét! Dùng [⚡] phá giáp u linh. Tớ sẽ giữ lại đường tới chòm sao bị xóa.',
+    bossSpawnQuote: 'Ta đã đếm đủ mọi vì sao… tại sao chỗ ấy vẫn trống? Trả bầu trời lại cho ta!',
+    bossDefeatQuote: 'Chòm sao ấy là một lời hẹn. Striker giữ huy hiệu của người đã hẹn… hãy tìm ông ở Nhà Đấu.'
   },
   {
     level: 4,
@@ -409,9 +409,9 @@ export const LEVEL_CONFIGS = [
       icon: '🐱⚡',
       color: '#34d399'
     },
-    storyIntroQuote: 'Xem ai nhanh hơn nào Momo! Lũ ma siêu tốc lượn lách ghê lắm, vung đũa thật dứt khoát vào nhé!',
-    bossSpawnQuote: 'Tuýt! Không ai được bỏ qua bài tập kỷ luật thép! 100 vòng quanh sân đấu ma thuật ngay!',
-    bossDefeatQuote: 'Tuýt! Hết giờ! Phản xạ xuất sắc, Momo! Cửa lên Sân Thượng đã mở. Hãy cứu lấy người đang đợi ở trên đó.'
+    storyIntroQuote: 'Bám theo tớ, Momo! Vẽ dứt khoát, đừng vội. Mình còn phải lấy huy hiệu và chìa khóa lên Sân Thượng.',
+    bossSpawnQuote: 'Tuýt! Đội hình còn thiếu một người. Không ai được về trước khi ta tìm thấy người ấy!',
+    bossDefeatQuote: 'Huy hiệu này là của người gác tháp. Đi đi, Momo. Lần này, đừng để ai phải chờ một mình.'
   },
   {
     level: 5,
@@ -445,83 +445,82 @@ export const LEVEL_CONFIGS = [
       icon: '🐾🌟',
       color: '#f43f5e'
     },
-    storyIntroQuote: 'Oliver, Luna, Nyx và Viện Trưởng Barnaby cùng truyền sức mạnh! Đỉnh tháp trăng máu - trận chiến định mệnh!',
-    bossSpawnQuote: '300 năm qua các ngươi đã lãng quên ta! Đêm nay, ranh giới hai cõi sẽ vĩnh viễn hòa làm một!',
-    bossDefeatQuote: 'Ánh sáng ấm áp này... Ta nhớ ra rồi... Ta từng là chú mèo hiệp sĩ bảo vệ ngôi trường này...'
+    storyIntroQuote: 'Oliver, Luna, Nyx và Barnaby đều ở đây! Momo, bọn mình sẽ gọi tên cậu nếu sương lại tràn tới!',
+    bossSpawnQuote: 'Đừng bước thêm! Nếu ta buông cuốn sách này… thứ bên trong sẽ thoát ra!',
+    bossDefeatQuote: 'Các con… vẫn nhớ nhau sao? Ta đã giữ cánh cửa ấy lâu đến mức quên cả đường về.'
   }
 ];
 
 export const STORY_SLIDES = {
   INTRO: [
     {
-      title: 'Cổ Thư Nhật Thực Trong Đêm Yên Tĩnh',
-      enTitle: 'The Whispering Grimoire',
-      text: 'Tại Thư Viện Học Viện Mèo Arcane, Momo đang cùng bạn thân Oliver nghiên cứu Cổ Thư Nhật Thực, phong ấn bảo hộ học viện suốt ba trăm năm. Cô bé thắc mắc mãi: ở trang cuối có một chỗ bị gạch xóa, như thể ai đó đã cố quên một cái tên.',
-      enText: 'In the quiet Arcane Paws library, wizard cat Momo and foodie pal Oliver study the Grimoire of Whispering Eclipse, the seal that has guarded the academy for 300 years. One name on the last page has been scratched out.',
+      title: 'Oliver Vừa Quên Tên Bạn',
+      enTitle: 'Oliver Just Forgot Your Name',
+      text: '“Cậu… là ai nhỉ?” Oliver hỏi. Momo bật cười, rồi khựng lại: tên mình trên thẻ thư viện đang nhạt đi. Giữa Cổ Thư Nhật Thực, một cái tên khác đã bị gạch xóa từ ba trăm năm trước. Dưới vết mực, có ai đang viết: “Đừng để chuyện ấy xảy ra lần nữa.”',
+      enText: '“Who… are you?” Oliver asks. Momo laughs, then freezes: her name is fading from her library card. In the Eclipse Grimoire, another name was scratched out three hundred years ago. Beneath the ink, someone is writing: “Do not let it happen again.”',
       illustration: 'library_reading',
-      actionPrompt: 'Tiếp Tục ➜'
+      actionPrompt: 'Ai Đang Viết Trong Sách? ➜'
     },
     {
-      title: 'Phong Ấn Bị Phá Vỡ! Lời Nguyền Trăng Máu',
-      enTitle: 'The Blood Moon Eclipse!',
-      text: 'Bất thình lình Trăng Máu lên, một bóng ma khổng lồ xé toạc ô kính màu và cướp lấy Cổ Thư! Làn sương u linh tràn khắp học viện, nuốt chữ trên gáy sách và nuốt cả ký ức của các thầy cô. Ai bị sương chạm vào đều nổi giận, vì cảm thấy mình đã bị lãng quên.',
-      enText: 'Suddenly the Blood Moon rises and a colossal phantom smashes through the stained glass, seizing the Grimoire! A fog of oblivion floods the academy, and everyone it touches rages because they feel forgotten.',
+      title: 'Kẻ Cướp Sách Và Lời Cảnh Báo',
+      enTitle: 'The Thief and the Warning',
+      text: 'Trăng Máu ló qua ô kính. Một bóng hiệp sĩ xé màn đêm, ôm lấy Cổ Thư rồi biến lên đỉnh tháp. “Đừng đi theo ta!” Sương trắng tràn vào; tên sách, khuôn mặt trong tranh, cả tiếng gọi của Oliver đều nhòe đi. Barnaby hóa đá khi cố thốt ra một cái tên.',
+      enText: 'The Blood Moon rises. A spectral knight bursts through the window, seizes the Grimoire and vanishes toward the tower. “Do not follow me!” White fog pours in, blurring book titles, painted faces and even Oliver’s voice. Barnaby turns to stone as he tries to speak a name.',
       illustration: 'ghost_theft',
-      actionPrompt: 'Tiếp Tục ➜'
+      actionPrompt: 'Làm Sao Cứu Mọi Người? ➜'
     },
     {
-      title: 'Hội Mèo Xuất Kích: Cầm Đũa Phép Lên!',
-      enTitle: 'Unite The Arcane Paws!',
-      text: 'Được Oliver, Luna, Nyx và Viện Trưởng Barnaby tiếp thêm dũng khí, Momo vung đũa phép thần kỳ, vẽ nên các ấn ký cổ ngữ. Mỗi nét vẽ không chỉ đánh tan u linh, mà còn là một lời nhắn: “Tớ vẫn nhớ cậu.”',
-      enText: 'Empowered by Oliver, Luna, Nyx and Archmage Barnaby, Momo raises the Obsidian Wand to draw sacred runes. Every stroke does more than banish a ghost: it says, "I still remember you."',
+      title: 'Từng Nét Vẽ, Giữ Lại Một Người',
+      enTitle: 'Every Stroke Holds Someone Close',
+      text: 'Momo vẽ tên Oliver lên bàn tay bạn. “Tớ là Momo. Cậu còn nợ tớ bánh quy.” Oliver chớp mắt: “Hai chiếc, đúng không?” Luna và Nyx mở đường; ý niệm của Barnaby dẫn lối. Năm nơi đã chìm trong sương. Mỗi người được cứu có thể giữ một mảnh của cái tên trong sách.',
+      enText: 'Momo traces Oliver’s name on his paw. “I am Momo. You owe me cookies.” Oliver blinks. “Two, right?” Luna and Nyx clear a path while Barnaby’s thoughts guide them. Five places have fallen to the fog. Each person they save may hold a piece of the name in the book.',
       illustration: 'cat_wand_ready',
-      actionPrompt: 'VÀO TRẬN NGAY! ⚡'
+      actionPrompt: 'VẼ NÉT ĐẦU TIÊN! ⚡'
     }
   ],
   VICTORY: [
     {
-      title: 'Linh Hồn Hiệp Sĩ Umbra Được Giải Thoát!',
-      enTitle: 'Lord Umbra Redeemed!',
-      text: 'Đòn ma pháp thanh tẩy chan chứa tình bạn của Momo xé tan màn sương. Chúa Tể Bóng Ma gục xuống, hiện nguyên hình là Hộ Vệ Umbra cổ xưa: một hiệp sĩ mèo, kiếm run run trong tay, mắt rưng rưng như người vừa tỉnh sau cơn ác mộng ba trăm năm.',
-      enText: 'Momo\'s brilliant light spell tears the fog apart. The Dark Lord kneels and turns back into the ancient knight guardian Umbra, trembling and teary-eyed after a 300-year nightmare.',
+      title: 'Thanh Kiếm Hạ Xuống',
+      enTitle: 'The Sword Comes Down',
+      text: 'Momo vẽ nét cuối. Màn sương tách khỏi Umbra; thanh kiếm rơi xuống nền đá. Cổ Thư khép lại, tiếng các bạn vang lên từ cầu thang. Hiệp sĩ nhìn những bàn tay đang níu lấy nhau: “Tốt rồi. Lần này, không ai phải ở lại một mình.” Momo chìa tay về phía ngài.',
+      enText: 'Momo draws the final stroke. The fog releases Umbra and his sword falls to the stone floor. The Grimoire closes; her friends call from the stairs. The knight watches them hold one another close. “Good. This time, no one has to stay behind alone.” Momo offers him her paw.',
       illustration: 'boss_defeated'
     },
     {
-      title: 'Cổ Thư Trở Về, Nhưng Cái Tên Vẫn Còn Lạc',
-      enTitle: 'The Grimoire Returns, The Name Is Still Lost',
-      text: 'Cổ Thư Nhật Thực nhẹ nhàng đáp xuống tay Momo, phong ấn sáng lại. “Cảm ơn con,” hiệp sĩ thì thầm. “Nhưng Umbra chỉ là cái tên sương mù đặt cho ta. Tên thật của ta… ta cũng không nhớ nữa.” Trên bìa sách hiện ra năm ô trống, chờ được lấp đầy.',
-      enText: 'The Grimoire floats into Momo\'s paws and the seal glows again. "Umbra is only the name the fog gave me," the knight whispers. "I no longer remember my own." Five empty blanks appear on the cover.',
+      title: 'Cứu Được Ngài, Chưa Tìm Được Tên',
+      enTitle: 'A Guardian Saved, a Name Still Missing',
+      text: 'Cổ Thư trở về, ánh đèn khắp học viện sáng lại. “Umbra là tên màn sương đặt cho ta,” hiệp sĩ nói. “Tên trước đó… ta không tìm thấy nữa.” Dưới nét mực đen là năm ô trống. Những ký ức đã cứu được còn đó, nhưng phải giữ những Lời Hứa trong chúng mới đọc được cái tên.',
+      enText: 'The Grimoire returns and the academy lights come back on. “Umbra is the name the fog gave me,” the knight says. “The one before that… I cannot find it.” Five empty spaces lie beneath the black ink. The rescued memories remain, but their pledges must be kept to read the name.',
       illustration: 'book_recovered'
     },
     {
-      title: 'Bữa Tiệc Tưng Bừng, Và Một Lời Hứa Nhỏ',
-      enTitle: 'A Grand Celebration, and a Small Promise',
-      text: 'Học viện rực rỡ pháo hoa! Oliver bưng đĩa bánh nướng, Luna chỉ lên bầu trời sao, Nyx cùng các thầy cô hân hoan ăn mừng. Chỉ Momo đứng lặng bên cửa sổ, nắm chặt đũa phép: “Nhất định tớ sẽ tìm ra cái tên ấy.” (Mở Nhật Ký Ký Ức để lần theo manh mối.)',
-      enText: 'Fireworks light the midnight sky! Oliver brings pastries, Luna points at the stars, Nyx and the teachers cheer. Only Momo stands quietly at the window: "I will find that name." (Open the Memory Journal for clues.)',
+      title: 'Chiếc Ghế Không Còn Trống',
+      enTitle: 'No More Empty Chairs',
+      text: 'Bouillon mang thêm một chiếc bát. Libraria mở sách, Stella kéo rèm ngắm sao, Striker thôi đếm người thiếu. Oliver dúi hai bánh quy vào tay Momo. Học viện đã được cứu. Còn một lời hẹn: mở Nhật Ký Ký Ức, giữ đủ năm Lời Hứa rồi trở lại Sân Thượng để gọi hiệp sĩ về bằng tên thật.',
+      enText: 'Bouillon brings another bowl. Libraria opens a book, Stella draws the curtains for stargazing, and Striker stops counting missing teammates. Oliver hands Momo two cookies. The academy is safe. One promise remains: open the Memory Journal, keep all five pledges, then win at the Rooftop again to call the knight home by his real name.',
       illustration: 'happy_celebration'
     }
   ],
-  // Unlocked by keeping all five pledges (see core/Lore.js)
-  TRUE_ENDING: [
+  'TRUE_ENDING': [
     {
-      title: 'Năm Chữ Cái, Một Cái Tên',
-      enTitle: 'Five Letters, One Name',
-      text: 'Momo đặt năm mảnh sáng lên bìa Cổ Thư: L, U, M, E, N. Từng chữ bừng lên như đom đóm rồi ghép lại. “Lumen,” Momo gọi khẽ. “Ánh sáng.” Màn sương đã đặt cho ngài cái tên Umbra, “bóng tối”, để ngài tin rằng mình vốn là thứ đáng bị quên.',
-      enText: 'Momo places five glowing shards on the Grimoire: L, U, M, E, N. "Lumen," she whispers. "Light." The fog had named him Umbra, "shadow", so he would believe he deserved to be forgotten.',
+      title: 'Một Cái Tên Không Thể Bị Xóa',
+      enTitle: 'A Name the Fog Cannot Erase',
+      text: 'Năm Lời Hứa sáng lên trên Cổ Thư: L, U, M, E, N. Momo khẽ gọi: “Lumen.” Sương đen cố nuốt tiếng gọi, nhưng Oliver nhắc lại, rồi Luna, Nyx và các thầy cô. Một cái tên có thể bị xóa khỏi trang giấy. Đêm nay, nó được giữ trong tiếng nói của cả học viện.',
+      enText: 'Five kept pledges shine on the Grimoire: L, U, M, E, N. “Lumen,” Momo whispers. The fog tries to swallow the sound, but Oliver repeats it, then Luna, Nyx and the teachers. A name can be erased from a page. Tonight, the whole academy carries it in their voices.',
       illustration: 'name_restored'
     },
     {
-      title: 'Lời Thú Nhận Của Viện Trưởng Barnaby',
-      enTitle: 'Barnaby\'s Confession',
-      text: 'Tượng đá của Barnaby nứt ra, đôi mắt cú già ngân ngấn. “Ta là cậu học trò nhỏ của ngài ấy. Ta nhớ tên ngài suốt ba trăm năm, nhưng mỗi lần thốt ra, sương lại cắn đau, nên ta chọn im lặng.” Momo ôm lấy ông: “Nhớ là một việc, dám gọi là một việc khác. Hôm nay mình cùng gọi, thầy nhé.”',
-      enText: 'Barnaby\'s stone shell cracks. "I was his little apprentice. I remembered his name for 300 years, but the fog bit me whenever I spoke it, so I stayed silent." Momo hugs him: "Remembering is one thing, daring to say it is another. Let\'s say it together."',
+      title: 'Lần Này, Người Học Trò Lên Tiếng',
+      enTitle: 'This Time, the Apprentice Speaks',
+      text: '“Thưa thầy Lumen…” Barnaby cất tiếng. Tượng đá rạn nứt. “Con là đứa học trò đã hứa gọi tên thầy. Mỗi lần con thử, sương lại hóa đá cổ họng. Rồi con sợ đến mức thôi thử.” Momo nắm cánh ông. Barnaby ngẩng lên: “Con xin lỗi vì đã để thầy chờ. Lần này, con sẽ gọi cùng mọi người.”',
+      enText: '“Master Lumen…” Barnaby says, his stone shell cracking. “I was the apprentice who promised to call your name. Each time I tried, the fog turned my throat to stone. Then I grew too afraid to try.” Momo holds his wing. “I am sorry I kept you waiting. This time, I will call with everyone.”',
       illustration: 'barnaby_confession'
     },
     {
-      title: 'Chòm Sao Hiệp Sĩ Lumen',
-      enTitle: 'The Constellation of Knight Lumen',
-      text: 'Cả học viện cùng cất tiếng gọi “Lumen!”, và trên bầu trời, chòm sao bị tẩy mất ba trăm năm sáng lên: một chú mèo hiệp sĩ ngồi gác. Từ nay, mỗi kỳ Trăng Máu ai cũng gọi tên ngài. Nhưng ngoài kia, còn biết bao cái tên khác đang chờ được gọi…',
-      enText: 'The whole academy calls out "Lumen!" and the constellation erased for 300 years blazes back: a knight cat keeping watch. But out there, so many other names are still waiting to be called...',
+      title: 'Người Gác Tháp Được Về Nhà',
+      enTitle: 'The Watcher Comes Home',
+      text: 'Chòm sao hiệp sĩ sáng lại. Lumen đặt kiếm bên cửa, ngồi xuống chiếc ghế Bouillon đã kéo sẵn. Oliver chia đôi ổ bánh; lần đầu sau ba trăm năm, người gác tháp không ăn một mình. Momo viết tên ngài vào trang đầu Cổ Thư. Dưới đó, một dòng chữ mới hiện lên: “Có mặt.”',
+      enText: 'The knight’s constellation returns. Lumen leaves his sword by the door and takes the chair Bouillon has set out. Oliver breaks a loaf in two; for the first time in three hundred years, the watcher does not eat alone. Momo writes his name on the Grimoire’s first page. Beneath it, a new word appears: “Present.”',
       illustration: 'constellation_lumen',
       actionPrompt: 'Về Kết Quả ➜'
     }
@@ -534,8 +533,8 @@ export const STORY_CHAPTERS = [
     level: 1,
     levelId: 'library',
     badge: 'CHƯƠNG 1 • THƯ VIỆN CỔ KÍNH',
-    title: 'Màn Đêm Buông Xuống Thư Viện Cổ Kính',
-    enTitle: 'Chapter 1: Shadows in the Ancient Library',
+    title: 'Trang Cuối Không Có Tên',
+    enTitle: 'The Nameless Last Page',
     slideIndex: 3,
     companion: {
       name: 'Viện Trưởng Barnaby',
@@ -546,8 +545,8 @@ export const STORY_CHAPTERS = [
     bossName: 'Bóng Ma Thủ Thư (Madame Libraria)',
     bossIcon: '👻📚',
     runes: 'Ngang [—] và Dọc [|]',
-    text: 'Cổ Thư Nhật Thực vừa bị cướp mất! Sương mù bao trùm thư viện, khiến Madame Libraria, người thủ thư hai trăm năm chưa ai mở sách của bà, cuồng nộ điều khiển hàng ngàn kệ sách bay. Viện Trưởng Barnaby dạy Momo hai nét ma pháp cơ bản [—] và [|], rồi khẽ lảng đi khi Momo hỏi về cái tên bị gạch trong sách.',
-    enText: 'The Grimoire is stolen! Dark mist fills the library and Madame Libraria, whose books nobody has opened in 200 years, flings possessed book stacks. Barnaby teaches Momo the horizontal [—] and vertical [|] runes, and quietly changes the subject when she asks about the scratched-out name.',
+    text: 'Tên Oliver vừa trở lại, nhưng cả thư viện đang mất chữ. Barnaby dẫn Momo tìm Madame Libraria bằng hai nét [—] và [|]. Giữa những kệ sách nổi giận, một trang giấy có hai dấu chân vẫn chưa bị sương nuốt. Vì sao viện trưởng nhất quyết không nhìn vào nó?',
+    enText: 'Oliver remembers again, but words are vanishing across the library. Barnaby guides Momo toward Madame Libraria with [—] and [|]. Among the raging shelves, a page bearing two pawprints still resists the fog. Why will the headmaster not look at it?',
     quotes: {
       intro: LEVEL_CONFIGS[0].storyIntroQuote,
       boss: LEVEL_CONFIGS[0].bossSpawnQuote,
@@ -559,8 +558,8 @@ export const STORY_CHAPTERS = [
     level: 2,
     levelId: 'cafeteria',
     badge: 'CHƯƠNG 2 • NHÀ ĂN & BẾP MA',
-    title: 'Hương Vị Ma Quái & Vạc Súp Lãng Quên',
-    enTitle: 'Chapter 2: The Haunted Feast & Bubbling Cauldron',
+    title: 'Bàn Ăn Dành Cho Người Vắng Mặt',
+    enTitle: 'A Place Set for Someone Missing',
     slideIndex: 4,
     companion: {
       name: 'Oliver Cam Cam',
@@ -571,8 +570,8 @@ export const STORY_CHAPTERS = [
     bossName: 'Bóng Ma Đầu Bếp (Chef Bouillon)',
     bossIcon: '👻🍲',
     runes: 'Caret [∧], V-Shape [∨] & Hồi Máu [❤️]',
-    text: 'Dưới hầm bếp, Bếp Trưởng Bouillon khuấy ngọn lửa ma thuật, ép mọi người nếm món súp lãng quên vì ông đã quá lâu không có ai ngồi ăn cùng. Oliver lăn xả tiếp tế súp hồi sinh lực [❤️]. Cùng nhau, họ vẽ ấn ký nhọn [∧] và [∨] dập tắt nồi súp ma, và Momo nhặt được một mảnh ký ức về ổ bánh cháy lúc nửa đêm.',
-    enText: 'Down in the kitchen, Chef Bouillon forces everyone to taste the Soup of Oblivion because nobody has eaten with him in ages. Oliver rushes in with healing [❤️] soup as Momo casts the wedge runes [∧] [∨], and finds a memory of a burnt loaf shared at midnight.',
+    text: 'Trang sách dẫn tới một chiếc ghế được dọn sẵn mỗi đêm. Bouillon giam cả gian bếp trong bữa tối không kết thúc. Oliver mang súp hồi máu [❤️], Momo chuẩn bị [∧] và [∨]. Họ cần cứu bếp trưởng để biết ông đang chờ ai, trước khi chính Oliver quên mất lời hẹn bánh quy.',
+    enText: 'The page leads to a chair set out every night. Bouillon has trapped the kitchen in a dinner that never ends. Oliver brings healing [❤️] soup while Momo readies [∧] and [∨]. They must save the chef to learn whom he awaits, before Oliver forgets his own cookie promise.',
     quotes: {
       intro: LEVEL_CONFIGS[1].storyIntroQuote,
       boss: LEVEL_CONFIGS[1].bossSpawnQuote,
@@ -584,8 +583,8 @@ export const STORY_CHAPTERS = [
     level: 3,
     levelId: 'classroom',
     badge: 'CHƯƠNG 3 • LỚP HỌC THIÊN VĂN',
-    title: 'Quỹ Đạo Thiên Thể & Ấn Ký Sét Giáng',
-    enTitle: 'Chapter 3: Celestial Orbits & Thunder Runes',
+    title: 'Khoảng Trống Giữa Những Vì Sao',
+    enTitle: 'The Gap Between the Stars',
     slideIndex: 5,
     companion: {
       name: 'Luna Bạch Miêu',
@@ -596,8 +595,8 @@ export const STORY_CHAPTERS = [
     bossName: 'Bóng Ma Thiên Văn (Professor Stella)',
     bossIcon: '👻🪐',
     runes: 'Ấn Ký Sấm Sét [⚡]',
-    text: 'Giáo sư Stella bị các vòng xoay hành tinh giam cầm trong ảo ảnh tận thế, vì suốt bao năm chẳng ai còn ngước nhìn bầu trời. Luna chỉ cho Momo một khoảng trống hình mèo trên bản đồ sao cổ, và truyền dạy Ấn Ký Sét [⚡] để đập tan quỹ đạo lạc lối.',
-    enText: 'Professor Stella is trapped in cosmic illusions because nobody looks up at the sky anymore. Luna shows Momo a cat-shaped gap on the old star chart and teaches her the Lightning Rune [⚡] to shatter the stray orbits.',
+    text: 'Người khách của Bouillon từng đặt vẽ một chòm sao, nhưng bản đồ của Stella chỉ còn khoảng trống hình mèo. Luna tin đó là dấu vết có thể đọc lại. Dùng Ấn Ký Sét [⚡] xuyên qua lớp giáp u linh và đưa giáo sư ra khỏi những quỹ đạo đang giam bà. Ai đã xóa cả một lời hẹn khỏi bầu trời?',
+    enText: 'Bouillon’s guest once commissioned a constellation, yet Stella’s chart shows only a cat-shaped gap. Luna believes the trace can still be read. Use [⚡] to break ghost armor and free the professor from her orbiting prison. Who erased an entire promise from the sky?',
     quotes: {
       intro: LEVEL_CONFIGS[2].storyIntroQuote,
       boss: LEVEL_CONFIGS[2].bossSpawnQuote,
@@ -609,8 +608,8 @@ export const STORY_CHAPTERS = [
     level: 4,
     levelId: 'gymnasium',
     badge: 'CHƯƠNG 4 • NHÀ THI ĐẤU MA ÁM',
-    title: 'Tiếng Còi Bão Táp & Lũ Ma Siêu Tốc',
-    enTitle: 'Chapter 4: The Whistle of Storms & Speedster Trials',
+    title: 'Người Cuối Cùng Chưa Về Đích',
+    enTitle: 'The Teammate Still Missing',
     slideIndex: 6,
     companion: {
       name: 'Nyx Tam Thể',
@@ -621,8 +620,8 @@ export const STORY_CHAPTERS = [
     bossName: 'Bóng Ma Huấn Luyện Viên (Coach Striker)',
     bossIcon: '👻🏀',
     runes: 'Phản Xạ Cực Nhanh & Ấn Ký Hỗn Hợp',
-    text: 'Sàn gỗ rực lửa bốc khói! Hàng loạt u linh siêu tốc lao vụt qua dưới tiếng còi thịnh nộ của Coach Striker, người thầy chỉ còn nhớ bước chân của một ai đó đã từng chạy chậm lại để chờ ông. Nhờ Nyx chỉ điểm, Momo vượt qua bài kiểm tra phản xạ và đoạt chìa khóa lên sân thượng.',
-    enText: 'The gym floor blazes as speedster ghosts dart past Coach Striker\'s fierce whistle. He only remembers the footsteps of someone who once ran slower to wait for him. Guided by Nyx, Momo aces the agility trial and takes the key to the rooftop.',
+    text: 'Striker giữ huy hiệu của người trong bản đồ sao và chìa khóa lên Sân Thượng. Ông bắt các u linh chạy mãi, đợi đủ một đội hình không ai còn nhớ. Nyx vốn luôn về nhất phải học cách chờ Momo. Vượt qua lũ ma siêu tốc để tìm người đang thiếu trong tiếng còi điểm danh.',
+    enText: 'Striker holds the star knight’s badge and the Rooftop key. He makes the ghosts run endlessly, waiting for a team no one remembers. Nyx, always first to finish, must learn to wait for Momo. Face the speedster ghosts and discover whom the coach is still calling for.',
     quotes: {
       intro: LEVEL_CONFIGS[3].storyIntroQuote,
       boss: LEVEL_CONFIGS[3].bossSpawnQuote,
@@ -634,8 +633,8 @@ export const STORY_CHAPTERS = [
     level: 5,
     levelId: 'rooftop',
     badge: 'CHƯƠNG 5 • SÂN THƯỢNG LÂU ĐÀI',
-    title: 'Đêm Trăng Máu & Sự Thật Về Chúa Tể Umbra',
-    enTitle: 'Chapter 5: Blood Moon Destiny & Lord Umbra',
+    title: 'Kẻ Cướp Hay Người Giữ Cửa?',
+    enTitle: 'Thief or Keeper of the Door?',
     slideIndex: 7,
     companion: {
       name: 'Liên Minh Mèo Phép Thuật',
@@ -646,8 +645,8 @@ export const STORY_CHAPTERS = [
     bossName: 'Chúa Tể Bóng Ma (Lord Umbra)',
     bossIcon: '👑👻',
     runes: 'Phối Hợp Toàn Bộ Ấn Ký Cổ Ngữ',
-    text: 'Dưới Trăng Máu trên đỉnh tháp chuông, Chúa Tể Umbra giáng đòn bão lốc từ Cổ Thư. Sự thật hé lộ: ngài là chú mèo hiệp sĩ đã tự ràng mình vào phong ấn cách đây ba trăm năm rồi bị lãng quên, và “Umbra” chỉ là cái tên sương mù đặt cho ngài. Bằng sự cảm thông, Momo đã giải thoát cho ngài.',
-    enText: 'Under the Blood Moon on the bell tower, Lord Umbra unleashes the Grimoire. He is the knight cat who bound himself into the seal 300 years ago and was forgotten, and \'Umbra\' is just the name the fog gave him. Momo frees him with compassion.',
+    text: 'Mọi manh mối dẫn đến Umbra và Cổ Thư trên đỉnh tháp. Nhưng thanh kiếm của hắn hướng vào màn sương phía sau, còn Barnaby run rẩy khi nhìn chiếc huy hiệu. Oliver, Luna và Nyx sát cánh cùng Momo. Hãy dùng toàn bộ ấn ký mở đường tới hiệp sĩ: hắn đang đe dọa học viện, hay cố cảnh báo điều gì?',
+    enText: 'Every clue leads to Umbra and the Grimoire atop the tower. Yet his sword points toward the fog behind him, and Barnaby trembles at the badge. Oliver, Luna and Nyx stand with Momo. Use every rune to reach the knight: is he threatening the academy, or trying to warn it?',
     quotes: {
       intro: LEVEL_CONFIGS[4].storyIntroQuote,
       boss: LEVEL_CONFIGS[4].bossSpawnQuote,
@@ -669,7 +668,7 @@ export const ACADEMY_CHARACTERS = [
     themeColor: '#c084fc',
     element: 'Âm Dương Ma Pháp (Arcane Balance)',
     quote: 'Nét vẽ quyết đoán sẽ cắt đứt mọi bóng tối!',
-    bio: 'Nhân vật chính của học viện Arcane Paws. Với đôi mắt hổ phách sáng ngời và đũa phép gỗ mun, Momo sở hữu khả năng nhìn thấu và vẽ chuẩn xác các ấn ký cổ ngữ trong không gian.'
+    bio: 'Momo thường phải tập một ấn ký lâu hơn các bạn, nhưng luôn nhớ ai đã ngồi tập cùng mình. Khi tên cô nhạt đi trên thẻ thư viện, cô chọn cầm bút: nếu sương có thể xóa một người, nét vẽ của cô sẽ giữ người ấy lại.'
   },
   {
     id: 'oliver',
@@ -681,7 +680,7 @@ export const ACADEMY_CHARACTERS = [
     themeColor: '#fb923c',
     element: 'Sinh Lực & Thảo Dược (Heart Rune ❤️)',
     quote: 'Đừng lo Momo! Bánh quy bơ mật ong hồi phục 100% sinh lực đây!',
-    bio: 'Chú mèo vàng mướp tròn trịa, bạn thân nhất của Momo. Thường xuyên ngủ gật trong giờ lý thuyết nhưng lại là thiên tài pha chế súp thảo mộc và tạo ra các U Linh Trái Tim tiếp tế.'
+    bio: 'Bạn thân của Momo, thiên tài nấu súp và hay quên bài tập. Khi sương khiến cậu quên cả tên bạn, lời hẹn hai chiếc bánh quy kéo ký ức trở lại. Cậu mang súp hồi máu đi theo Momo, nhất quyết tự tay trả món nợ nhỏ ấy.'
   },
   {
     id: 'luna',
@@ -693,7 +692,7 @@ export const ACADEMY_CHARACTERS = [
     themeColor: '#38bdf8',
     element: 'Thiên Cầu & Sấm Sét (Lightning Rune ⚡)',
     quote: 'Chuyển động của các vì sao không bao giờ nói dối.',
-    bio: 'Cô mèo trắng tuyết với đôi mắt nhị sắc xanh biếc và vàng kim. Luna am hiểu sâu sắc về chu kỳ Trăng Máu và là người giải mã tia sét giáng xuống các u linh mang giáp phòng thủ.'
+    bio: 'Luna thuộc lòng bản đồ sao và ghét những câu hỏi chưa có lời giải. Khoảng trống hình mèo khiến cô lần đầu nghi ngờ chính tấm bản đồ mình tin nhất. Cô dùng kiến thức về sét để giúp Momo phá giáp u linh, lần theo một lời hẹn bị xóa.'
   },
   {
     id: 'nyx',
@@ -705,7 +704,7 @@ export const ACADEMY_CHARACTERS = [
     themeColor: '#34d399',
     element: 'Phong Lôi Vận Tốc (Agility Rush)',
     quote: 'Nhanh hơn một cái chớp mắt, đó mới là nghệ thuật vung đũa!',
-    bio: 'Cá tính tinh nghịch, thích trèo lên những mái nhà cao nhất học viện. Dù hay trêu chọc Momo nhưng luôn có mặt kịp thời để chỉ điểm đường bay của lũ u linh siêu tốc.'
+    bio: 'Nyx chưa bao giờ chịu về nhì, kể cả khi chẳng ai thi với mình. Đêm Trăng Máu, cô quay lại tìm Momo thay vì chạy thẳng lên đỉnh tháp. Cô vẫn khoe mình nhanh nhất, chỉ là bây giờ luôn nhìn xem các bạn có theo kịp không.'
   },
   {
     id: 'barnaby',
@@ -717,7 +716,7 @@ export const ACADEMY_CHARACTERS = [
     themeColor: '#60a5fa',
     element: 'Cổ Ngữ Viện Trưởng (Ancient Wisdom)',
     quote: 'Lòng can đảm của các em chính là phong ấn mạnh nhất trên đời.',
-    bio: 'Người bảo hộ lâu đời của học viện. Dù thân xác bị tạm phong ấn thành tượng đá dưới trăng máu, ý niệm của cụ vẫn dẫn dắt Momo qua từng trang giấy phép bay lượn.'
+    bio: 'Viện trưởng bị hóa đá khi cố nói một cái tên trong đêm Trăng Máu. Ý niệm của ông vẫn dẫn Momo qua những trang giấy bay. Ông biết quá nhiều về Cổ Thư, nhưng cứ nhắc đến dấu chân nhỏ trên trang cuối là lại im lặng.'
   },
   {
     id: 'boss_librarian',
@@ -777,7 +776,7 @@ export const ACADEMY_CHARACTERS = [
     themeColor: '#f43f5e',
     element: 'Bão Lốc Hỗn Mang (All Elemental Runes)',
     quote: '300 năm cô độc dưới bóng tối... Đã đến lúc các ngươi phải nhớ tên ta!',
-    bio: 'Boss tối thượng của học viện. Thực chất là chú mèo hộ vệ đầu tiên đã hy sinh phong ấn quái vật cổ xưa nhưng bị lịch sử lãng quên. Nỗi u uất biến ngài thành chúa tể bóng ma, trước khi được Momo thấu hiểu và giải thoát.'
+    bio: 'Kẻ đã cướp Cổ Thư và mang nó lên đỉnh tháp. Hắn đòi cả học viện phải nhớ mình, nhưng không nói nổi tên nào ngoài Umbra. Điều kỳ lạ là thanh kiếm của hắn luôn chĩa vào màn sương, kể cả khi Momo đang tiến đến sau lưng.'
   }
 ];
 

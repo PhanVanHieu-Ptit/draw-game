@@ -37,6 +37,7 @@ export const BOSS_ENTRANCE_DEPTH = 1.2;  // in boss radii: where the glide hands
 const BOSS_ENTRANCE_EASE = 4;            // 1/s: the glide slows to (remaining distance x this) as it nears the end
 
 const HIDDEN_RUNE = { symbol: '?', color: '#94a3b8', glow: '#64748b' };
+const RUNE_BADGE_SIZE = 28;
 
 // ---------------------------------------------------------------------------------------------
 // Glow sprites
@@ -2049,7 +2050,7 @@ export class Enemy extends Entity {
     ctx.restore();
 
     // 5. Floating Symbol Queue Header
-    this._renderSymbols(ctx);
+    this._renderSymbols(ctx, this.x + shiverX, this.y + bob + shiverY);
 
     ctx.restore();
   }
@@ -2839,10 +2840,31 @@ export class Enemy extends Entity {
     ctx.restore();
   }
 
-  /**
-   * Render hovering symbol queue pills and Boss Phase hearts above enemy
-   */
-  _renderSymbols(ctx) {
+  /** Fit readable rune rows within the arena independently of the enemy's movement. */
+  _getSymbolLayout(renderX = this.x, renderY = this.y) {
+    const badgeSize = this.isFinalBoss ? (this.canvasWidth < 600 ? 30 : 36) : RUNE_BADGE_SIZE;
+    const spacing = 6;
+    // Wrap long boss phrases before fitting the row to the arena. Keep glyphs legible.
+    const urgentSpace = this.feedbackUrgent ? 18 : 0;
+    const available = Math.max(badgeSize, this.canvasWidth - 24 - urgentSpace);
+    const columns = Math.max(1, Math.min(this.symbolQueue.length, Math.floor((available + spacing) / (badgeSize + spacing))));
+    const rows = Math.ceil(this.symbolQueue.length / columns);
+    const width = columns * (badgeSize + spacing) - spacing;
+    const height = rows * (badgeSize + spacing) - spacing;
+    const preferredY = this.isFinalBoss ? -this.radius * 0.8 : -this.radius - height - 10;
+    const left = 12 + urgentSpace;
+    const right = Math.max(left, this.canvasWidth - 12 - width);
+    const top = 16; // includes the active rune's pointer and scaled border
+    const bottom = Math.max(top, this.canvasHeight - height - 12);
+    return {
+      badgeSize, spacing, columns, width, height,
+      x: Math.max(left, Math.min(right, renderX - width / 2)) - renderX,
+      y: Math.max(top, Math.min(bottom, renderY + preferredY)) - renderY,
+    };
+  }
+
+  /** Render the rune queue and identity at the body's current animated position. */
+  _renderSymbols(ctx, renderX = this.x, renderY = this.y) {
     ctx.save();
 
     // Phase health belongs in the fixed HUD, leaving the rune queue unobstructed.
@@ -2852,17 +2874,19 @@ export class Enemy extends Entity {
       return;
     }
 
-    if (this.symbolQueue.length === 0) {
+    if (this.symbolQueue.length === 0 || renderX + this.radius < 0 ||
+        renderX - this.radius > this.canvasWidth || renderY + this.radius < 0 ||
+        renderY - this.radius > this.canvasHeight) {
       ctx.restore();
       return;
     }
 
-    const badgeHeight = this.isFinalBoss ? 36 : 24;
-    const badgeWidth = this.isFinalBoss ? 36 : 24;
-    const spacing = this.isFinalBoss ? 8 : 6;
-    const totalWidth = this.symbolQueue.length * badgeWidth + (this.symbolQueue.length - 1) * spacing;
-    const startX = -totalWidth / 2;
-    const badgeY = this.isFinalBoss ? (-this.radius * 0.80) : (-this.radius - 32);
+    const layout = this._getSymbolLayout(renderX, renderY);
+    const badgeHeight = layout.badgeSize;
+    const badgeWidth = layout.badgeSize;
+    const spacing = layout.spacing;
+    const startX = layout.x;
+    const badgeY = layout.y;
 
     // A glyph and name identify the archetype independently of its colour.
     const fullIdentity = enemyIdentity(this);
@@ -2872,10 +2896,12 @@ export class Enemy extends Entity {
     ctx.textBaseline = 'middle';
     ctx.shadowBlur = 0;
     const labelWidth = Math.max(20, ctx.measureText(identity).width + 12);
+    const labelX = Math.max(labelWidth / 2 + 6, Math.min(this.canvasWidth - labelWidth / 2 - 6, renderX)) - renderX;
+    const labelY = Math.max(6, Math.min(this.canvasHeight - 23, renderY + this.radius + 5)) - renderY;
     ctx.fillStyle = '#100c22';
-    ctx.fillRect(-labelWidth / 2, this.radius + 5, labelWidth, 17);
+    ctx.fillRect(labelX - labelWidth / 2, labelY, labelWidth, 17);
     ctx.fillStyle = '#f1eaff';
-    ctx.fillText(identity, 0, this.radius + 14);
+    ctx.fillText(identity, labelX, labelY + 9);
 
     // One stable urgent marker; routine ghosts keep their compact rune badge.
     if (this.feedbackUrgent) {
@@ -2888,12 +2914,12 @@ export class Enemy extends Entity {
       const runeId = this.symbolQueue[i];
       const rune = this.symbolsHidden ? HIDDEN_RUNE : (RUNES[runeId] || { symbol: '?', color: '#ffffff', glow: '#ffffff' });
       const isActive = i === 0;
-      const x = startX + i * (badgeWidth + spacing);
+      const x = startX + (i % layout.columns) * (badgeWidth + spacing);
 
       ctx.save();
       const scale = isActive ? 1.15 : 0.95;
       const bx = x + badgeWidth / 2;
-      const by = badgeY + badgeHeight / 2;
+      const by = badgeY + Math.floor(i / layout.columns) * (badgeHeight + spacing) + badgeHeight / 2;
 
       ctx.translate(bx, by);
       ctx.scale(scale, scale);
@@ -2936,7 +2962,7 @@ export class Enemy extends Entity {
 
       ctx.globalAlpha = isActive ? 1 : 0.58;
       ctx.fillStyle = rune.color;
-      ctx.font = `bold ${isActive ? (this.isFinalBoss ? 22 : 15) : (this.isFinalBoss ? 18 : 13)}px sans-serif`;
+      ctx.font = `bold ${isActive ? (this.isFinalBoss ? 22 : 18) : (this.isFinalBoss ? 18 : 15)}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(rune.symbol, 0, 1);
@@ -3022,7 +3048,7 @@ Enemy.prewarmGlow = function prewarmGlow() {
       drawBodyGlow(probe, r, '#f43f5e', 20);
     }
     for (const rune of Object.values(RUNES)) {
-      if (rune && rune.glow) drawBadgeGlow(probe, 24, 24, rune.glow, 11, 1);
+      if (rune && rune.glow) drawBadgeGlow(probe, RUNE_BADGE_SIZE, RUNE_BADGE_SIZE, rune.glow, 11, 1);
     }
     for (const eyeGlow of ['#22d3ee', '#ef4444', '#a855f7']) drawGlowDisc(probe, 0, 0, 1, eyeGlow, 1);
   } catch (e) {
