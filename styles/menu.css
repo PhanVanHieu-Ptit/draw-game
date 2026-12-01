@@ -1,0 +1,314 @@
+/* Main menu: a clear path into the game, with optional discovery alongside it. */
+#menu-screen {
+  background: radial-gradient(ellipse at 20% 0%, rgba(103, 58, 164, .2), transparent 55%), rgba(7, 6, 16, .86);
+}
+
+#menu-screen .menu-card {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  max-width: 1080px;
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid #443951;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #20182f, #110f1e 65%);
+  box-shadow: 0 24px 100px #0008;
+  text-align: left;
+  overflow-wrap: normal;
+  word-break: normal;
+  scroll-padding-block: 20px;
+}
+
+.menu-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 26px;
+}
+
+.menu-hero-copy { flex: 1 1 12rem; min-width: 0; }
+.menu-eyebrow {
+  display: block;
+  color: #c3acd9;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  margin-bottom: 12px;
+}
+
+#menu-screen .game-title {
+  font-size: clamp(1.8rem, 4.4vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  margin: 0 0 12px;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #fff6df;
+  text-shadow: none;
+  overflow-wrap: normal;
+}
+
+.menu-hero .game-title span { color: #e9bf70; }
+#menu-screen .game-subtitle {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #bdb5ca;
+  margin: 0;
+  max-width: 470px;
+}
+
+.menu-mascot {
+  position: relative;
+  flex: 0 0 180px;
+  text-align: center;
+}
+#menu-momo-portrait { line-height: 0; filter: drop-shadow(0 8px 24px #9b5cba30); }
+#menu-momo-portrait svg { width: 132px; height: 132px; }
+.mascot-caption { display: block; color: #d9c6ed; font-size: .75rem; margin-top: 8px; }
+.mascot-spark { position: absolute; color: #e9bf70; }
+.spark-one { top: 8px; right: 12px; font-size: 24px; }
+.spark-two { bottom: 40px; left: 8px; font-size: 18px; }
+
+.menu-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.menu-columns > section { min-width: 0; }
+.menu-play-panel {
+  padding: 22px;
+  border: 1px solid #574367;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #2b2039, #1d172a);
+}
+.menu-explore-panel { padding: 8px 0; }
+.menu-section-heading { margin-bottom: 20px; }
+.menu-section-heading h2 { color: #f3ebfa; font-size: 1.125rem; font-weight: 600; margin: 0 0 5px; }
+.menu-section-heading > span { color: #aea4be; font-size: .875rem; }
+
+#menu-screen :is(.stage-selector-title, .difficulty-selector-title) {
+  font-size: .875rem;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: left;
+  color: #c9bfd7;
+  margin-bottom: 10px;
+}
+#menu-screen .stage-selector-container { margin-bottom: 20px; }
+#menu-screen .stage-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25rem), 1fr));
+  gap: 6px;
+}
+#menu-screen .stage-btn {
+  position: relative;
+  padding: 12px 3px;
+  min-height: 82px;
+  gap: 9px;
+  border-radius: 12px;
+  background: #ffffff04;
+  border-color: #ffffff15;
+  transform: none;
+  box-shadow: none;
+}
+#menu-screen .stage-icon { font-size: 1.5rem; }
+#menu-screen .stage-name {
+  font-size: .875rem;
+  line-height: 1.45;
+  font-weight: 500;
+  white-space: normal;
+  overflow-wrap: normal;
+  overflow: visible;
+}
+#menu-screen .stage-btn.active { border-color: #cfabf3; background: #ad75e52b; }
+#menu-screen .stage-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  left: 25%;
+  right: 25%;
+  border-radius: 3px 3px 0 0;
+  background: #d7b2fb;
+}
+#menu-screen .difficulty-selector-container { margin-bottom: 18px; }
+#menu-screen .difficulty-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  gap: 6px;
+}
+#menu-screen .diff-btn {
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 4px;
+  gap: 6px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: none;
+  transform: none;
+  background: #ffffff04;
+}
+#menu-screen .diff-btn.active { border-color: #e9bf70; background: #e9bf7015; }
+#menu-screen .diff-name { font-size: .8125rem; letter-spacing: 0; overflow-wrap: normal; line-height: 1.45; }
+#menu-screen .diff-tag { color: #bdb3cb; font-size: .75rem; }
+#menu-screen .diff-icon { font-size: 1.125rem; }
+#menu-screen .diff-desc-box {
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: #c0b6ce;
+  min-height: 3em;
+  padding: 10px 0 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  margin: 0;
+}
+
+#menu-screen .menu-primary-actions {
+  position: static;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+  background: none;
+}
+#menu-screen .menu-primary-actions :is(.btn-primary, .btn-secondary, .btn-gold) {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  font: 600 1rem var(--font-family);
+  letter-spacing: 0;
+  transform: none;
+  white-space: normal;
+}
+#menu-screen .btn-primary { background: #e9bf70; color: #261a34; border-color: #f0ce92; box-shadow: 0 4px 16px #0002; }
+#menu-screen .btn-primary:hover { background: #f6d494; box-shadow: 0 4px 24px #e9bf7025; }
+#menu-screen .btn-secondary { background: #ffffff06; color: #e3d7f0; border-color: #6d567d; box-shadow: none; }
+#menu-screen .btn-secondary:hover { background: #ffffff10; border-color: #bc97d8; }
+#menu-screen .menu-primary-actions button:active { transform: scale(.98); }
+#menu-screen .menu-primary-actions button > span:first-child { min-width: 0; }
+#menu-screen .menu-primary-actions button > span:last-child { flex-shrink: 0; }
+.menu-draw-hint { color: #bcb0cb; font-size: .8125rem; line-height: 1.5; text-align: center; margin: 12px 0 22px; }
+.menu-rune-reference { margin-top: 16px; border-top: 1px solid #ffffff14; }
+.menu-rune-reference summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: .875rem;
+  color: #d3c5df;
+  list-style: none;
+}
+.menu-rune-reference summary::-webkit-details-marker { display: none; }
+.menu-rune-reference summary span { transition: transform .2s; font-size: 1.2rem; }
+.menu-rune-reference[open] summary span { transform: rotate(45deg); }
+.menu-rune-reference summary:focus-visible { outline: 2px solid #e9bf70; outline-offset: 2px; border-radius: 4px; }
+#menu-screen .rune-guide-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); margin: 4px 0 0; gap: 6px; }
+#menu-screen .guide-item { padding: 8px 2px; }
+#menu-screen .guide-name { font-size: .75rem; color: #c9bfd7; }
+
+#menu-screen .menu-meta-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: 8px; margin: 0; }
+#menu-screen .meta-tile {
+  min-height: 78px;
+  padding: 12px 5px;
+  gap: 10px;
+  background: #ffffff04;
+  border-color: #ffffff12;
+  border-radius: 12px;
+  box-shadow: none;
+}
+#menu-screen .meta-tile:hover { background: #b380e51a; border-color: #9f7dba; transform: translateY(-2px); }
+#menu-screen .meta-tile-icon { font-size: 1.3rem; }
+#menu-screen .meta-tile-label { font-size: .8125rem; font-weight: 500; letter-spacing: 0; line-height: 1.45; }
+#menu-screen .meta-tile-badge { font-size: .625rem; top: 5px; right: 5px; padding: 2px 5px; box-shadow: none; }
+#menu-screen .lore-strip { min-height: 68px; padding: 12px; margin-bottom: 4px; background: #b380e510; border-color: #725285; }
+#menu-screen .lore-strip-title { font-size: .875rem; }
+#menu-screen .lore-strip-top { flex-wrap: wrap; gap: 4px 10px; }
+#menu-screen .lore-strip-hint {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  font-size: .75rem;
+  line-height: 1.5;
+  color: #c2b4d0;
+}
+#menu-screen .menu-action-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: 0;
+  margin: 14px 0 0;
+}
+#menu-screen .menu-action-buttons .btn-subtle {
+  text-align: left;
+  justify-content: flex-start;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #bdb0cc;
+  font-size: .8125rem;
+  min-height: 44px;
+  white-space: normal;
+}
+#menu-screen .menu-action-buttons .btn-subtle:hover { color: #fff; background: #ffffff06; }
+#menu-screen .high-score-tag {
+  justify-content: center;
+  gap: 8px;
+  color: #cab78f;
+  font-size: .8125rem;
+  padding-top: 18px;
+  margin: 20px 0 0;
+  border-top: 1px solid #ffffff10;
+}
+#menu-screen .screen-mode-control .btn-subtle { font-size: .875rem; }
+#menu-screen .liveops-banner { margin-bottom: 14px; }
+
+@media (max-width: 739px) {
+  #menu-screen .menu-card { max-width: 540px; border-radius: 20px; padding: 18px; }
+  .menu-hero { gap: 10px; padding-bottom: 20px; }
+  .menu-eyebrow { font-size: .625rem; letter-spacing: .12em; margin-bottom: 8px; }
+  #menu-screen .game-title { font-size: clamp(1.55rem, 6vw, 2.1rem); line-height: 1.12; margin-bottom: 8px; }
+  .menu-hero .game-title span { display: block; }
+  #menu-screen .game-subtitle { font-size: .875rem; line-height: 1.5; }
+  .menu-mascot { flex-basis: 90px; }
+  #menu-momo-portrait svg { width: 86px; height: 86px; }
+  .mascot-caption { display: none; }
+  .spark-one { right: -3px; top: -8px; font-size: 18px; }
+  .spark-two { left: -4px; bottom: 0; }
+  .menu-columns { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .menu-play-panel { padding: 16px; border-radius: 16px; }
+  .menu-section-heading { margin-bottom: 16px; }
+  .menu-section-heading h2 { font-size: 1rem; }
+  .menu-section-heading > span { font-size: .8125rem; }
+  #menu-screen .stage-btn { min-height: 72px; padding: 8px 2px; gap: 6px; }
+  #menu-screen .stage-icon { font-size: 1.25rem; }
+  #menu-screen .stage-selector-container { margin-bottom: 16px; }
+  #menu-screen .diff-name { font-size: .75rem; }
+  #menu-screen .diff-tag { font-size: .6875rem; }
+  .menu-explore-panel { padding: 0; }
+}
+
+@media (max-width: 359px) {
+  #menu-screen { padding-inline: max(8px, var(--sal)) max(8px, var(--sar)); }
+  #menu-screen .menu-card { padding: 14px; }
+  .menu-play-panel { padding: 12px; }
+  .menu-mascot { flex-basis: 64px; }
+  #menu-momo-portrait svg { width: 64px; height: 64px; }
+  #menu-screen .stage-grid { gap: 4px; }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 740px) {
+  #menu-screen .menu-card { padding: 20px; }
+  .menu-hero { padding-bottom: 20px; }
+  #menu-momo-portrait svg { width: 90px; height: 90px; }
+  .menu-mascot { flex-basis: 130px; }
+}

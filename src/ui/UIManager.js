@@ -84,6 +84,8 @@ export class UIManager {
     this.menuHighScore = document.getElementById('menu-high-score');
     this.stageButtons = document.querySelectorAll('.stage-btn');
     this.selectedStage = 1;
+    const menuPortrait = document.getElementById('menu-momo-portrait');
+    if (menuPortrait) menuPortrait.innerHTML = getCharacterPortraitSvg('momo', 160);
 
     // Difficulty Selection Elements
     this.diffButtons = document.querySelectorAll('.diff-btn');
@@ -648,10 +650,12 @@ export class UIManager {
    */
   updateDifficultyUI(difficulty = 'NORMAL') {
     const diffInfo = DIFFICULTY_LEVELS[difficulty] || DIFFICULTY_LEVELS.NORMAL;
+    this._updateMenuRunSummary(difficulty);
 
     if (this.diffButtons) {
       this.diffButtons.forEach(btn => {
         const d = btn.getAttribute('data-diff');
+        btn.setAttribute?.('aria-pressed', String(d === difficulty));
         if (d === difficulty) {
           btn.classList.add('active');
         } else {
@@ -663,6 +667,7 @@ export class UIManager {
     if (this.pauseDiffButtons) {
       this.pauseDiffButtons.forEach(btn => {
         const d = btn.getAttribute('data-diff');
+        btn.setAttribute?.('aria-pressed', String(d === difficulty));
         if (d === difficulty) {
           btn.classList.add('active');
         } else {
@@ -686,10 +691,23 @@ export class UIManager {
       btn.addEventListener('click', () => {
         const stage = parseInt(btn.getAttribute('data-stage'), 10) || 1;
         this.selectedStage = stage;
-        this.stageButtons.forEach(b => b.classList.remove('active'));
+        this.stageButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute?.('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute?.('aria-pressed', 'true');
+        this._updateMenuRunSummary();
       });
     });
+  }
+
+  _updateMenuRunSummary(difficulty = this.game.difficulty || 'NORMAL') {
+    const summary = document.getElementById('menu-run-summary');
+    if (!summary) return;
+    const stage = LEVEL_CONFIGS.find(level => level.level === this.selectedStage) || LEVEL_CONFIGS[0];
+    const mode = DIFFICULTY_LEVELS[difficulty] || DIFFICULTY_LEVELS.NORMAL;
+    summary.textContent = `${stage.name} · ${mode.name}`;
   }
 
   _bindKeyboardEvents() {

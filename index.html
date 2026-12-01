@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./styles/main.css">
   <link rel="stylesheet" href="./styles/responsive.css">
   <link rel="stylesheet" href="./styles/gameplay-feedback.css">
+  <link rel="stylesheet" href="./styles/menu.css">
 </head>
 <body>
   <div id="game-wrapper">
@@ -262,120 +263,149 @@
     <!-- UI Overlay: MENU SCREEN -->
     <div id="menu-screen" class="ui-screen modal-overlay active">
       <div class="glass-card menu-card">
-        <h1 class="game-title">MAGIC CAT ACADEMY</h1>
-        <p class="game-subtitle">Cùng chú mèo phù thủy Momo vẽ ấn ký giải cứu 5 khu vực trường học!</p>
+        <header class="menu-hero">
+          <div class="menu-hero-copy">
+            <span class="menu-eyebrow">MỘT NÉT VẼ, MỘT PHÉP MÀU</span>
+            <h1 class="game-title">MAGIC CAT <span>ACADEMY</span></h1>
+            <p class="game-subtitle">Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!</p>
+          </div>
+          <div class="menu-mascot" aria-hidden="true">
+            <span class="mascot-spark spark-one">✦</span>
+            <span class="mascot-spark spark-two">✧</span>
+            <div id="menu-momo-portrait"></div>
+            <span class="mascot-caption">Momo đã sẵn sàng!</span>
+          </div>
+        </header>
 
-        <!-- 5 Levels Stage Selector -->
-        <div class="stage-selector-container">
-          <div class="stage-selector-title">CHỌN KHU VỰC TRƯỜNG HỌC (5 MÀN):</div>
-          <div class="stage-grid">
-            <button class="stage-btn active" data-stage="1">
-              <span class="stage-icon">📚</span>
-              <span class="stage-name">1. Thư Viện</span>
-            </button>
-            <button class="stage-btn" data-stage="2">
-              <span class="stage-icon">🍲</span>
-              <span class="stage-name">2. Nhà Bếp</span>
-            </button>
-            <button class="stage-btn" data-stage="3">
-              <span class="stage-icon">🔭</span>
-              <span class="stage-name">3. Lớp Học</span>
-            </button>
-            <button class="stage-btn" data-stage="4">
-              <span class="stage-icon">🏀</span>
-              <span class="stage-name">4. Thể Dục</span>
-            </button>
-            <button class="stage-btn" data-stage="5">
-              <span class="stage-icon">🏰</span>
-              <span class="stage-name">5. Sân Thượng</span>
-            </button>
+        <div class="menu-columns">
+        <section class="menu-play-panel" aria-labelledby="menu-play-title">
+          <div class="menu-section-heading">
+            <h2 id="menu-play-title">Chuyến phiêu lưu của bạn</h2>
+            <span id="menu-run-summary">Thư Viện Cổ Kính · TIÊU CHUẨN</span>
           </div>
-        </div>
+          <!-- Start immediately with the current selection, or customize the run below. -->
+          <div class="menu-primary-actions">
+            <button class="btn-primary" id="btn-start-story">
+              <span>Chơi cốt truyện</span>
+              <span>📖</span>
+            </button>
+            <button class="btn-secondary" id="btn-start-endless">
+              <span>Thử sức vô tận</span>
+              <span>⚡</span>
+            </button>
+            <button class="btn-gold hidden" id="btn-resume-endless">
+              <span id="resume-endless-label">▶ TIẾP TỤC VÔ TẬN</span>
+            </button>
+            <div class="screen-mode-control">
+              <button type="button" class="btn-subtle" data-screen-mode>↻ Chơi ngang</button>
+              <p class="screen-mode-hint" data-screen-mode-hint role="status" aria-live="polite"></p>
+            </div>
+          </div>
 
-        <!-- Difficulty Mode Selector -->
-        <div class="difficulty-selector-container" id="difficulty-selector-container">
-          <div class="difficulty-selector-title">CẤP ĐỘ THỬ THÁCH (ĐỘ KHÓ):</div>
-          <div class="difficulty-grid">
-            <button class="diff-btn active" data-diff="NORMAL">
-              <span class="diff-icon">🔥</span>
-              <div class="diff-meta">
-                <span class="diff-name">TIÊU CHUẨN</span>
-                <span class="diff-tag">Cân Bằng</span>
-              </div>
-            </button>
-            <button class="diff-btn" data-diff="HARDCORE">
-              <span class="diff-icon">💀</span>
-              <div class="diff-meta">
-                <span class="diff-name">ÁC MỘNG</span>
-                <span class="diff-tag">Bão Ma</span>
-              </div>
-            </button>
-            <button class="diff-btn" data-diff="INFERNO">
-              <span class="diff-icon">⚡</span>
-              <div class="diff-meta">
-                <span class="diff-name">ĐỊA NGỤC</span>
-                <span class="diff-tag">Cực Hạn</span>
-              </div>
-            </button>
-          </div>
-          <div class="diff-desc-box" id="diff-desc-box">Thử thách cân bằng: U linh tấn công theo bầy, nhịp độ dồn dập và kịch tính.</div>
-        </div>
+          <p class="menu-draw-hint">Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.</p>
 
-        <!-- Rune Guide Grid -->
-        <div class="rune-guide-grid">
-          <div class="guide-item" style="border-color: rgba(251, 191, 36, 0.4);">
-            <span class="guide-symbol" style="color: #fbbf24;">—</span>
-            <span class="guide-name">Ngang</span>
+          <!-- 5 Levels Stage Selector -->
+          <div class="stage-selector-container">
+            <div class="stage-selector-title" id="stage-selector-label">Chọn khu vực</div>
+            <div class="stage-grid" role="group" aria-labelledby="stage-selector-label">
+              <button class="stage-btn active" data-stage="1" aria-pressed="true">
+                <span class="stage-icon">📚</span>
+                <span class="stage-name">1. Thư Viện</span>
+              </button>
+              <button class="stage-btn" data-stage="2" aria-pressed="false">
+                <span class="stage-icon">🍲</span>
+                <span class="stage-name">2. Nhà Bếp</span>
+              </button>
+              <button class="stage-btn" data-stage="3" aria-pressed="false">
+                <span class="stage-icon">🔭</span>
+                <span class="stage-name">3. Lớp Học</span>
+              </button>
+              <button class="stage-btn" data-stage="4" aria-pressed="false">
+                <span class="stage-icon">🏀</span>
+                <span class="stage-name">4. Thể Dục</span>
+              </button>
+              <button class="stage-btn" data-stage="5" aria-pressed="false">
+                <span class="stage-icon">🏰</span>
+                <span class="stage-name">5. Sân Thượng</span>
+              </button>
+            </div>
           </div>
-          <div class="guide-item" style="border-color: rgba(56, 189, 248, 0.4);">
-            <span class="guide-symbol" style="color: #38bdf8;">|</span>
-            <span class="guide-name">Dọc</span>
-          </div>
-          <div class="guide-item" style="border-color: rgba(249, 115, 22, 0.4);">
-            <span class="guide-symbol" style="color: #f97316;">∧</span>
-            <span class="guide-name">Caret</span>
-          </div>
-          <div class="guide-item" style="border-color: rgba(192, 132, 252, 0.4);">
-            <span class="guide-symbol" style="color: #c084fc;">∨</span>
-            <span class="guide-name">V-Shape</span>
-          </div>
-          <div class="guide-item" style="border-color: rgba(52, 211, 153, 0.4);">
-            <span class="guide-symbol" style="color: #34d399;">⚡</span>
-            <span class="guide-name">Sét</span>
-          </div>
-          <div class="guide-item" style="border-color: rgba(244, 63, 94, 0.4);">
-            <span class="guide-symbol" style="color: #f43f5e;">❤️</span>
-            <span class="guide-name">Hồi Máu</span>
-          </div>
-          <div class="guide-item" style="border-color: rgba(56, 189, 248, 0.4);">
-            <span class="guide-symbol" style="color: #38bdf8;">❄️</span>
-            <span class="guide-name">Đóng Băng</span>
-          </div>
-          <div class="guide-item" style="border-color: rgba(52, 211, 153, 0.4);">
-            <span class="guide-symbol" style="color: #34d399;">🌀</span>
-            <span class="guide-name">Đẩy Lùi</span>
-          </div>
-        </div>
 
-        <!-- Primary play buttons: direct child of the card so they can stay pinned (position: sticky) on small phones -->
-        <div class="menu-primary-actions">
-          <button class="btn-primary" id="btn-start-story">
-            <span>CHƠI CỐT TRUYỆN</span>
-            <span>📖</span>
-          </button>
-          <button class="btn-secondary" id="btn-start-endless">
-            <span>CHẾ ĐỘ VÔ TẬN</span>
-            <span>⚡</span>
-          </button>
-          <button class="btn-gold hidden" id="btn-resume-endless">
-            <span id="resume-endless-label">▶ TIẾP TỤC VÔ TẬN</span>
-          </button>
-          <div class="screen-mode-control">
-            <button type="button" class="btn-subtle" data-screen-mode>↻ Chơi ngang</button>
-            <p class="screen-mode-hint" data-screen-mode-hint role="status" aria-live="polite"></p>
+          <!-- Difficulty Mode Selector -->
+          <div class="difficulty-selector-container" id="difficulty-selector-container">
+            <div class="difficulty-selector-title" id="difficulty-selector-label">Chọn độ khó</div>
+            <div class="difficulty-grid" role="group" aria-labelledby="difficulty-selector-label">
+              <button class="diff-btn active" data-diff="NORMAL" aria-pressed="true">
+                <span class="diff-icon">🔥</span>
+                <div class="diff-meta">
+                  <span class="diff-name">TIÊU CHUẨN</span>
+                  <span class="diff-tag">Nên thử đầu tiên</span>
+                </div>
+              </button>
+              <button class="diff-btn" data-diff="HARDCORE" aria-pressed="false">
+                <span class="diff-icon">💀</span>
+                <div class="diff-meta">
+                  <span class="diff-name">ÁC MỘNG</span>
+                  <span class="diff-tag">Bão Ma</span>
+                </div>
+              </button>
+              <button class="diff-btn" data-diff="INFERNO" aria-pressed="false">
+                <span class="diff-icon">⚡</span>
+                <div class="diff-meta">
+                  <span class="diff-name">ĐỊA NGỤC</span>
+                  <span class="diff-tag">Cực Hạn</span>
+                </div>
+              </button>
+            </div>
+            <div class="diff-desc-box" id="diff-desc-box" role="status" aria-live="polite">Thử thách cân bằng: U linh tấn công theo bầy, nhịp độ dồn dập và kịch tính.</div>
           </div>
-        </div>
 
+          <details class="menu-rune-reference">
+            <summary>Xem nhanh 8 ấn ký <span aria-hidden="true">＋</span></summary>
+          <!-- Rune Guide Grid -->
+          <div class="rune-guide-grid">
+            <div class="guide-item" style="border-color: rgba(251, 191, 36, 0.4);">
+              <span class="guide-symbol" style="color: #fbbf24;">—</span>
+              <span class="guide-name">Ngang</span>
+            </div>
+            <div class="guide-item" style="border-color: rgba(56, 189, 248, 0.4);">
+              <span class="guide-symbol" style="color: #38bdf8;">|</span>
+              <span class="guide-name">Dọc</span>
+            </div>
+            <div class="guide-item" style="border-color: rgba(249, 115, 22, 0.4);">
+              <span class="guide-symbol" style="color: #f97316;">∧</span>
+              <span class="guide-name">Mũ nhọn</span>
+            </div>
+            <div class="guide-item" style="border-color: rgba(192, 132, 252, 0.4);">
+              <span class="guide-symbol" style="color: #c084fc;">∨</span>
+              <span class="guide-name">Chữ V</span>
+            </div>
+            <div class="guide-item" style="border-color: rgba(52, 211, 153, 0.4);">
+              <span class="guide-symbol" style="color: #34d399;">⚡</span>
+              <span class="guide-name">Sét</span>
+            </div>
+            <div class="guide-item" style="border-color: rgba(244, 63, 94, 0.4);">
+              <span class="guide-symbol" style="color: #f43f5e;">❤️</span>
+              <span class="guide-name">Hồi Máu</span>
+            </div>
+            <div class="guide-item" style="border-color: rgba(56, 189, 248, 0.4);">
+              <span class="guide-symbol" style="color: #38bdf8;">❄️</span>
+              <span class="guide-name">Đóng Băng</span>
+            </div>
+            <div class="guide-item" style="border-color: rgba(52, 211, 153, 0.4);">
+              <span class="guide-symbol" style="color: #34d399;">🌀</span>
+              <span class="guide-name">Đẩy Lùi</span>
+            </div>
+          </div>
+
+          </details>
+        </section>
+
+        <section class="menu-explore-panel" aria-labelledby="menu-explore-title">
+          <div class="menu-section-heading">
+            <h2 id="menu-explore-title">Góc học viện</h2>
+            <span>Luyện tập & khám phá</span>
+          </div>
         <!-- Live operations: one announcement from the server (text only, see MetaUI.renderLiveOpsBanner) -->
         <div class="liveops-banner hidden" id="liveops-banner" role="status" aria-live="polite">
           <span class="liveops-banner-icon" id="liveops-banner-icon">📣</span>
@@ -456,6 +486,9 @@
           <button class="btn-subtle" id="btn-menu-wizard-card">
             <span>🪪 Thẻ Căn Cước Pháp Sư</span>
           </button>
+        </div>
+
+        </section>
         </div>
 
         <div class="high-score-tag">
