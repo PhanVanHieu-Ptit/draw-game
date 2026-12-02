@@ -1,0 +1,143 @@
+{
+  "label": "qa-verified-load",
+  "args": {
+    "matrix": "quick",
+    "seconds": 6
+  },
+  "meta": {
+    "date": "2026-12-02T00:01:52.177Z",
+    "chrome": "Chrome/158.0.8127.37",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "load": [
+    {
+      "target": "http",
+      "case": "desktop, no throttle",
+      "runs": 1,
+      "fcp": 164,
+      "lcp": 0,
+      "dcl": 93.2,
+      "load": 102.6,
+      "gameReadyMs": 93,
+      "firstFrameMs": 49.2,
+      "tbtMs": 0,
+      "longTasks": 0,
+      "cls": 0,
+      "scriptMs": 42.8,
+      "taskMs": 193.6,
+      "nodes": 2462,
+      "heapMB": 3.8,
+      "requests": 7,
+      "transferKB": 846,
+      "byTypeKB": {
+        "text/html": 213,
+        "text/css": 0,
+        "image/png": 634,
+        "text/plain": 0
+      },
+      "failedRequests": [
+        "404 /favicon.ico"
+      ]
+    },
+    {
+      "target": "http",
+      "case": "phone, 4x CPU + slow-4G (emulated)",
+      "runs": 1,
+      "fcp": 1368,
+      "lcp": 0,
+      "dcl": 1339.9,
+      "load": 4577.7,
+      "gameReadyMs": 1339,
+      "firstFrameMs": 1266.9,
+      "tbtMs": 28,
+      "longTasks": 1,
+      "cls": 0,
+      "scriptMs": 153.1,
+      "taskMs": 566.1,
+      "nodes": 2473,
+      "heapMB": 3.5,
+      "requests": 6,
+      "transferKB": 846,
+      "byTypeKB": {
+        "text/html": 213,
+        "text/css": 0,
+        "image/png": 634
+      },
+      "failedRequests": []
+    },
+    {
+      "target": "file",
+      "case": "desktop, no throttle",
+      "runs": 1,
+      "fcp": 104,
+      "lcp": 0,
+      "dcl": 63.3,
+      "load": 64.4,
+      "gameReadyMs": 63,
+      "firstFrameMs": 15.3,
+      "tbtMs": 0,
+      "longTasks": 0,
+      "cls": 0,
+      "scriptMs": 41.3,
+      "taskMs": 158.9,
+      "nodes": 2450,
+      "heapMB": 3.5,
+      "requests": 2,
+      "transferKB": 794,
+      "byTypeKB": {
+        "text/html": 794
+      },
+      "failedRequests": []
+    },
+    {
+      "target": "file",
+      "case": "phone, 4x CPU + slow-4G (emulated)",
+      "runs": 1,
+      "fcp": 316,
+      "lcp": 0,
+      "dcl": 252,
+      "load": 291.3,
+      "gameReadyMs": 250.3,
+      "firstFrameMs": 63,
+      "tbtMs": 139,
+      "longTasks": 1,
+      "cls": 0,
+      "scriptMs": 121.9,
+      "taskMs": 515.9,
+      "nodes": 2453,
+      "heapMB": 3.1,
+      "requests": 2,
+      "transferKB": 794,
+      "byTypeKB": {
+        "text/html": 794
+      },
+      "failedRequests": []
+    }
+  ]
+}

@@ -1,0 +1,5337 @@
+{
+  "generatedAt": "2026-12-01T23:53:11.901Z",
+  "viewports": [
+    {
+      "id": "320x568",
+      "width": 320,
+      "height": 568,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "360x800",
+      "width": 360,
+      "height": 800,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "375x812",
+      "width": 375,
+      "height": 812,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "390x844",
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "430x932",
+      "width": 430,
+      "height": 932,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "touch": true,
+      "dpr": 1
+    },
+    {
+      "id": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "touch": true,
+      "dpr": 1
+    },
+    {
+      "id": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "touch": false,
+      "dpr": 1
+    },
+    {
+      "id": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "dpr": 1
+    },
+    {
+      "id": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "touch": false,
+      "dpr": 1
+    }
+  ],
+  "gates": {
+    "frameP95Ms": 50,
+    "framesOver50Pct": 10,
+    "loadReadyMs": 5000,
+    "heapGrowthBytes": 5242880,
+    "nodeGrowth": 30,
+    "listenerGrowth": 5,
+    "baselineRegressionRatio": 1.25
+  },
+  "sampling": {
+    "seconds": 5,
+    "cycles": 12,
+    "soakSeconds": 60,
+    "cpuThrottle": 1,
+    "seed": 94721,
+    "performanceQuality": "high",
+    "performanceHighlightRecorder": false,
+    "fonts": "system fallback; remote font requests stubbed by existing harness"
+  },
+  "tests": [
+    {
+      "name": "320x568/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/320x568-menu.png",
+          "screenshots/320x568-settings.png"
+        ]
+      },
+      "durationMs": 2380
+    },
+    {
+      "name": "320x568/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/320x568-playing.png",
+          "screenshots/320x568-alternative-input.png",
+          "screenshots/320x568-practice.png"
+        ]
+      },
+      "durationMs": 819
+    },
+    {
+      "name": "320x568/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 410
+    },
+    {
+      "name": "320x568/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 2,
+        "manual": 80,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "320x568/real spawn, gestures, shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "spawned": 2,
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle",
+          "spiral"
+        ],
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 16410
+    },
+    {
+      "name": "320x568/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 75
+    },
+    {
+      "name": "320x568/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PAUSE",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 28,
+          "left": 20,
+          "right": 299,
+          "bottom": 397
+        },
+        "screenshot": "screenshots/320x568-rotated-pause.png"
+      },
+      "durationMs": 1189
+    },
+    {
+      "name": "320x568/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "360x800/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/360x800-menu.png",
+          "screenshots/360x800-settings.png"
+        ]
+      },
+      "durationMs": 2744
+    },
+    {
+      "name": "360x800/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/360x800-playing.png",
+          "screenshots/360x800-alternative-input.png",
+          "screenshots/360x800-practice.png"
+        ]
+      },
+      "durationMs": 968
+    },
+    {
+      "name": "360x800/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 383
+    },
+    {
+      "name": "360x800/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 2,
+        "manual": 80,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "360x800/real spawn, gestures, shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "spawned": 2,
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle",
+          "spiral"
+        ],
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 17096
+    },
+    {
+      "name": "360x800/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 42
+    },
+    {
+      "name": "360x800/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PAUSE",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 28,
+          "left": 20,
+          "right": 339,
+          "bottom": 629
+        },
+        "screenshot": "screenshots/360x800-rotated-pause.png"
+      },
+      "durationMs": 1140
+    },
+    {
+      "name": "360x800/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "375x812/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/375x812-menu.png",
+          "screenshots/375x812-settings.png"
+        ]
+      },
+      "durationMs": 2453
+    },
+    {
+      "name": "375x812/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/375x812-playing.png",
+          "screenshots/375x812-alternative-input.png",
+          "screenshots/375x812-practice.png"
+        ]
+      },
+      "durationMs": 991
+    },
+    {
+      "name": "375x812/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 403
+    },
+    {
+      "name": "375x812/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 2,
+        "manual": 80,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "375x812/real spawn, gestures, shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "spawned": 2,
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle",
+          "spiral"
+        ],
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 17518
+    },
+    {
+      "name": "375x812/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 42
+    },
+    {
+      "name": "375x812/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PAUSE",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 28,
+          "left": 20,
+          "right": 354,
+          "bottom": 641
+        },
+        "screenshot": "screenshots/375x812-rotated-pause.png"
+      },
+      "durationMs": 1142
+    },
+    {
+      "name": "375x812/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "390x844/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/390x844-menu.png",
+          "screenshots/390x844-settings.png"
+        ]
+      },
+      "durationMs": 2398
+    },
+    {
+      "name": "390x844/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/390x844-playing.png",
+          "screenshots/390x844-alternative-input.png",
+          "screenshots/390x844-practice.png"
+        ]
+      },
+      "durationMs": 1005
+    },
+    {
+      "name": "390x844/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 400
+    },
+    {
+      "name": "390x844/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 2,
+        "manual": 80,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "390x844/real spawn, gestures, shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "spawned": 2,
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle",
+          "spiral"
+        ],
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 25623
+    },
+    {
+      "name": "390x844/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 50
+    },
+    {
+      "name": "390x844/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PAUSE",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 28,
+          "left": 20,
+          "right": 369,
+          "bottom": 673
+        },
+        "screenshot": "screenshots/390x844-rotated-pause.png"
+      },
+      "durationMs": 1184
+    },
+    {
+      "name": "390x844/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "430x932/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/430x932-menu.png",
+          "screenshots/430x932-settings.png"
+        ]
+      },
+      "durationMs": 2379
+    },
+    {
+      "name": "430x932/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/430x932-playing.png",
+          "screenshots/430x932-alternative-input.png",
+          "screenshots/430x932-practice.png"
+        ]
+      },
+      "durationMs": 1077
+    },
+    {
+      "name": "430x932/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 376
+    },
+    {
+      "name": "430x932/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 2,
+        "manual": 80,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "430x932/real spawn, gestures, shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "spawned": 2,
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle",
+          "spiral"
+        ],
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 11278
+    },
+    {
+      "name": "430x932/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 48
+    },
+    {
+      "name": "430x932/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PAUSE",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 28,
+          "left": 20,
+          "right": 409,
+          "bottom": 761
+        },
+        "screenshot": "screenshots/430x932-rotated-pause.png"
+      },
+      "durationMs": 1201
+    },
+    {
+      "name": "430x932/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "768x1024/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/768x1024-menu.png",
+          "screenshots/768x1024-settings.png"
+        ]
+      },
+      "durationMs": 2512
+    },
+    {
+      "name": "768x1024/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/768x1024-playing.png",
+          "screenshots/768x1024-alternative-input.png",
+          "screenshots/768x1024-practice.png"
+        ]
+      },
+      "durationMs": 740
+    },
+    {
+      "name": "768x1024/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 402
+    },
+    {
+      "name": "768x1024/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 2,
+        "manual": 81,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "768x1024/real spawn, gestures, shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "spawned": 2,
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle",
+          "spiral"
+        ],
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 17766
+    },
+    {
+      "name": "768x1024/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 48
+    },
+    {
+      "name": "768x1024/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PAUSE",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 28,
+          "left": 20,
+          "right": 747,
+          "bottom": 853
+        },
+        "screenshot": "screenshots/768x1024-rotated-pause.png"
+      },
+      "durationMs": 1137
+    },
+    {
+      "name": "768x1024/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "1024x768/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1024x768-menu.png",
+          "screenshots/1024x768-settings.png"
+        ]
+      },
+      "durationMs": 2477
+    },
+    {
+      "name": "1024x768/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1024x768-playing.png",
+          "screenshots/1024x768-alternative-input.png",
+          "screenshots/1024x768-practice.png"
+        ]
+      },
+      "durationMs": 725
+    },
+    {
+      "name": "1024x768/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 403
+    },
+    {
+      "name": "1024x768/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 2,
+        "manual": 81,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "1024x768/real spawn, gestures, shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "spawned": 2,
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle",
+          "spiral"
+        ],
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 15603
+    },
+    {
+      "name": "1024x768/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 52
+    },
+    {
+      "name": "1024x768/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PAUSE",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 28,
+          "left": 20,
+          "right": 1003,
+          "bottom": 597
+        },
+        "screenshot": "screenshots/1024x768-rotated-pause.png"
+      },
+      "durationMs": 1132
+    },
+    {
+      "name": "1024x768/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "1280x720/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1280x720-menu.png",
+          "screenshots/1280x720-settings.png"
+        ]
+      },
+      "durationMs": 2193
+    },
+    {
+      "name": "1280x720/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1280x720-playing.png",
+          "screenshots/1280x720-alternative-input.png",
+          "screenshots/1280x720-practice.png"
+        ]
+      },
+      "durationMs": 806
+    },
+    {
+      "name": "1280x720/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 405
+    },
+    {
+      "name": "1280x720/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 2,
+        "manual": 80,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "1280x720/real spawn, gestures, shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "spawned": 2,
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle",
+          "spiral"
+        ],
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 12152
+    },
+    {
+      "name": "1280x720/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 47
+    },
+    {
+      "name": "1280x720/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PAUSE",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 32,
+          "left": 20,
+          "right": 1259,
+          "bottom": 581
+        },
+        "screenshot": "screenshots/1280x720-rotated-pause.png"
+      },
+      "durationMs": 1139
+    },
+    {
+      "name": "1280x720/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "1440x900/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1440x900-menu.png",
+          "screenshots/1440x900-settings.png"
+        ]
+      },
+      "durationMs": 2194
+    },
+    {
+      "name": "1440x900/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1440x900-playing.png",
+          "screenshots/1440x900-alternative-input.png",
+          "screenshots/1440x900-practice.png"
+        ]
+      },
+      "durationMs": 861
+    },
+    {
+      "name": "1440x900/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 390
+    },
+    {
+      "name": "1440x900/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 2,
+        "manual": 80,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "1440x900/real spawn, gestures, shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "spawned": 2,
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle",
+          "spiral"
+        ],
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 15290
+    },
+    {
+      "name": "1440x900/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 42
+    },
+    {
+      "name": "1440x900/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PLAYING",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 32,
+          "left": 20,
+          "right": 1419,
+          "bottom": 761
+        },
+        "screenshot": "screenshots/1440x900-rotated-pause.png"
+      },
+      "durationMs": 1146
+    },
+    {
+      "name": "1440x900/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 1
+    },
+    {
+      "name": "1920x1080/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1920x1080-menu.png",
+          "screenshots/1920x1080-settings.png"
+        ]
+      },
+      "durationMs": 2317
+    },
+    {
+      "name": "1920x1080/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1920x1080-playing.png",
+          "screenshots/1920x1080-alternative-input.png",
+          "screenshots/1920x1080-practice.png"
+        ]
+      },
+      "durationMs": 1389
+    },
+    {
+      "name": "1920x1080/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 437
+    },
+    {
+      "name": "1920x1080/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 2,
+        "manual": 80,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "1920x1080/real spawn, gestures, shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "spawned": 2,
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle",
+          "spiral"
+        ],
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 18937
+    },
+    {
+      "name": "1920x1080/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 55
+    },
+    {
+      "name": "1920x1080/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PLAYING",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 32,
+          "left": 180,
+          "right": 1739,
+          "bottom": 941
+        },
+        "screenshot": "screenshots/1920x1080-rotated-pause.png"
+      },
+      "durationMs": 1177
+    },
+    {
+      "name": "1920x1080/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 1
+    },
+    {
+      "name": "568x320/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/568x320-menu.png",
+          "screenshots/568x320-settings.png"
+        ]
+      },
+      "durationMs": 2486
+    },
+    {
+      "name": "568x320/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/568x320-playing.png",
+          "screenshots/568x320-alternative-input.png",
+          "screenshots/568x320-practice.png"
+        ]
+      },
+      "durationMs": 1560
+    },
+    {
+      "name": "800x360/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/800x360-menu.png",
+          "screenshots/800x360-settings.png"
+        ]
+      },
+      "durationMs": 2684
+    },
+    {
+      "name": "800x360/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/800x360-playing.png",
+          "screenshots/800x360-alternative-input.png",
+          "screenshots/800x360-practice.png"
+        ]
+      },
+      "durationMs": 1824
+    },
+    {
+      "name": "812x375/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/812x375-menu.png",
+          "screenshots/812x375-settings.png"
+        ]
+      },
+      "durationMs": 2877
+    },
+    {
+      "name": "812x375/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/812x375-playing.png",
+          "screenshots/812x375-alternative-input.png",
+          "screenshots/812x375-practice.png"
+        ]
+      },
+      "durationMs": 1911
+    },
+    {
+      "name": "844x390/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/844x390-menu.png",
+          "screenshots/844x390-settings.png"
+        ]
+      },
+      "durationMs": 2751
+    },
+    {
+      "name": "844x390/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/844x390-playing.png",
+          "screenshots/844x390-alternative-input.png",
+          "screenshots/844x390-practice.png"
+        ]
+      },
+      "durationMs": 1420
+    },
+    {
+      "name": "932x430/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/932x430-menu.png",
+          "screenshots/932x430-settings.png"
+        ]
+      },
+      "durationMs": 2646
+    },
+    {
+      "name": "932x430/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/932x430-playing.png",
+          "screenshots/932x430-alternative-input.png",
+          "screenshots/932x430-practice.png"
+        ]
+      },
+      "durationMs": 1585
+    },
+    {
+      "name": "720x1280/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/720x1280-menu.png",
+          "screenshots/720x1280-settings.png"
+        ]
+      },
+      "durationMs": 2301
+    },
+    {
+      "name": "720x1280/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/720x1280-playing.png",
+          "screenshots/720x1280-alternative-input.png",
+          "screenshots/720x1280-practice.png"
+        ]
+      },
+      "durationMs": 1228
+    },
+    {
+      "name": "900x1440/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/900x1440-menu.png",
+          "screenshots/900x1440-settings.png"
+        ]
+      },
+      "durationMs": 2331
+    },
+    {
+      "name": "900x1440/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/900x1440-playing.png",
+          "screenshots/900x1440-alternative-input.png",
+          "screenshots/900x1440-practice.png"
+        ]
+      },
+      "durationMs": 1717
+    },
+    {
+      "name": "1080x1920/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1080x1920-menu.png",
+          "screenshots/1080x1920-settings.png"
+        ]
+      },
+      "durationMs": 2444
+    },
+    {
+      "name": "1080x1920/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1080x1920-playing.png",
+          "screenshots/1080x1920-alternative-input.png",
+          "screenshots/1080x1920-practice.png"
+        ]
+      },
+      "durationMs": 1505
+    },
+    {
+      "name": "320x568/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 82.1000000089407
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "320x568/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60,
+        "jsUpdateMs": 0.06,
+        "jsRenderMs": 0.524,
+        "jsRenderP95": 0.9,
+        "mainThreadBusyPct": 6.1,
+        "scriptPct": 3.7,
+        "layoutPct": 0,
+        "stylePct": 0.04,
+        "styleRecalcs": 8,
+        "layouts": 1,
+        "rendererCpuPct": 9,
+        "gpuCpuPct": 12.7,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 4.9,
+        "nodes": 2687,
+        "listeners": 159,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "459x663",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6021
+    },
+    {
+      "name": "320x568/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60,
+        "jsUpdateMs": 0.07,
+        "jsRenderMs": 1.028,
+        "jsRenderP95": 1.8,
+        "mainThreadBusyPct": 11.5,
+        "scriptPct": 6.8,
+        "layoutPct": 0,
+        "stylePct": 0.04,
+        "styleRecalcs": 8,
+        "layouts": 1,
+        "rendererCpuPct": 16.5,
+        "gpuCpuPct": 26.6,
+        "browserCpuPct": 0.1,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 4,
+        "nodes": 2805,
+        "listeners": 157,
+        "tierAfter": "high",
+        "particlesAfter": 215,
+        "enemiesAfter": 30,
+        "canvas": "459x663",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6011
+    },
+    {
+      "name": "360x800/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 87.69999998807907
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "360x800/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60,
+        "jsUpdateMs": 0.077,
+        "jsRenderMs": 0.622,
+        "jsRenderP95": 1,
+        "mainThreadBusyPct": 7.1,
+        "scriptPct": 4.4,
+        "layoutPct": 0,
+        "stylePct": 0.04,
+        "styleRecalcs": 8,
+        "layouts": 1,
+        "rendererCpuPct": 10.3,
+        "gpuCpuPct": 14.7,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.2,
+        "nodes": 2687,
+        "listeners": 159,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "519x1011",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6034
+    },
+    {
+      "name": "360x800/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60,
+        "jsUpdateMs": 0.091,
+        "jsRenderMs": 1.245,
+        "jsRenderP95": 2,
+        "mainThreadBusyPct": 13.3,
+        "scriptPct": 8.2,
+        "layoutPct": 0,
+        "stylePct": 0.03,
+        "styleRecalcs": 7,
+        "layouts": 1,
+        "rendererCpuPct": 18.3,
+        "gpuCpuPct": 29.3,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 3.5,
+        "nodes": 2805,
+        "listeners": 157,
+        "tierAfter": "high",
+        "particlesAfter": 207,
+        "enemiesAfter": 30,
+        "canvas": "519x1011",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6032
+    },
+    {
+      "name": "375x812/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 80.20000000298023
+      },
+      "durationMs": 1
+    },
+    {
+      "name": "375x812/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60,
+        "jsUpdateMs": 0.07,
+        "jsRenderMs": 0.504,
+        "jsRenderP95": 0.9,
+        "mainThreadBusyPct": 6,
+        "scriptPct": 3.6,
+        "layoutPct": 0,
+        "stylePct": 0.04,
+        "styleRecalcs": 8,
+        "layouts": 1,
+        "rendererCpuPct": 8.8,
+        "gpuCpuPct": 13,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.5,
+        "nodes": 2687,
+        "listeners": 159,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "542x1029",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6025
+    },
+    {
+      "name": "375x812/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60,
+        "jsUpdateMs": 0.078,
+        "jsRenderMs": 1.156,
+        "jsRenderP95": 2,
+        "mainThreadBusyPct": 12.8,
+        "scriptPct": 7.5,
+        "layoutPct": 0,
+        "stylePct": 0.03,
+        "styleRecalcs": 7,
+        "layouts": 1,
+        "rendererCpuPct": 17.6,
+        "gpuCpuPct": 28.1,
+        "browserCpuPct": 0.3,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 4.9,
+        "nodes": 2804,
+        "listeners": 157,
+        "tierAfter": "high",
+        "particlesAfter": 215,
+        "enemiesAfter": 30,
+        "canvas": "542x1029",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6018
+    },
+    {
+      "name": "390x844/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 101.79999999701977
+      },
+      "durationMs": 4
+    },
+    {
+      "name": "390x844/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60,
+        "jsUpdateMs": 0.069,
+        "jsRenderMs": 0.58,
+        "jsRenderP95": 1,
+        "mainThreadBusyPct": 6.8,
+        "scriptPct": 4,
+        "layoutPct": 0,
+        "stylePct": 0.04,
+        "styleRecalcs": 7,
+        "layouts": 1,
+        "rendererCpuPct": 10,
+        "gpuCpuPct": 14.4,
+        "browserCpuPct": 0.1,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.6,
+        "nodes": 2687,
+        "listeners": 159,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "564x1077",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6037
+    },
+    {
+      "name": "390x844/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 300,
+        "fps": 59.7,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.065,
+        "jsRenderMs": 1.143,
+        "jsRenderP95": 1.9,
+        "mainThreadBusyPct": 13.1,
+        "scriptPct": 7.4,
+        "layoutPct": 0,
+        "stylePct": 0.04,
+        "styleRecalcs": 7,
+        "layouts": 1,
+        "rendererCpuPct": 18.1,
+        "gpuCpuPct": 31.2,
+        "browserCpuPct": 0.1,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 4.2,
+        "nodes": 2805,
+        "listeners": 157,
+        "tierAfter": "high",
+        "particlesAfter": 195,
+        "enemiesAfter": 30,
+        "canvas": "564x1077",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6084
+    },
+    {
+      "name": "430x932/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 90
+      },
+      "durationMs": 1
+    },
+    {
+      "name": "430x932/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.7,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.07,
+        "jsRenderMs": 0.581,
+        "jsRenderP95": 1,
+        "mainThreadBusyPct": 6.9,
+        "scriptPct": 4.1,
+        "layoutPct": 0,
+        "stylePct": 0.04,
+        "styleRecalcs": 8,
+        "layouts": 1,
+        "rendererCpuPct": 10.1,
+        "gpuCpuPct": 14.1,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 4.2,
+        "nodes": 2687,
+        "listeners": 159,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "624x1209",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6045
+    },
+    {
+      "name": "430x932/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.5,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.7,
+        "jsUpdateMs": 0.074,
+        "jsRenderMs": 1.152,
+        "jsRenderP95": 2,
+        "mainThreadBusyPct": 12.9,
+        "scriptPct": 7.6,
+        "layoutPct": 0,
+        "stylePct": 0.03,
+        "styleRecalcs": 7,
+        "layouts": 1,
+        "rendererCpuPct": 18,
+        "gpuCpuPct": 28.5,
+        "browserCpuPct": 0.5,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 4.8,
+        "nodes": 2805,
+        "listeners": 157,
+        "tierAfter": "high",
+        "particlesAfter": 187,
+        "enemiesAfter": 30,
+        "canvas": "624x1209",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6082
+    },
+    {
+      "name": "768x1024/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 79.6000000089407
+      },
+      "durationMs": 2
+    },
+    {
+      "name": "768x1024/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.7,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.076,
+        "jsRenderMs": 0.647,
+        "jsRenderP95": 1.1,
+        "mainThreadBusyPct": 7.5,
+        "scriptPct": 4.5,
+        "layoutPct": 0,
+        "stylePct": 0.03,
+        "styleRecalcs": 7,
+        "layouts": 1,
+        "rendererCpuPct": 10.6,
+        "gpuCpuPct": 14.7,
+        "browserCpuPct": 3,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 4.9,
+        "nodes": 2687,
+        "listeners": 159,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "754x898",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6045
+    },
+    {
+      "name": "768x1024/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60,
+        "jsUpdateMs": 0.088,
+        "jsRenderMs": 1.303,
+        "jsRenderP95": 2,
+        "mainThreadBusyPct": 14.1,
+        "scriptPct": 8.5,
+        "layoutPct": 0,
+        "stylePct": 0.04,
+        "styleRecalcs": 8,
+        "layouts": 1,
+        "rendererCpuPct": 19.2,
+        "gpuCpuPct": 30.3,
+        "browserCpuPct": 0.5,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 4.8,
+        "nodes": 2805,
+        "listeners": 157,
+        "tierAfter": "high",
+        "particlesAfter": 213,
+        "enemiesAfter": 30,
+        "canvas": "754x898",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6026
+    },
+    {
+      "name": "1024x768/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 73.5
+      },
+      "durationMs": 1
+    },
+    {
+      "name": "1024x768/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60,
+        "jsUpdateMs": 0.071,
+        "jsRenderMs": 0.574,
+        "jsRenderP95": 1,
+        "mainThreadBusyPct": 6.5,
+        "scriptPct": 4,
+        "layoutPct": 0,
+        "stylePct": 0.03,
+        "styleRecalcs": 8,
+        "layouts": 1,
+        "rendererCpuPct": 9.4,
+        "gpuCpuPct": 13.2,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.4,
+        "nodes": 2687,
+        "listeners": 159,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "1010x642",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6022
+    },
+    {
+      "name": "1024x768/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.7,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.086,
+        "jsRenderMs": 1.39,
+        "jsRenderP95": 2.1,
+        "mainThreadBusyPct": 15.1,
+        "scriptPct": 9,
+        "layoutPct": 0,
+        "stylePct": 0.05,
+        "styleRecalcs": 8,
+        "layouts": 1,
+        "rendererCpuPct": 19.9,
+        "gpuCpuPct": 30.3,
+        "browserCpuPct": 0.1,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 4.9,
+        "nodes": 2805,
+        "listeners": 157,
+        "tierAfter": "high",
+        "particlesAfter": 207,
+        "enemiesAfter": 30,
+        "canvas": "1010x642",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6030
+    },
+    {
+      "name": "1280x720/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 92.5
+      },
+      "durationMs": 5
+    },
+    {
+      "name": "1280x720/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.6,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.8,
+        "jsUpdateMs": 0.068,
+        "jsRenderMs": 0.609,
+        "jsRenderP95": 1,
+        "mainThreadBusyPct": 7,
+        "scriptPct": 4.2,
+        "layoutPct": 0.02,
+        "stylePct": 0.04,
+        "styleRecalcs": 12,
+        "layouts": 7,
+        "rendererCpuPct": 10.1,
+        "gpuCpuPct": 14.6,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.5,
+        "nodes": 2659,
+        "listeners": 159,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "1246x482",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6002
+    },
+    {
+      "name": "1280x720/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.7,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.072,
+        "jsRenderMs": 1.1,
+        "jsRenderP95": 2,
+        "mainThreadBusyPct": 12.3,
+        "scriptPct": 7.2,
+        "layoutPct": 0.01,
+        "stylePct": 0.03,
+        "styleRecalcs": 12,
+        "layouts": 7,
+        "rendererCpuPct": 17.1,
+        "gpuCpuPct": 27.2,
+        "browserCpuPct": 0.1,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 3.9,
+        "nodes": 2804,
+        "listeners": 157,
+        "tierAfter": "high",
+        "particlesAfter": 213,
+        "enemiesAfter": 30,
+        "canvas": "1246x482",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6045
+    },
+    {
+      "name": "1440x900/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 87.79999999701977
+      },
+      "durationMs": 2
+    },
+    {
+      "name": "1440x900/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.7,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.053,
+        "jsRenderMs": 0.456,
+        "jsRenderP95": 0.7,
+        "mainThreadBusyPct": 5.2,
+        "scriptPct": 3.2,
+        "layoutPct": 0.01,
+        "stylePct": 0.03,
+        "styleRecalcs": 12,
+        "layouts": 7,
+        "rendererCpuPct": 7.6,
+        "gpuCpuPct": 11.2,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.3,
+        "nodes": 2659,
+        "listeners": 159,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "1406x662",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6047
+    },
+    {
+      "name": "1440x900/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 300,
+        "fps": 59.9,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60.1,
+        "jsUpdateMs": 0.061,
+        "jsRenderMs": 0.853,
+        "jsRenderP95": 1.1,
+        "mainThreadBusyPct": 9.7,
+        "scriptPct": 5.6,
+        "layoutPct": 0.02,
+        "stylePct": 0.03,
+        "styleRecalcs": 14,
+        "layouts": 8,
+        "rendererCpuPct": 13.8,
+        "gpuCpuPct": 20.2,
+        "browserCpuPct": 0.1,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 4.6,
+        "nodes": 2804,
+        "listeners": 157,
+        "tierAfter": "high",
+        "particlesAfter": 204,
+        "enemiesAfter": 30,
+        "canvas": "1406x662",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6034
+    },
+    {
+      "name": "1920x1080/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 65.70000000298023
+      },
+      "durationMs": 1
+    },
+    {
+      "name": "1920x1080/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60,
+        "jsUpdateMs": 0.048,
+        "jsRenderMs": 0.434,
+        "jsRenderP95": 0.5,
+        "mainThreadBusyPct": 4.9,
+        "scriptPct": 3,
+        "layoutPct": 0.01,
+        "stylePct": 0.03,
+        "styleRecalcs": 12,
+        "layouts": 7,
+        "rendererCpuPct": 7.1,
+        "gpuCpuPct": 10.2,
+        "browserCpuPct": 0.1,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.2,
+        "nodes": 2659,
+        "listeners": 159,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "1566x842",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6016
+    },
+    {
+      "name": "1920x1080/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 5,
+        "frames": 299,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60,
+        "jsUpdateMs": 0.046,
+        "jsRenderMs": 0.839,
+        "jsRenderP95": 1,
+        "mainThreadBusyPct": 9.5,
+        "scriptPct": 5.5,
+        "layoutPct": 0.01,
+        "stylePct": 0.03,
+        "styleRecalcs": 14,
+        "layouts": 8,
+        "rendererCpuPct": 13.7,
+        "gpuCpuPct": 19.7,
+        "browserCpuPct": 0.1,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 3.4,
+        "nodes": 2804,
+        "listeners": 157,
+        "tierAfter": "high",
+        "particlesAfter": 215,
+        "enemiesAfter": 30,
+        "canvas": "1566x842",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 6012
+    },
+    {
+      "name": "320x568/retained memory over 12 gameplay cycles",
+      "status": "passed",
+      "details": {
+        "viewport": "320x568",
+        "warmupCycles": 3,
+        "samples": [
+          {
+            "cycle": 1,
+            "heapBytes": 3360372,
+            "nodes": 2615,
+            "listeners": 160
+          },
+          {
+            "cycle": 2,
+            "heapBytes": 3383988,
+            "nodes": 2615,
+            "listeners": 160
+          },
+          {
+            "cycle": 3,
+            "heapBytes": 3384852,
+            "nodes": 2615,
+            "listeners": 160
+          },
+          {
+            "cycle": 4,
+            "heapBytes": 3402128,
+            "nodes": 2615,
+            "listeners": 160
+          },
+          {
+            "cycle": 5,
+            "heapBytes": 3444564,
+            "nodes": 2615,
+            "listeners": 160
+          },
+          {
+            "cycle": 6,
+            "heapBytes": 3544188,
+            "nodes": 2615,
+            "listeners": 160
+          },
+          {
+            "cycle": 7,
+            "heapBytes": 3575972,
+            "nodes": 2615,
+            "listeners": 160
+          },
+          {
+            "cycle": 8,
+            "heapBytes": 3583828,
+            "nodes": 2615,
+            "listeners": 160
+          },
+          {
+            "cycle": 9,
+            "heapBytes": 3615700,
+            "nodes": 2615,
+            "listeners": 160
+          },
+          {
+            "cycle": 10,
+            "heapBytes": 3624788,
+            "nodes": 2615,
+            "listeners": 160
+          },
+          {
+            "cycle": 11,
+            "heapBytes": 3624996,
+            "nodes": 2615,
+            "listeners": 160
+          },
+          {
+            "cycle": 12,
+            "heapBytes": 3626844,
+            "nodes": 2615,
+            "listeners": 160
+          }
+        ],
+        "growth": {
+          "heapBytes": 266472,
+          "nodes": 0,
+          "listeners": 0
+        }
+      },
+      "durationMs": 5224
+    },
+    {
+      "name": "1440x900/retained memory over 12 gameplay cycles",
+      "status": "passed",
+      "details": {
+        "viewport": "1440x900",
+        "warmupCycles": 3,
+        "samples": [
+          {
+            "cycle": 1,
+            "heapBytes": 3338104,
+            "nodes": 2746,
+            "listeners": 160
+          },
+          {
+            "cycle": 2,
+            "heapBytes": 3362456,
+            "nodes": 2754,
+            "listeners": 160
+          },
+          {
+            "cycle": 3,
+            "heapBytes": 3377632,
+            "nodes": 2757,
+            "listeners": 160
+          },
+          {
+            "cycle": 4,
+            "heapBytes": 3386444,
+            "nodes": 2758,
+            "listeners": 160
+          },
+          {
+            "cycle": 5,
+            "heapBytes": 3422988,
+            "nodes": 2758,
+            "listeners": 160
+          },
+          {
+            "cycle": 6,
+            "heapBytes": 3525140,
+            "nodes": 2758,
+            "listeners": 160
+          },
+          {
+            "cycle": 7,
+            "heapBytes": 3553096,
+            "nodes": 2759,
+            "listeners": 160
+          },
+          {
+            "cycle": 8,
+            "heapBytes": 3553916,
+            "nodes": 2761,
+            "listeners": 160
+          },
+          {
+            "cycle": 9,
+            "heapBytes": 3568400,
+            "nodes": 2761,
+            "listeners": 160
+          },
+          {
+            "cycle": 10,
+            "heapBytes": 3568576,
+            "nodes": 2761,
+            "listeners": 160
+          },
+          {
+            "cycle": 11,
+            "heapBytes": 3594816,
+            "nodes": 2761,
+            "listeners": 160
+          },
+          {
+            "cycle": 12,
+            "heapBytes": 3593372,
+            "nodes": 2761,
+            "listeners": 160
+          }
+        ],
+        "growth": {
+          "heapBytes": 255268,
+          "nodes": 15,
+          "listeners": 0
+        }
+      },
+      "durationMs": 5200
+    },
+    {
+      "name": "desktop/sustained 60s casting with recorder enabled",
+      "status": "passed",
+      "details": {
+        "scenario": "sustained-casting-recorder-on",
+        "viewport": "1440x900",
+        "seconds": 60,
+        "samples": [
+          {
+            "seconds": 0.012,
+            "heapBytes": 3659320,
+            "nodes": 2812,
+            "listeners": 178
+          },
+          {
+            "seconds": 5.022,
+            "heapBytes": 3813880,
+            "nodes": 2826,
+            "listeners": 187
+          },
+          {
+            "seconds": 10.08,
+            "heapBytes": 4004988,
+            "nodes": 2815,
+            "listeners": 175
+          },
+          {
+            "seconds": 15.093,
+            "heapBytes": 3899848,
+            "nodes": 2818,
+            "listeners": 187
+          },
+          {
+            "seconds": 20.102,
+            "heapBytes": 4000948,
+            "nodes": 2812,
+            "listeners": 174
+          },
+          {
+            "seconds": 25.111,
+            "heapBytes": 4034332,
+            "nodes": 2818,
+            "listeners": 186
+          },
+          {
+            "seconds": 30.122,
+            "heapBytes": 4104956,
+            "nodes": 2811,
+            "listeners": 176
+          },
+          {
+            "seconds": 35.139,
+            "heapBytes": 4090036,
+            "nodes": 2819,
+            "listeners": 185
+          },
+          {
+            "seconds": 40.146,
+            "heapBytes": 4079176,
+            "nodes": 2811,
+            "listeners": 173
+          },
+          {
+            "seconds": 45.155,
+            "heapBytes": 4133448,
+            "nodes": 2821,
+            "listeners": 186
+          },
+          {
+            "seconds": 50.162,
+            "heapBytes": 4095060,
+            "nodes": 2811,
+            "listeners": 173
+          },
+          {
+            "seconds": 55.186,
+            "heapBytes": 4185332,
+            "nodes": 2819,
+            "listeners": 185
+          },
+          {
+            "seconds": 60.01,
+            "heapBytes": 4170260,
+            "nodes": 2811,
+            "listeners": 176
+          }
+        ],
+        "growth": {
+          "heapBytes": 510940,
+          "nodes": -1,
+          "listeners": -2
+        },
+        "activity": {
+          "casts": 264,
+          "kills": 553,
+          "recorderEnabled": true
+        }
+      },
+      "durationMs": 66030
+    },
+    {
+      "name": "standalone/offline gameplay and worker",
+      "status": "passed",
+      "details": {
+        "running": true,
+        "worker": true,
+        "casts": 1,
+        "errors": [],
+        "requests": [
+          "file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/arcane-paws-standalone.html",
+          "blob:null/ecc65f34-b6cc-4ec0-9e57-1d32c2703cb0"
+        ],
+        "screenshot": "screenshots/standalone-offline.png"
+      },
+      "durationMs": 479
+    }
+  ],
+  "performance": [
+    {
+      "viewport": "320x568",
+      "enemies": 10,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.06,
+      "jsRenderMs": 0.524,
+      "jsRenderP95": 0.9,
+      "mainThreadBusyPct": 6.1,
+      "scriptPct": 3.7,
+      "layoutPct": 0,
+      "stylePct": 0.04,
+      "styleRecalcs": 8,
+      "layouts": 1,
+      "rendererCpuPct": 9,
+      "gpuCpuPct": 12.7,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.9,
+      "nodes": 2687,
+      "listeners": 159,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "459x663",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "320x568",
+      "enemies": 30,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.07,
+      "jsRenderMs": 1.028,
+      "jsRenderP95": 1.8,
+      "mainThreadBusyPct": 11.5,
+      "scriptPct": 6.8,
+      "layoutPct": 0,
+      "stylePct": 0.04,
+      "styleRecalcs": 8,
+      "layouts": 1,
+      "rendererCpuPct": 16.5,
+      "gpuCpuPct": 26.6,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4,
+      "nodes": 2805,
+      "listeners": 157,
+      "tierAfter": "high",
+      "particlesAfter": 215,
+      "enemiesAfter": 30,
+      "canvas": "459x663",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "360x800",
+      "enemies": 10,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.077,
+      "jsRenderMs": 0.622,
+      "jsRenderP95": 1,
+      "mainThreadBusyPct": 7.1,
+      "scriptPct": 4.4,
+      "layoutPct": 0,
+      "stylePct": 0.04,
+      "styleRecalcs": 8,
+      "layouts": 1,
+      "rendererCpuPct": 10.3,
+      "gpuCpuPct": 14.7,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.2,
+      "nodes": 2687,
+      "listeners": 159,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "519x1011",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "360x800",
+      "enemies": 30,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.091,
+      "jsRenderMs": 1.245,
+      "jsRenderP95": 2,
+      "mainThreadBusyPct": 13.3,
+      "scriptPct": 8.2,
+      "layoutPct": 0,
+      "stylePct": 0.03,
+      "styleRecalcs": 7,
+      "layouts": 1,
+      "rendererCpuPct": 18.3,
+      "gpuCpuPct": 29.3,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 3.5,
+      "nodes": 2805,
+      "listeners": 157,
+      "tierAfter": "high",
+      "particlesAfter": 207,
+      "enemiesAfter": 30,
+      "canvas": "519x1011",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "375x812",
+      "enemies": 10,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.07,
+      "jsRenderMs": 0.504,
+      "jsRenderP95": 0.9,
+      "mainThreadBusyPct": 6,
+      "scriptPct": 3.6,
+      "layoutPct": 0,
+      "stylePct": 0.04,
+      "styleRecalcs": 8,
+      "layouts": 1,
+      "rendererCpuPct": 8.8,
+      "gpuCpuPct": 13,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.5,
+      "nodes": 2687,
+      "listeners": 159,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "542x1029",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "375x812",
+      "enemies": 30,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.078,
+      "jsRenderMs": 1.156,
+      "jsRenderP95": 2,
+      "mainThreadBusyPct": 12.8,
+      "scriptPct": 7.5,
+      "layoutPct": 0,
+      "stylePct": 0.03,
+      "styleRecalcs": 7,
+      "layouts": 1,
+      "rendererCpuPct": 17.6,
+      "gpuCpuPct": 28.1,
+      "browserCpuPct": 0.3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.9,
+      "nodes": 2804,
+      "listeners": 157,
+      "tierAfter": "high",
+      "particlesAfter": 215,
+      "enemiesAfter": 30,
+      "canvas": "542x1029",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "390x844",
+      "enemies": 10,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.069,
+      "jsRenderMs": 0.58,
+      "jsRenderP95": 1,
+      "mainThreadBusyPct": 6.8,
+      "scriptPct": 4,
+      "layoutPct": 0,
+      "stylePct": 0.04,
+      "styleRecalcs": 7,
+      "layouts": 1,
+      "rendererCpuPct": 10,
+      "gpuCpuPct": 14.4,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.6,
+      "nodes": 2687,
+      "listeners": 159,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "564x1077",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "390x844",
+      "enemies": 30,
+      "seconds": 5,
+      "frames": 300,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.065,
+      "jsRenderMs": 1.143,
+      "jsRenderP95": 1.9,
+      "mainThreadBusyPct": 13.1,
+      "scriptPct": 7.4,
+      "layoutPct": 0,
+      "stylePct": 0.04,
+      "styleRecalcs": 7,
+      "layouts": 1,
+      "rendererCpuPct": 18.1,
+      "gpuCpuPct": 31.2,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.2,
+      "nodes": 2805,
+      "listeners": 157,
+      "tierAfter": "high",
+      "particlesAfter": 195,
+      "enemiesAfter": 30,
+      "canvas": "564x1077",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "430x932",
+      "enemies": 10,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.07,
+      "jsRenderMs": 0.581,
+      "jsRenderP95": 1,
+      "mainThreadBusyPct": 6.9,
+      "scriptPct": 4.1,
+      "layoutPct": 0,
+      "stylePct": 0.04,
+      "styleRecalcs": 8,
+      "layouts": 1,
+      "rendererCpuPct": 10.1,
+      "gpuCpuPct": 14.1,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.2,
+      "nodes": 2687,
+      "listeners": 159,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "624x1209",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "430x932",
+      "enemies": 30,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.5,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.7,
+      "jsUpdateMs": 0.074,
+      "jsRenderMs": 1.152,
+      "jsRenderP95": 2,
+      "mainThreadBusyPct": 12.9,
+      "scriptPct": 7.6,
+      "layoutPct": 0,
+      "stylePct": 0.03,
+      "styleRecalcs": 7,
+      "layouts": 1,
+      "rendererCpuPct": 18,
+      "gpuCpuPct": 28.5,
+      "browserCpuPct": 0.5,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.8,
+      "nodes": 2805,
+      "listeners": 157,
+      "tierAfter": "high",
+      "particlesAfter": 187,
+      "enemiesAfter": 30,
+      "canvas": "624x1209",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "768x1024",
+      "enemies": 10,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.076,
+      "jsRenderMs": 0.647,
+      "jsRenderP95": 1.1,
+      "mainThreadBusyPct": 7.5,
+      "scriptPct": 4.5,
+      "layoutPct": 0,
+      "stylePct": 0.03,
+      "styleRecalcs": 7,
+      "layouts": 1,
+      "rendererCpuPct": 10.6,
+      "gpuCpuPct": 14.7,
+      "browserCpuPct": 3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.9,
+      "nodes": 2687,
+      "listeners": 159,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "754x898",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "768x1024",
+      "enemies": 30,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.088,
+      "jsRenderMs": 1.303,
+      "jsRenderP95": 2,
+      "mainThreadBusyPct": 14.1,
+      "scriptPct": 8.5,
+      "layoutPct": 0,
+      "stylePct": 0.04,
+      "styleRecalcs": 8,
+      "layouts": 1,
+      "rendererCpuPct": 19.2,
+      "gpuCpuPct": 30.3,
+      "browserCpuPct": 0.5,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.8,
+      "nodes": 2805,
+      "listeners": 157,
+      "tierAfter": "high",
+      "particlesAfter": 213,
+      "enemiesAfter": 30,
+      "canvas": "754x898",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1024x768",
+      "enemies": 10,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.071,
+      "jsRenderMs": 0.574,
+      "jsRenderP95": 1,
+      "mainThreadBusyPct": 6.5,
+      "scriptPct": 4,
+      "layoutPct": 0,
+      "stylePct": 0.03,
+      "styleRecalcs": 8,
+      "layouts": 1,
+      "rendererCpuPct": 9.4,
+      "gpuCpuPct": 13.2,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.4,
+      "nodes": 2687,
+      "listeners": 159,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "1010x642",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1024x768",
+      "enemies": 30,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.086,
+      "jsRenderMs": 1.39,
+      "jsRenderP95": 2.1,
+      "mainThreadBusyPct": 15.1,
+      "scriptPct": 9,
+      "layoutPct": 0,
+      "stylePct": 0.05,
+      "styleRecalcs": 8,
+      "layouts": 1,
+      "rendererCpuPct": 19.9,
+      "gpuCpuPct": 30.3,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.9,
+      "nodes": 2805,
+      "listeners": 157,
+      "tierAfter": "high",
+      "particlesAfter": 207,
+      "enemiesAfter": 30,
+      "canvas": "1010x642",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1280x720",
+      "enemies": 10,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.6,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.8,
+      "jsUpdateMs": 0.068,
+      "jsRenderMs": 0.609,
+      "jsRenderP95": 1,
+      "mainThreadBusyPct": 7,
+      "scriptPct": 4.2,
+      "layoutPct": 0.02,
+      "stylePct": 0.04,
+      "styleRecalcs": 12,
+      "layouts": 7,
+      "rendererCpuPct": 10.1,
+      "gpuCpuPct": 14.6,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.5,
+      "nodes": 2659,
+      "listeners": 159,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "1246x482",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1280x720",
+      "enemies": 30,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.072,
+      "jsRenderMs": 1.1,
+      "jsRenderP95": 2,
+      "mainThreadBusyPct": 12.3,
+      "scriptPct": 7.2,
+      "layoutPct": 0.01,
+      "stylePct": 0.03,
+      "styleRecalcs": 12,
+      "layouts": 7,
+      "rendererCpuPct": 17.1,
+      "gpuCpuPct": 27.2,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 3.9,
+      "nodes": 2804,
+      "listeners": 157,
+      "tierAfter": "high",
+      "particlesAfter": 213,
+      "enemiesAfter": 30,
+      "canvas": "1246x482",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1440x900",
+      "enemies": 10,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.053,
+      "jsRenderMs": 0.456,
+      "jsRenderP95": 0.7,
+      "mainThreadBusyPct": 5.2,
+      "scriptPct": 3.2,
+      "layoutPct": 0.01,
+      "stylePct": 0.03,
+      "styleRecalcs": 12,
+      "layouts": 7,
+      "rendererCpuPct": 7.6,
+      "gpuCpuPct": 11.2,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.3,
+      "nodes": 2659,
+      "listeners": 159,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "1406x662",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1440x900",
+      "enemies": 30,
+      "seconds": 5,
+      "frames": 300,
+      "fps": 59.9,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60.1,
+      "jsUpdateMs": 0.061,
+      "jsRenderMs": 0.853,
+      "jsRenderP95": 1.1,
+      "mainThreadBusyPct": 9.7,
+      "scriptPct": 5.6,
+      "layoutPct": 0.02,
+      "stylePct": 0.03,
+      "styleRecalcs": 14,
+      "layouts": 8,
+      "rendererCpuPct": 13.8,
+      "gpuCpuPct": 20.2,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.6,
+      "nodes": 2804,
+      "listeners": 157,
+      "tierAfter": "high",
+      "particlesAfter": 204,
+      "enemiesAfter": 30,
+      "canvas": "1406x662",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1920x1080",
+      "enemies": 10,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.048,
+      "jsRenderMs": 0.434,
+      "jsRenderP95": 0.5,
+      "mainThreadBusyPct": 4.9,
+      "scriptPct": 3,
+      "layoutPct": 0.01,
+      "stylePct": 0.03,
+      "styleRecalcs": 12,
+      "layouts": 7,
+      "rendererCpuPct": 7.1,
+      "gpuCpuPct": 10.2,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.2,
+      "nodes": 2659,
+      "listeners": 159,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "1566x842",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1920x1080",
+      "enemies": 30,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.046,
+      "jsRenderMs": 0.839,
+      "jsRenderP95": 1,
+      "mainThreadBusyPct": 9.5,
+      "scriptPct": 5.5,
+      "layoutPct": 0.01,
+      "stylePct": 0.03,
+      "styleRecalcs": 14,
+      "layouts": 8,
+      "rendererCpuPct": 13.7,
+      "gpuCpuPct": 19.7,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 3.4,
+      "nodes": 2804,
+      "listeners": 157,
+      "tierAfter": "high",
+      "particlesAfter": 215,
+      "enemiesAfter": 30,
+      "canvas": "1566x842",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    }
+  ],
+  "memory": [
+    {
+      "viewport": "320x568",
+      "warmupCycles": 3,
+      "samples": [
+        {
+          "cycle": 1,
+          "heapBytes": 3360372,
+          "nodes": 2615,
+          "listeners": 160
+        },
+        {
+          "cycle": 2,
+          "heapBytes": 3383988,
+          "nodes": 2615,
+          "listeners": 160
+        },
+        {
+          "cycle": 3,
+          "heapBytes": 3384852,
+          "nodes": 2615,
+          "listeners": 160
+        },
+        {
+          "cycle": 4,
+          "heapBytes": 3402128,
+          "nodes": 2615,
+          "listeners": 160
+        },
+        {
+          "cycle": 5,
+          "heapBytes": 3444564,
+          "nodes": 2615,
+          "listeners": 160
+        },
+        {
+          "cycle": 6,
+          "heapBytes": 3544188,
+          "nodes": 2615,
+          "listeners": 160
+        },
+        {
+          "cycle": 7,
+          "heapBytes": 3575972,
+          "nodes": 2615,
+          "listeners": 160
+        },
+        {
+          "cycle": 8,
+          "heapBytes": 3583828,
+          "nodes": 2615,
+          "listeners": 160
+        },
+        {
+          "cycle": 9,
+          "heapBytes": 3615700,
+          "nodes": 2615,
+          "listeners": 160
+        },
+        {
+          "cycle": 10,
+          "heapBytes": 3624788,
+          "nodes": 2615,
+          "listeners": 160
+        },
+        {
+          "cycle": 11,
+          "heapBytes": 3624996,
+          "nodes": 2615,
+          "listeners": 160
+        },
+        {
+          "cycle": 12,
+          "heapBytes": 3626844,
+          "nodes": 2615,
+          "listeners": 160
+        }
+      ],
+      "growth": {
+        "heapBytes": 266472,
+        "nodes": 0,
+        "listeners": 0
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "warmupCycles": 3,
+      "samples": [
+        {
+          "cycle": 1,
+          "heapBytes": 3338104,
+          "nodes": 2746,
+          "listeners": 160
+        },
+        {
+          "cycle": 2,
+          "heapBytes": 3362456,
+          "nodes": 2754,
+          "listeners": 160
+        },
+        {
+          "cycle": 3,
+          "heapBytes": 3377632,
+          "nodes": 2757,
+          "listeners": 160
+        },
+        {
+          "cycle": 4,
+          "heapBytes": 3386444,
+          "nodes": 2758,
+          "listeners": 160
+        },
+        {
+          "cycle": 5,
+          "heapBytes": 3422988,
+          "nodes": 2758,
+          "listeners": 160
+        },
+        {
+          "cycle": 6,
+          "heapBytes": 3525140,
+          "nodes": 2758,
+          "listeners": 160
+        },
+        {
+          "cycle": 7,
+          "heapBytes": 3553096,
+          "nodes": 2759,
+          "listeners": 160
+        },
+        {
+          "cycle": 8,
+          "heapBytes": 3553916,
+          "nodes": 2761,
+          "listeners": 160
+        },
+        {
+          "cycle": 9,
+          "heapBytes": 3568400,
+          "nodes": 2761,
+          "listeners": 160
+        },
+        {
+          "cycle": 10,
+          "heapBytes": 3568576,
+          "nodes": 2761,
+          "listeners": 160
+        },
+        {
+          "cycle": 11,
+          "heapBytes": 3594816,
+          "nodes": 2761,
+          "listeners": 160
+        },
+        {
+          "cycle": 12,
+          "heapBytes": 3593372,
+          "nodes": 2761,
+          "listeners": 160
+        }
+      ],
+      "growth": {
+        "heapBytes": 255268,
+        "nodes": 15,
+        "listeners": 0
+      }
+    },
+    {
+      "scenario": "sustained-casting-recorder-on",
+      "viewport": "1440x900",
+      "seconds": 60,
+      "samples": [
+        {
+          "seconds": 0.012,
+          "heapBytes": 3659320,
+          "nodes": 2812,
+          "listeners": 178
+        },
+        {
+          "seconds": 5.022,
+          "heapBytes": 3813880,
+          "nodes": 2826,
+          "listeners": 187
+        },
+        {
+          "seconds": 10.08,
+          "heapBytes": 4004988,
+          "nodes": 2815,
+          "listeners": 175
+        },
+        {
+          "seconds": 15.093,
+          "heapBytes": 3899848,
+          "nodes": 2818,
+          "listeners": 187
+        },
+        {
+          "seconds": 20.102,
+          "heapBytes": 4000948,
+          "nodes": 2812,
+          "listeners": 174
+        },
+        {
+          "seconds": 25.111,
+          "heapBytes": 4034332,
+          "nodes": 2818,
+          "listeners": 186
+        },
+        {
+          "seconds": 30.122,
+          "heapBytes": 4104956,
+          "nodes": 2811,
+          "listeners": 176
+        },
+        {
+          "seconds": 35.139,
+          "heapBytes": 4090036,
+          "nodes": 2819,
+          "listeners": 185
+        },
+        {
+          "seconds": 40.146,
+          "heapBytes": 4079176,
+          "nodes": 2811,
+          "listeners": 173
+        },
+        {
+          "seconds": 45.155,
+          "heapBytes": 4133448,
+          "nodes": 2821,
+          "listeners": 186
+        },
+        {
+          "seconds": 50.162,
+          "heapBytes": 4095060,
+          "nodes": 2811,
+          "listeners": 173
+        },
+        {
+          "seconds": 55.186,
+          "heapBytes": 4185332,
+          "nodes": 2819,
+          "listeners": 185
+        },
+        {
+          "seconds": 60.01,
+          "heapBytes": 4170260,
+          "nodes": 2811,
+          "listeners": 176
+        }
+      ],
+      "growth": {
+        "heapBytes": 510940,
+        "nodes": -1,
+        "listeners": -2
+      },
+      "activity": {
+        "casts": 264,
+        "kills": 553,
+        "recorderEnabled": true
+      }
+    }
+  ],
+  "loading": [
+    {
+      "viewport": "320x568",
+      "readyMs": 82.1000000089407,
+      "firstFrameMs": 28.3,
+      "paints": {
+        "first-paint": 120,
+        "first-contentful-paint": 120
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 13.299999997019768,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png-sprite.png",
+          "duration": 3.0999999940395355,
+          "transferSize": 328599
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png1-sprite.png",
+          "duration": 3.5,
+          "transferSize": 37973
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/main-png-sprite.png",
+          "duration": 4,
+          "transferSize": 282546
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "360x800",
+      "readyMs": 87.69999998807907,
+      "firstFrameMs": 12.9,
+      "paints": {
+        "first-paint": 132,
+        "first-contentful-paint": 132
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 8.900000005960464,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png-sprite.png",
+          "duration": 4.399999991059303,
+          "transferSize": 328599
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png1-sprite.png",
+          "duration": 4,
+          "transferSize": 37973
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/main-png-sprite.png",
+          "duration": 5.9000000059604645,
+          "transferSize": 282546
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "375x812",
+      "readyMs": 80.20000000298023,
+      "firstFrameMs": 10.7,
+      "paints": {
+        "first-paint": 148,
+        "first-contentful-paint": 148
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 3.1000000089406967,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/main-png-sprite.png",
+          "duration": 3.9000000059604645,
+          "transferSize": 282546
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png1-sprite.png",
+          "duration": 3.7999999970197678,
+          "transferSize": 37973
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png-sprite.png",
+          "duration": 4.299999997019768,
+          "transferSize": 328599
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "390x844",
+      "readyMs": 101.79999999701977,
+      "firstFrameMs": 45.5,
+      "paints": {
+        "first-paint": 160,
+        "first-contentful-paint": 160
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 30.900000005960464,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png-sprite.png",
+          "duration": 9.5,
+          "transferSize": 328599
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png1-sprite.png",
+          "duration": 10.699999988079071,
+          "transferSize": 37973
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/main-png-sprite.png",
+          "duration": 10.799999997019768,
+          "transferSize": 282546
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "430x932",
+      "readyMs": 90,
+      "firstFrameMs": 11.3,
+      "paints": {
+        "first-paint": 160,
+        "first-contentful-paint": 160
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 10.400000005960464,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png-sprite.png",
+          "duration": 5,
+          "transferSize": 328599
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png1-sprite.png",
+          "duration": 5.4000000059604645,
+          "transferSize": 37973
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/main-png-sprite.png",
+          "duration": 6,
+          "transferSize": 282546
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "768x1024",
+      "readyMs": 79.6000000089407,
+      "firstFrameMs": 11.3,
+      "paints": {
+        "first-paint": 168,
+        "first-contentful-paint": 168
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 9,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png-sprite.png",
+          "duration": 4.5999999940395355,
+          "transferSize": 328599
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png1-sprite.png",
+          "duration": 3,
+          "transferSize": 37973
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/main-png-sprite.png",
+          "duration": 5.700000002980232,
+          "transferSize": 282546
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "1024x768",
+      "readyMs": 73.5,
+      "firstFrameMs": 14.5,
+      "paints": {
+        "first-paint": 136,
+        "first-contentful-paint": 136
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 0.9000000059604645,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png-sprite.png",
+          "duration": 3.0999999940395355,
+          "transferSize": 328599
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png1-sprite.png",
+          "duration": 3.5,
+          "transferSize": 37973
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/main-png-sprite.png",
+          "duration": 4.0999999940395355,
+          "transferSize": 282546
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "1280x720",
+      "readyMs": 92.5,
+      "firstFrameMs": 12.7,
+      "paints": {
+        "first-paint": 176,
+        "first-contentful-paint": 176
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 11.300000011920929,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png1-sprite.png",
+          "duration": 4.200000002980232,
+          "transferSize": 37973
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png-sprite.png",
+          "duration": 4.600000008940697,
+          "transferSize": 328599
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/main-png-sprite.png",
+          "duration": 6,
+          "transferSize": 282546
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "1440x900",
+      "readyMs": 87.79999999701977,
+      "firstFrameMs": 25.4,
+      "paints": {
+        "first-paint": 156,
+        "first-contentful-paint": 156
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 33.400000005960464,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png-sprite.png",
+          "duration": 13,
+          "transferSize": 328599
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png1-sprite.png",
+          "duration": 12.700000002980232,
+          "transferSize": 37973
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/main-png-sprite.png",
+          "duration": 15.899999991059303,
+          "transferSize": 282546
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "1920x1080",
+      "readyMs": 65.70000000298023,
+      "firstFrameMs": 10.1,
+      "paints": {
+        "first-paint": 120,
+        "first-contentful-paint": 120
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 7.700000002980232,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png1-sprite.png",
+          "duration": 2.4000000059604645,
+          "transferSize": 37973
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/level1-png-sprite.png",
+          "duration": 3.5999999940395355,
+          "transferSize": 328599
+        },
+        {
+          "name": "http://127.0.0.1:60899/assets/main-png-sprite.png",
+          "duration": 3.9000000059604645,
+          "transferSize": 282546
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    }
+  ],
+  "accessibility": [
+    {
+      "viewport": "320x568",
+      "contrast": {
+        "measured": [
+          {
+            "id": "Chơi cốt truyện",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": [
+          "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+          "ACADEMY",
+          "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+          "✦",
+          "✧",
+          "menu-run-summary",
+          "Thử sức vô tận",
+          "⚡",
+          "resume-endless-label",
+          "↻ Chơi ngang",
+          "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+          "📚",
+          "1. Thư Viện",
+          "🍲",
+          "2. Nhà Bếp",
+          "🔭",
+          "3. Lớp Học",
+          "🏀",
+          "4. Thể Dục",
+          "🏰",
+          "5. Sân Thượng",
+          "🔥",
+          "TIÊU CHUẨN",
+          "Nên thử đầu tiên",
+          "💀",
+          "ÁC MỘNG",
+          "Bão Ma",
+          "⚡",
+          "ĐỊA NGỤC",
+          "Cực Hạn",
+          "＋",
+          "—",
+          "Ngang",
+          "|",
+          "Dọc",
+          "∧",
+          "Mũ nhọn",
+          "∨",
+          "Chữ V",
+          "⚡",
+          "Sét",
+          "❤️",
+          "Hồi Máu",
+          "❄️",
+          "Đóng Băng",
+          "🌀",
+          "Đẩy Lùi",
+          "Luyện tập & khám phá",
+          "📔",
+          "Nhật Ký Ký Ức",
+          "lore-strip-name",
+          "lore-strip-hint",
+          "📅",
+          "Thử Thách Ngày",
+          "daily-menu-badge",
+          "🎉",
+          "Sự Kiện",
+          "🎯",
+          "Luyện Vẽ",
+          "🐾",
+          "Đồng Hành",
+          "🏆",
+          "Kỷ Lục",
+          "🏅",
+          "Thành Tựu",
+          "📖",
+          "Sổ Phép",
+          "spellbook-menu-badge",
+          "🎨",
+          "Tủ Đồ",
+          "💀",
+          "Boss Rush",
+          "⚙️",
+          "Cài Đặt",
+          "🎬 Xem Hoạt Cảnh Cốt Truyện",
+          "🐾 Hồ Sơ Nhân Vật & U Linh",
+          "🪪 Thẻ Căn Cước Pháp Sư",
+          "🏆 Kỷ lục:",
+          "menu-high-score",
+          "menu-high-score-sub"
+        ]
+      }
+    },
+    {
+      "viewport": "360x800",
+      "contrast": {
+        "measured": [
+          {
+            "id": "Chơi cốt truyện",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": [
+          "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+          "ACADEMY",
+          "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+          "✦",
+          "✧",
+          "menu-run-summary",
+          "Thử sức vô tận",
+          "⚡",
+          "resume-endless-label",
+          "↻ Chơi ngang",
+          "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+          "📚",
+          "1. Thư Viện",
+          "🍲",
+          "2. Nhà Bếp",
+          "🔭",
+          "3. Lớp Học",
+          "🏀",
+          "4. Thể Dục",
+          "🏰",
+          "5. Sân Thượng",
+          "🔥",
+          "TIÊU CHUẨN",
+          "Nên thử đầu tiên",
+          "💀",
+          "ÁC MỘNG",
+          "Bão Ma",
+          "⚡",
+          "ĐỊA NGỤC",
+          "Cực Hạn",
+          "＋",
+          "—",
+          "Ngang",
+          "|",
+          "Dọc",
+          "∧",
+          "Mũ nhọn",
+          "∨",
+          "Chữ V",
+          "⚡",
+          "Sét",
+          "❤️",
+          "Hồi Máu",
+          "❄️",
+          "Đóng Băng",
+          "🌀",
+          "Đẩy Lùi",
+          "Luyện tập & khám phá",
+          "📔",
+          "Nhật Ký Ký Ức",
+          "lore-strip-name",
+          "lore-strip-hint",
+          "📅",
+          "Thử Thách Ngày",
+          "daily-menu-badge",
+          "🎉",
+          "Sự Kiện",
+          "🎯",
+          "Luyện Vẽ",
+          "🐾",
+          "Đồng Hành",
+          "🏆",
+          "Kỷ Lục",
+          "🏅",
+          "Thành Tựu",
+          "📖",
+          "Sổ Phép",
+          "spellbook-menu-badge",
+          "🎨",
+          "Tủ Đồ",
+          "💀",
+          "Boss Rush",
+          "⚙️",
+          "Cài Đặt",
+          "🎬 Xem Hoạt Cảnh Cốt Truyện",
+          "🐾 Hồ Sơ Nhân Vật & U Linh",
+          "🪪 Thẻ Căn Cước Pháp Sư",
+          "🏆 Kỷ lục:",
+          "menu-high-score",
+          "menu-high-score-sub"
+        ]
+      }
+    },
+    {
+      "viewport": "375x812",
+      "contrast": {
+        "measured": [
+          {
+            "id": "Chơi cốt truyện",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": [
+          "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+          "ACADEMY",
+          "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+          "✦",
+          "✧",
+          "menu-run-summary",
+          "Thử sức vô tận",
+          "⚡",
+          "resume-endless-label",
+          "↻ Chơi ngang",
+          "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+          "📚",
+          "1. Thư Viện",
+          "🍲",
+          "2. Nhà Bếp",
+          "🔭",
+          "3. Lớp Học",
+          "🏀",
+          "4. Thể Dục",
+          "🏰",
+          "5. Sân Thượng",
+          "🔥",
+          "TIÊU CHUẨN",
+          "Nên thử đầu tiên",
+          "💀",
+          "ÁC MỘNG",
+          "Bão Ma",
+          "⚡",
+          "ĐỊA NGỤC",
+          "Cực Hạn",
+          "＋",
+          "—",
+          "Ngang",
+          "|",
+          "Dọc",
+          "∧",
+          "Mũ nhọn",
+          "∨",
+          "Chữ V",
+          "⚡",
+          "Sét",
+          "❤️",
+          "Hồi Máu",
+          "❄️",
+          "Đóng Băng",
+          "🌀",
+          "Đẩy Lùi",
+          "Luyện tập & khám phá",
+          "📔",
+          "Nhật Ký Ký Ức",
+          "lore-strip-name",
+          "lore-strip-hint",
+          "📅",
+          "Thử Thách Ngày",
+          "daily-menu-badge",
+          "🎉",
+          "Sự Kiện",
+          "🎯",
+          "Luyện Vẽ",
+          "🐾",
+          "Đồng Hành",
+          "🏆",
+          "Kỷ Lục",
+          "🏅",
+          "Thành Tựu",
+          "📖",
+          "Sổ Phép",
+          "spellbook-menu-badge",
+          "🎨",
+          "Tủ Đồ",
+          "💀",
+          "Boss Rush",
+          "⚙️",
+          "Cài Đặt",
+          "🎬 Xem Hoạt Cảnh Cốt Truyện",
+          "🐾 Hồ Sơ Nhân Vật & U Linh",
+          "🪪 Thẻ Căn Cước Pháp Sư",
+          "🏆 Kỷ lục:",
+          "menu-high-score",
+          "menu-high-score-sub"
+        ]
+      }
+    },
+    {
+      "viewport": "390x844",
+      "contrast": {
+        "measured": [
+          {
+            "id": "Chơi cốt truyện",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": [
+          "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+          "ACADEMY",
+          "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+          "✦",
+          "✧",
+          "menu-run-summary",
+          "Thử sức vô tận",
+          "⚡",
+          "resume-endless-label",
+          "↻ Chơi ngang",
+          "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+          "📚",
+          "1. Thư Viện",
+          "🍲",
+          "2. Nhà Bếp",
+          "🔭",
+          "3. Lớp Học",
+          "🏀",
+          "4. Thể Dục",
+          "🏰",
+          "5. Sân Thượng",
+          "🔥",
+          "TIÊU CHUẨN",
+          "Nên thử đầu tiên",
+          "💀",
+          "ÁC MỘNG",
+          "Bão Ma",
+          "⚡",
+          "ĐỊA NGỤC",
+          "Cực Hạn",
+          "＋",
+          "—",
+          "Ngang",
+          "|",
+          "Dọc",
+          "∧",
+          "Mũ nhọn",
+          "∨",
+          "Chữ V",
+          "⚡",
+          "Sét",
+          "❤️",
+          "Hồi Máu",
+          "❄️",
+          "Đóng Băng",
+          "🌀",
+          "Đẩy Lùi",
+          "Luyện tập & khám phá",
+          "📔",
+          "Nhật Ký Ký Ức",
+          "lore-strip-name",
+          "lore-strip-hint",
+          "📅",
+          "Thử Thách Ngày",
+          "daily-menu-badge",
+          "🎉",
+          "Sự Kiện",
+          "🎯",
+          "Luyện Vẽ",
+          "🐾",
+          "Đồng Hành",
+          "🏆",
+          "Kỷ Lục",
+          "🏅",
+          "Thành Tựu",
+          "📖",
+          "Sổ Phép",
+          "spellbook-menu-badge",
+          "🎨",
+          "Tủ Đồ",
+          "💀",
+          "Boss Rush",
+          "⚙️",
+          "Cài Đặt",
+          "🎬 Xem Hoạt Cảnh Cốt Truyện",
+          "🐾 Hồ Sơ Nhân Vật & U Linh",
+          "🪪 Thẻ Căn Cước Pháp Sư",
+          "🏆 Kỷ lục:",
+          "menu-high-score",
+          "menu-high-score-sub"
+        ]
+      }
+    },
+    {
+      "viewport": "430x932",
+      "contrast": {
+        "measured": [
+          {
+            "id": "Chơi cốt truyện",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": [
+          "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+          "ACADEMY",
+          "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+          "✦",
+          "✧",
+          "menu-run-summary",
+          "Thử sức vô tận",
+          "⚡",
+          "resume-endless-label",
+          "↻ Chơi ngang",
+          "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+          "📚",
+          "1. Thư Viện",
+          "🍲",
+          "2. Nhà Bếp",
+          "🔭",
+          "3. Lớp Học",
+          "🏀",
+          "4. Thể Dục",
+          "🏰",
+          "5. Sân Thượng",
+          "🔥",
+          "TIÊU CHUẨN",
+          "Nên thử đầu tiên",
+          "💀",
+          "ÁC MỘNG",
+          "Bão Ma",
+          "⚡",
+          "ĐỊA NGỤC",
+          "Cực Hạn",
+          "＋",
+          "—",
+          "Ngang",
+          "|",
+          "Dọc",
+          "∧",
+          "Mũ nhọn",
+          "∨",
+          "Chữ V",
+          "⚡",
+          "Sét",
+          "❤️",
+          "Hồi Máu",
+          "❄️",
+          "Đóng Băng",
+          "🌀",
+          "Đẩy Lùi",
+          "Luyện tập & khám phá",
+          "📔",
+          "Nhật Ký Ký Ức",
+          "lore-strip-name",
+          "lore-strip-hint",
+          "📅",
+          "Thử Thách Ngày",
+          "daily-menu-badge",
+          "🎉",
+          "Sự Kiện",
+          "🎯",
+          "Luyện Vẽ",
+          "🐾",
+          "Đồng Hành",
+          "🏆",
+          "Kỷ Lục",
+          "🏅",
+          "Thành Tựu",
+          "📖",
+          "Sổ Phép",
+          "spellbook-menu-badge",
+          "🎨",
+          "Tủ Đồ",
+          "💀",
+          "Boss Rush",
+          "⚙️",
+          "Cài Đặt",
+          "🎬 Xem Hoạt Cảnh Cốt Truyện",
+          "🐾 Hồ Sơ Nhân Vật & U Linh",
+          "🪪 Thẻ Căn Cước Pháp Sư",
+          "🏆 Kỷ lục:",
+          "menu-high-score",
+          "menu-high-score-sub"
+        ]
+      }
+    },
+    {
+      "viewport": "768x1024",
+      "contrast": {
+        "measured": [
+          {
+            "id": "Chơi cốt truyện",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": [
+          "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+          "ACADEMY",
+          "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+          "✦",
+          "✧",
+          "Momo đã sẵn sàng!",
+          "menu-run-summary",
+          "Thử sức vô tận",
+          "⚡",
+          "resume-endless-label",
+          "↻ Chơi ngang",
+          "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+          "📚",
+          "1. Thư Viện",
+          "🍲",
+          "2. Nhà Bếp",
+          "🔭",
+          "3. Lớp Học",
+          "🏀",
+          "4. Thể Dục",
+          "🏰",
+          "5. Sân Thượng",
+          "🔥",
+          "TIÊU CHUẨN",
+          "Nên thử đầu tiên",
+          "💀",
+          "ÁC MỘNG",
+          "Bão Ma",
+          "⚡",
+          "ĐỊA NGỤC",
+          "Cực Hạn",
+          "＋",
+          "—",
+          "Ngang",
+          "|",
+          "Dọc",
+          "∧",
+          "Mũ nhọn",
+          "∨",
+          "Chữ V",
+          "⚡",
+          "Sét",
+          "❤️",
+          "Hồi Máu",
+          "❄️",
+          "Đóng Băng",
+          "🌀",
+          "Đẩy Lùi",
+          "Luyện tập & khám phá",
+          "📔",
+          "Nhật Ký Ký Ức",
+          "lore-strip-name",
+          "lore-strip-hint",
+          "📅",
+          "Thử Thách Ngày",
+          "daily-menu-badge",
+          "🎉",
+          "Sự Kiện",
+          "🎯",
+          "Luyện Vẽ",
+          "🐾",
+          "Đồng Hành",
+          "🏆",
+          "Kỷ Lục",
+          "🏅",
+          "Thành Tựu",
+          "📖",
+          "Sổ Phép",
+          "spellbook-menu-badge",
+          "🎨",
+          "Tủ Đồ",
+          "💀",
+          "Boss Rush",
+          "⚙️",
+          "Cài Đặt",
+          "🎬 Xem Hoạt Cảnh Cốt Truyện",
+          "🐾 Hồ Sơ Nhân Vật & U Linh",
+          "🪪 Thẻ Căn Cước Pháp Sư",
+          "🏆 Kỷ lục:",
+          "menu-high-score",
+          "menu-high-score-sub"
+        ]
+      }
+    },
+    {
+      "viewport": "1024x768",
+      "contrast": {
+        "measured": [
+          {
+            "id": "Chơi cốt truyện",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": [
+          "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+          "ACADEMY",
+          "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+          "✦",
+          "✧",
+          "Momo đã sẵn sàng!",
+          "menu-run-summary",
+          "Thử sức vô tận",
+          "⚡",
+          "resume-endless-label",
+          "⛶ Toàn màn hình",
+          "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+          "📚",
+          "1. Thư Viện",
+          "🍲",
+          "2. Nhà Bếp",
+          "🔭",
+          "3. Lớp Học",
+          "🏀",
+          "4. Thể Dục",
+          "🏰",
+          "5. Sân Thượng",
+          "🔥",
+          "TIÊU CHUẨN",
+          "Nên thử đầu tiên",
+          "💀",
+          "ÁC MỘNG",
+          "Bão Ma",
+          "⚡",
+          "ĐỊA NGỤC",
+          "Cực Hạn",
+          "＋",
+          "—",
+          "Ngang",
+          "|",
+          "Dọc",
+          "∧",
+          "Mũ nhọn",
+          "∨",
+          "Chữ V",
+          "⚡",
+          "Sét",
+          "❤️",
+          "Hồi Máu",
+          "❄️",
+          "Đóng Băng",
+          "🌀",
+          "Đẩy Lùi",
+          "Luyện tập & khám phá",
+          "📔",
+          "Nhật Ký Ký Ức",
+          "lore-strip-name",
+          "lore-strip-hint",
+          "📅",
+          "Thử Thách Ngày",
+          "daily-menu-badge",
+          "🎉",
+          "Sự Kiện",
+          "🎯",
+          "Luyện Vẽ",
+          "🐾",
+          "Đồng Hành",
+          "🏆",
+          "Kỷ Lục",
+          "🏅",
+          "Thành Tựu",
+          "📖",
+          "Sổ Phép",
+          "spellbook-menu-badge",
+          "🎨",
+          "Tủ Đồ",
+          "💀",
+          "Boss Rush",
+          "⚙️",
+          "Cài Đặt",
+          "🎬 Xem Hoạt Cảnh Cốt Truyện",
+          "🐾 Hồ Sơ Nhân Vật & U Linh",
+          "🪪 Thẻ Căn Cước Pháp Sư",
+          "🏆 Kỷ lục:",
+          "menu-high-score",
+          "menu-high-score-sub"
+        ]
+      }
+    },
+    {
+      "viewport": "1280x720",
+      "contrast": {
+        "measured": [
+          {
+            "id": "Chơi cốt truyện",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": [
+          "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+          "ACADEMY",
+          "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+          "✦",
+          "✧",
+          "Momo đã sẵn sàng!",
+          "menu-run-summary",
+          "Thử sức vô tận",
+          "⚡",
+          "resume-endless-label",
+          "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+          "📚",
+          "1. Thư Viện",
+          "🍲",
+          "2. Nhà Bếp",
+          "🔭",
+          "3. Lớp Học",
+          "🏀",
+          "4. Thể Dục",
+          "🏰",
+          "5. Sân Thượng",
+          "🔥",
+          "TIÊU CHUẨN",
+          "Nên thử đầu tiên",
+          "💀",
+          "ÁC MỘNG",
+          "Bão Ma",
+          "⚡",
+          "ĐỊA NGỤC",
+          "Cực Hạn",
+          "＋",
+          "—",
+          "Ngang",
+          "|",
+          "Dọc",
+          "∧",
+          "Mũ nhọn",
+          "∨",
+          "Chữ V",
+          "⚡",
+          "Sét",
+          "❤️",
+          "Hồi Máu",
+          "❄️",
+          "Đóng Băng",
+          "🌀",
+          "Đẩy Lùi",
+          "Luyện tập & khám phá",
+          "📔",
+          "Nhật Ký Ký Ức",
+          "lore-strip-name",
+          "lore-strip-hint",
+          "📅",
+          "Thử Thách Ngày",
+          "daily-menu-badge",
+          "🎉",
+          "Sự Kiện",
+          "🎯",
+          "Luyện Vẽ",
+          "🐾",
+          "Đồng Hành",
+          "🏆",
+          "Kỷ Lục",
+          "🏅",
+          "Thành Tựu",
+          "📖",
+          "Sổ Phép",
+          "spellbook-menu-badge",
+          "🎨",
+          "Tủ Đồ",
+          "💀",
+          "Boss Rush",
+          "⚙️",
+          "Cài Đặt",
+          "🎬 Xem Hoạt Cảnh Cốt Truyện",
+          "🐾 Hồ Sơ Nhân Vật & U Linh",
+          "🪪 Thẻ Căn Cước Pháp Sư",
+          "🏆 Kỷ lục:",
+          "menu-high-score",
+          "menu-high-score-sub"
+        ]
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "contrast": {
+        "measured": [
+          {
+            "id": "Chơi cốt truyện",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": [
+          "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+          "ACADEMY",
+          "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+          "✦",
+          "✧",
+          "Momo đã sẵn sàng!",
+          "menu-run-summary",
+          "Thử sức vô tận",
+          "⚡",
+          "resume-endless-label",
+          "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+          "📚",
+          "1. Thư Viện",
+          "🍲",
+          "2. Nhà Bếp",
+          "🔭",
+          "3. Lớp Học",
+          "🏀",
+          "4. Thể Dục",
+          "🏰",
+          "5. Sân Thượng",
+          "🔥",
+          "TIÊU CHUẨN",
+          "Nên thử đầu tiên",
+          "💀",
+          "ÁC MỘNG",
+          "Bão Ma",
+          "⚡",
+          "ĐỊA NGỤC",
+          "Cực Hạn",
+          "＋",
+          "—",
+          "Ngang",
+          "|",
+          "Dọc",
+          "∧",
+          "Mũ nhọn",
+          "∨",
+          "Chữ V",
+          "⚡",
+          "Sét",
+          "❤️",
+          "Hồi Máu",
+          "❄️",
+          "Đóng Băng",
+          "🌀",
+          "Đẩy Lùi",
+          "Luyện tập & khám phá",
+          "📔",
+          "Nhật Ký Ký Ức",
+          "lore-strip-name",
+          "lore-strip-hint",
+          "📅",
+          "Thử Thách Ngày",
+          "daily-menu-badge",
+          "🎉",
+          "Sự Kiện",
+          "🎯",
+          "Luyện Vẽ",
+          "🐾",
+          "Đồng Hành",
+          "🏆",
+          "Kỷ Lục",
+          "🏅",
+          "Thành Tựu",
+          "📖",
+          "Sổ Phép",
+          "spellbook-menu-badge",
+          "🎨",
+          "Tủ Đồ",
+          "💀",
+          "Boss Rush",
+          "⚙️",
+          "Cài Đặt",
+          "🎬 Xem Hoạt Cảnh Cốt Truyện",
+          "🐾 Hồ Sơ Nhân Vật & U Linh",
+          "🪪 Thẻ Căn Cước Pháp Sư",
+          "🏆 Kỷ lục:",
+          "menu-high-score",
+          "menu-high-score-sub"
+        ]
+      }
+    },
+    {
+      "viewport": "1920x1080",
+      "contrast": {
+        "measured": [
+          {
+            "id": "Chơi cốt truyện",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 9.494776492006373,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": [
+          "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+          "ACADEMY",
+          "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+          "✦",
+          "✧",
+          "Momo đã sẵn sàng!",
+          "menu-run-summary",
+          "Thử sức vô tận",
+          "⚡",
+          "resume-endless-label",
+          "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+          "📚",
+          "1. Thư Viện",
+          "🍲",
+          "2. Nhà Bếp",
+          "🔭",
+          "3. Lớp Học",
+          "🏀",
+          "4. Thể Dục",
+          "🏰",
+          "5. Sân Thượng",
+          "🔥",
+          "TIÊU CHUẨN",
+          "Nên thử đầu tiên",
+          "💀",
+          "ÁC MỘNG",
+          "Bão Ma",
+          "⚡",
+          "ĐỊA NGỤC",
+          "Cực Hạn",
+          "＋",
+          "—",
+          "Ngang",
+          "|",
+          "Dọc",
+          "∧",
+          "Mũ nhọn",
+          "∨",
+          "Chữ V",
+          "⚡",
+          "Sét",
+          "❤️",
+          "Hồi Máu",
+          "❄️",
+          "Đóng Băng",
+          "🌀",
+          "Đẩy Lùi",
+          "Luyện tập & khám phá",
+          "📔",
+          "Nhật Ký Ký Ức",
+          "lore-strip-name",
+          "lore-strip-hint",
+          "📅",
+          "Thử Thách Ngày",
+          "daily-menu-badge",
+          "🎉",
+          "Sự Kiện",
+          "🎯",
+          "Luyện Vẽ",
+          "🐾",
+          "Đồng Hành",
+          "🏆",
+          "Kỷ Lục",
+          "🏅",
+          "Thành Tựu",
+          "📖",
+          "Sổ Phép",
+          "spellbook-menu-badge",
+          "🎨",
+          "Tủ Đồ",
+          "💀",
+          "Boss Rush",
+          "⚙️",
+          "Cài Đặt",
+          "🎬 Xem Hoạt Cảnh Cốt Truyện",
+          "🐾 Hồ Sơ Nhân Vật & U Linh",
+          "🪪 Thẻ Căn Cước Pháp Sư",
+          "🏆 Kỷ lục:",
+          "menu-high-score",
+          "menu-high-score-sub"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Headless Chromium emulation, not physical devices or Safari/Firefox.",
+    "Safe areas are CSS inset simulations. Composited/glass/canvas contrast needs manual review.",
+    "Memory checks compare post-GC retained heap, DOM and listeners in bounded repeat scenarios; they cannot prove absence of all leaks.",
+    "Screenshots are review artifacts; no approved pixel-diff baseline exists."
+  ],
+  "environment": {
+    "date": "2026-12-01T23:53:12.312Z",
+    "chrome": "Chrome/158.0.8127.37",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "bundleSha256": "7a21643257d78b9650979b04bde968887bc8952ade26b0612e95b0502ccf7502",
+  "summary": {
+    "passed": 130,
+    "failed": 0,
+    "manualReviewRequired": true
+  },
+  "ok": true
+}

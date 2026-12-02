@@ -1,0 +1,37 @@
+[
+  {
+    "name": "360x800/menu and dialogs",
+    "status": "failed",
+    "error": "Error: Menu clipping: [\"horizontal overflow\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:33:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:114:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:43:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:112:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:331:9",
+    "screenshot": "screenshots/failure-8.png",
+    "durationMs": 290
+  },
+  {
+    "name": "375x812/menu and dialogs",
+    "status": "failed",
+    "error": "Error: Menu clipping: [\"horizontal overflow\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:33:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:114:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:43:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:112:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:331:9",
+    "screenshot": "screenshots/failure-15.png",
+    "durationMs": 316
+  },
+  {
+    "name": "390x844/menu and dialogs",
+    "status": "failed",
+    "error": "Error: Menu clipping: [\"horizontal overflow\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:33:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:114:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:43:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:112:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:331:9",
+    "screenshot": "screenshots/failure-22.png",
+    "durationMs": 348
+  },
+  {
+    "name": "1440x900/rotation, interrupted input and safe area",
+    "status": "failed",
+    "error": "Error: Rotation pauses and cancels stroke preserving score\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:33:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:257:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:43:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:251:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:331:95",
+    "screenshot": "screenshots/failure-63.png",
+    "durationMs": 770
+  },
+  {
+    "name": "1920x1080/rotation, interrupted input and safe area",
+    "status": "failed",
+    "error": "Error: Rotation pauses and cancels stroke preserving score\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:33:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:257:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:43:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:251:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:331:95",
+    "screenshot": "screenshots/failure-70.png",
+    "durationMs": 783
+  }
+]

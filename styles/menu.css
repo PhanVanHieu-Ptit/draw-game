@@ -192,7 +192,7 @@
 #menu-screen .btn-secondary:hover { background: #ffffff10; border-color: #bc97d8; }
 #menu-screen .menu-primary-actions button:active { transform: scale(.98); }
 #menu-screen .menu-primary-actions button > span:first-child { min-width: 0; }
-#menu-screen .menu-primary-actions button > span:last-child { flex-shrink: 0; }
+#menu-screen .menu-primary-actions button > span:last-child:not(:first-child) { flex-shrink: 0; }
 .menu-draw-hint { color: #bcb0cb; font-size: .8125rem; line-height: 1.5; text-align: center; margin: 12px 0 22px; }
 .menu-rune-reference { margin-top: 16px; border-top: 1px solid #ffffff14; }
 .menu-rune-reference summary {
