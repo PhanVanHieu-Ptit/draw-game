@@ -135,6 +135,7 @@ class CDP {
         const p = this.pending.get(m.id);
         if (!p) return;
         this.pending.delete(m.id);
+        clearTimeout(p.timer);
         if (m.error) p.reject(new Error(`${p.method}: ${m.error.message}`)); else p.resolve(m.result);
       } else if (m.method) {
         const hs = this.handlers.get(m.method);
@@ -147,7 +148,13 @@ class CDP {
     const msg = { id, method, params };
     if (sessionId) msg.sessionId = sessionId;
     this.ws.send(JSON.stringify(msg));
-    return new Promise((resolve, reject) => this.pending.set(id, { resolve, reject, method }));
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        reject(new Error(`${method}: timed out after 30s`));
+      }, 30000);
+      this.pending.set(id, { resolve, reject, method, timer });
+    });
   }
   on(method, fn) {
     if (!this.handlers.has(method)) this.handlers.set(method, []);
@@ -236,6 +243,7 @@ const PROBE_SRC = `(() => {
   obs('paint', (e) => { P.paints[e.name] = e.startTime; });
   obs('largest-contentful-paint', (e) => { P.lcp = e.startTime; });
   window.addEventListener('error', (e) => P.errors.push(String(e.message || e)));
+  window.addEventListener('unhandledrejection', (e) => P.errors.push('Unhandled rejection: ' + String(e.reason)));
   // fetch accounting (how many requests does the game make, and how many fail?)
   const realFetch = window.fetch;
   window.fetch = function (input, init) {
@@ -500,9 +508,14 @@ class Bench {
   }
 
   async load(page, url) {
-    const loaded = new Promise((res) => { const off = this.cdp.on('Page.loadEventFired', (_, sid) => { if (sid === page.sessionId) { off(); res(); } }); });
-    await page.send('Page.navigate', { url });
-    await loaded;
+    let off, timer;
+    const loaded = new Promise((resolve, reject) => {
+      off = this.cdp.on('Page.loadEventFired', (_, sid) => { if (sid === page.sessionId) resolve(); });
+      timer = setTimeout(() => reject(new Error('Page load timed out after 30s')), 30000);
+    });
+    try {
+      await Promise.all([page.send('Page.navigate', { url }), loaded]);
+    } finally { clearTimeout(timer); off(); }
     await this.waitGame(page);
     await page.eval(BENCH_SRC);
   }

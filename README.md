@@ -51,6 +51,8 @@ The standalone file is one self-contained HTML page; opening it directly (`file:
 
 The [performance audit](docs/performance/AUDIT.md) records the measured baseline, changes, browser validation, and limitations. After building, `npm run test:browser` checks keyboard, touch, eight gestures, pause/resume and offline standalone play in local headless Chrome; `npm run perf:browser -- --matrix full --seconds 5 --out performance.json` captures frame times, CPU, memory, input latency and loading. These use Node's built-in DevTools connection and require local Chrome (`--chrome` can override its default macOS path); no browser-testing dependency is installed. Emulated viewport and CPU profiles do not represent physical-device testing.
 
+Run `npm run test:qa` for the complete [responsive, gameplay, performance and UX regression workflow](docs/qa/README.md): the ten required viewports, rotated layouts, production build/export, Node suites, real Chrome input, screenshots, retained-memory checks, JSON/JUnit reports and CI quality gates. Device and visual review instructions, budgets and limitations are documented there.
+
 ## Quick start: the admin app
 
 Full details are in [admin/README.md](admin/README.md). In short:
