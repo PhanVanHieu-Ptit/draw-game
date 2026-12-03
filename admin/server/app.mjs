@@ -4,31 +4,7 @@ import { createServer } from "node:http";
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import { roles, permits, modules } from "./policy.mjs";
-<<<<<<< Updated upstream
-=======
-import { createLoginThrottle, clientAddress } from "./throttle.mjs";
 import { liveOpsRoute, countLiveEvents, reconcileAll } from "./liveops.mjs";
-
-// Largest request body, in bytes, per route prefix (the first match wins). Content documents are big by nature:
-// the story and gameplay editors save a whole document per request, and a gameplay document that stays inside the
-// schema's own caps (500 entries per array, 10,000 spawn events, 512-character text) reaches about 1.9 MiB.
-// Everything else (login, configuration) is tiny and keeps the default.
-const MiB = 1024 * 1024;
-const BODY_LIMITS = [
-  ["/api/content/story", 2 * MiB],
-  ["/api/gameplay/", 2 * MiB],
-  // One event (or one flag set) per request: a few KiB. 64 KiB leaves room for 512-character texts and 8 rewards.
-  ["/api/liveops/", 64 * 1024],
-];
-const DEFAULT_BODY_LIMIT = 16 * 1024;
-const bodyLimit = (path) =>
-  BODY_LIMITS.find(([prefix]) => path.startsWith(prefix))?.[1] ??
-  DEFAULT_BODY_LIMIT;
-// An upload over its limit is still read to the end (and thrown away, never buffered) up to this many bytes before
-// the 413 is sent. Giving up the moment the limit is crossed left the connection open until Node's request timeout
-// and often cost the client its 413 (it saw a reset connection instead). Past this size the connection is dropped.
-const DRAIN_LIMIT = 8 * MiB;
->>>>>>> Stashed changes
 
 export function createAdminServer({
   email,
@@ -101,7 +77,8 @@ export function createAdminServer({
       )
         return send(403, { message: "Cross-origin request rejected." });
       const body = async () => {
-        const limit = path.startsWith('/api/content/story') ? 2097152 : 16384;
+        const limit = path.startsWith('/api/content/story') ? 2097152
+          : path.startsWith('/api/liveops/') ? 65536 : 16384;
         // Collect the raw Buffers and decode once at the end: decoding each chunk on its own turns a multi-byte
         // character that straddles two chunks into U+FFFD.
         const chunks = [];

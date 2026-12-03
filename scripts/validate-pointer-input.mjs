@@ -6,9 +6,14 @@ import { Bench, drawStroke } from './perf-bench.mjs';
 import { shapes, interpolate } from '../tests/fixtures/gestures.js';
 
 const b = new Bench({});
-const report = { date: '2026-11-20', environment: 'Headless Chrome, CDP emulated input; timings end at canvas draw submission, not physical display', profiles: [] };
-const out = 'docs/performance/pointer-input.json';
-const screenshotDir = 'test-results/pointer-input';
+const args = process.argv.slice(2);
+const option = (key, fallback) => {
+  const index = args.indexOf(`--${key}`);
+  return index < 0 ? fallback : args[index + 1];
+};
+const report = { date: new Date().toISOString(), environment: 'Headless Chrome, CDP emulated input; timings end at canvas draw submission, not physical display', profiles: [] };
+const out = option('out', 'docs/performance/pointer-input.json');
+const screenshotDir = option('screenshots', 'test-results/pointer-input');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 function distribution(samples) {
   const values = samples.filter(Number.isFinite).sort((a, b) => a - b);
@@ -34,7 +39,7 @@ async function runShapes(page, pointerType, intervalMs, row) {
 }
 try {
   await b.start(); report.chrome = b.meta;
-  const url = await b.serveRoot('dist');
+  const url = await b.serveRoot(option('root', 'dist'));
   for (const profile of ['desktop', 'laptop', 'tablet', 'mobile', 'mobile-landscape']) {
     const page = await b.newPage(profile);
     const row = { profile, strokes: [] }; report.profiles.push(row);

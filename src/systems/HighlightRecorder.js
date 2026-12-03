@@ -59,6 +59,8 @@ export class HighlightRecorder {
     this.seg = { peak: 0, casts: 0 };
     this._pending = 0;
     this._waiters = [];
+    this._generation = 0;
+    this._recorders = new Map();
 
     /** @type {{blob: Blob, mimeType: string, ext: string, peak: number, casts: number, seconds: number}|null} */
     this.best = null;
@@ -141,9 +143,15 @@ export class HighlightRecorder {
     }
     if (this._pending === 0) return Promise.resolve(this.best);
     return new Promise((resolve) => {
-      const done = () => resolve(this.best);
+      let timer;
+      const done = (clip = this.best) => {
+        clearTimeout(timer);
+        const index = this._waiters.indexOf(done);
+        if (index >= 0) this._waiters.splice(index, 1);
+        resolve(clip);
+      };
       this._waiters.push(done);
-      setTimeout(done, FLUSH_TIMEOUT_MS);
+      timer = setTimeout(done, FLUSH_TIMEOUT_MS);
     });
   }
 
@@ -175,12 +183,26 @@ export class HighlightRecorder {
       if (this.mimeType) options.mimeType = this.mimeType;
       const rec = new MediaRecorder(this.stream, options);
       const chunks = [];
+      const generation = this._generation;
+      let bytes = 0;
+      let oversized = false;
       const seg = { peak: 0, casts: 0, seconds: 0 };
       rec.ondataavailable = (e) => {
-        if (e && e.data && e.data.size > 0) chunks.push(e.data);
+        if (generation !== this._generation || oversized || !e?.data?.size) return;
+        bytes += e.data.size;
+        if (bytes > this.maxBytes) {
+          oversized = true;
+          chunks.length = 0;
+        } else chunks.push(e.data);
       };
-      rec.onstop = () => this._onSegmentStop(seg, chunks);
-      rec.onerror = () => this._disable();
+      rec.onstop = () => {
+        if (generation !== this._generation || !this._recorders.delete(rec)) return;
+        this._onSegmentStop(seg, chunks);
+        chunks.length = 0;
+        rec.onstop = rec.ondataavailable = rec.onerror = null;
+      };
+      rec.onerror = () => { if (generation === this._generation) this._disable(); };
+      this._recorders.set(rec, chunks);
       rec.start();
       this.recorder = rec;
       this.chunks = chunks;
@@ -248,22 +270,24 @@ export class HighlightRecorder {
   }
 
   _teardown() {
+    this._generation++;
     this.running = false;
     this.paused = false;
-    const rec = this.recorder;
     this.recorder = null;
-    if (rec) {
-      rec.onstop = null;
-      rec.ondataavailable = null;
+    // Rotated recorders may still be flushing after this.recorder has moved on.
+    for (const [rec, chunks] of this._recorders) {
+      rec.onstop = rec.ondataavailable = rec.onerror = null;
+      chunks.length = 0;
       try { if (rec.state !== 'inactive') rec.stop(); } catch (e) { /* ignore */ }
     }
+    this._recorders.clear();
     this._releaseStream();
     this.chunks = [];
     this._pending = 0;
     if (this._waiters.length > 0) {
       const waiters = this._waiters;
       this._waiters = [];
-      for (const fn of waiters) fn();
+      for (const fn of waiters) fn(null);
     }
   }
 

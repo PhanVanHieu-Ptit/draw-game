@@ -35,11 +35,11 @@
 | GAP-104 | PARTIAL | Admin | Module Live Operations / Players / Analytics mới là khung; chưa có telemetry | MOD-01, MOD-02 | DEC-06 |
 | GAP-105 | PARTIAL | Game | Bản địa hóa: story vi/en, UI cứng tiếng Việt | UXL-01, UXL-02 | DEC-07 |
 | GAP-106 | PARTIAL | Game | Bản standalone không "tự đủ" như tài liệu tuyên bố | IPA-03, IPA-07 | DEC-09 |
-| GAP-107 | PARTIAL | Game | Accessibility: thiếu ngữ nghĩa hộp thoại/focus, chặn zoom | UXL-03 | — |
+| GAP-107 | PARTIAL | Game | Accessibility: thiếu ngữ nghĩa hộp thoại/focus, chặn zoom | UXL-03, REL-06 | — |
 | GAP-108 | PARTIAL | Test | Chiều sâu kiểm thử tự động còn hạn chế | TST-03, TST-07, REL-01, REL-02 | — |
 | GAP-109 | PARTIAL | Docs | Tài liệu: README một dòng, GDD cũ, chưa có quy trình phát hành | FND-03, REL-04, REL-05 | — |
 | GAP-110 | PARTIAL | Admin | Admin chưa sẵn sàng vận hành production | OPS-01, OPS-02, OPS-03, OPS-04, OPS-05, OPS-06 | DEC-05 |
-| GAP-111 | PARTIAL | Game | Khởi động nạp cấu hình và story tuần tự (tối đa ~5 s) | UXL-05 | — |
+| GAP-111 | PARTIAL | Game | Khởi động nạp cấu hình và story tuần tự (tối đa ~5 s) | UXL-05, REL-06 | — |
 | GAP-112 | PARTIAL | Build | Kích thước bundle admin và ghép nối shared↔game | ARC-04, REL-03 | — |
 | GAP-113 | PARTIAL | Game | Khả năng bảo trì lõi game | ARC-01, ARC-02, ARC-03, ARC-05 | — |
 | GAP-114 | PARTIAL | Admin | Kho dữ liệu JSON phình vô hạn | ADM-05 | DEC-05 |
@@ -49,7 +49,7 @@
 | GAP-202 | MISSING | Repo | Thiếu LICENSE và THIRD_PARTY_NOTICES | IPA-06 | DEC-03 |
 | GAP-203 | MISSING | Game | Thiếu favicon và web manifest | UXL-04 | — |
 | GAP-204 | MISSING | Admin | Admin SPA không có ErrorBoundary: lỗi render làm trắng toàn trang | ADM-07 | — |
-| GAP-301 | BUG | Admin | Lưu tài liệu Gameplay > 16 KiB bị từ chối 413 | ADM-02 | — |
+| GAP-301 | BUG | Admin | Lưu tài liệu Gameplay > 16 KiB bị từ chối 413 | ADM-02, REL-06 | — |
 | GAP-302 | BUG | Admin | Giải mã UTF-8 theo từng chunk làm hỏng tiếng Việt | ADM-01 | — |
 | GAP-303 | BUG | Admin | Analyst nhận 403 trên endpoint Gameplay dù policy/README cho đọc | ADM-03 | DEC-10 |
 | GAP-304 | BUG | Game+Admin | Sink XSS: văn bản từ Story CMS đi vào innerHTML | SEC-01, SEC-02 | — |
@@ -62,7 +62,7 @@
 | GAP-311 | BUG | Repo | Asset trùng lặp, đường dẫn sai gây 404, ba bản bundle trùng được track | FND-04, IPA-03 | DEC-08 |
 | GAP-312 | BUG | Game | Vòng lặp game dừng vĩnh viễn khi một khung ném ngoại lệ; không có handler lỗi toàn cục | ARC-06 | — |
 | GAP-401 | UNKNOWN | IP | Tình trạng giấy phép của asset/thương hiệu có nguồn gốc Google Doodle | IPA-01, IPA-04, IPA-05, IPA-06 | DEC-03, DEC-04 |
-| GAP-402 | UNKNOWN | Game | Hiệu năng/độ chính xác trên thiết bị thật chưa được xác minh | REL-02 | — |
+| GAP-402 | UNKNOWN | Game | Hiệu năng/độ chính xác trên thiết bị thật chưa được xác minh | REL-02, REL-06 | — |
 | GAP-403 | UNKNOWN | Game | Audio chưa được thực thi trong trình duyệt thật | REL-01 | — |
 | GAP-404 | UNKNOWN | Admin | Preview enemy của Gameplay Studio chưa chạy trong trình duyệt thật | REL-01 | — |
 | GAP-405 | UNKNOWN | Repo | Lỗ hổng phụ thuộc chưa được rà soát | SEC-03 | — |

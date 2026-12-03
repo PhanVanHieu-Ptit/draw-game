@@ -1,4 +1,4 @@
-import { loadPublishedStory, setStoryLocale } from './shared/story/runtime.js';
+import { setStoryLocale } from './shared/story/runtime.js';
 /**
  * @file main.js
  * @description Entry point for Arcane Paws: Spellscribe game.
@@ -6,6 +6,7 @@ import { loadPublishedStory, setStoryLocale } from './shared/story/runtime.js';
 
 import { SettingsStore } from './src/core/Settings.js';
 import { RemoteConfiguration } from './src/core/RemoteConfiguration.js';
+import { loadStartupContent } from './src/core/Startup.js';
 import { Game } from './src/core/Game.js';
 import { ScreenMode } from './src/ui/ScreenMode.js';
 
@@ -20,14 +21,17 @@ window.addEventListener('DOMContentLoaded', async () => {
   const game = new Game(canvas);
   game.remoteConfiguration = new RemoteConfiguration();
   // Opt-in deployment settings; file:// standalone never needs a server.
-  await game.remoteConfiguration.load(import.meta.env.VITE_GAME_CONFIG_URL, import.meta.env.VITE_GAME_CONFIG_ENV);
+  await loadStartupContent(game.remoteConfiguration, {
+    configurationUrl: import.meta.env.VITE_GAME_CONFIG_URL,
+    environment: import.meta.env.VITE_GAME_CONFIG_ENV,
+    storyUrl: import.meta.env.VITE_STORY_CONTENT_URL,
+  });
   if (game.remoteConfiguration.published) {
     const { visuals, accessibility } = game.remoteConfiguration.published.values;
     game.settings = new SettingsStore(undefined, { ...visuals, ...accessibility });
     game.settings.onChange((key, value) => game._applySetting(key, value));
     game._applyAllSettings();
   }
-  await loadPublishedStory(import.meta.env.VITE_STORY_CONTENT_URL);
   setStoryLocale(import.meta.env.VITE_STORY_LOCALE || 'vi');
 
   // Live operations (opt-in, see docs/live-operations.md). The cached schedule is applied synchronously and the network

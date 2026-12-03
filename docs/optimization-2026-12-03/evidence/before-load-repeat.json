@@ -1,0 +1,92 @@
+{
+  "label": "before-load-repeat",
+  "args": {
+    "matrix": "quick",
+    "seconds": 6
+  },
+  "meta": {
+    "date": "2026-12-02T23:57:48.512Z",
+    "chrome": "Chrome/158.0.8127.37",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "load": [
+    {
+      "target": "http",
+      "case": "desktop, no throttle",
+      "runs": 3,
+      "fcp": 112,
+      "lcp": 0,
+      "dcl": 60.6,
+      "load": 69.7,
+      "gameReadyMs": 60.3,
+      "firstFrameMs": 5.4,
+      "tbtMs": 0,
+      "longTasks": 0,
+      "cls": 0,
+      "scriptMs": 32.8,
+      "taskMs": 150.3,
+      "nodes": 2462,
+      "heapMB": 3.5,
+      "requests": 6,
+      "transferKB": 846,
+      "byTypeKB": {
+        "text/html": 213,
+        "text/css": 0,
+        "image/png": 634
+      },
+      "failedRequests": []
+    },
+    {
+      "target": "http",
+      "case": "phone, 4x CPU + slow-4G (emulated)",
+      "runs": 3,
+      "fcp": 1368,
+      "lcp": 0,
+      "dcl": 1332.1,
+      "load": 4556,
+      "gameReadyMs": 1330.8,
+      "firstFrameMs": 1258.9,
+      "tbtMs": 28,
+      "longTasks": 1,
+      "cls": 0,
+      "scriptMs": 180,
+      "taskMs": 609,
+      "nodes": 2473,
+      "heapMB": 3.4,
+      "requests": 6,
+      "transferKB": 846,
+      "byTypeKB": {
+        "text/html": 213,
+        "text/css": 0,
+        "image/png": 634
+      },
+      "failedRequests": []
+    }
+  ]
+}
