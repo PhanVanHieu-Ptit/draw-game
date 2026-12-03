@@ -1,0 +1,54 @@
+{
+  "baselineRevision": "f0663f7efd544b67a2b33d0e6cf1699c3235a433",
+  "gameSuites": {
+    "before": 39,
+    "after": 41,
+    "failed": 0,
+    "quarantinedNotRun": 3
+  },
+  "admin": {
+    "integrationPassed": 52,
+    "uiPassed": 28,
+    "buildPassed": true
+  },
+  "gestureFixtures": {
+    "correct": 294,
+    "total": 294
+  },
+  "responsive": {
+    "gameViewports": 18,
+    "gameChecks": 252,
+    "adminViewports": 18,
+    "rotationSafeAreaChecks": 6,
+    "tutorialViewports": 5,
+    "failed": 0
+  },
+  "browser": {
+    "pointerStrokes": 104,
+    "feedbackChecks": 90,
+    "journeyChecks": 94,
+    "offlineStandalonePassed": true
+  },
+  "configuredStartupMedianMs": {
+    "desktop": {
+      "before": 886.4000000059605,
+      "after": 473.70000000298023
+    },
+    "mobile": {
+      "before": 1064.0999999940395,
+      "after": 664
+    }
+  },
+  "frameScenarios": {
+    "before": 28,
+    "after": 28,
+    "beforeWorstP95Ms": 16.8,
+    "afterWorstP95Ms": 16.8
+  },
+  "limitations": [
+    "Chromium viewport/touch/CPU emulation only",
+    "No physical iOS/Android, Safari/Firefox, audible-output or assistive-technology checks",
+    "30-second memory samples cannot prove leak freedom",
+    "No general default-load, FPS, CPU or battery improvement claimed"
+  ]
+}

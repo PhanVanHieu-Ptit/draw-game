@@ -1,0 +1,87 @@
+{
+  "label": "before-soak",
+  "args": {
+    "matrix": "quick",
+    "seconds": 6
+  },
+  "meta": {
+    "date": "2026-12-02T23:52:37.116Z",
+    "chrome": "Chrome/158.0.8127.37",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "soak": {
+    "seconds": 30,
+    "samples": [
+      {
+        "t": 6,
+        "heapMB": 3.57,
+        "nodes": 2820,
+        "listeners": 178
+      },
+      {
+        "t": 11,
+        "heapMB": 3.6,
+        "nodes": 2562,
+        "listeners": 187
+      },
+      {
+        "t": 16,
+        "heapMB": 3.72,
+        "nodes": 2563,
+        "listeners": 175
+      },
+      {
+        "t": 21,
+        "heapMB": 3.8,
+        "nodes": 2564,
+        "listeners": 186
+      },
+      {
+        "t": 26,
+        "heapMB": 3.8,
+        "nodes": 2555,
+        "listeners": 176
+      }
+    ],
+    "heapSlopeMBPerMin": 0.792,
+    "firstHeapMB": 3.57,
+    "lastHeapMB": 3.8,
+    "nodesFirst": 2820,
+    "nodesLast": 2555,
+    "listenersFirst": 178,
+    "listenersLast": 176,
+    "activity": {
+      "score": 70900,
+      "kills": 263,
+      "casts": 124,
+      "enemyPool": 29,
+      "particles": 463
+    }
+  }
+}

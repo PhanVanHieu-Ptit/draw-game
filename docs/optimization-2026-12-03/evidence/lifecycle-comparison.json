@@ -1,0 +1,17 @@
+{
+  "method": "Controlled delayed MediaRecorder callbacks and capture-track ownership; original Git revision versus working tree",
+  "results": [
+    {
+      "label": "before",
+      "discardedClipReappeared": true,
+      "recordingAfterGameDestroy": true,
+      "captureTrackStillLiveAfterDestroy": true
+    },
+    {
+      "label": "after",
+      "discardedClipReappeared": false,
+      "recordingAfterGameDestroy": false,
+      "captureTrackStillLiveAfterDestroy": false
+    }
+  ]
+}

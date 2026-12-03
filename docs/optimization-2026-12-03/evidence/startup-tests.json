@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-02T23:42:58.879Z",
+  "ok": true,
+  "orphans": [],
+  "manifestProblems": [],
+  "quarantinedNotRun": [],
+  "results": [
+    {
+      "id": "startup-loading",
+      "file": "tests/startup-loading.test.js",
+      "area": "performance",
+      "quarantined": false,
+      "ok": true,
+      "reasons": [],
+      "durationMs": 30.814375,
+      "passed": 4
+    }
+  ]
+}

@@ -1366,6 +1366,7 @@ export class UIManager {
   }
 
   switchTutorialTab(tab = 'step') {
+    this.tutorialOverlay?.setAttribute?.('data-view', tab === 'step' ? 'step' : 'spells');
     if (tab === 'step') {
       if (this.tabTutStep) this.tabTutStep.classList.add('active');
       if (this.tabTutSpells) this.tabTutSpells.classList.remove('active');

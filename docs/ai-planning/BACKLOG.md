@@ -51,7 +51,7 @@ Baseline: nhánh `content-management`, commit `d101898`, kế hoạch v1.2.0 (20
 
 ## Tổng quan
 
-- **65** task (61 đã xếp vào 8 sprint = 168 SP; 4 ở parking lot = 21 SP), **12** epic, **30** feature, **48** user story, **10** quyết định cần chủ dự án.
+- **66** task (61 đã xếp vào 8 sprint = 168 SP; 5 ở parking lot = 26 SP), **12** epic, **30** feature, **48** user story, **10** quyết định cần chủ dự án.
 
 | Epic | Tiêu đề | Ưu tiên | Task | SP |
 |---|---|---|---:|---:|
@@ -66,7 +66,7 @@ Baseline: nhánh `content-management`, commit `d101898`, kế hoạch v1.2.0 (20
 | [EP-OPS](#ep-ops) | Sẵn sàng vận hành production cho Admin | P2 | 6 | 24 |
 | [EP-ARC](#ep-arc) | Khả năng bảo trì của game | P2 | 6 | 21 |
 | [EP-UXL](#ep-uxl) | UX, accessibility & bản địa hóa | P2 | 5 | 17 |
-| [EP-REL](#ep-rel) | Sẵn sàng phát hành | P1 | 5 | 15 |
+| [EP-REL](#ep-rel) | Sẵn sàng phát hành | P1 | 6 | 20 |
 
 ## EP-FND
 
@@ -3783,6 +3783,7 @@ Perf harness và kiểm tra kích thước bundle.
 | Task | Tiêu đề | Ưu tiên | Độ phức tạp (SP) | Sprint | Trạng thái |
 |---|---|---|---|---|---|
 | REL-02 | Harness hiệu năng rAF-interval và baseline | P2 | M (3) | S7 | not_started |
+| REL-06 | Kiểm chứng chương trình tối ưu 2026-12-03 và bàn giao bằng chứng | P0 | L (5) | parking | needs_review |
 
 ###### REL-02 — Harness hiệu năng rAF-interval và baseline
 
@@ -3831,6 +3832,80 @@ Perf harness và kiểm tra kích thước bundle.
 node scripts/perf-harness.mjs
 node scripts/perf-harness.mjs --compare
 ```
+
+###### REL-06 — Kiểm chứng chương trình tối ưu 2026-12-03 và bàn giao bằng chứng
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Loại / Ưu tiên | bug / P0 |
+| Độ phức tạp / SP | L / 5 |
+| Sprint | parking lot (chưa xếp lịch) |
+| Người thực hiện | agent |
+| Dependencies | — |
+| Quyết định chặn | — |
+| Gap liên quan | GAP-107, GAP-111, GAP-301, GAP-402 |
+| Trạng thái | needs_review |
+
+**Mô tả.** Chương trình được người dùng yêu cầu riêng ngày 2026-12-03: audit baseline hiện tại, sửa input tutorial mobile, vòng đời recorder, tải release song song và lỗi admin đã xác minh. Kết quả và backlog chi tiết ở docs/optimization-2026-12-03. Không thay quyết định sản phẩm hoặc đánh dấu các task roadmap rộng hơn đã done.
+
+**Affected files**
+
+- `main.js`
+- `src/core/Startup.js`
+- `src/core/Game.js`
+- `src/systems/HighlightRecorder.js`
+- `src/ui/UIManager.js`
+- `styles/responsive.css`
+- `admin/server/app.mjs`
+- `tests/highlight-lifecycle.test.js`
+- `tests/startup-loading.test.js`
+- `tests/manifest.json`
+- `package.json`
+- `scripts/validate-optimization.mjs`
+- `scripts/validate-responsive.mjs`
+- `scripts/validate-pointer-input.mjs`
+- `scripts/validate-gameplay-feedback.mjs`
+- `arcane-paws-standalone.html`
+- `dist/index.html`
+- `dist/arcane-paws-standalone.html`
+- `docs/optimization-2026-12-03/*`
+- `README.md`
+
+**Implementation steps (subtask)**
+
+1. `REL-06.1` — Đóng băng build gốc và đo baseline mới.
+2. `REL-06.2` — Sửa callback/track ownership recorder; chạy test riêng.
+3. `REL-06.3` — Nạp config/story song song; kiểm chứng fallback và thời điểm request.
+4. `REL-06.4` — Tái hiện input blocker tutorial rồi sửa layout/hit testing; kiểm chứng touch và hai bước vẽ.
+5. `REL-06.5` — Sửa cleanup Game.destroy và phục hồi admin parse/body-limit; chạy bộ test liên quan.
+6. `REL-06.6` — Đo lại production và ghi giới hạn, nợ kỹ thuật; bàn giao để review.
+
+**Acceptance criteria**
+
+- [ ] 41 game suite, 52 admin integration test và 28 UI test xanh; không nới assertion.
+- [ ] 294 fixture và 104 pointer stroke đúng; 18 viewport responsive và 5 viewport tutorial có bằng chứng.
+- [ ] Báo cáo giữ kết quả trước/sau, cả số liệu chậm hơn và giới hạn thiết bị/memory.
+
+**Definition of Done (riêng task; cộng với DoD chung ở đầu file)**
+
+- [ ] Implementation và bằng chứng kiểm chứng tồn tại.
+- [ ] Không tuyên bố physical-device, leak freedom hoặc CPU/battery improvement khi chưa đo.
+- [ ] Mã chờ review; không tự tạo commit/merge hay đóng các task roadmap rộng hơn.
+
+**Verification commands**
+
+```sh
+npm test
+npm run test:admin
+npm run build
+npm --prefix admin run build
+npm run test:optimization:browser
+```
+
+**Rủi ro**
+
+- CPU renderer desktop cao hơn trong mẫu ngắn; cần profiling tiếp.
+- Ba suite quarantine và kiểm thử thiết bị thật vẫn mở.
 
 ##### Story US-REL-3
 

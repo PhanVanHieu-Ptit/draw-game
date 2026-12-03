@@ -3,7 +3,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Bench } from './perf-bench.mjs';
-const out = 'docs/gameplay-feedback';
+const args = process.argv.slice(2);
+const option = (key, fallback) => {
+  const index = args.indexOf(`--${key}`);
+  return index < 0 ? fallback : args[index + 1];
+};
+const out = option('out', 'docs/gameplay-feedback');
 fs.mkdirSync(`${out}/screenshots`, { recursive: true });
 const b = new Bench({});
 const report = { checks: [], layouts: [], limitations: ['Chrome emulation; physical devices and listening tests were not performed.'] };
@@ -32,7 +37,7 @@ const measure = `(() => {
 let page;
 try {
   await b.start();
-  const url = await b.serveRoot(path.resolve('dist'));
+  const url = await b.serveRoot(path.resolve(option('root', 'dist')));
   page = await b.newPage('desktop');
   await b.load(page, url);
   await page.eval(`(() => {

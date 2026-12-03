@@ -1,0 +1,167 @@
+{
+  "mode": "startup",
+  "root": "/tmp/arcane-2026-12-03/before-configured-exact",
+  "samples": [
+    {
+      "readyMs": 890.6000000089407,
+      "releases": [
+        {
+          "name": "/__audit-config",
+          "startMs": 75.20000000298023,
+          "endMs": 479.30000001192093
+        },
+        {
+          "name": "/__audit-story",
+          "startMs": 480.30000001192093,
+          "endMs": 882.9000000059605
+        }
+      ],
+      "configuration": "startup-fixture",
+      "errors": [],
+      "profile": "desktop",
+      "trial": 0,
+      "delayMs": 400,
+      "startGapMs": 405.1000000089407
+    },
+    {
+      "readyMs": 886.4000000059605,
+      "releases": [
+        {
+          "name": "/__audit-config",
+          "startMs": 52.900000005960464,
+          "endMs": 456.79999999701977
+        },
+        {
+          "name": "/__audit-story",
+          "startMs": 459.5,
+          "endMs": 865.6000000089407
+        }
+      ],
+      "configuration": "startup-fixture",
+      "errors": [],
+      "profile": "desktop",
+      "trial": 1,
+      "delayMs": 400,
+      "startGapMs": 406.59999999403954
+    },
+    {
+      "readyMs": 884.4000000059605,
+      "releases": [
+        {
+          "name": "/__audit-config",
+          "startMs": 53.1000000089407,
+          "endMs": 455.90000000596046
+        },
+        {
+          "name": "/__audit-story",
+          "startMs": 457.79999999701977,
+          "endMs": 864
+        }
+      ],
+      "configuration": "startup-fixture",
+      "errors": [],
+      "profile": "desktop",
+      "trial": 2,
+      "delayMs": 400,
+      "startGapMs": 404.69999998807907
+    },
+    {
+      "readyMs": 1082.8999999910593,
+      "releases": [
+        {
+          "name": "/__audit-config",
+          "startMs": 243.20000000298023,
+          "endMs": 646.7000000029802
+        },
+        {
+          "name": "/__audit-story",
+          "startMs": 650.0999999940395,
+          "endMs": 1051.8999999910593
+        }
+      ],
+      "configuration": "startup-fixture",
+      "errors": [],
+      "profile": "mobile",
+      "trial": 0,
+      "delayMs": 400,
+      "startGapMs": 406.8999999910593
+    },
+    {
+      "readyMs": 1060.300000011921,
+      "releases": [
+        {
+          "name": "/__audit-config",
+          "startMs": 220.20000000298023,
+          "endMs": 623
+        },
+        {
+          "name": "/__audit-story",
+          "startMs": 626,
+          "endMs": 1028.7000000029802
+        }
+      ],
+      "configuration": "startup-fixture",
+      "errors": [],
+      "profile": "mobile",
+      "trial": 1,
+      "delayMs": 400,
+      "startGapMs": 405.79999999701977
+    },
+    {
+      "readyMs": 1064.0999999940395,
+      "releases": [
+        {
+          "name": "/__audit-config",
+          "startMs": 224.5,
+          "endMs": 626
+        },
+        {
+          "name": "/__audit-story",
+          "startMs": 628.7999999970198,
+          "endMs": 1032.3999999910593
+        }
+      ],
+      "configuration": "startup-fixture",
+      "errors": [],
+      "profile": "mobile",
+      "trial": 2,
+      "delayMs": 400,
+      "startGapMs": 404.29999999701977
+    }
+  ],
+  "limitations": [
+    "Headless Chrome emulation, no physical device or audible-output validation."
+  ],
+  "meta": {
+    "date": "2026-12-02T23:57:37.568Z",
+    "chrome": "Chrome/158.0.8127.37",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "ok": true
+}

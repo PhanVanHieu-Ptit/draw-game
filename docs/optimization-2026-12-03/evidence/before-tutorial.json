@@ -1,0 +1,370 @@
+{
+  "mode": "tutorial",
+  "root": "/tmp/arcane-2026-12-03/before",
+  "samples": [
+    {
+      "width": 320,
+      "height": 568,
+      "arena": {
+        "x": 7,
+        "y": 85,
+        "width": 306,
+        "height": 442
+      },
+      "lane": {
+        "x": 289.7890625,
+        "y": 93,
+        "width": 15.2109375,
+        "height": 426
+      },
+      "points": [
+        {
+          "x": 297.7,
+          "y": 129.2,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 297.7,
+          "y": 306,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 297.7,
+          "y": 482.8,
+          "hit": "tutorial-overlay"
+        }
+      ],
+      "exposedArenaReceivesInput": false,
+      "casts": 0,
+      "spellbookOpens": true,
+      "closeWorks": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "arena": {
+        "x": 7,
+        "y": 85,
+        "width": 376,
+        "height": 718
+      },
+      "lane": {
+        "x": 15,
+        "y": 437.40625,
+        "width": 360,
+        "height": 357.59375
+      },
+      "points": [
+        {
+          "x": 25.8,
+          "y": 444,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 25.8,
+          "y": 731.2,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 101,
+          "y": 444,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 101,
+          "y": 731.2,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 195,
+          "y": 444,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 195,
+          "y": 731.2,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 289,
+          "y": 444,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 289,
+          "y": 731.2,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 364.2,
+          "y": 156.8,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 364.2,
+          "y": 444,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 364.2,
+          "y": 731.2,
+          "hit": "tutorial-overlay"
+        }
+      ],
+      "exposedArenaReceivesInput": false,
+      "casts": 0,
+      "spellbookOpens": true,
+      "closeWorks": true,
+      "errors": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "arena": {
+        "x": 7,
+        "y": 85,
+        "width": 554,
+        "height": 194
+      },
+      "lane": {
+        "x": 475.03125,
+        "y": 93,
+        "width": 77.96875,
+        "height": 178
+      },
+      "points": [
+        {
+          "x": 34.7,
+          "y": 104.4,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 34.7,
+          "y": 182,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 34.7,
+          "y": 259.6,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 533.3,
+          "y": 104.4,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 533.3,
+          "y": 182,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 533.3,
+          "y": 259.6,
+          "hit": "gameCanvas"
+        }
+      ],
+      "exposedArenaReceivesInput": true,
+      "casts": 0,
+      "vertical": "vertical",
+      "spellbookOpens": true,
+      "closeWorks": true,
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "arena": {
+        "x": 7,
+        "y": 85,
+        "width": 830,
+        "height": 264
+      },
+      "lane": {
+        "x": 621.515625,
+        "y": 93,
+        "width": 207.484375,
+        "height": 248
+      },
+      "points": [
+        {
+          "x": 48.5,
+          "y": 111.4,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 48.5,
+          "y": 217,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 48.5,
+          "y": 322.6,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 629.5,
+          "y": 111.4,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 629.5,
+          "y": 217,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 629.5,
+          "y": 322.6,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 795.5,
+          "y": 111.4,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 795.5,
+          "y": 217,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 795.5,
+          "y": 322.6,
+          "hit": "gameCanvas"
+        }
+      ],
+      "exposedArenaReceivesInput": false,
+      "casts": 0,
+      "vertical": "vertical",
+      "spellbookOpens": true,
+      "closeWorks": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "arena": {
+        "x": 17,
+        "y": 189,
+        "width": 1406,
+        "height": 662
+      },
+      "lane": {
+        "x": 25,
+        "y": 537.09375,
+        "width": 1390,
+        "height": 305.90625
+      },
+      "points": [
+        {
+          "x": 87.3,
+          "y": 255.2,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 87.3,
+          "y": 520,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 87.3,
+          "y": 784.8000000000001,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 368.5,
+          "y": 255.2,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 368.5,
+          "y": 520,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 368.5,
+          "y": 784.8000000000001,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 720,
+          "y": 784.8000000000001,
+          "hit": "tutorial-overlay"
+        },
+        {
+          "x": 1071.5,
+          "y": 255.2,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 1071.5,
+          "y": 520,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 1071.5,
+          "y": 784.8000000000001,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 1352.7,
+          "y": 255.2,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 1352.7,
+          "y": 520,
+          "hit": "gameCanvas"
+        },
+        {
+          "x": 1352.7,
+          "y": 784.8000000000001,
+          "hit": "gameCanvas"
+        }
+      ],
+      "exposedArenaReceivesInput": false,
+      "casts": 1,
+      "horizontal": "horizontal",
+      "vertical": "horizontal",
+      "spellbookOpens": true,
+      "closeWorks": true,
+      "errors": []
+    }
+  ],
+  "limitations": [
+    "Headless Chrome emulation, no physical device or audible-output validation."
+  ],
+  "meta": {
+    "date": "2026-12-02T23:51:58.665Z",
+    "chrome": "Chrome/158.0.8127.37",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "ok": true
+}

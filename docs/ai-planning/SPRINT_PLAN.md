@@ -13,17 +13,17 @@
 | Sprint | Tên | Trạng thái | Task | SP | So với sức chứa giả định | Quyết định cần có trước |
 |---:|---|---|---:|---:|---:|---|
 | [S0](#sprint-0) | Nền tảng & chặn lỗi nghiêm trọng | in_progress | 10 | 19 | 95% | — |
-| [S1](#sprint-1) | Admin đúng đắn, bảo mật & trả nợ test | not_started | 10 | 21 | 105% | DEC-08, DEC-10 |
+| [S1](#sprint-1) | Admin đúng đắn, bảo mật & trả nợ test | in_progress | 10 | 21 | 105% | DEC-08, DEC-10 |
 | [S2](#sprint-2) | Căn chỉnh đặc tả & nền tảng tích hợp content | not_started | 8 | 22 | 110% | DEC-01, DEC-02 |
 | [S3](#sprint-3) | Runtime content — lõi | not_started | 7 | 21 | 105% | DEC-03, DEC-04 |
 | [S4](#sprint-4) | Hoàn thiện runtime & tuân thủ asset | not_started | 6 | 22 | 110% | — |
 | [S5](#sprint-5) | Refactor & sẵn sàng production (có điều kiện) | not_started | 7 | 24 | 120% | DEC-05, DEC-09 |
 | [S6](#sprint-6) | UX, accessibility, bản địa hóa & vận hành | not_started | 8 | 24 | 120% | DEC-06, DEC-07 |
 | [S7](#sprint-7) | Sẵn sàng phát hành | not_started | 5 | 15 | 75% | — |
-| [Parking](#parking-lot) | Có điều kiện / tùy chọn | — | 4 | 21 | — | — |
-| **Tổng** | | | **65** | **189** | | |
+| [Parking](#parking-lot) | Có điều kiện / tùy chọn | — | 5 | 26 | — | — |
+| **Tổng** | | | **66** | **194** | | |
 
-Tổng SP = **189**: đã xếp sprint **168** (61 task) + parking lot **21** (4 task). "Trạng thái" của sprint được SUY RA từ trạng thái các task (không lưu riêng nên không thể lỗi thời).
+Tổng SP = **194**: đã xếp sprint **168** (61 task) + parking lot **26** (5 task). "Trạng thái" của sprint được SUY RA từ trạng thái các task (không lưu riêng nên không thể lỗi thời).
 
 ## Đồ thị dependency
 
@@ -113,6 +113,7 @@ flowchart LR
     OPS_06["OPS-06"]
     ARC_03["ARC-03"]
     ARC_05["ARC-05"]
+    REL_06["REL-06"]
   end
   FND_01 --> FND_03
   FND_02 --> FND_03
@@ -193,7 +194,7 @@ flowchart LR
   classDef p1 fill:#ffedd5,stroke:#c2410c,color:#111;
   classDef p2 fill:#dbeafe,stroke:#1d4ed8,color:#111;
   classDef p3 fill:#f3f4f6,stroke:#6b7280,color:#111;
-  class FND_01,FND_05,TST_01,TST_03 p0;
+  class FND_01,FND_05,TST_01,TST_03,REL_06 p0;
   class FND_02,FND_03,TST_02,ADM_01,ADM_02,SEC_01,RUN_01,RUN_02,RUN_03,RUN_04,RUN_05,RUN_07,RUN_08,IPA_01,IPA_02,IPA_04,ARC_06,REL_01 p1;
   class FND_04,TST_04,TST_05,TST_06,TST_07,ADM_03,ADM_04,SEC_02,SEC_03,RUN_06,BAL_01,IPA_03,IPA_05,IPA_06,OPS_01,OPS_02,OPS_03,OPS_04,ARC_01,UXL_03,UXL_05,REL_02,REL_03,REL_04,REL_05 p2;
   class ADM_05,ADM_06,ADM_07,RUN_09,BAL_02,BAL_03,IPA_07,MOD_01,MOD_02,OPS_05,OPS_06,ARC_02,ARC_03,ARC_04,ARC_05,UXL_01,UXL_02,UXL_04 p3;
@@ -266,7 +267,7 @@ flowchart LR
 
 **Scope.** ADM-02..04, SEC-02..03, TST-04..06, FND-04, IPA-01.
 
-**Trạng thái.** not_started
+**Trạng thái.** in_progress
 
 **Quy mô.** 10 task · **21 SP** (105% sức chứa giả định 20 SP)
 
@@ -650,6 +651,7 @@ Task có điều kiện hoặc tùy chọn — chưa xếp sprint; chỉ khởi 
 | OPS-06 | [Parking lot] Đa tài khoản và nhà cung cấp danh tính | P3 | 8 | DEC-05 | OPS-03 |
 | ARC-03 | [Parking lot] Tách controller khỏi Game.js (Story/Lore, Cosmetics, Endless-save) | P3 | 5 | — | ARC-02 |
 | ARC-05 | [Parking lot] Baseline kiểm tra kiểu cho JS của game (JSDoc + tsc --checkJs) | P3 | 3 | — | ARC-04 |
+| REL-06 | Kiểm chứng chương trình tối ưu 2026-12-03 và bàn giao bằng chứng | P0 | 5 | — | — |
 
 ## Danh sách quyết định cần chủ dự án
 

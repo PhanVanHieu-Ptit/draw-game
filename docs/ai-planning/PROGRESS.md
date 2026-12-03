@@ -9,22 +9,17 @@
 
 | Trạng thái | Số task |
 |---|---:|
-<<<<<<< Updated upstream
-| not_started | 55 |
-| in_progress | 0 |
-=======
-| not_started | 50 |
+| not_started | 54 |
 | in_progress | 1 |
->>>>>>> Stashed changes
 | blocked | 1 |
 | needs_clarification | 2 |
-| needs_review | 0 |
+| needs_review | 1 |
 | failed | 0 |
 | done | 7 |
 | cancelled | 0 |
-| **Tổng** | **65** |
+| **Tổng** | **66** |
 
-SP hoàn thành (đã xác minh): **12 / 189** (đã xếp sprint: 12 / 168). Sprint hiện tại: **S0**.
+SP hoàn thành (đã xác minh): **12 / 194** (đã xếp sprint: 12 / 168). Sprint hiện tại: **S0**.
 
 ### Theo sprint
 
@@ -123,11 +118,14 @@ SP hoàn thành (đã xác minh): **12 / 189** (đã xếp sprint: 12 / 168). Sp
 | ARC-05 | parking | not_started | — | — |
 | MOD-02 | parking | needs_clarification | — | Mô tả task tự nêu "phạm vi sẽ được tinh chỉnh theo đặc tả MOD-01": chưa có lược đồ sự kiện, chính sá |
 | OPS-06 | parking | needs_clarification | — | Task 8 SP chỉ có 4 bước và còn lựa chọn mở "MFA (TOTP) hoặc tích hợp OIDC" chưa chốt. Cần tách thành |
+| REL-06 | parking | needs_review | — | Người dùng ủy quyền chương trình audit/implementation/test đầy đủ. npm test: 41/41 suite; npm run te |
 <!-- END GENERATED -->
 
 ## Nhật ký tiến độ
 
 Ghi theo thứ tự thời gian (mới nhất ở trên). Mỗi dòng: `YYYY-MM-DD — <Task ID> — <việc đã làm / bằng chứng / vấn đề>`.
+
+- 2026-12-03 — REL-06 — Chương trình tối ưu được người dùng ủy quyền: baseline mới, sửa tutorial mobile/recorder/startup/admin, 41 game suite + 52 admin integration + 28 UI xanh; 294 fixture và 104 pointer stroke đúng. Bàn giao `needs_review`, chưa commit/merge. Bằng chứng và nợ còn lại: [RESULTS](../optimization-2026-12-03/RESULTS.md), [MEASUREMENTS](../optimization-2026-12-03/MEASUREMENTS.md), [backlog](../optimization-2026-12-03/BACKLOG.md). Không đóng task roadmap cũ hoặc quyết định sản phẩm.
 
 - 2026-11-10 — (Sprint 0, phiên thực thi đầu tiên) — **7/10 task, 12/19 SP `done`; dừng vì blocker cần chủ dự án.** Làm theo thứ tự TST-01 → TST-02 → TST-03 → (FND-01 làm dở rồi `blocked`) → ADM-01 → SEC-01 → FND-02 → IPA-02; chi tiết và lệnh kiểm chứng trong evidence của từng task (`plan.mjs show <ID>`). **Chờ chủ dự án:** FND-01.3 `git rm -r --cached node_modules` (chỉ đổi index, giữ file trên đĩa); xong bước đó thì FND-03 (README) và FND-05 (CI) mới mở khoá — đây là Exit Criteria "chủ dự án đã duyệt thao tác gỡ index". **Chưa commit gì:** toàn bộ thay đổi nằm trong working tree nhánh `content-management` (commit/đổi nhánh cần duyệt theo EXECUTION_RULES §4), kể cả `.gitignore` mới. **Artifact chưa rebuild:** SEC-01 và IPA-02 sửa mã game (`src/`), nên `dist/` và `arcane-paws-standalone.html` (được track) vẫn chứa sink XSS và URL Google cũ cho tới khi `npm run build` + commit cùng lúc. **Baseline mới:** `npm test` = `scripts/run-tests.mjs`, 27 suite xanh + 3 quarantine (TST-04/05/06), ~9–11 s, exit 0 (~1387 assertion đọc từ output); `npm run test:admin` = 21 backend + 10 UI, exit 0. **Tiêu chí Sprint "npm test xanh 20 lần liên tiếp" đạt:** 20/20 lần exit 0 (192 s, mỗi lần 27 suite). **Phát hiện ngoài kế hoạch:** (1) SEC-01 có ĐƯỜNG XSS THỨ HAI mà kế hoạch bỏ sót — `Game.js:3024` đưa tiêu đề mảnh ký ức (CMS) chưa escape vào toast; đã vá và thêm `src/core/Game.js` vào `affectedFiles` của SEC-01; (2) runner quét TOÀN BỘ output nên một suite không được in chuỗi `<n> Failed` (n>0) hoặc `❌ FAIL` kể cả trong tên test; (3) tỉ lệ flaky blood-moon đo lại: mô phỏng in-process 31,2% (1247/4000, khớp lý thuyết) nhưng chạy tiến trình thật chỉ 9/54 ≈ 17%; (4) AC của TST-03 ghi 25 suite, thực tế 26 vì `tests/run-tests.test.js` cũng khớp mẫu orphan (nay 27 với `no-hotlinks`); (5) `plan.mjs next` cố ý gồm cả task `blocked` (để task hết chờ có thể chọn lại) nhưng không in trạng thái, nên FND-01 vẫn hiện ở mục SẴN SÀNG — đừng bắt đầu lại nó khi chưa có duyệt (`plan.mjs show FND-01` cho thấy `blocked` và lý do). Chưa làm: SPRINT_REPORT.md và cập nhật ROADMAP.md (Sprint chưa đủ Exit Criteria).
 

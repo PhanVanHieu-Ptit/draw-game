@@ -1396,6 +1396,7 @@ export class Game {
   destroy() {
     this.isRunning = false;
     this._suspendFrameLoop();
+    this.highlight?.discard();
     if (this._arenaObserver) {
       this._arenaObserver.disconnect();
       this._arenaObserver = null;

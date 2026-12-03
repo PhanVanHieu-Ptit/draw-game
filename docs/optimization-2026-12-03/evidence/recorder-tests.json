@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-02T23:49:03.030Z",
+  "ok": true,
+  "orphans": [],
+  "manifestProblems": [],
+  "quarantinedNotRun": [],
+  "results": [
+    {
+      "id": "highlight-lifecycle",
+      "file": "tests/highlight-lifecycle.test.js",
+      "area": "performance",
+      "quarantined": false,
+      "ok": true,
+      "reasons": [],
+      "durationMs": 51.103209,
+      "passed": 6
+    }
+  ]
+}

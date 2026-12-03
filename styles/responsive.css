@@ -814,6 +814,66 @@ button:focus-visible {
 .tutorial-card {
   max-height: 100%;
 }
+/* The overlay's empty bounds must never consume a drawing contact. The card keeps native scrolling. */
+.tutorial-overlay.show {
+  pointer-events: none;
+}
+.tutorial-overlay.show .tutorial-card {
+  pointer-events: auto;
+}
+@media (max-width: 600px), (max-height: 520px) {
+  .tutorial-overlay[data-view="step"] .tutorial-card {
+    padding: 8px 12px;
+  }
+  .tutorial-overlay[data-view="step"] .tutorial-header {
+    margin-bottom: 4px;
+  }
+  .tutorial-overlay[data-view="step"] .tutorial-badge {
+    font-size: 0.6rem;
+    letter-spacing: 0;
+    min-width: 0;
+  }
+  .tutorial-overlay .btn-text-skip,
+  .tutorial-overlay .tutorial-tab-btn {
+    min-height: 44px;
+  }
+  .tutorial-overlay .btn-text-skip {
+    flex-shrink: 0;
+  }
+  .tutorial-overlay[data-view="step"] .tutorial-tabs-row {
+    margin-bottom: 6px;
+    gap: 6px;
+  }
+  .tutorial-overlay[data-view="step"] .tutorial-tab-btn {
+    font-size: 0.65rem;
+    padding: 4px;
+  }
+  .tutorial-overlay[data-view="step"] .tutorial-title {
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+  }
+  .tutorial-overlay[data-view="step"] .tutorial-desc {
+    font-size: 0.72rem;
+    margin-bottom: 6px;
+  }
+  .tutorial-overlay[data-view="step"] .tutorial-demo-box {
+    padding: 4px;
+    margin-bottom: 0;
+  }
+  .tutorial-overlay[data-view="step"] .demo-track,
+  .tutorial-overlay[data-view="step"] .tutorial-footer {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  /* Keep a full-height drawing lane alongside the guide on short screens. */
+  .tutorial-overlay[data-view="step"] {
+    left: max(var(--edge), var(--sal));
+    transform: none;
+    width: 44%;
+    padding-inline: 0;
+  }
+}
 /* All notices flow inside a clipped rail; long text or stacked unlocks cannot spill into the arena. */
 .game-notices {
   position: absolute;

@@ -23,7 +23,8 @@
     "perf:browser": "node scripts/perf-bench.mjs --root dist --file arcane-paws-standalone.html",
     "evaluate:gestures": "node scripts/evaluate-gestures.js",
     "test:story": "node test-story-lore.js && node --test admin/tests/story.test.mjs",
-    "test:input:browser": "node scripts/validate-pointer-input.mjs"
+    "test:input:browser": "node scripts/validate-pointer-input.mjs",
+    "test:optimization:browser": "node scripts/validate-optimization.mjs --assert"
   },
   "keywords": [],
   "author": "",

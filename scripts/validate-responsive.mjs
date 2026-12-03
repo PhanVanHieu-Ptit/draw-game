@@ -255,7 +255,7 @@ function serveAdmin() {
 try {
   await b.start();
   report.meta = b.meta;
-  const url = await b.serveRoot(path.resolve('dist'));
+  const url = await b.serveRoot(path.resolve(option('root', 'dist')));
   const templates = await gestureTemplates();
   const page = await b.newPage('desktop');
   await b.load(page, url);

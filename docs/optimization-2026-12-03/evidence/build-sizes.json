@@ -1,0 +1,30 @@
+[
+  {
+    "label": "before",
+    "file": "index.html",
+    "bytes": 814050,
+    "gzip9Bytes": 217597,
+    "sha256": "7a21643257d78b9650979b04bde968887bc8952ade26b0612e95b0502ccf7502"
+  },
+  {
+    "label": "before",
+    "file": "arcane-paws-standalone.html",
+    "bytes": 813526,
+    "gzip9Bytes": 217460,
+    "sha256": "d795d3f447472b30f8ad011afe348483ba4b496fc5685700bd1930b6d5361d0d"
+  },
+  {
+    "label": "after",
+    "file": "index.html",
+    "bytes": 815952,
+    "gzip9Bytes": 218037,
+    "sha256": "0a2b2ded8b69ce8121263005a1219385c6a83d66eff56c8b846aff72a0d7e8c6"
+  },
+  {
+    "label": "after",
+    "file": "arcane-paws-standalone.html",
+    "bytes": 815428,
+    "gzip9Bytes": 217888,
+    "sha256": "e122b7ddad0fa13895f64153cd655f641b0acd36ab231ec2e0df14c8c77cbc69"
+  }
+]
