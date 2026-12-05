@@ -13,13 +13,13 @@
 | in_progress | 1 |
 | blocked | 1 |
 | needs_clarification | 2 |
-| needs_review | 1 |
+| needs_review | 2 |
 | failed | 0 |
 | done | 7 |
 | cancelled | 0 |
-| **Tổng** | **66** |
+| **Tổng** | **67** |
 
-SP hoàn thành (đã xác minh): **12 / 194** (đã xếp sprint: 12 / 168). Sprint hiện tại: **S0**.
+SP hoàn thành (đã xác minh): **12 / 199** (đã xếp sprint: 12 / 168). Sprint hiện tại: **S0**.
 
 ### Theo sprint
 
@@ -119,6 +119,7 @@ SP hoàn thành (đã xác minh): **12 / 194** (đã xếp sprint: 12 / 168). Sp
 | MOD-02 | parking | needs_clarification | — | Mô tả task tự nêu "phạm vi sẽ được tinh chỉnh theo đặc tả MOD-01": chưa có lược đồ sự kiện, chính sá |
 | OPS-06 | parking | needs_clarification | — | Task 8 SP chỉ có 4 bước và còn lựa chọn mở "MFA (TOTP) hoặc tích hợp OIDC" chưa chốt. Cần tách thành |
 | REL-06 | parking | needs_review | — | Người dùng ủy quyền chương trình audit/implementation/test đầy đủ. npm test: 41/41 suite; npm run te |
+| REL-07 | parking | needs_review | — | Final: npm test -- --report ... 43/43 suites (~1610 assertions), 3 pre-existing quarantine exclusion |
 <!-- END GENERATED -->
 
 ## Nhật ký tiến độ

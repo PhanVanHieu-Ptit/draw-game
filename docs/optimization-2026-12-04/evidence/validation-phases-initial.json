@@ -1,0 +1,95 @@
+[
+  {
+    "name": "before-lifecycle-strict",
+    "command": [
+      "node",
+      "scripts/validate-lifecycle.mjs",
+      "--root",
+      "/tmp/arcane-2026-12-04/before",
+      "--assert",
+      "--out",
+      "/tmp/arcane-2026-12-04/before-lifecycle-strict.json"
+    ],
+    "expected": 1,
+    "exit": 1,
+    "passed": true
+  },
+  {
+    "name": "final-lifecycle",
+    "command": [
+      "node",
+      "scripts/validate-lifecycle.mjs",
+      "--root",
+      "/tmp/arcane-2026-12-04/after",
+      "--assert",
+      "--out",
+      "/tmp/arcane-2026-12-04/final-lifecycle.json"
+    ],
+    "expected": 0,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "name": "final-pointer",
+    "command": [
+      "node",
+      "scripts/validate-pointer-input.mjs",
+      "--root",
+      "/tmp/arcane-2026-12-04/after",
+      "--out",
+      "/tmp/arcane-2026-12-04/final-pointer.json",
+      "--screenshots",
+      "/tmp/arcane-2026-12-04/pointer-screenshots"
+    ],
+    "expected": 0,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "name": "final-tutorial",
+    "command": [
+      "node",
+      "scripts/validate-optimization.mjs",
+      "--root",
+      "/tmp/arcane-2026-12-04/after",
+      "--assert",
+      "--out",
+      "/tmp/arcane-2026-12-04/final-tutorial.json"
+    ],
+    "expected": 0,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "name": "final-feedback",
+    "command": [
+      "node",
+      "scripts/validate-gameplay-feedback.mjs",
+      "--root",
+      "/tmp/arcane-2026-12-04/after",
+      "--out",
+      "/tmp/arcane-2026-12-04/final-feedback"
+    ],
+    "expected": 0,
+    "exit": 0,
+    "passed": true
+  },
+  {
+    "name": "qa-final",
+    "command": [
+      "node",
+      "scripts/qa/browser.mjs",
+      "--out",
+      "/tmp/arcane-2026-12-04/qa-final",
+      "--seconds",
+      "3",
+      "--cycles",
+      "8",
+      "--soak",
+      "20"
+    ],
+    "expected": 0,
+    "exit": 1,
+    "passed": false
+  }
+]

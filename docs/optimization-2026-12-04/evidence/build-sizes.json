@@ -1,0 +1,40 @@
+{
+  "baselineRevision": "f41654e8ccdb0ff9240b53cac91d64c584b0d0fc",
+  "builds": [
+    {
+      "label": "before",
+      "file": "/tmp/arcane-2026-12-04/before/index.html",
+      "bytes": 815952,
+      "gzipBytes": 216923,
+      "sha256": "0a2b2ded8b69ce8121263005a1219385c6a83d66eff56c8b846aff72a0d7e8c6"
+    },
+    {
+      "label": "after",
+      "file": "/tmp/arcane-2026-12-04/after/index.html",
+      "bytes": 821226,
+      "gzipBytes": 218083,
+      "sha256": "eaf830881d6a53af7efd9e304a8918dbd6de1e043bbebb8b99d6c2817546ce1d"
+    },
+    {
+      "label": "hosted",
+      "file": "dist/index.html",
+      "bytes": 821226,
+      "gzipBytes": 218083,
+      "sha256": "eaf830881d6a53af7efd9e304a8918dbd6de1e043bbebb8b99d6c2817546ce1d"
+    },
+    {
+      "label": "standalone-dist",
+      "file": "dist/arcane-paws-standalone.html",
+      "bytes": 820702,
+      "gzipBytes": 217913,
+      "sha256": "254a20240edea4e044461aa6ebda613889a59460992b07302e018136175a75dc"
+    },
+    {
+      "label": "standalone-root",
+      "file": "arcane-paws-standalone.html",
+      "bytes": 820702,
+      "gzipBytes": 217913,
+      "sha256": "254a20240edea4e044461aa6ebda613889a59460992b07302e018136175a75dc"
+    }
+  ]
+}

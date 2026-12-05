@@ -1,0 +1,374 @@
+{
+  "samples": [
+    {
+      "settled": false,
+      "trial": 0,
+      "drawing": true,
+      "reasons": [
+        {
+          "at": 263.09999999403954,
+          "stack": "Error\n    at __ARCANE_GAME__.inputHandler.cancelStroke (<anonymous>:1:259)\n    at Oo.resize (http://127.0.0.1:55271/:633:15603)\n    at http://127.0.0.1:55271/:633:11806"
+        }
+      ]
+    },
+    {
+      "settled": false,
+      "trial": 1,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 2,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 3,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 4,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 5,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 6,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 7,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 8,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 9,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 10,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 11,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 12,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 13,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 14,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 15,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 16,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 17,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 18,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 19,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 20,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 21,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 22,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 23,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 24,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 25,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 26,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 27,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 28,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": false,
+      "trial": 29,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 0,
+      "drawing": true,
+      "reasons": [
+        {
+          "at": 128.29999999701977,
+          "stack": "Error\n    at __ARCANE_GAME__.inputHandler.cancelStroke (<anonymous>:1:259)\n    at Oo.resize (http://127.0.0.1:55271/:633:15603)\n    at http://127.0.0.1:55271/:633:11806"
+        }
+      ]
+    },
+    {
+      "settled": true,
+      "trial": 1,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 2,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 3,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 4,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 5,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 6,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 7,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 8,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 9,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 10,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 11,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 12,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 13,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 14,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 15,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 16,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 17,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 18,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 19,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 20,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 21,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 22,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 23,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 24,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 25,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 26,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 27,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 28,
+      "drawing": true,
+      "reasons": []
+    },
+    {
+      "settled": true,
+      "trial": 29,
+      "drawing": true,
+      "reasons": []
+    }
+  ]
+}

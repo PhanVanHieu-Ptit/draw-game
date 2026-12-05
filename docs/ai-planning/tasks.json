@@ -4744,6 +4744,94 @@
           "text": "Người dùng ủy quyền chương trình audit/implementation/test đầy đủ. npm test: 41/41 suite; npm run test:admin: 52 integration + 28 UI; hai build pass; tutorial browser: 5/5; xem docs/optimization-2026-12-03/RESULTS.md, MEASUREMENTS.md và evidence/*.json. Repro gốc: tutorial chặn pointer, clip bị hồi sinh sau discard, Game.destroy không nhả capture; mã sửa vượt các repro. Admin gốc có conflict marker đã commit; sau gỡ marker, test boundary live-ops phát hiện giới hạn sai và đã sửa. Chưa commit/merge; không đánh dấu các task UXL-05, ADM-02, REL-02 hoàn tất vì phạm vi rộng hơn và dependency cũ còn mở."
         }
       ]
+    },
+    {
+      "id": "REL-07",
+      "title": "Optimization follow-up: teardown ownership and reduced-motion scenes",
+      "description": "User-authorized 2026-12-04 audit and sequential implementation; details in docs/optimization-2026-12-04/PLAN.md. Does not close broader roadmap decisions.",
+      "epic": "EP-REL",
+      "feature": "FT-REL-2",
+      "story": "US-REL-2",
+      "type": "bug",
+      "priority": "P0",
+      "complexity": "L",
+      "storyPoints": 5,
+      "sprint": null,
+      "dependencies": [],
+      "blockedByDecisions": [],
+      "executor": "agent",
+      "gapRefs": [
+        "GAP-107",
+        "GAP-402"
+      ],
+      "affectedFiles": [
+        "src/core/Game.js",
+        "src/core/ResourceScope.js (mới)",
+        "src/ui/UIManager.js",
+        "src/ui/MetaUI.js",
+        "src/ui/FocusManager.js",
+        "tests/runtime-lifecycle.test.js",
+        "tests/ui-lifecycle.test.js (mới)",
+        "tests/manifest.json",
+        "scripts/validate-lifecycle.mjs (mới)",
+        "docs/optimization-2026-12-04/*",
+        "README.md",
+        "arcane-paws-standalone.html",
+        "dist/index.html",
+        "dist/arcane-paws-standalone.html",
+        "src/systems/SoundSystem.js",
+        "tests/audio-lifecycle.test.js (mới)",
+        "test-doodle-levels-story.js",
+        "scripts/qa/browser.mjs"
+      ],
+      "implementationSteps": [
+        "Freeze baseline and reproduce teardown faults.",
+        "Implement game resource cleanup; verify before moving on.",
+        "Implement UI/focus resource cleanup; verify.",
+        "Respect reduced effects and page visibility for decorative scenes; verify.",
+        "Run production measurements and cross-device regression; document limits."
+      ],
+      "acceptanceCriteria": [
+        "Original teardown reproduction fails and fixed source passes.",
+        "All active game/admin suites and relevant browser checks pass without weakening assertions.",
+        "Fresh before/after evidence and remaining device validation documented."
+      ],
+      "definitionOfDone": [
+        "Implementation và bằng chứng kiểm chứng tồn tại.",
+        "Không tuyên bố physical-device, leak freedom hoặc CPU/battery improvement khi chưa đo.",
+        "Mã chờ review; không tự tạo commit/merge hay đóng các task roadmap rộng hơn."
+      ],
+      "verificationCommands": [
+        "npm test",
+        "npm run test:admin",
+        "npm run build",
+        "npm --prefix admin run build",
+        "node docs/ai-planning/tools/plan.mjs validate"
+      ],
+      "risks": [
+        "No physical-device, Safari/Firefox, audible-output or full accessibility conformance verification.",
+        "One prior 375x812 pre-rotation stroke setup failure is retained; strengthened readiness rerun passed but exact original cause is unconfirmed.",
+        "Short memory/CPU samples do not prove leak freedom or battery improvement."
+      ],
+      "status": "needs_review",
+      "evidence": [
+        {
+          "date": "2026-12-04",
+          "text": "Clean initial working tree; baseline 41/41 active suites, ~1602 assertions; three historical quarantine suites excluded. Sequential follow-up authorized explicitly by user. See docs/optimization-2026-12-04/PLAN.md."
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Expanded affectedFiles for the original story-banner fake context: supplies ResourceScope after timer ownership refactor; assertions unchanged. First full run found this fixture mismatch, then 43/43 suites passed. Review caught new strong references to rebuilt codex buttons; red reproduction and delegated grid listener fix keep ownership bounded."
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Final QA recorded 129 passed / 1 failed: 375x812 rotation could not establish pre-rotation stroke. Original assertions retained; added two-frame layout settle and explicit input/hit-test/logical-size readiness assertions before injection. Simple transition diagnostic: 60/60 started strokes. Extended diagnostic approval timed out twice; no unsafe-action finding. Revalidate through existing QA harness; retain original failed report."
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Final: npm test -- --report ... 43/43 suites (~1610 assertions), 3 pre-existing quarantine exclusions; npm run test:admin 52 integration + 28 UI passed with loopback permission; game/admin production builds pass; 294/294 fixtures, 104/104 pointer strokes, 5/5 tutorial sizes, 90/90 HUD checks. Strengthened full Chrome QA 130/130, 18 layouts, 20 high-quality stress scenarios; QA bundle hash matches final build. Before/after 28-scenario p95 unchanged 16.7–16.8 ms; desktop game ready 63.5→72.1 ms, emulated mobile 1324.9→1328.7 ms. Original lifecycle assertions fail; final three teardown cycles have 0 frame handles, 0 late resize/save callbacks, stable listeners and closed audio. QA-workflow 4/4 after readiness assertions. See docs/optimization-2026-12-04/RESULTS.md, MEASUREMENTS.md and evidence. No commit/merge performed; no roadmap/product decision closed."
+        }
+      ]
     }
   ]
 }

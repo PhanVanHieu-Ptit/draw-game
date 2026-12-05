@@ -1,6 +1,3 @@
-<<<<<<< Updated upstream
-# draw-game
-=======
 # Arcane Paws: Spellscribe
 
 A 2D browser arcade game in the style of Magic Cat Academy. You play Momo, a witch cat standing at the centre of the screen, and defend her against waves of ghosts by drawing spell gestures (strokes) on the canvas with a mouse or touch. The game UI and story are Vietnamese by default.
@@ -151,7 +148,8 @@ docs/                   Documentation (below)
 | [docs/story-cms.md](docs/story-cms.md) | Story and dialogue CMS |
 | [docs/live-operations.md](docs/live-operations.md) | Live operations: daily and weekly challenges, events, rewards, feature flags, offline behaviour |
 | [docs/gesture-recognition-report.md](docs/gesture-recognition-report.md) | Gesture recognition evaluation |
-| [docs/optimization-2026-12-03/RESULTS.md](docs/optimization-2026-12-03/RESULTS.md) | Current optimization audit, implemented fixes, measured comparisons and remaining validation |
+| [docs/optimization-2026-12-04/RESULTS.md](docs/optimization-2026-12-04/RESULTS.md) | Follow-up lifecycle, audio and reduced-motion fixes; fresh measured validation |
+| [docs/optimization-2026-12-03/RESULTS.md](docs/optimization-2026-12-03/RESULTS.md) | Prior optimization audit, implemented fixes, measured comparisons and remaining validation |
 | [docs/ai-planning/](docs/ai-planning/) | Roadmap, backlog and sprint plan (Vietnamese); `tasks.json` is the source of truth |
 
 ## Contributing
@@ -160,4 +158,3 @@ docs/                   Documentation (below)
 - Run `npm test` and `npm run test:admin` before opening a pull request. Do not delete, skip or loosen a test to make it pass; a regression test for a bug must fail on the old code.
 - Keep the generated plan files in sync: `node docs/ai-planning/tools/plan.mjs validate`.
 - Commit messages follow Conventional Commits and name the task ID, for example `fix(admin): decode request body once (ADM-01)`.
->>>>>>> Stashed changes

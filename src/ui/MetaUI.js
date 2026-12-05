@@ -1,3 +1,4 @@
+import { ResourceScope } from '../core/ResourceScope.js';
 import { storyContent } from '../../shared/story/runtime.js';
 /**
  * @file MetaUI.js
@@ -66,7 +67,7 @@ export class MetaUI {
     // Dialog semantics, focus hand-over and a Tab trap for every layer that opens on top of another screen
     this.focus = new FocusManager();
 
-    this._toastTimers = [];
+    this._downloadUrls = new Set();
     this._pickHandler = null;
     this._lastRun = null; // summary of the last finished run, used for "new record" badges
     this._padBuilt = false;
@@ -91,12 +92,31 @@ export class MetaUI {
     // Live operations: the menu follows the schedule (a new event, midnight, a refreshed payload) without a reload
     this._bannerKey = null;
     if (this.game.liveOps) {
-      this.game.liveOps.onChange(() => this.refreshLiveOps());
+      this.resources.add(this.game.liveOps.onChange(() => this.refreshLiveOps()));
       if (typeof setInterval === 'function') {
-        const timer = setInterval(() => this.refreshLiveOps(), 30 * 1000);
+        const timer = this.resources.interval(() => this.refreshLiveOps(), 30 * 1000);
         if (timer && typeof timer.unref === 'function') timer.unref(); // never keep a Node test process alive
       }
     }
+  }
+
+  get resources() { return this._resources ||= new ResourceScope(); }
+
+  destroy() {
+    if (this._destroyed) return;
+    this._destroyed = true;
+    this.resources.dispose();
+    this.focus.destroy();
+    const video = this.$('clip-video');
+    video?.pause?.();
+    video?.removeAttribute?.('src');
+    video?.load?.();
+    this._revokeClipUrl();
+    for (const url of this._downloadUrls || []) URL.revokeObjectURL(url);
+    this._downloadUrls?.clear();
+    this._clip = null;
+    this._pickHandler = null;
+    this.$('toast-stack')?.replaceChildren?.();
   }
 
   // ------------------------------------------------------------------ helpers
@@ -107,7 +127,7 @@ export class MetaUI {
 
   _on(id, evt, fn) {
     const el = this.$(id);
-    if (el && el.addEventListener) el.addEventListener(evt, fn);
+    if (el && el.addEventListener) this.resources.listen(el, evt, fn);
   }
 
   _open(id) {
@@ -191,7 +211,7 @@ export class MetaUI {
     this._on('btn-start-rush', 'click', () => {
       g.audioSystem.init();
       g.audioSystem.playStart();
-      if (typeof g.audioSystem.playCatMeow === 'function') setTimeout(() => g.audioSystem.playCatMeow('cheerful'), 180);
+      if (typeof g.audioSystem.playCatMeow === 'function') this.resources.timeout(() => g.audioSystem.playCatMeow('cheerful'), 180);
       g.startBossRush();
     });
     this._on('btn-open-achievements', 'click', () => { this._tap(); this.ui.openCodex('achievements'); });
@@ -218,7 +238,7 @@ export class MetaUI {
     // Wardrobe: equip a trail or a hat
     const wardrobe = this.$('wardrobe-screen');
     if (wardrobe && wardrobe.addEventListener) {
-      wardrobe.addEventListener('click', (e) => {
+      this.resources.listen(wardrobe, 'click', (e) => {
         const item = this._closestAttr(e.target, 'data-cosmetic');
         if (!item) return;
         const kind = item.getAttribute('data-kind');
@@ -242,9 +262,9 @@ export class MetaUI {
     // Settings (event delegation: one listener per event type)
     const settingsRoot = this.$('settings-screen');
     if (settingsRoot && settingsRoot.addEventListener) {
-      settingsRoot.addEventListener('input', (e) => this._onSettingInput(e));
-      settingsRoot.addEventListener('change', (e) => this._onSettingChange(e));
-      settingsRoot.addEventListener('click', (e) => this._onSettingClick(e));
+      this.resources.listen(settingsRoot, 'input', (e) => this._onSettingInput(e));
+      this.resources.listen(settingsRoot, 'change', (e) => this._onSettingChange(e));
+      this.resources.listen(settingsRoot, 'click', (e) => this._onSettingClick(e));
     }
     this._on('btn-reset-settings', 'click', () => {
       g.settings.reset();
@@ -275,7 +295,7 @@ export class MetaUI {
     });
     const eventsBody = this.$('events-body');
     if (eventsBody && eventsBody.addEventListener) {
-      eventsBody.addEventListener('click', (e) => {
+      this.resources.listen(eventsBody, 'click', (e) => {
         const btn = this._closestAttr(e.target, 'data-liveops-action');
         if (!btn) return;
         const action = btn.getAttribute('data-liveops-action');
@@ -288,7 +308,7 @@ export class MetaUI {
     }
     const friend = this.$('daily-friend');
     if (friend && friend.addEventListener) {
-      friend.addEventListener('click', (e) => {
+      this.resources.listen(friend, 'click', (e) => {
         const btn = this._closestAttr(e.target, 'data-play-key');
         if (!btn) return;
         this._playFriendDay = btn.getAttribute('data-play-key');
@@ -302,7 +322,7 @@ export class MetaUI {
     // Companions
     const grid = this.$('companion-grid');
     if (grid && grid.addEventListener) {
-      grid.addEventListener('click', (e) => {
+      this.resources.listen(grid, 'click', (e) => {
         const item = this._closestAttr(e.target, 'data-companion');
         if (!item) return;
         const id = item.getAttribute('data-companion');
@@ -319,7 +339,7 @@ export class MetaUI {
     // Upgrade picker
     const choices = this.$('upgrade-choices');
     if (choices && choices.addEventListener) {
-      choices.addEventListener('click', (e) => {
+      this.resources.listen(choices, 'click', (e) => {
         const card = this._closestAttr(e.target, 'data-upgrade');
         if (card) this.chooseUpgrade(card.getAttribute('data-upgrade'));
       });
@@ -334,7 +354,7 @@ export class MetaUI {
     });
     const runes = this.$('practice-runes');
     if (runes && runes.addEventListener) {
-      runes.addEventListener('click', (e) => {
+      this.resources.listen(runes, 'click', (e) => {
         const chip = this._closestAttr(e.target, 'data-rune');
         if (chip && g.practice.selectRune(chip.getAttribute('data-rune'))) this._tap();
       });
@@ -343,7 +363,7 @@ export class MetaUI {
     // Alternative input pad
     const pad = this.$('rune-pad');
     if (pad && pad.addEventListener) {
-      pad.addEventListener('pointerdown', (e) => {
+      this.resources.listen(pad, 'pointerdown', (e) => {
         const btn = this._closestAttr(e.target, 'data-cast');
         if (!btn || e.isPrimary === false || (e.button !== undefined && e.button !== 0)) return;
         if (e.preventDefault) e.preventDefault();
@@ -351,7 +371,7 @@ export class MetaUI {
       });
       // Enter, Space and assistive technology activate buttons with a click of detail 0.
       // Pointer clicks already cast on press; leave those alone to avoid firing twice.
-      pad.addEventListener('click', (e) => {
+      this.resources.listen(pad, 'click', (e) => {
         if (e.detail !== 0) return;
         const btn = this._closestAttr(e.target, 'data-cast');
         if (btn) g.castRune(btn.getAttribute('data-cast'));
@@ -363,7 +383,7 @@ export class MetaUI {
   _confirmQuit() {
     const btn = this.$('btn-pause-menu');
     if (this._quitArmed) {
-      clearTimeout(this._quitTimer);
+      this.resources.clearTimeout(this._quitTimer);
       this._quitArmed = false;
       if (btn) btn.textContent = '🏠 Về Menu';
       this.game.quitToMenu();
@@ -371,7 +391,7 @@ export class MetaUI {
     }
     this._quitArmed = true;
     if (btn) btn.textContent = 'Chạm lần nữa để thoát';
-    this._quitTimer = setTimeout(() => {
+    this._quitTimer = this.resources.timeout(() => {
       this._quitArmed = false;
       if (btn) btn.textContent = '🏠 Về Menu';
     }, 3000);
@@ -1149,11 +1169,11 @@ export class MetaUI {
   renderPhraseChain(runes, phrase = null) {
     const el = this.$('phrase-chain');
     if (!el || !el.classList) return;
-    clearTimeout(this._chainTimer);
+    this.resources.clearTimeout(this._chainTimer);
     if (phrase) {
       el.classList.remove('hidden');
       el.innerHTML = `<span class="pc-done">${phrase.icon} ${phrase.name}</span>`;
-      this._chainTimer = setTimeout(() => el.classList.add('hidden'), 1400);
+      this._chainTimer = this.resources.timeout(() => el.classList.add('hidden'), 1400);
       return;
     }
     if (!runes || runes.length === 0) {
@@ -1250,13 +1270,14 @@ export class MetaUI {
     const clip = this._clip;
     if (!clip || typeof document === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return;
     const url = URL.createObjectURL(clip.blob);
+    this._downloadUrls.add(url);
     const a = document.createElement('a');
     a.href = url;
     a.download = this._clipFileName();
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    this.resources.timeout(() => { URL.revokeObjectURL(url); this._downloadUrls.delete(url); }, 4000);
   }
 
   /** Share the clip file with the system share sheet; falls back to a download where that is not possible */
@@ -1459,10 +1480,10 @@ export class MetaUI {
       stack.removeChild(stack.children[0]);
     }
 
-    const timer = setTimeout(() => {
+    this.resources.timeout(() => {
       if (toast.remove) toast.remove();
     }, TOAST_MS);
-    this._toastTimers.push(timer);
+
   }
 
   showAchievementToast(def) {

@@ -253,7 +253,12 @@ async function gameplay(page, v, templates) {
 async function rotationAndSafeArea(page, v) {
   await test(`${v.id}/rotation, interrupted input and safe area`,page,async()=>{
     await page.eval(`__ARCANE_GAME__.quitToMenu();__bench.play();__bench.park(2);__ARCANE_GAME__.score=678`);
-    const p=await page.eval(`(() => {const r=__ARCANE_GAME__.canvas.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+    // The HUD/rune pad changes arena geometry. Let ResizeObserver and the queued
+    // resize frame finish before capturing a stroke intended for the rotation.
+    await settle(page);
+    const ready=await page.eval(`(() => {const g=__ARCANE_GAME__,r=g.canvas.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,enabled:g.inputHandler.isEnabled,queued:!!g._resizeQueued,logical:{width:g.width,height:g.height},display:{width:r.width,height:r.height},hit:document.elementFromPoint(x,y)?.id};})()`);
+    check(ready.enabled&&!ready.queued&&ready.hit==='gameCanvas'&&Math.abs(ready.logical.width-ready.display.width)<=1&&Math.abs(ready.logical.height-ready.display.height)<=1,'Arena ready before rotation stroke',ready);
+    const p={x:ready.x,y:ready.y};
     await page.send('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',buttons:1,clickCount:1});
     check(await page.eval('__ARCANE_GAME__.inputHandler.isDrawing'),'Stroke started before resize');
     await viewport(page,{...v,width:v.height,height:v.width});

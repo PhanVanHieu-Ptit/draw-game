@@ -28,6 +28,36 @@ function arena() {
 }
 function frame(g, t) { const cb = requests.get(g._rafId); requests.delete(g._rafId); cb(t); }
 try {
+  check('destroy cancels queued resize/orientation work and removes browser listeners', () => {
+    const oldWindow = globalThis.window, oldDocument = globalThis.document;
+    const oldSet = globalThis.setTimeout, oldClear = globalThis.clearTimeout;
+    const timers = new Map(); let timerId = 0, resized = 0;
+    function target() {
+      const listeners = new Map();
+      return { listeners,
+        addEventListener(type, fn) { if (!listeners.has(type)) listeners.set(type, new Set()); listeners.get(type).add(fn); },
+        removeEventListener(type, fn) { listeners.get(type)?.delete(fn); },
+        dispatch(type) { for (const fn of listeners.get(type) || []) fn(); }
+      };
+    }
+    try {
+      globalThis.window = target(); globalThis.document = target();
+      globalThis.setTimeout = fn => { timers.set(++timerId, fn); return timerId; };
+      globalThis.clearTimeout = id => timers.delete(id);
+      requests.clear();
+      const g = arena(); g.resize = () => resized++;
+      g._bindResize(); window.dispatch('resize'); window.dispatch('orientationchange');
+      assert.ok(requests.size && timers.size, 'reproduction must queue both kinds of work');
+      g.destroy(); g.destroy();
+      for (const fn of [...requests.values(), ...timers.values()]) fn();
+      assert.equal(resized, 0, 'no queued callback may resize a destroyed game');
+      assert.equal(requests.size, 0); assert.equal(timers.size, 0);
+      assert.ok([...window.listeners.values(), ...document.listeners.values()].every(set => set.size === 0));
+    } finally {
+      globalThis.window = oldWindow; globalThis.document = oldDocument;
+      globalThis.setTimeout = oldSet; globalThis.clearTimeout = oldClear; requests.clear();
+    }
+  });
   check('starting twice creates one frame chain and preserves an active run', () => {
     requests.clear(); const g = arena(); g.start(); g.stateMachine.changeState(GAME_STATES.PLAYING); const id = g._rafId; g.start();
     assert.equal(g._rafId, id); assert.equal(requests.size, 1); assert.equal(g.stateMachine.getCurrentStateName(), GAME_STATES.PLAYING);

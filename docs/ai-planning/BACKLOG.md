@@ -51,7 +51,7 @@ Baseline: nhánh `content-management`, commit `d101898`, kế hoạch v1.2.0 (20
 
 ## Tổng quan
 
-- **66** task (61 đã xếp vào 8 sprint = 168 SP; 5 ở parking lot = 26 SP), **12** epic, **30** feature, **48** user story, **10** quyết định cần chủ dự án.
+- **67** task (61 đã xếp vào 8 sprint = 168 SP; 6 ở parking lot = 31 SP), **12** epic, **30** feature, **48** user story, **10** quyết định cần chủ dự án.
 
 | Epic | Tiêu đề | Ưu tiên | Task | SP |
 |---|---|---|---:|---:|
@@ -66,7 +66,7 @@ Baseline: nhánh `content-management`, commit `d101898`, kế hoạch v1.2.0 (20
 | [EP-OPS](#ep-ops) | Sẵn sàng vận hành production cho Admin | P2 | 6 | 24 |
 | [EP-ARC](#ep-arc) | Khả năng bảo trì của game | P2 | 6 | 21 |
 | [EP-UXL](#ep-uxl) | UX, accessibility & bản địa hóa | P2 | 5 | 17 |
-| [EP-REL](#ep-rel) | Sẵn sàng phát hành | P1 | 6 | 20 |
+| [EP-REL](#ep-rel) | Sẵn sàng phát hành | P1 | 7 | 25 |
 
 ## EP-FND
 
@@ -3784,6 +3784,7 @@ Perf harness và kiểm tra kích thước bundle.
 |---|---|---|---|---|---|
 | REL-02 | Harness hiệu năng rAF-interval và baseline | P2 | M (3) | S7 | not_started |
 | REL-06 | Kiểm chứng chương trình tối ưu 2026-12-03 và bàn giao bằng chứng | P0 | L (5) | parking | needs_review |
+| REL-07 | Optimization follow-up: teardown ownership and reduced-motion scenes | P0 | L (5) | parking | needs_review |
 
 ###### REL-02 — Harness hiệu năng rAF-interval và baseline
 
@@ -3906,6 +3907,78 @@ npm run test:optimization:browser
 
 - CPU renderer desktop cao hơn trong mẫu ngắn; cần profiling tiếp.
 - Ba suite quarantine và kiểm thử thiết bị thật vẫn mở.
+
+###### REL-07 — Optimization follow-up: teardown ownership and reduced-motion scenes
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Loại / Ưu tiên | bug / P0 |
+| Độ phức tạp / SP | L / 5 |
+| Sprint | parking lot (chưa xếp lịch) |
+| Người thực hiện | agent |
+| Dependencies | — |
+| Quyết định chặn | — |
+| Gap liên quan | GAP-107, GAP-402 |
+| Trạng thái | needs_review |
+
+**Mô tả.** User-authorized 2026-12-04 audit and sequential implementation; details in docs/optimization-2026-12-04/PLAN.md. Does not close broader roadmap decisions.
+
+**Affected files**
+
+- `src/core/Game.js`
+- `src/core/ResourceScope.js (mới)`
+- `src/ui/UIManager.js`
+- `src/ui/MetaUI.js`
+- `src/ui/FocusManager.js`
+- `tests/runtime-lifecycle.test.js`
+- `tests/ui-lifecycle.test.js (mới)`
+- `tests/manifest.json`
+- `scripts/validate-lifecycle.mjs (mới)`
+- `docs/optimization-2026-12-04/*`
+- `README.md`
+- `arcane-paws-standalone.html`
+- `dist/index.html`
+- `dist/arcane-paws-standalone.html`
+- `src/systems/SoundSystem.js`
+- `tests/audio-lifecycle.test.js (mới)`
+- `test-doodle-levels-story.js`
+- `scripts/qa/browser.mjs`
+
+**Implementation steps (subtask)**
+
+1. `REL-07.1` — Freeze baseline and reproduce teardown faults.
+2. `REL-07.2` — Implement game resource cleanup; verify before moving on.
+3. `REL-07.3` — Implement UI/focus resource cleanup; verify.
+4. `REL-07.4` — Respect reduced effects and page visibility for decorative scenes; verify.
+5. `REL-07.5` — Run production measurements and cross-device regression; document limits.
+
+**Acceptance criteria**
+
+- [ ] Original teardown reproduction fails and fixed source passes.
+- [ ] All active game/admin suites and relevant browser checks pass without weakening assertions.
+- [ ] Fresh before/after evidence and remaining device validation documented.
+
+**Definition of Done (riêng task; cộng với DoD chung ở đầu file)**
+
+- [ ] Implementation và bằng chứng kiểm chứng tồn tại.
+- [ ] Không tuyên bố physical-device, leak freedom hoặc CPU/battery improvement khi chưa đo.
+- [ ] Mã chờ review; không tự tạo commit/merge hay đóng các task roadmap rộng hơn.
+
+**Verification commands**
+
+```sh
+npm test
+npm run test:admin
+npm run build
+npm --prefix admin run build
+node docs/ai-planning/tools/plan.mjs validate
+```
+
+**Rủi ro**
+
+- No physical-device, Safari/Firefox, audible-output or full accessibility conformance verification.
+- One prior 375x812 pre-rotation stroke setup failure is retained; strengthened readiness rerun passed but exact original cause is unconfirmed.
+- Short memory/CPU samples do not prove leak freedom or battery improvement.
 
 ##### Story US-REL-3
 

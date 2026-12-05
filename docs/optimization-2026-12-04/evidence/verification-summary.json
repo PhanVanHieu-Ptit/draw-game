@@ -1,0 +1,132 @@
+{
+  "gameSuites": {
+    "before": 41,
+    "after": 43,
+    "afterReportedAssertions": 1610,
+    "quarantined": 3
+  },
+  "adminIntegrationPassed": 52,
+  "adminUiPassed": 28,
+  "recognitionFixtures": 294,
+  "pointerStrokes": 104,
+  "tutorialViewports": 5,
+  "feedbackChecks": 90,
+  "finalQa": {
+    "passed": 130,
+    "failed": 0,
+    "manualReviewRequired": true
+  },
+  "qaFinalArtifactSha256": "eaf830881d6a53af7efd9e304a8918dbd6de1e043bbebb8b99d6c2817546ce1d",
+  "qaPrimaryViewports": [
+    {
+      "id": "320x568",
+      "width": 320,
+      "height": 568,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "360x800",
+      "width": 360,
+      "height": 800,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "375x812",
+      "width": 375,
+      "height": 812,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "390x844",
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "430x932",
+      "width": 430,
+      "height": 932,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "touch": true,
+      "dpr": 1
+    },
+    {
+      "id": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "touch": true,
+      "dpr": 1
+    },
+    {
+      "id": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "touch": false,
+      "dpr": 1
+    },
+    {
+      "id": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "dpr": 1
+    },
+    {
+      "id": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "touch": false,
+      "dpr": 1
+    }
+  ],
+  "qaPerformanceScenarios": 20,
+  "qaScreenshots": 101,
+  "qaMemoryGrowth": [
+    {
+      "viewport": "320x568",
+      "growth": {
+        "heapBytes": 237108,
+        "nodes": 0,
+        "listeners": 0
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "growth": {
+        "heapBytes": 225528,
+        "nodes": 15,
+        "listeners": 0
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "growth": {
+        "heapBytes": 277564,
+        "nodes": 2,
+        "listeners": -2
+      }
+    }
+  ],
+  "performanceComparison": {
+    "complete28Scenarios": true,
+    "allAfterP95AtMost50Ms": true,
+    "noP95IncreaseAbove25Percent": true
+  },
+  "remaining": [
+    "Physical devices and Safari/Firefox were not tested.",
+    "No full audible-output/screen-reader/thermal/native-GPU-memory validation.",
+    "Three existing suites remain quarantined.",
+    "One earlier rotation precondition failure retained; strengthened readiness rerun passed, exact original cause was not captured.",
+    "No causal FPS/loading/CPU/battery improvement claim."
+  ]
+}

@@ -20,10 +20,10 @@
 | [S5](#sprint-5) | Refactor & sẵn sàng production (có điều kiện) | not_started | 7 | 24 | 120% | DEC-05, DEC-09 |
 | [S6](#sprint-6) | UX, accessibility, bản địa hóa & vận hành | not_started | 8 | 24 | 120% | DEC-06, DEC-07 |
 | [S7](#sprint-7) | Sẵn sàng phát hành | not_started | 5 | 15 | 75% | — |
-| [Parking](#parking-lot) | Có điều kiện / tùy chọn | — | 5 | 26 | — | — |
-| **Tổng** | | | **66** | **194** | | |
+| [Parking](#parking-lot) | Có điều kiện / tùy chọn | — | 6 | 31 | — | — |
+| **Tổng** | | | **67** | **199** | | |
 
-Tổng SP = **194**: đã xếp sprint **168** (61 task) + parking lot **26** (5 task). "Trạng thái" của sprint được SUY RA từ trạng thái các task (không lưu riêng nên không thể lỗi thời).
+Tổng SP = **199**: đã xếp sprint **168** (61 task) + parking lot **31** (6 task). "Trạng thái" của sprint được SUY RA từ trạng thái các task (không lưu riêng nên không thể lỗi thời).
 
 ## Đồ thị dependency
 
@@ -114,6 +114,7 @@ flowchart LR
     ARC_03["ARC-03"]
     ARC_05["ARC-05"]
     REL_06["REL-06"]
+    REL_07["REL-07"]
   end
   FND_01 --> FND_03
   FND_02 --> FND_03
@@ -194,7 +195,7 @@ flowchart LR
   classDef p1 fill:#ffedd5,stroke:#c2410c,color:#111;
   classDef p2 fill:#dbeafe,stroke:#1d4ed8,color:#111;
   classDef p3 fill:#f3f4f6,stroke:#6b7280,color:#111;
-  class FND_01,FND_05,TST_01,TST_03,REL_06 p0;
+  class FND_01,FND_05,TST_01,TST_03,REL_06,REL_07 p0;
   class FND_02,FND_03,TST_02,ADM_01,ADM_02,SEC_01,RUN_01,RUN_02,RUN_03,RUN_04,RUN_05,RUN_07,RUN_08,IPA_01,IPA_02,IPA_04,ARC_06,REL_01 p1;
   class FND_04,TST_04,TST_05,TST_06,TST_07,ADM_03,ADM_04,SEC_02,SEC_03,RUN_06,BAL_01,IPA_03,IPA_05,IPA_06,OPS_01,OPS_02,OPS_03,OPS_04,ARC_01,UXL_03,UXL_05,REL_02,REL_03,REL_04,REL_05 p2;
   class ADM_05,ADM_06,ADM_07,RUN_09,BAL_02,BAL_03,IPA_07,MOD_01,MOD_02,OPS_05,OPS_06,ARC_02,ARC_03,ARC_04,ARC_05,UXL_01,UXL_02,UXL_04 p3;
@@ -652,6 +653,7 @@ Task có điều kiện hoặc tùy chọn — chưa xếp sprint; chỉ khởi 
 | ARC-03 | [Parking lot] Tách controller khỏi Game.js (Story/Lore, Cosmetics, Endless-save) | P3 | 5 | — | ARC-02 |
 | ARC-05 | [Parking lot] Baseline kiểm tra kiểu cho JS của game (JSDoc + tsc --checkJs) | P3 | 3 | — | ARC-04 |
 | REL-06 | Kiểm chứng chương trình tối ưu 2026-12-03 và bàn giao bằng chứng | P0 | 5 | — | — |
+| REL-07 | Optimization follow-up: teardown ownership and reduced-motion scenes | P0 | 5 | — | — |
 
 ## Danh sách quyết định cần chủ dự án
 

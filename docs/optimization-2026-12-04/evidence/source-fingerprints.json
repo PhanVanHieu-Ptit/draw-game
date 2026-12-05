@@ -1,0 +1,10 @@
+{
+  "src/core/ResourceScope.js": "39241fbbc196fc299317794929fee816477d216b57255a05b8cb309bf7474fc5",
+  "src/core/Game.js": "be32615176bc3d71d5cdb4d768b9bf9e45bfa435972be27bdf146f2deb18af76",
+  "src/systems/SoundSystem.js": "d900c7bd20ecd33b19f596a8aec280647ecdddefbff2d2b171293d5529d7caf8",
+  "src/ui/UIManager.js": "b26ff7d8d5d618113b8514ad847d0f0f3a7009cab53c6cc3d00ee7927550cf8d",
+  "src/ui/MetaUI.js": "4ee231b00062b8da5faba00de3111bc000fe96f6d5870cab9c2500c3ffe71399",
+  "src/ui/FocusManager.js": "78dd5d5e46a4e0ca3286a16a3973289a7ad8d4be0b4694d4e5e6637a23b40bdb",
+  "scripts/validate-lifecycle.mjs": "663912df2e4585cd282222395659493b9840d6cafa71fc0754ef32ffde9b54ef",
+  "scripts/qa/browser.mjs": "f712cc9cc0b85309fa8eeac4bceeef53390044d46cf0a676e63b5f8f859ebe08"
+}
