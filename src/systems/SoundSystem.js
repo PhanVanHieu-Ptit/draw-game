@@ -14,6 +14,7 @@
  * 6. Automatic AudioContext resume on first user interaction.
  */
 
+import { ResourceScope } from '../core/ResourceScope.js';
 import { REAL_CAT_MEOW_BASE64 } from './catMeowAudioData.js';
 
 /**
@@ -166,11 +167,46 @@ export class SoundSystem {
    * AudioContext Lifecycle & Browser Autoplay Compliance
    * ------------------------------------------------------------------------- */
 
+  get resources() { return this._resources ||= new ResourceScope(); }
+
+  /** Release this instance permanently; async decoders and delayed sounds may finish after teardown. */
+  destroy() {
+    if (this._destroyed) return this._destroyPromise;
+    this._destroyed = true;
+    this._loadAbort?.abort();
+    if (typeof window !== 'undefined' && this._unlockHandler) {
+      for (const type of ['pointerdown', 'mousedown', 'touchstart', 'keydown']) {
+        window.removeEventListener?.(type, this._unlockHandler, { capture: true });
+      }
+    }
+    this._unlockHandler = null;
+    this.stopBGM();
+    this.stopOneShots();
+    this.stopDraw();
+    this.resources.dispose();
+    const ctx = this.ctx;
+    this.ctx = null;
+    this._audioBuffers = {};
+    this._loadingTracks = {};
+    this._realCatBuffer = null;
+    this._loadingRealCat = false;
+    this._preloadChain = null;
+    for (const track of this._recordDest?.stream?.getTracks?.() || []) track.stop();
+    for (const key of ['masterGain', 'catGain', 'bgmGain', 'outputGain', 'compressor', '_recordDest', '_recordGain']) {
+      try { this[key]?.disconnect?.(); } catch { /* context may already be closed */ }
+      this[key] = null;
+    }
+    try { this._destroyPromise = Promise.resolve(ctx?.close?.()).catch(() => {}); }
+    catch { this._destroyPromise = Promise.resolve(); }
+    return this._destroyPromise;
+  }
+
   /**
    * Lazily initialize AudioContext and master signal chain
    * @returns {AudioContext|null}
    */
   init() {
+    if (this._destroyed) return null;
     if (this.ctx) {
       if (this.ctx.state === 'suspended' && !this._suspendedForHidden) {
         this.ctx.resume().catch(() => {});
@@ -246,7 +282,7 @@ export class SoundSystem {
    * @returns {boolean} True if ready to play audio
    */
   _ensureReady() {
-    if (this.isMuted) return false;
+    if (this._destroyed || this.isMuted) return false;
     // Page hidden: a late timer (a meow scheduled before the tab was left) must not wake the audio thread again
     if (this._suspendedForHidden) return false;
 
@@ -277,6 +313,7 @@ export class SoundSystem {
     const unlockEvents = ['pointerdown', 'mousedown', 'touchstart', 'keydown'];
 
     this._unlockHandler = () => {
+      if (this._destroyed) return;
       if (!this.ctx) {
         this.init();
       } else if (this.ctx.state === 'suspended') {
@@ -564,9 +601,9 @@ export class SoundSystem {
 
     // Auto-silence voice if no subsequent motion received within 120ms
     if (this._drawFadeTimeout) {
-      clearTimeout(this._drawFadeTimeout);
+      this.resources.clearTimeout(this._drawFadeTimeout);
     }
-    this._drawFadeTimeout = setTimeout(() => {
+    this._drawFadeTimeout = this.resources.timeout(() => {
       this.stopDraw();
     }, 120);
   }
@@ -608,7 +645,7 @@ export class SoundSystem {
     this._lastDrawTime = null;
 
     if (this._drawFadeTimeout) {
-      clearTimeout(this._drawFadeTimeout);
+      this.resources.clearTimeout(this._drawFadeTimeout);
       this._drawFadeTimeout = null;
     }
 
@@ -620,7 +657,7 @@ export class SoundSystem {
     gain.gain.cancelScheduledValues(now);
     gain.gain.linearRampToValueAtTime(0.0001, now + 0.08);
 
-    setTimeout(() => {
+    this.resources.timeout(() => {
       try {
         osc1.stop();
         osc2.stop();
@@ -1249,7 +1286,8 @@ export class SoundSystem {
           return;
         } catch (err) {}
       } else {
-        this._preloadRealCatAudio();
+        if (this._destroyed) return;
+    this._preloadRealCatAudio();
       }
     }
 
@@ -1568,7 +1606,7 @@ export class SoundSystem {
 
     const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
     notes.forEach((freq, idx) => {
-      setTimeout(() => {
+      this.resources.timeout(() => {
         this._playTone(freq, 0.32, 'sine', 0.18);
       }, idx * 60);
     });
@@ -1585,7 +1623,7 @@ export class SoundSystem {
     // Procedural melancholic descending motif fallback
     const sequence = [440, 392, 349.23, 293.66, 220];
     sequence.forEach((freq, idx) => {
-      setTimeout(() => {
+      this.resources.timeout(() => {
         this._playTone(freq, 0.45, 'sine', 0.24);
       }, idx * 180);
     });
@@ -1602,7 +1640,7 @@ export class SoundSystem {
     // Procedural start fanfare fallback
     const sequence = [392, 523.25, 659.25, 783.99];
     sequence.forEach((freq, idx) => {
-      setTimeout(() => {
+      this.resources.timeout(() => {
         this._playTone(freq, 0.25, 'triangle', 0.22);
       }, idx * 90);
     });
@@ -1619,7 +1657,7 @@ export class SoundSystem {
     // Procedural victory chime fallback
     const sequence = [293.66, 369.99, 440.00, 587.33, 739.99, 880.00];
     sequence.forEach((freq, idx) => {
-      setTimeout(() => {
+      this.resources.timeout(() => {
         this._playTone(freq, 0.35, 'triangle', 0.22);
       }, idx * 100);
     });
@@ -1634,7 +1672,7 @@ export class SoundSystem {
 
     const notes = [523.25, 659.25, 783.99, 1046.50];
     notes.forEach((freq, idx) => {
-      setTimeout(() => {
+      this.resources.timeout(() => {
         this._playTone(freq, 0.3, 'triangle', 0.2);
       }, idx * 70);
     });
@@ -1821,7 +1859,7 @@ export class SoundSystem {
    * @private
    */
   _preloadRealCatAudio() {
-    if (!this.ctx || this._realCatBuffer || this._loadingRealCat) return;
+    if (this._destroyed || !this.ctx || this._realCatBuffer || this._loadingRealCat) return;
     this._loadingRealCat = true;
 
     try {
@@ -1834,7 +1872,7 @@ export class SoundSystem {
         }
         if (typeof this.ctx.decodeAudioData === 'function') {
           this.ctx.decodeAudioData(bytes.buffer.slice(0), (buf) => {
-            this._realCatBuffer = buf;
+            if (!this._destroyed) this._realCatBuffer = buf;
             this._loadingRealCat = false;
           }, () => {
             this._loadingRealCat = false;
@@ -1856,6 +1894,8 @@ export class SoundSystem {
    * @returns {Promise<AudioBuffer|null>}
    */
   async _loadAudioTrack(name) {
+    if (this._destroyed) return null;
+    this._loadAbort ||= typeof AbortController === 'function' ? new AbortController() : null;
     if (this._audioBuffers[name]) return this._audioBuffers[name];
     // Standalone uses the procedural soundtrack. Local fetches are rejected by
     // browser file-origin rules, so avoid both the request and repeated retries.
@@ -1875,13 +1915,15 @@ export class SoundSystem {
       const paths = this._audioPathHint ? [this._audioPathHint, ...AUDIO_PATHS.filter((p) => p !== this._audioPathHint)] : AUDIO_PATHS;
 
       for (const base of paths) {
+        if (this._destroyed) return null;
         const url = `${base}${name}.mp3`;
         try {
-          const resp = await fetch(url);
+          const resp = await fetch(url, { signal: this._loadAbort?.signal });
           if (resp && resp.ok) {
             const arrayBuf = await resp.arrayBuffer();
             if (this.ctx) {
               const audioBuf = await this.ctx.decodeAudioData(arrayBuf);
+              if (this._destroyed) return null;
               this._audioBuffers[name] = audioBuf;
               this._audioPathHint = base;
               delete this._trackFailedAt[name];
@@ -1900,6 +1942,7 @@ export class SoundSystem {
           // Otherwise continue to the next candidate folder
         }
       }
+      if (this._destroyed) return null;
       this._trackFailedAt[name] = Date.now();
       delete this._loadingTracks[name];
       return null;
@@ -1985,6 +2028,7 @@ export class SoundSystem {
    * @param {string} [track='main'] 'main' | 'boss'
    */
   startBGM(track = 'main') {
+    if (this._destroyed) return;
     this.isBGMPlaying = true;
     this.isBGMPaused = false;
     this._activeBGMTrack = track;
@@ -2017,13 +2061,13 @@ export class SoundSystem {
 
     // Meanwhile, run eerie procedural Halloween synth loop as instant fallback
     if (this._bgmInterval) {
-      clearInterval(this._bgmInterval);
+      this.resources.clearInterval(this._bgmInterval);
     }
 
     this._bgmStep = 0;
     this._bgmNextNoteTime = this.ctx.currentTime + 0.05;
 
-    this._bgmInterval = setInterval(() => {
+    this._bgmInterval = this.resources.interval(() => {
       this._scheduleBGM();
     }, 60);
   }
@@ -2049,7 +2093,7 @@ export class SoundSystem {
 
     // Stop procedural interval since authentic music is active
     if (this._bgmInterval) {
-      clearInterval(this._bgmInterval);
+      this.resources.clearInterval(this._bgmInterval);
       this._bgmInterval = null;
     }
 
@@ -2086,7 +2130,7 @@ export class SoundSystem {
       this._currentBGMSource = null;
     }
     if (this._bgmInterval) {
-      clearInterval(this._bgmInterval);
+      this.resources.clearInterval(this._bgmInterval);
       this._bgmInterval = null;
     }
   }
@@ -2095,6 +2139,7 @@ export class SoundSystem {
    * Resume background music
    */
   resumeBGM() {
+    if (this._destroyed) return;
     if (this.isBGMPlaying && this.isBGMPaused) {
       this.isBGMPaused = false;
       if (this._audioBuffers['main']) {
@@ -2102,7 +2147,7 @@ export class SoundSystem {
       } else {
         if (this.ctx) {
           this._bgmNextNoteTime = this.ctx.currentTime + 0.05;
-          this._bgmInterval = setInterval(() => {
+          this._bgmInterval = this.resources.interval(() => {
             this._scheduleBGM();
           }, 60);
         }
@@ -2125,7 +2170,7 @@ export class SoundSystem {
       this._currentBGMSource = null;
     }
     if (this._bgmInterval) {
-      clearInterval(this._bgmInterval);
+      this.resources.clearInterval(this._bgmInterval);
       this._bgmInterval = null;
     }
   }

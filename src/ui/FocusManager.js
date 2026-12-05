@@ -87,7 +87,7 @@ export class FocusManager {
     this._holds = new Map();
     // Inert excludes the backdrop, but Tab at the boundary can still leave the document.
     // Keep both directions inside the top dialog, including when its container has focus.
-    doc?.addEventListener?.('keydown', (event) => {
+    this._onKeydown = (event) => {
       if (event.key !== 'Tab' || event.defaultPrevented || !this.hasOpen) return;
       const el = this._stack[this._stack.length - 1].el;
       const controls = typeof el.querySelectorAll === 'function'
@@ -101,7 +101,13 @@ export class FocusManager {
         event.preventDefault();
         controls[event.shiftKey ? controls.length - 1 : 0].focus();
       }
-    });
+    };
+    doc?.addEventListener?.('keydown', this._onKeydown);
+  }
+
+  destroy() {
+    this.doc?.removeEventListener?.('keydown', this._onKeydown);
+    this.reset();
   }
 
   /** Everything the player could still reach under a new layer: the arena, notices and other open screens */

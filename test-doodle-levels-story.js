@@ -1,3 +1,4 @@
+import { ResourceScope } from './src/core/ResourceScope.js';
 /**
  * @file test-doodle-levels-story.js
  * @description Comprehensive automated verification for Google Doodle 2016 5-Level & Story System.
@@ -227,6 +228,7 @@ console.log('\n--- 6. Testing Final Level Detection & Stage-Complete Banner ---'
   const { UIManager } = await import('./src/ui/UIManager.js');
   const el = () => ({ className: '', textContent: '' });
   const makeCtx = () => ({
+    resources: new ResourceScope(),
     levelTransitionBanner: el(), ltbNumber: el(), ltbTitle: el(), ltbEn: el(), ltbPrompt: el(),
     _ltbTimeout: null, _ltbDrawTimeout: null,
     hideDialogue() {} // banners clear the dialogue toast first
@@ -242,8 +244,8 @@ console.log('\n--- 6. Testing Final Level Detection & Stage-Complete Banner ---'
   assert(!/KHU VỰC MỚI/.test(last.ltbPrompt.textContent), 'The final stage never announces a "new area"');
   assert(/GIẢI CỨU/.test(last.ltbPrompt.textContent), 'The final stage banner announces the academy rescue');
   assert(/ALL STAGES/.test(last.ltbEn.textContent), 'The final stage banner reads "ALL STAGES COMPLETED"');
-  clearTimeout(normal._ltbTimeout);
-  clearTimeout(last._ltbTimeout);
+  normal.resources.dispose();
+  last.resources.dispose();
 }
 
 // -------------------------------------------------------------------------

@@ -1,3 +1,4 @@
+import { ResourceScope } from '../core/ResourceScope.js';
 import { storyContent } from '../../shared/story/runtime.js';
 /**
  * @file UIManager.js
@@ -192,11 +193,26 @@ export class UIManager {
     this.meta = new MetaUI(this);
     this._describeScreens();
     this._syncMuteButton(this.game.settings.get('muted'));
-    this.game.settings.onChange((key, value) => {
+    this.resources.add(this.game.settings.onChange((key, value) => {
       if (key === 'muted') this._syncMuteButton(value);
       if (key === 'altInput') this.meta.applyAltInput();
       if (key === 'assist') this.meta.applyAssistBadge();
-    });
+      if (key === 'reducedEffects') this._syncSceneMotion();
+    }));
+    this.resources.listen(document, 'visibilitychange', () => this._syncSceneMotion());
+  }
+
+  get resources() { return this._resources ||= new ResourceScope(); }
+
+  destroy() {
+    if (this._destroyed) return;
+    this._destroyed = true;
+    this._stopStoryAnim();
+    this._stopVictoryAnim();
+    this.resources.dispose();
+    this.meta?.destroy();
+    this._noticeChannel?.clear();
+    this._castChannel?.clear();
   }
 
   /** Keep the HUD speaker icon in step with the mute setting (it can also be changed in Settings) */
@@ -253,11 +269,11 @@ export class UIManager {
     // Menu Buttons
     const btnStartStory = document.getElementById('btn-start-story');
     if (btnStartStory) {
-      btnStartStory.addEventListener('click', () => {
+      this.resources.listen(btnStartStory, 'click', () => {
         this.game.audioSystem.init();
         this.game.audioSystem.playStart();
         if (typeof this.game.audioSystem.playCatMeow === 'function') {
-          setTimeout(() => this.game.audioSystem.playCatMeow('cheerful'), 180);
+          this.resources.timeout(() => this.game.audioSystem.playCatMeow('cheerful'), 180);
         }
         // Start from Story Cutscene, then into Selected Level
         this.game.stateMachine.changeState(GAME_STATES.STORY, { startLevel: this.selectedStage });
@@ -266,11 +282,11 @@ export class UIManager {
 
     const btnStartEndless = document.getElementById('btn-start-endless');
     if (btnStartEndless) {
-      btnStartEndless.addEventListener('click', () => {
+      this.resources.listen(btnStartEndless, 'click', () => {
         this.game.audioSystem.init();
         this.game.audioSystem.playStart();
         if (typeof this.game.audioSystem.playCatMeow === 'function') {
-          setTimeout(() => this.game.audioSystem.playCatMeow('cheerful'), 180);
+          this.resources.timeout(() => this.game.audioSystem.playCatMeow('cheerful'), 180);
         }
         this.game.waveSystem.setMode('ENDLESS');
         this.game.stateMachine.changeState(GAME_STATES.PLAYING, { resetData: true });
@@ -279,7 +295,7 @@ export class UIManager {
 
     const btnViewStory = document.getElementById('btn-view-story');
     if (btnViewStory) {
-      btnViewStory.addEventListener('click', () => {
+      this.resources.listen(btnViewStory, 'click', () => {
         this.game.audioSystem.init();
         this.game.stateMachine.changeState(GAME_STATES.STORY, { previewOnly: true });
       });
@@ -287,7 +303,7 @@ export class UIManager {
 
     // Story Cutscene Controls
     if (this.btnStoryNext) {
-      this.btnStoryNext.addEventListener('click', () => {
+      this.resources.listen(this.btnStoryNext, 'click', () => {
         if (this.currentStoryAct === 'intro') {
           const slides = storyContent.slides.INTRO;
           if (this.currentStoryIndex < slides.length - 1) {
@@ -333,7 +349,7 @@ export class UIManager {
     }
 
     if (this.btnStoryPrev) {
-      this.btnStoryPrev.addEventListener('click', () => {
+      this.resources.listen(this.btnStoryPrev, 'click', () => {
         if (this.currentStoryAct === 'intro') {
           if (this.currentStoryIndex > 0) {
             this.showStorySlide(this.currentStoryIndex - 1);
@@ -361,7 +377,7 @@ export class UIManager {
     }
 
     if (this.btnSkipStory) {
-      this.btnSkipStory.addEventListener('click', () => {
+      this.resources.listen(this.btnSkipStory, 'click', () => {
         if (this._endingOverlay) {
           this.closeEnding();
         } else if (this.isStoryPreviewMode) {
@@ -381,7 +397,7 @@ export class UIManager {
     if (this.storyChapterBar) {
       const chapBtns = this.storyChapterBar.querySelectorAll('.story-chap-btn');
       chapBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
+        this.resources.listen(btn, 'click', () => {
           const act = btn.getAttribute('data-act');
           if (act === 'intro') {
             this.showStorySlide(0);
@@ -399,7 +415,7 @@ export class UIManager {
 
     // Play Level button from story chapter review
     if (this.btnStoryPlayLevel) {
-      this.btnStoryPlayLevel.addEventListener('click', () => {
+      this.resources.listen(this.btnStoryPlayLevel, 'click', () => {
         this.game.audioSystem.playStart();
         this.game.waveSystem.setMode('STORY');
         this.game.stateMachine.changeState(GAME_STATES.PLAYING, {
@@ -412,10 +428,10 @@ export class UIManager {
     // Victory Screen Buttons
     const btnVicReplay = document.getElementById('btn-vic-replay-story');
     if (btnVicReplay) {
-      btnVicReplay.addEventListener('click', () => {
+      this.resources.listen(btnVicReplay, 'click', () => {
         this.game.audioSystem.playStart();
         if (typeof this.game.audioSystem.playCatMeow === 'function') {
-          setTimeout(() => this.game.audioSystem.playCatMeow('cheerful'), 180);
+          this.resources.timeout(() => this.game.audioSystem.playCatMeow('cheerful'), 180);
         }
         this.game.bossRush = false; // "replay story" after a Boss Rush must be the real Story
         this.game.waveSystem.setMode('STORY');
@@ -425,10 +441,10 @@ export class UIManager {
 
     const btnVicEndless = document.getElementById('btn-vic-play-endless');
     if (btnVicEndless) {
-      btnVicEndless.addEventListener('click', () => {
+      this.resources.listen(btnVicEndless, 'click', () => {
         this.game.audioSystem.playStart();
         if (typeof this.game.audioSystem.playCatMeow === 'function') {
-          setTimeout(() => this.game.audioSystem.playCatMeow('cheerful'), 180);
+          this.resources.timeout(() => this.game.audioSystem.playCatMeow('cheerful'), 180);
         }
         this.game.bossRush = false;
         this.game.waveSystem.setMode('ENDLESS');
@@ -437,14 +453,22 @@ export class UIManager {
     }
 
     // Codex Buttons & Tabs
+    this.resources.listen(this.codexGrid, 'click', (e) => {
+      const btn = e.target?.closest?.('.codex-story-btn');
+      if (!btn) return;
+      e.stopPropagation();
+      const targetChapter = parseInt(btn.getAttribute('data-chapter'), 10) || 1;
+      this.closeCodex();
+      this.game.stateMachine.changeState(GAME_STATES.STORY, { previewOnly: true, startChapter: targetChapter });
+    });
     if (this.btnOpenCodex) {
-      this.btnOpenCodex.addEventListener('click', () => {
+      this.resources.listen(this.btnOpenCodex, 'click', () => {
         this.openCodex();
       });
     }
 
     if (this.btnCloseCodex) {
-      this.btnCloseCodex.addEventListener('click', () => {
+      this.resources.listen(this.btnCloseCodex, 'click', () => {
         this.closeCodex();
       });
     }
@@ -452,7 +476,7 @@ export class UIManager {
     if (this.codexTabs) {
       const tabBtns = this.codexTabs.querySelectorAll('.codex-tab-btn');
       tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
+        this.resources.listen(btn, 'click', () => {
           tabBtns.forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           const filter = btn.getAttribute('data-filter') || 'all';
@@ -463,20 +487,20 @@ export class UIManager {
 
     // Dialogue Toast Click to dismiss
     if (this.dialogueToast) {
-      this.dialogueToast.addEventListener('click', () => {
+      this.resources.listen(this.dialogueToast, 'click', () => {
         this.hideDialogue();
       });
     }
 
     if (this.diagClose) {
-      this.diagClose.addEventListener('click', (e) => {
+      this.resources.listen(this.diagClose, 'click', (e) => {
         e.stopPropagation();
         this.hideDialogue();
       });
     }
 
     if (this.hudCompanionBadge) {
-      this.hudCompanionBadge.addEventListener('click', () => {
+      this.resources.listen(this.hudCompanionBadge, 'click', () => {
         this._onCompanionClicked();
       });
     }
@@ -484,7 +508,7 @@ export class UIManager {
     // HUD Pause
     const btnPause = document.getElementById('btn-pause');
     if (btnPause) {
-      btnPause.addEventListener('click', () => {
+      this.resources.listen(btnPause, 'click', () => {
         if (this.game.stateMachine.getCurrentStateName() === GAME_STATES.PLAYING) {
           this.game.stateMachine.changeState(GAME_STATES.PAUSE);
         }
@@ -494,7 +518,7 @@ export class UIManager {
     // Pause Resume
     const btnResume = document.getElementById('btn-resume');
     if (btnResume) {
-      btnResume.addEventListener('click', () => {
+      this.resources.listen(btnResume, 'click', () => {
         this.game.stateMachine.changeState(GAME_STATES.PLAYING);
       });
     }
@@ -502,7 +526,7 @@ export class UIManager {
     // Pause Restart
     const btnRestart = document.getElementById('btn-restart');
     if (btnRestart) {
-      btnRestart.addEventListener('click', () => {
+      this.resources.listen(btnRestart, 'click', () => {
         this.game.resetGameData();
         this.game.stateMachine.changeState(GAME_STATES.PLAYING);
       });
@@ -511,10 +535,10 @@ export class UIManager {
     // GameOver Play Again
     const btnPlayAgain = document.getElementById('btn-play-again');
     if (btnPlayAgain) {
-      btnPlayAgain.addEventListener('click', () => {
+      this.resources.listen(btnPlayAgain, 'click', () => {
         this.game.audioSystem.playStart();
         if (typeof this.game.audioSystem.playCatMeow === 'function') {
-          setTimeout(() => this.game.audioSystem.playCatMeow('cheerful'), 180);
+          this.resources.timeout(() => this.game.audioSystem.playCatMeow('cheerful'), 180);
         }
         this.game.resetGameData();
         this.game.stateMachine.changeState(GAME_STATES.PLAYING);
@@ -523,31 +547,31 @@ export class UIManager {
 
     // Wizard Card Share Buttons & Controls
     if (this.btnMenuWizardCard) {
-      this.btnMenuWizardCard.addEventListener('click', () => {
+      this.resources.listen(this.btnMenuWizardCard, 'click', () => {
         this.showWizardCard({ isHighScorePreview: true });
       });
     }
 
     if (this.btnVicWizardCard) {
-      this.btnVicWizardCard.addEventListener('click', () => {
+      this.resources.listen(this.btnVicWizardCard, 'click', () => {
         this.showWizardCard(this._lastCardData || { isVictory: true });
       });
     }
 
     if (this.btnGoWizardCard) {
-      this.btnGoWizardCard.addEventListener('click', () => {
+      this.resources.listen(this.btnGoWizardCard, 'click', () => {
         this.showWizardCard(this._lastCardData || { isVictory: false });
       });
     }
 
     if (this.btnCloseWizardCard) {
-      this.btnCloseWizardCard.addEventListener('click', () => {
+      this.resources.listen(this.btnCloseWizardCard, 'click', () => {
         this.hideWizardCard();
       });
     }
 
     if (this.btnDownloadCard) {
-      this.btnDownloadCard.addEventListener('click', () => {
+      this.resources.listen(this.btnDownloadCard, 'click', () => {
         const score = this.wizardCardCanvas?.__cardScore || this.game.score || 0;
         downloadCardImage(this.wizardCardCanvas, `the-phap-su-momo-${score}.png`);
         this.showCardToast('📥 Đang tải ảnh Thẻ Pháp Sư về máy...');
@@ -555,7 +579,7 @@ export class UIManager {
     }
 
     if (this.btnCopyCardImg) {
-      this.btnCopyCardImg.addEventListener('click', async () => {
+      this.resources.listen(this.btnCopyCardImg, 'click', async () => {
         this.showCardToast('⏳ Đang sao chép ảnh thẻ...');
         const ok = await copyCardImageToClipboard(this.wizardCardCanvas);
         if (ok) {
@@ -567,7 +591,7 @@ export class UIManager {
     }
 
     if (this.btnCopyChallengeLink) {
-      this.btnCopyChallengeLink.addEventListener('click', async () => {
+      this.resources.listen(this.btnCopyChallengeLink, 'click', async () => {
         const score = this.wizardCardCanvas?.__cardScore || this.game.score || 0;
         // A daily-challenge card links to that day's challenge; anything else uses the plain score link
         const dailyKey = this._lastCardData && this._lastCardData.dailyKey;
@@ -585,22 +609,22 @@ export class UIManager {
 
     // Tutorial Controls
     if (this.btnSkipTutorial) {
-      this.btnSkipTutorial.addEventListener('click', () => {
+      this.resources.listen(this.btnSkipTutorial, 'click', () => {
         this.hideTutorial();
       });
     }
 
     if (this.tabTutStep && this.tabTutSpells) {
-      this.tabTutStep.addEventListener('click', () => {
+      this.resources.listen(this.tabTutStep, 'click', () => {
         this.switchTutorialTab('step');
       });
-      this.tabTutSpells.addEventListener('click', () => {
+      this.resources.listen(this.tabTutSpells, 'click', () => {
         this.switchTutorialTab('spells');
       });
     }
 
     if (this.btnTutorialHUD) {
-      this.btnTutorialHUD.addEventListener('click', () => {
+      this.resources.listen(this.btnTutorialHUD, 'click', () => {
         const isAdvancedLevel = this.game && this.game.waveSystem && this.game.waveSystem.currentLevelIndex > 1;
         this.showTutorial(1, isAdvancedLevel);
       });
@@ -609,7 +633,7 @@ export class UIManager {
     // Audio Mute toggle
     const btnMute = document.getElementById('btn-mute');
     if (btnMute) {
-      btnMute.addEventListener('click', () => {
+      this.resources.listen(btnMute, 'click', () => {
         // The setting is the single source of truth; its listener updates the audio and the icon
         this.game.settings.set('muted', !this.game.settings.get('muted'));
       });
@@ -618,7 +642,7 @@ export class UIManager {
     // Difficulty Buttons (Menu)
     if (this.diffButtons) {
       this.diffButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
+        this.resources.listen(btn, 'click', () => {
           const diff = btn.getAttribute('data-diff') || 'NORMAL';
           this.game.setDifficulty(diff);
           if (this.game.audioSystem && typeof this.game.audioSystem.playSpell === 'function') {
@@ -631,7 +655,7 @@ export class UIManager {
     // Difficulty Buttons (Pause)
     if (this.pauseDiffButtons) {
       this.pauseDiffButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
+        this.resources.listen(btn, 'click', () => {
           const diff = btn.getAttribute('data-diff') || 'NORMAL';
           this.game.setDifficulty(diff);
           if (this.game.audioSystem && typeof this.game.audioSystem.playSpell === 'function') {
@@ -688,7 +712,7 @@ export class UIManager {
 
   _bindStageSelector() {
     this.stageButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      this.resources.listen(btn, 'click', () => {
         const stage = parseInt(btn.getAttribute('data-stage'), 10) || 1;
         this.selectedStage = stage;
         this.stageButtons.forEach(b => {
@@ -711,7 +735,7 @@ export class UIManager {
   }
 
   _bindKeyboardEvents() {
-    window.addEventListener('keydown', (e) => {
+    this.resources.listen(window, 'keydown', (e) => {
       if (e.defaultPrevented || e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
       // Close wizard card popup if open
       if (e.key === 'Escape' && this.wizardCardModal && this.wizardCardModal.classList.contains('active')) {
@@ -789,13 +813,13 @@ export class UIManager {
     if (stateName !== GAME_STATES.PLAYING) this.clearGameplayNotice();
     if (stateName !== GAME_STATES.PLAYING) {
       this._castChannel?.clear();
-      clearTimeout(this._feedbackTimeout);
+      this.resources.clearTimeout(this._feedbackTimeout);
       this.gestureFeedback?.classList.remove('show');
       this._showHint(null);
     }
     if (stateName === GAME_STATES.MENU || stateName === GAME_STATES.PRACTICE || stateName === GAME_STATES.STORY) {
-      clearTimeout(this._ltbTimeout);
-      clearTimeout(this._ltbDrawTimeout);
+      this.resources.clearTimeout(this._ltbTimeout);
+      this.resources.clearTimeout(this._ltbDrawTimeout);
       this.levelTransitionBanner?.classList.remove('show');
     }
     // A layer that was closed behind the focus manager's back must not leave the arena or a screen inert
@@ -942,7 +966,7 @@ export class UIManager {
 
   clearGameplayNotice() {
     this._noticeChannel?.clear();
-    clearTimeout(this._gameplayNoticeTimeout);
+    this.resources.clearTimeout(this._gameplayNoticeTimeout);
     this._gameplayNoticeTimeout = null;
     if (!this.gameplayNotice) return;
     this.gameplayNotice.classList?.remove('show');
@@ -1016,7 +1040,7 @@ export class UIManager {
       });
     }
 
-    StoryCanvasRenderer.renderSlide(this.storyCanvas, index, performance.now() / 1000);
+    StoryCanvasRenderer.renderSlide(this.storyCanvas, index, this.game.settings.get('reducedEffects') ? 0 : performance.now() / 1000);
   }
 
   showStoryChapter(chapNum) {
@@ -1056,7 +1080,7 @@ export class UIManager {
 
     this._updateStoryPills('chapter', chapNum);
 
-    StoryCanvasRenderer.renderSlide(this.storyCanvas, chapter.slideIndex, performance.now() / 1000);
+    StoryCanvasRenderer.renderSlide(this.storyCanvas, chapter.slideIndex, this.game.settings.get('reducedEffects') ? 0 : performance.now() / 1000);
   }
 
   showStoryVictorySlide(index) {
@@ -1086,7 +1110,7 @@ export class UIManager {
 
     this._updateStoryPills('victory');
 
-    StoryCanvasRenderer.renderVictory(this.storyCanvas, performance.now() / 1000);
+    StoryCanvasRenderer.renderVictory(this.storyCanvas, this.game.settings.get('reducedEffects') ? 0 : performance.now() / 1000);
   }
 
   /** The true ending: three slides, unlocked by keeping every pledge */
@@ -1118,7 +1142,7 @@ export class UIManager {
 
     this._updateStoryPills('trueEnding');
 
-    StoryCanvasRenderer.renderEnding(this.storyCanvas, index, performance.now() / 1000);
+    StoryCanvasRenderer.renderEnding(this.storyCanvas, index, this.game.settings.get('reducedEffects') ? 0 : performance.now() / 1000);
   }
 
   _setStoryDots(index) {
@@ -1200,8 +1224,13 @@ export class UIManager {
 
   _startStoryAnim() {
     this._stopStoryAnim();
+    if (this._destroyed) return;
+    this._storySceneActive = true;
     const tick = () => {
-      const time = performance.now() / 1000;
+      this._storyAnimHandle = null;
+      if (this._destroyed || !this._storySceneActive || document.hidden) return;
+      const reduced = this.game.settings.get('reducedEffects');
+      const time = reduced ? 0 : performance.now() / 1000;
       if (this.currentRenderSlideIndex === 'victory') {
         StoryCanvasRenderer.renderVictory(this.storyCanvas, time);
       } else if (this.currentRenderSlideIndex === 'ending') {
@@ -1209,12 +1238,13 @@ export class UIManager {
       } else {
         StoryCanvasRenderer.renderSlide(this.storyCanvas, this.currentRenderSlideIndex, time);
       }
-      this._storyAnimHandle = requestAnimationFrame(tick);
+      if (!reduced) this._storyAnimHandle = requestAnimationFrame(tick);
     };
-    this._storyAnimHandle = requestAnimationFrame(tick);
+    tick();
   }
 
   _stopStoryAnim() {
+    this._storySceneActive = false;
     if (this._storyAnimHandle) {
       cancelAnimationFrame(this._storyAnimHandle);
       this._storyAnimHandle = null;
@@ -1226,19 +1256,31 @@ export class UIManager {
   // =========================================================================
   _startVictoryAnim() {
     this._stopVictoryAnim();
+    if (this._destroyed) return;
+    this._victorySceneActive = true;
     const tick = () => {
-      const time = performance.now() / 1000;
+      this._victoryAnimHandle = null;
+      if (this._destroyed || !this._victorySceneActive || document.hidden) return;
+      const reduced = this.game.settings.get('reducedEffects');
+      const time = reduced ? 0 : performance.now() / 1000;
       StoryCanvasRenderer.renderVictory(this.victoryCanvas, time);
-      this._victoryAnimHandle = requestAnimationFrame(tick);
+      if (!reduced) this._victoryAnimHandle = requestAnimationFrame(tick);
     };
-    this._victoryAnimHandle = requestAnimationFrame(tick);
+    tick();
   }
 
   _stopVictoryAnim() {
+    this._victorySceneActive = false;
     if (this._victoryAnimHandle) {
       cancelAnimationFrame(this._victoryAnimHandle);
       this._victoryAnimHandle = null;
     }
+  }
+
+  _syncSceneMotion() {
+    if (this._destroyed) return;
+    if (this._storySceneActive) this._startStoryAnim();
+    if (this._victorySceneActive) this._startVictoryAnim();
   }
 
   // =========================================================================
@@ -1247,8 +1289,8 @@ export class UIManager {
   showLevelTransition(levelNum, levelData) {
     if (!this.levelTransitionBanner) return;
 
-    clearTimeout(this._ltbTimeout);
-    clearTimeout(this._ltbDrawTimeout);
+    this.resources.clearTimeout(this._ltbTimeout);
+    this.resources.clearTimeout(this._ltbDrawTimeout);
     this.hideDialogue(); // the banner takes the dialogue's place at the top of the arena
 
     if (this.ltbNumber) this.ltbNumber.textContent = `CẤP ĐỘ ${levelNum}`;
@@ -1269,7 +1311,7 @@ export class UIManager {
     }
 
     // Phase 2: VẼ! (DRAW!) - explosive action trigger once READY is over
-    this._ltbDrawTimeout = setTimeout(() => {
+    this._ltbDrawTimeout = this.resources.timeout(() => {
       if (!this.levelTransitionBanner) return;
       this.levelTransitionBanner.className = 'level-transition-banner show phase-draw';
       if (this.ltbPrompt) this.ltbPrompt.textContent = '🔥 VẼ! 🔥';
@@ -1291,7 +1333,7 @@ export class UIManager {
     }, INTRO_TIMING.READY_MS);
 
     // Phase 3: Banner fades out, game actions intensify! (the first ghost spawns after this, see WaveSystem)
-    this._ltbTimeout = setTimeout(() => {
+    this._ltbTimeout = this.resources.timeout(() => {
       if (this.levelTransitionBanner) {
         this.levelTransitionBanner.className = 'level-transition-banner';
       }
@@ -1311,8 +1353,8 @@ export class UIManager {
   showLevelComplete(levelNum, levelData, isFinal = false) {
     if (!this.levelTransitionBanner) return;
 
-    clearTimeout(this._ltbTimeout);
-    clearTimeout(this._ltbDrawTimeout);
+    this.resources.clearTimeout(this._ltbTimeout);
+    this.resources.clearTimeout(this._ltbDrawTimeout);
     this.hideDialogue();
 
     this.levelTransitionBanner.className = 'level-transition-banner show phase-clear';
@@ -1327,7 +1369,7 @@ export class UIManager {
         : '✨ CHUẨN BỊ TIẾN VÀO KHU VỰC MỚI... ✨';
     }
 
-    this._ltbTimeout = setTimeout(() => {
+    this._ltbTimeout = this.resources.timeout(() => {
       if (this.levelTransitionBanner) {
         this.levelTransitionBanner.className = 'level-transition-banner';
       }
@@ -1337,8 +1379,8 @@ export class UIManager {
   showBossWarning(bossName, enName = 'BOSS APPROACHING') {
     if (!this.levelTransitionBanner) return;
 
-    clearTimeout(this._ltbTimeout);
-    clearTimeout(this._ltbDrawTimeout);
+    this.resources.clearTimeout(this._ltbTimeout);
+    this.resources.clearTimeout(this._ltbDrawTimeout);
     this.hideDialogue();
 
     this.levelTransitionBanner.className = 'level-transition-banner show phase-boss-warning';
@@ -1347,7 +1389,7 @@ export class UIManager {
     if (this.ltbEn) this.ltbEn.textContent = enName ? enName.toUpperCase() : 'BOSS APPROACHING';
     if (this.ltbPrompt) this.ltbPrompt.textContent = '💀 TÀ KHÍ DÂNG TRÀO... HÃY CHUẨN BỊ! 💀';
 
-    this._ltbTimeout = setTimeout(() => {
+    this._ltbTimeout = this.resources.timeout(() => {
       if (this.levelTransitionBanner) {
         this.levelTransitionBanner.className = 'level-transition-banner';
       }
@@ -1611,13 +1653,13 @@ export class UIManager {
     }
 
     this.gestureFeedback.setAttribute?.('data-verdict', gesture ? 'valid' : result?.reason === 'ambiguous' ? 'ambiguous' : 'rejected');
-    clearTimeout(this._feedbackTimeout);
+    this.resources.clearTimeout(this._feedbackTimeout);
     this.showCombatFeedback(text, kind, 1, hint ? 2.3 : 1.6);
   }
 
   _showHint(hint) {
     if (!this.gestureHint) return;
-    clearTimeout(this._hintTimeout);
+    this.resources.clearTimeout(this._hintTimeout);
     if (!hint || !this.game.settings.get('missHints')) {
       this.gestureHint.textContent = '';
       this.gestureHint.classList.remove('show');
@@ -1625,7 +1667,7 @@ export class UIManager {
     }
     this.gestureHint.textContent = hint;
     this.gestureHint.classList.add('show');
-    this._hintTimeout = setTimeout(() => this.gestureHint.classList.remove('show'), 2300);
+    this._hintTimeout = this.resources.timeout(() => this.gestureHint.classList.remove('show'), 2300);
   }
 
   // =========================================================================
@@ -1660,7 +1702,7 @@ export class UIManager {
 
   showDialogue({ name, role, text, expression, avatar = '🐱', characterId = null, color = '#c084fc', duration = 3800 } = {}) {
     if (!this.dialogueToast) return;
-    clearTimeout(this._dialogueTimeout);
+    this.resources.clearTimeout(this._dialogueTimeout);
 
     // Resolve characterId if not explicitly provided
     if (!characterId && name) {
@@ -1698,13 +1740,13 @@ export class UIManager {
     this.dialogueToast.style.borderColor = `${color}66`;
     this.dialogueToast.classList.add('show');
 
-    this._dialogueTimeout = setTimeout(() => {
+    this._dialogueTimeout = this.resources.timeout(() => {
       this.hideDialogue();
     }, duration);
   }
 
   hideDialogue() {
-    clearTimeout(this._dialogueTimeout);
+    this.resources.clearTimeout(this._dialogueTimeout);
     if (this.dialogueToast) {
       this.dialogueToast.classList.remove('show');
     }
@@ -1800,20 +1842,6 @@ export class UIManager {
         </button>
       `;
 
-      // Jump to Story Chapter on click
-      const btnJump = card.querySelector('.codex-story-btn');
-      if (btnJump) {
-        btnJump.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const targetChapter = parseInt(btnJump.getAttribute('data-chapter'), 10) || 1;
-          this.closeCodex();
-          this.game.stateMachine.changeState(GAME_STATES.STORY, {
-            previewOnly: true,
-            startChapter: targetChapter
-          });
-        });
-      }
-
       this.codexGrid.appendChild(card);
     });
   }
@@ -1892,9 +1920,9 @@ export class UIManager {
     this.wizardCardToast.classList.remove('hidden');
 
     if (this._toastTimeout) {
-      clearTimeout(this._toastTimeout);
+      this.resources.clearTimeout(this._toastTimeout);
     }
-    this._toastTimeout = setTimeout(() => {
+    this._toastTimeout = this.resources.timeout(() => {
       if (this.wizardCardToast) {
         this.wizardCardToast.classList.add('hidden');
       }

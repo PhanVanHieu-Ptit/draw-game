@@ -1,0 +1,9 @@
+[
+  {
+    "name": "375x812/rotation, interrupted input and safe area",
+    "status": "failed",
+    "error": "Error: Stroke started before resize\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:34:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:258:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:44:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:254:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:361:95",
+    "screenshot": "screenshots/failure-23.png",
+    "durationMs": 353
+  }
+]

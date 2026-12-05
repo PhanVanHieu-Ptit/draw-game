@@ -12,6 +12,7 @@ import { GAME_STATES, RUNES, COMBO_CONFIG, STORAGE_KEYS, PLAYER_CONFIG, ACADEMY_
 import { CombatSystem, comboMultiplier, tickCombo } from '../combat/CombatSystem.js';
 import { StateMachine } from './StateMachine.js';
 import { SettingsStore, AUDIO_SCALE } from './Settings.js';
+import { ResourceScope } from './ResourceScope.js';
 import { ProgressStore } from './ProgressStore.js';
 import { evaluateAchievements, bestiaryId } from './Achievements.js';
 import { UpgradeState, UPGRADES, rollUpgradeChoices, shouldOfferUpgrade } from './Upgrades.js';
@@ -51,6 +52,7 @@ const SLOWMO_COMBOS = [5, 10, 20, 35];
 
 export class Game {
   constructor(canvas, combatOptions = {}) {
+    this._resources = new ResourceScope();
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
 
@@ -230,7 +232,7 @@ export class Game {
 
     // Apply saved preferences (volume, sensitivity, haptics, shake, graphics) and keep them live
     this._applyAllSettings();
-    this.settings.onChange((key, value) => this._applySetting(key, value));
+    this._resources.add(this.settings.onChange((key, value) => this._applySetting(key, value)));
     this.refreshHighScore();
 
     // Practice Mode (drawing trainer)
@@ -292,7 +294,7 @@ export class Game {
 
       // Momo meows enthusiastically at the start of every level
       if (this.audioSystem && typeof this.audioSystem.playCatMeow === 'function') {
-        setTimeout(() => this.audioSystem.playCatMeow('cheerful'), 350);
+        this._resources.timeout(() => this.audioSystem.playCatMeow('cheerful'), 350);
       }
 
       // The level's opening scene, once the stage banner has cleared
@@ -341,7 +343,7 @@ export class Game {
 
       // Momo cries in triumph upon clearing the stage
       if (this.audioSystem && typeof this.audioSystem.playCatMeow === 'function') {
-        setTimeout(() => this.audioSystem.playCatMeow('triumphant'), 400);
+        this._resources.timeout(() => this.audioSystem.playCatMeow('triumphant'), 400);
       }
 
       // The purified boss's parting words (the memory itself is on the upgrade screen)
@@ -384,11 +386,11 @@ export class Game {
 
     // Persist progress when the page is hidden/closed (kills and stats are only held in memory in between)
     if (typeof document !== 'undefined' && document.addEventListener) {
-      document.addEventListener('visibilitychange', () => {
+      this._resources.listen(document, 'visibilitychange', () => {
         if (document.hidden && this.progress) this.progress.save();
       });
     }
-    window.addEventListener('pagehide', () => {
+    this._resources.listen(window, 'pagehide', () => {
       if (this.progress) this.progress.save();
     });
   }
@@ -578,15 +580,17 @@ export class Game {
   }
 
   _bindResize() {
+    this._resources ||= new ResourceScope();
     this._cleanups = this._cleanups || [];
     // Resize events fire in bursts (orientation change, visualViewport, URL-bar collapse).
     // Coalesce them into at most one real resize per animation frame.
     const schedule = () => {
-      if (this._resizeQueued) return;
+      if (this._destroyed || this._resizeQueued) return;
       this._resizeQueued = true;
-      requestAnimationFrame(() => {
+      this._resizeRafId = requestAnimationFrame(() => {
+        this._resizeRafId = 0;
         this._resizeQueued = false;
-        this.resize();
+        if (!this._destroyed) this.resize();
       });
     };
     window.addEventListener('resize', schedule);
@@ -612,8 +616,8 @@ export class Game {
       // Rotating the phone mid-fight: pause first, the player resumes with a 3-2-1
       this._pauseIfPlaying();
       schedule();
-      setTimeout(() => this.resize(), 150);
-      setTimeout(() => this.resize(), 400);
+      this._resources.timeout(() => this.resize(), 150);
+      this._resources.timeout(() => this.resize(), 400);
     };
     window.addEventListener('orientationchange', onOrient);
     this._cleanups.push(() => window.removeEventListener('orientationchange', onOrient));
@@ -1394,8 +1398,15 @@ export class Game {
   }
 
   destroy() {
+    if (this._destroyed) return;
+    this._destroyed = true;
     this.isRunning = false;
     this._suspendFrameLoop();
+    if (this._resizeRafId) cancelAnimationFrame(this._resizeRafId);
+    this._resizeRafId = 0;
+    this._resizeQueued = false;
+    clearTimeout(this._upgradeTimer);
+    this._resources?.dispose();
     this.highlight?.discard();
     if (this._arenaObserver) {
       this._arenaObserver.disconnect();
@@ -1407,6 +1418,7 @@ export class Game {
       }
       this._cleanups.length = 0;
     }
+    this.uiManager?.destroy?.();
     this.audioSystem?.destroy?.();
     this.particleSystem?.clear?.();
     this.inputHandler?.destroy?.();

@@ -1,0 +1,96 @@
+{
+  "root": "/tmp/arcane-2026-12-04/after",
+  "assertionsEnabled": true,
+  "teardown": [
+    {
+      "cycle": 0,
+      "activeFrames": 0,
+      "lateResizes": 0,
+      "staleSaves": 0,
+      "audioState": "closed",
+      "errors": [],
+      "listeners": {
+        "window": 5,
+        "document": 2,
+        "start": 0
+      }
+    },
+    {
+      "cycle": 1,
+      "activeFrames": 0,
+      "lateResizes": 0,
+      "staleSaves": 0,
+      "audioState": "closed",
+      "errors": [],
+      "listeners": {
+        "window": 5,
+        "document": 2,
+        "start": 0
+      }
+    },
+    {
+      "cycle": 2,
+      "activeFrames": 0,
+      "lateResizes": 0,
+      "staleSaves": 0,
+      "audioState": "closed",
+      "errors": [],
+      "listeners": {
+        "window": 5,
+        "document": 2,
+        "start": 0
+      }
+    }
+  ],
+  "motion": [
+    {
+      "reduced": false,
+      "storyAnimated": true,
+      "victoryAnimated": true,
+      "hiddenAnimation": false,
+      "restoredAnimation": true
+    },
+    {
+      "reduced": true,
+      "storyAnimated": false,
+      "victoryAnimated": false,
+      "hiddenAnimation": false,
+      "restoredAnimation": false
+    }
+  ],
+  "limitations": [
+    "Headless Chrome on this host; bounded lifecycle checks, not proof of leak freedom."
+  ],
+  "meta": {
+    "date": "2026-12-04T00:25:41.454Z",
+    "chrome": "Chrome/158.0.8127.37",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "ok": true
+}

@@ -1,0 +1,97 @@
+{
+  "root": "/tmp/arcane-2026-12-04/before",
+  "assertionsEnabled": true,
+  "teardown": [
+    {
+      "cycle": 0,
+      "activeFrames": 1,
+      "lateResizes": 3,
+      "staleSaves": 1,
+      "audioState": "running",
+      "errors": [],
+      "listeners": {
+        "window": 11,
+        "document": 4,
+        "start": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "activeFrames": 2,
+      "lateResizes": 3,
+      "staleSaves": 2,
+      "audioState": "running",
+      "errors": [],
+      "listeners": {
+        "window": 17,
+        "document": 6,
+        "start": 2
+      }
+    },
+    {
+      "cycle": 2,
+      "activeFrames": 3,
+      "lateResizes": 3,
+      "staleSaves": 3,
+      "audioState": "running",
+      "errors": [],
+      "listeners": {
+        "window": 23,
+        "document": 8,
+        "start": 3
+      }
+    }
+  ],
+  "motion": [
+    {
+      "reduced": false,
+      "storyAnimated": true,
+      "victoryAnimated": true,
+      "hiddenAnimation": true,
+      "restoredAnimation": true
+    },
+    {
+      "reduced": true,
+      "storyAnimated": true,
+      "victoryAnimated": true,
+      "hiddenAnimation": true,
+      "restoredAnimation": true
+    }
+  ],
+  "limitations": [
+    "Headless Chrome on this host; bounded lifecycle checks, not proof of leak freedom."
+  ],
+  "meta": {
+    "date": "2026-12-04T00:25:38.101Z",
+    "chrome": "Chrome/158.0.8127.37",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "ok": false,
+  "error": "AssertionError [ERR_ASSERTION]: destroy must stop every animation loop\n\n1 !== 0\n\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/validate-lifecycle.mjs:83:14"
+}
