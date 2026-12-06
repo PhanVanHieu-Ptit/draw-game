@@ -20,6 +20,7 @@
     "test:qa": "node scripts/qa/run.mjs",
     "test:qa:browser": "node scripts/qa/browser.mjs",
     "test:menu-text": "node scripts/validate-menu-text.mjs",
+    "test:ui-text": "node scripts/validate-ui-text.mjs",
     "test:style": "node scripts/validate-sakuga.mjs",
     "perf:browser": "node scripts/perf-bench.mjs --root dist --file arcane-paws-standalone.html",
     "evaluate:gestures": "node scripts/evaluate-gestures.js",

@@ -22,6 +22,14 @@ Alternative rune input reserves 136px below portrait play or 88px in short lands
 
 ## Validation
 
+### Text reflow regression checks
+
+`npm run test:ui-text` checks 19 screens (menu, collections, settings, story, wizard card, both tutorial views, pause, game over and victory) at 11 viewport sizes and 100%, 150% and 200% root text sizes. It checks each rendered word for unwanted splitting, text ranges against clipping ancestors, and card horizontal overflow. Scrollable content is allowed. Screenshots and a JSON report go to `test-results/ui-text/`.
+
+The text reflow fix lets headers and collection rows wrap before their text columns become too narrow, keeps volume sliders and percentage values together, and displays full character location/equipment descriptions. Daily history, records and result grids reduce their column count when needed. Result fixtures include `123,456,789` points to catch clipping that zero scores do not expose.
+
+The 627-layout matrix passed with system fallback fonts and again with locally loaded Outfit weights 400, 600, 700, 800 and 900 (1,254 layouts total). To repeat with locally downloaded Outfit fonts named `outfit-400.ttf`, etc., run `npm run test:ui-text -- --font-prefix /path/to/outfit- --out test-results/ui-text/outfit`. The existing 33-layout menu text check and the native control/theme integration check also passed. These checks use headless Chrome; they do not establish Safari or physical-device behavior.
+
 Run after building both applications:
 
 ```sh
