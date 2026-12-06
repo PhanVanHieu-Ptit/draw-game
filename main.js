@@ -9,6 +9,7 @@ import { RemoteConfiguration } from './src/core/RemoteConfiguration.js';
 import { loadStartupContent } from './src/core/Startup.js';
 import { Game } from './src/core/Game.js';
 import { ScreenMode } from './src/ui/ScreenMode.js';
+import { SakugaEffects } from './src/ui/SakugaEffects.js';
 
 window.addEventListener('DOMContentLoaded', async () => {
   const canvas = document.getElementById('gameCanvas');
@@ -19,6 +20,8 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   new ScreenMode();
   const game = new Game(canvas);
+  const interfaceEffects = new SakugaEffects(document.getElementById('game-wrapper'));
+  game.uiManager.meta.resources.add(() => interfaceEffects.destroy());
   game.remoteConfiguration = new RemoteConfiguration();
   // Opt-in deployment settings; file:// standalone never needs a server.
   await loadStartupContent(game.remoteConfiguration, {
