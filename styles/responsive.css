@@ -261,7 +261,7 @@
 }
 .glass-card {
   overflow-x: hidden;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
   scroll-padding-block: 16px;
 }
 .glass-card > * {
@@ -1041,3 +1041,65 @@ button:focus-visible {
     transition: none;
   }
 }
+
+/* Text needs room to reflow, including when the player increases the font size. */
+.glass-card { word-break: normal; }
+:is(.meta-header, .codex-header, .story-header, .tutorial-header, .wizard-card-header) {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+:is(.meta-title-wrap, .codex-title-wrap, .wizard-card-title-wrap) {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+:is(.meta-badge, .codex-badge, .tutorial-badge, .wizard-card-badge) {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+.tutorial-header .tutorial-badge { flex: 1 1 12rem; }
+.glass-card .game-title { overflow-wrap: normal; line-height: 1.25; }
+.setting-row:has(input[type='range']) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 4px 12px;
+}
+.setting-row:has(input[type='range']) .setting-label { grid-column: 1 / -1; }
+.setting-row input[type='range'] { width: 100%; min-width: 0; }
+.setting-out { width: auto; min-width: 4ch; white-space: nowrap; }
+.setting-row .seg { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.setting-row .seg button { min-width: 0; overflow-wrap: normal; }
+.companion-item {
+  display: flex;
+  flex-wrap: wrap;
+}
+.companion-item .companion-info { flex: 1 1 10rem; min-width: 0; }
+.companion-item .companion-state { flex: 0 0 100%; white-space: normal; }
+.companion-portrait {
+  flex: 0 0 auto;
+  width: max(58px, 2.5rem);
+  height: max(58px, 2.5rem);
+}
+.codex-card-header { flex-wrap: wrap; }
+.codex-card-meta { flex: 1 1 9rem; }
+.codex-spec-item { flex-wrap: wrap; align-items: baseline; }
+.codex-spec-label { max-width: 100%; }
+.codex-spec-val {
+  flex: 1 1 10rem;
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  text-align: left;
+  line-height: 1.5;
+}
+.bestiary-art { flex-basis: max(58px, 2.5rem); height: max(58px, 2.5rem); }
+.bestiary-card { flex-wrap: wrap; }
+.bestiary-info { flex: 1 1 10rem; min-width: 0; }
+.daily-history { grid-template-columns: repeat(auto-fit, minmax(min(100%, 3rem), 1fr)); }
+.records-cells { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }
+.stats-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.stat-box { min-width: 0; }
+.stat-value { font-variant-numeric: tabular-nums; }
+.spell-guide-card { flex-wrap: wrap; }
+.spell-guide-meta { flex: 1 1 12rem; min-width: 0; }
