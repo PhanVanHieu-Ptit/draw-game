@@ -50,6 +50,8 @@ The [performance audit](docs/performance/AUDIT.md) records the measured baseline
 
 Run `npm run test:qa` for the complete [responsive, gameplay, performance and UX regression workflow](docs/qa/README.md): the ten required viewports, rotated layouts, production build/export, Node suites, real Chrome input, screenshots, retained-memory checks, JSON/JUnit reports and CI quality gates. Device and visual review instructions, budgets and limitations are documented there.
 
+The game interface uses dark plum surfaces with the ink outlines, lavender shadows and spring feedback of [Sakuga VFX](https://sakuga-vfx.vercel.app/gallery/). Theme tokens live in `styles/sakuga.css`; `src/ui/SakugaEffects.js` adds feedback to the existing native controls without replacing their input or save behavior. Its shared canvas runs only during interactions and respects both system reduced motion and the game's reduced-effects setting. After building, run `npm run test:style` to check controls, motion preferences, cleanup and dialog layouts in local Chrome; screenshots and results go to `test-results/sakuga/`.
+
 ## Quick start: the admin app
 
 Full details are in [admin/README.md](admin/README.md). In short:

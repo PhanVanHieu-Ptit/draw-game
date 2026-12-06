@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#07050d">
+  <meta name="theme-color" content="#100e19">
   <title>Magic Cat Academy: Arcane Paws | Gesture Defense</title>
   <meta name="description" content="Trò chơi vẽ cử chỉ ma pháp Arcade phòng thủ phong cách Magic Cat Academy. Cùng chú mèo Momo trải qua 5 màn chơi trường học phép thuật để tiêu diệt u linh và lấy lại cuốn sách thần chú!">
   <!-- Web fonts are an enhancement, so they must never hold the first paint: a plain stylesheet link blocks rendering
@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="./styles/responsive.css">
   <link rel="stylesheet" href="./styles/gameplay-feedback.css">
   <link rel="stylesheet" href="./styles/menu.css">
+  <link rel="stylesheet" href="./styles/sakuga.css">
 </head>
 <body>
   <div id="game-wrapper">
@@ -263,17 +264,21 @@
     <!-- UI Overlay: MENU SCREEN -->
     <div id="menu-screen" class="ui-screen modal-overlay active">
       <div class="glass-card menu-card">
+        <div class="menu-brand-row">
+          <span class="menu-wordmark"><span aria-hidden="true">✳</span> ARCANE PAWS</span>
+          <span class="menu-edition">Học viện phép thuật <span aria-hidden="true">✦</span></span>
+        </div>
         <header class="menu-hero">
           <div class="menu-hero-copy">
             <span class="menu-eyebrow">MỘT NÉT VẼ, MỘT PHÉP MÀU</span>
-            <h1 class="game-title">MAGIC CAT <span>ACADEMY</span></h1>
+            <h1 class="game-title">Magic Cat <span>Academy.</span></h1>
             <p class="game-subtitle">Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!</p>
           </div>
           <div class="menu-mascot" aria-hidden="true">
             <span class="mascot-spark spark-one">✦</span>
             <span class="mascot-spark spark-two">✧</span>
             <div id="menu-momo-portrait"></div>
-            <span class="mascot-caption">Momo đã sẵn sàng!</span>
+            <span class="mascot-caption">Momo đã sẵn sàng! <span aria-hidden="true">✦</span></span>
           </div>
         </header>
 
@@ -694,7 +699,7 @@
         <div class="stats-grid">
           <div class="stat-box">
             <span class="stat-label">Điểm số</span>
-            <span class="stat-value" id="go-score" style="color: #fbbf24;">0</span>
+            <span class="stat-value" id="go-score">0</span>
           </div>
           <div class="stat-box">
             <span class="stat-label">Kỷ lục</span>
@@ -702,11 +707,11 @@
           </div>
           <div class="stat-box">
             <span class="stat-label">Đợt sống sót</span>
-            <span class="stat-value" id="go-wave" style="color: #ec4899;">1</span>
+            <span class="stat-value" id="go-wave">1</span>
           </div>
           <div class="stat-box">
             <span class="stat-label">Độ chính xác</span>
-            <span class="stat-value" id="go-accuracy" style="color: #38bdf8;">100%</span>
+            <span class="stat-value" id="go-accuracy">100%</span>
           </div>
         </div>
 
