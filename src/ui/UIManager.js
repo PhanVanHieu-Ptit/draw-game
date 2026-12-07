@@ -545,6 +545,14 @@ export class UIManager {
       });
     }
 
+    // Return to the menu after either run outcome.
+    for (const id of ['btn-vic-menu', 'btn-go-menu']) {
+      const button = document.getElementById(id);
+      if (button) {
+        this.resources.listen(button, 'click', () => this.game.quitToMenu());
+      }
+    }
+
     // Wizard Card Share Buttons & Controls
     if (this.btnMenuWizardCard) {
       this.resources.listen(this.btnMenuWizardCard, 'click', () => {
