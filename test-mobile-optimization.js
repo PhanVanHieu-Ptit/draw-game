@@ -432,6 +432,56 @@ console.log('\n--- 6. Game integration (resize, tiers, background layer, auto-pa
   assert(barWrites === 2, 'Combo bar updates when the visible percentage changes');
   ui.updateCombo(0, 1, 0);
   assert(barStyle.width === '0%', 'Combo bar resets to 0% when the combo ends');
+
+  // --- mobile camera: wider world, fixed pixel budget and accurate touch input
+  window.innerWidth = 390;
+  window.innerHeight = 844;
+  parent.clientWidth = 380;
+  parent.clientHeight = 720;
+  mockCanvas.getBoundingClientRect = () => ({ left: 5, top: 80, width: parent.clientWidth, height: parent.clientHeight });
+  const enemy = { x: game.width * 0.25, y: game.height * 0.4, radius: 30,
+    updateCanvasDimensions(w, h) { this.canvasWidth = w; this.canvasHeight = h; } };
+  game.enemies.push(enemy);
+  game.resize();
+  assert(game.arenaZoom === 0.72, 'Phone zooms out to 72%');
+  assert(Math.abs(game.width - 380 / 0.72) < 0.001 && Math.abs(game.height - 720 / 0.72) < 0.001,
+    'Phone exposes a wider and taller logical arena');
+  assert(mockCanvas.width === Math.round(380 * game.effectiveDpr) && mockCanvas.height === Math.round(720 * game.effectiveDpr),
+    'Zoom does not increase main canvas pixel allocation');
+  assert(game.lightCanvas.width === Math.round(380 * game.lightScale) && game.lightCanvas.height === Math.round(720 * game.lightScale),
+    'Zoom does not increase lightmap pixel allocation');
+  assert(Math.abs(enemy.x / game.width - 0.25) < 0.001 && Math.abs(enemy.y / game.height - 0.4) < 0.001 && enemy.radius === 30,
+    'Resizing preserves relative enemy positions and world hitboxes');
+  const point = game.inputHandler._getCanvasPoint({ clientX: 100, clientY: 368 });
+  assert(Math.abs(point.x - game.width * 0.25) < 0.001 && Math.abs(point.y - game.height * 0.4) < 0.001,
+    'Touch points map precisely into the zoomed arena');
+  assert(Math.abs(game.inputHandler.strokeScale * game.arenaZoom - 1.25) < 0.001,
+    'Mobile drawing ink retains its display thickness');
+  widthWrites = 0;
+  game.resize();
+  assert(widthWrites === 0, 'Unchanged mobile viewport does not reallocate buffers');
+  let foregroundScale, backgroundScale;
+  mainCtx.scale = (x, y) => { foregroundScale = [x, y]; };
+  game.stateMachine.render = () => {};
+  game.quality.setTier('medium');
+  game._ensureBackgroundLayer();
+  game._bgCtx.setTransform = (x, _b, _c, y) => { backgroundScale = [x, y]; };
+  game._bgLastRender = -Infinity;
+  game.render();
+  const expectedScale = game.effectiveDpr * game.arenaZoom;
+  assert(foregroundScale?.every(v => v === expectedScale) && backgroundScale?.every(v => v === expectedScale),
+    'Foreground and cached scenery use the same zoom and resolution');
+  window.innerWidth = 844; window.innerHeight = 390;
+  parent.clientWidth = 834; parent.clientHeight = 266;
+  game.resize();
+  assert(game.arenaZoom === 0.72, 'Landscape phone retains the wider camera');
+  window.innerWidth = 768; window.innerHeight = 1024;
+  game.resize();
+  assert(game.arenaZoom === 0.86, 'Tablet uses a gentler zoom reduction');
+  window.innerWidth = 1280; window.innerHeight = 720;
+  game.resize();
+  assert(game.arenaZoom === 1 && game.width === parent.clientWidth && game.height === parent.clientHeight,
+    'Returning to desktop restores the original camera');
 }
 
 console.log('\n========================================');

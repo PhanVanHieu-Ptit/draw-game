@@ -1,4 +1,4 @@
-/* Responsive composition. Arena coordinates remain CSS pixels; DPR only changes its backing store. */
+/* Responsive composition. Arena zoom maps world coordinates into these CSS bounds. */
 #game-wrapper {
   --hud-height: 116px;
   --feedback-height: 96px;
