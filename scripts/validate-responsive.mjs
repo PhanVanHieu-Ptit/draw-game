@@ -318,7 +318,7 @@ try {
       return boxes.every((a,i)=>boxes.every((z,j)=>i===j || a.right<=z.left+1 || z.right<=a.left+1 || a.bottom<=z.top+1 || z.bottom<=a.top+1));
     })()`);
     row.checks.canvasAndDprMatch = await page.eval(
-      `(() => { const g=__ARCANE_GAME__,r=g.canvas.getBoundingClientRect();return Math.abs(g.width-r.width)<1 && Math.abs(g.height-r.height)<1 && g.canvas.width===Math.round(g.width*g.dpr) && g.canvas.height===Math.round(g.height*g.dpr);})()`,
+      `(() => { const g=__ARCANE_GAME__,r=g.canvas.getBoundingClientRect(),z=g.arenaZoom,d=g.effectiveDpr;return Math.abs(g.width*z-r.width)<1 && Math.abs(g.height*z-r.height)<1 && g.canvas.width===Math.round(g.displayWidth*d) && g.canvas.height===Math.round(g.displayHeight*d);})()`,
     );
     row.checks.pointerCoordinatesAccurate = await stroke(
       page,

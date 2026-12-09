@@ -124,7 +124,7 @@ export class GameplayHUD {
     // Only the selected threat gets an additional warning marker in the arena.
     for (const enemy of enemies) {
       enemy.feedbackUrgent = enemy === threat?.enemy && threat.urgent;
-      enemy.feedbackCompact = enemies.length >= 8 || g.width < 500;
+      enemy.feedbackCompact = enemies.length >= 8 || (g.displayWidth || g.width) < 500;
     }
     const urgent = !!threat?.urgent;
     this.attr('combat-readout', 'data-urgent', urgent);

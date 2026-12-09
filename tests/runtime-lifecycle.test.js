@@ -132,8 +132,9 @@ try {
     });
     g.resize();
     assert.equal(cancelled, 1); assert.equal(paused, 0); assert.equal(enemy.radius, 24);
-    assert.equal(enemy.y, 115); assert.equal(g.projectiles[0].y, 57.5);
-    assert.equal(enemy.canvasHeight, 230);
+    assert.ok(Math.abs(enemy.y / g.height - 0.5) < 0.001);
+    assert.ok(Math.abs(g.projectiles[0].y / g.height - 0.25) < 0.001);
+    assert.equal(enemy.canvasHeight, g.height);
     g.canvas.getBoundingClientRect = () => ({ left: 20, top: 148 }); g.resize();
     assert.equal(cancelled, 2, 'moving the arena invalidates a captured mapping even at the same size');
   });
@@ -154,7 +155,7 @@ try {
     const enemy = { x: 92, y: 100, radius: 24 };
     const projectile = { x: 184, y: 200, history: [{ x: 46, y: 50 }] };
     const g = Object.create(Game.prototype);
-    Object.assign(g, { width: 368, height: 400, lightScale: 0.5, _wasPortrait: true, score: 1200,
+    Object.assign(g, { width: 368 / 0.72, height: 400 / 0.72, lightScale: 0.5, _wasPortrait: true, score: 1200,
       canvas: { parentElement: parent, style: {} }, player: { hp: 3, resize() {} },
       enemies: [enemy], projectiles: [projectile], inputHandler: { cancelStroke() { cancelled++; } },
       _pauseIfPlaying() { pauses++; }, quality: { getDprCap: () => 1 }

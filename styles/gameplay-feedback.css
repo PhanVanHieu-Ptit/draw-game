@@ -135,10 +135,10 @@
    Scope the reservations to play/pause so practice keeps its own layout. */
 @media (max-width: 767px), (orientation: landscape) and (max-height: 520px), (max-width: 1024px) and (any-pointer: coarse) {
   #game-wrapper:has(#hud-playing.active, #pause-screen.active) {
-    --edge: 6px;
-    --hud-height: 56px;
+    --edge: 4px;
+    --hud-height: 52px;
     --notice-height: 28px;
-    --feedback-height: 40px;
+    --feedback-height: 36px;
   }
   #game-wrapper:has(#hud-playing.active, #pause-screen.active) #game-arena {
     border-radius: 12px;

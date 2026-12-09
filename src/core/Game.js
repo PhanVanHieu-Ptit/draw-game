@@ -713,7 +713,8 @@ export class Game {
 
   /**
    * Responsive canvas resolution scaling calibrated to window.devicePixelRatio
-   * Guarantees crystal-clear Retina graphics while locking logical coordinates.
+   * Mobile uses a wider logical arena so ghosts occupy less of the display.
+   * Keep backing buffers in display pixels; zoom must not increase GPU fillrate.
    * Re-allocating a canvas buffer is expensive (and clears it), so this bails out
    * early when neither the logical size, DPR nor lightmap scale changed.
    */
@@ -732,8 +733,14 @@ export class Game {
     const effectiveDpr = dpr * resScale;
 
     const parent = this.canvas.parentElement;
-    const width = parent && parent.clientWidth > 0 ? parent.clientWidth : window.innerWidth;
-    const height = parent && parent.clientHeight > 0 ? parent.clientHeight : window.innerHeight;
+    const displayWidth = parent && parent.clientWidth > 0 ? parent.clientWidth : window.innerWidth;
+    const displayHeight = parent && parent.clientHeight > 0 ? parent.clientHeight : window.innerHeight;
+    const compactViewport = window.innerWidth <= 767 ||
+      (window.innerWidth > window.innerHeight && window.innerHeight <= 520) ||
+      (isMobile && window.innerWidth <= 1024);
+    const arenaZoom = compactViewport ? (Math.min(window.innerWidth, window.innerHeight) <= 600 ? 0.72 : 0.86) : 1;
+    const width = displayWidth / arenaZoom;
+    const height = displayHeight / arenaZoom;
     const sizeChanged = width !== this.width || height !== this.height;
     const rect = this.canvas.getBoundingClientRect?.();
     const origin = rect ? `${rect.left},${rect.top}` : '';
@@ -741,7 +748,7 @@ export class Game {
     this._arenaOrigin = origin;
     if (sizeChanged || moved) this.inputHandler?.cancelStroke();
 
-    const sizeKey = `${width}x${height}@${dpr}/${this.lightScale}${resScale !== 1.0 ? '@' + resScale : ''}`;
+    const sizeKey = `${displayWidth}x${displayHeight}:${arenaZoom}@${dpr}/${this.lightScale}${resScale !== 1.0 ? '@' + resScale : ''}`;
     if (sizeKey === this._sizeKey) return;
     this._sizeKey = sizeKey;
     this._pausedFrameDrawn = false;
@@ -757,14 +764,19 @@ export class Game {
 
     this.dpr = dpr;
     this.effectiveDpr = effectiveDpr;
+    this.arenaZoom = arenaZoom;
+    this.displayWidth = displayWidth;
+    this.displayHeight = displayHeight;
     this.width = width;
     this.height = height;
+    // Drawing ink keeps its physical thickness while input maps into the wider world.
+    if (this.inputHandler) this.inputHandler.strokeScale = (isMobile ? 1.25 : 1) / arenaZoom;
     // Glow sprites are DPR-aware: rebuild them (once) if the canvas density changed
     if (Enemy.setPixelRatio(dpr)) Enemy.prewarmGlow();
 
     // Internal pixel buffer scaled by DPR and resolution scale
-    this.canvas.width = Math.round(this.width * effectiveDpr);
-    this.canvas.height = Math.round(this.height * effectiveDpr);
+    this.canvas.width = Math.round(displayWidth * effectiveDpr);
+    this.canvas.height = Math.round(displayHeight * effectiveDpr);
 
     // Keep display size matching container via 100%
     this.canvas.style.width = '100%';
@@ -772,8 +784,8 @@ export class Game {
 
     // Resize lightmap canvas at reduced resolution for GPU fillrate & less thermal throttling
     if (this.lightCanvas) {
-      this.lightCanvas.width = Math.max(1, Math.round(this.width * this.lightScale));
-      this.lightCanvas.height = Math.max(1, Math.round(this.height * this.lightScale));
+      this.lightCanvas.width = Math.max(1, Math.round(displayWidth * this.lightScale));
+      this.lightCanvas.height = Math.max(1, Math.round(displayHeight * this.lightScale));
       this._vignetteGrad = null;
       this._vignetteKey = null;
     }
@@ -1350,7 +1362,7 @@ export class Game {
   render() {
     this.ctx.save();
     try {
-      const renderScale = this.effectiveDpr || this.dpr;
+      const renderScale = (this.effectiveDpr || this.dpr) * (this.arenaZoom || 1);
       this.ctx.scale(renderScale, renderScale);
 
       // Clear background
@@ -1388,7 +1400,8 @@ export class Game {
     const now = this.lastTime;
     if (level !== this._bgLevel || now - this._bgLastRender >= interval) {
       const bctx = this._bgCtx;
-      bctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      const renderScale = (this.effectiveDpr || this.dpr) * (this.arenaZoom || 1);
+      bctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
       bctx.clearRect(0, 0, this.width, this.height);
       this.backgroundRenderer.render(bctx, this.width, this.height, level, now / 1000);
       this._bgLevel = level;
@@ -2168,7 +2181,7 @@ export class Game {
 
     if (!lCanvas || !lCtx || w <= 0 || h <= 0) return;
 
-    const s = this.lightScale || 0.5;
+    const s = (this.lightScale || 0.5) * (this.arenaZoom || 1);
     const lw = lCanvas.width;
     const lh = lCanvas.height;
 
