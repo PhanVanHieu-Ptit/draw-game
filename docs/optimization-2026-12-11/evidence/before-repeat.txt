@@ -1,0 +1,9 @@
+Chrome Chrome/158.0.8127.108 on Apple M4 (10 cores, 32 GB), headless
+
+[frames]
+  desktop   cpu1 auto   menu       59.7 fps  p95   16.7 ms  >33ms     0%  main    13%  rend   17.2%  gpu   23.3%  tier->high
+  desktop   cpu1 auto   story      59.7 fps  p95   16.7 ms  >33ms     0%  main  14.9%  rend   20.4%  gpu   35.1%  tier->high
+  desktop   cpu4 auto   menu       59.8 fps  p95   16.8 ms  >33ms     0%  main  10.3%  rend   81.4%  gpu    5.8%  tier->high
+  desktop   cpu4 auto   story      59.8 fps  p95   16.7 ms  >33ms     0%  main  10.4%  rend   78.4%  gpu    7.4%  tier->high
+
+wrote /tmp/arcane-perf-2026-12-11/before-repeat.json

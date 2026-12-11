@@ -5,10 +5,22 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { arenaInputReady } from '../scripts/qa/config.mjs';
 const runner=fileURLToPath(new URL('../scripts/qa/run.mjs',import.meta.url));
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'arcane-qa-runner-test-'));
 let count=0;
 try {
+  for (const zoom of [1, 0.86, 0.72]) {
+    const ready = { enabled: true, queued: false, hit: 'gameCanvas', zoom,
+      logical: { width: 308 / zoom, height: 348 / zoom }, display: { width: 308, height: 348 }, centerError: { x: 0, y: 0 } };
+    assert.equal(arenaInputReady(ready), true);
+    assert.equal(arenaInputReady({ ...ready, logical: { ...ready.logical, width: ready.logical.width + 10 } }), false);
+    assert.equal(arenaInputReady({ ...ready, centerError: { x: 1, y: 0 } }), false);
+    for (const mismatch of [{ enabled: false }, { queued: true }, { hit: 'tutorial-overlay' }, { zoom: 0 }]) {
+      assert.equal(arenaInputReady({ ...ready, ...mismatch }), false);
+    }
+  }
+  count++;console.log('PASS arena readiness respects zoom and rejects stale geometry, mapping, disabled input and overlays');
   for(const scenario of [
     {name:'green automation still requires manual review',node:true,build:true,browser:true,expected:true},
     {name:'red Node gate cannot be hidden by a green browser',node:false,build:true,browser:true,expected:false},

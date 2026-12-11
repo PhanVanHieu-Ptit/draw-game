@@ -1,0 +1,112 @@
+{
+  "root": "/tmp/arcane-perf-2026-12-11/after",
+  "strict": true,
+  "profiles": [
+    {
+      "batchesMsPerRender": [
+        0.0008333332836627961,
+        0,
+        0.0008333332836627961,
+        0.0008333332836627961,
+        0.0008333332836627961
+      ],
+      "medianMsPerRender": 0.0008333332836627961,
+      "activeBuilds": 1,
+      "rawSamples": 1200,
+      "rawUnchanged": true,
+      "pixelChannelDifferences": 0,
+      "optionRepaint": 1,
+      "reducedRepaints": 0,
+      "reducedUpdates": 0,
+      "liveMotionReduced": true,
+      "ownedPixelsBefore": 3508596,
+      "ownedPixelsAfter": 0,
+      "errors": [],
+      "profile": "desktop",
+      "cpu": 1
+    },
+    {
+      "batchesMsPerRender": [
+        0.004166666666666667,
+        0.002499999850988388,
+        0.0049999999503294625,
+        0.0049999999503294625,
+        0.0008333332836627961
+      ],
+      "medianMsPerRender": 0.004166666666666667,
+      "activeBuilds": 1,
+      "rawSamples": 1200,
+      "rawUnchanged": true,
+      "pixelChannelDifferences": 0,
+      "optionRepaint": 1,
+      "reducedRepaints": 0,
+      "reducedUpdates": 0,
+      "liveMotionReduced": true,
+      "ownedPixelsBefore": 1701280,
+      "ownedPixelsAfter": 0,
+      "errors": [],
+      "profile": "tablet",
+      "cpu": 4
+    },
+    {
+      "batchesMsPerRender": [
+        0.0066666667660077415,
+        0.0025000000993410745,
+        0.0008333335320154826,
+        0.0008333332836627961,
+        0.0025000000993410745
+      ],
+      "medianMsPerRender": 0.0025000000993410745,
+      "activeBuilds": 1,
+      "rawSamples": 1200,
+      "rawUnchanged": true,
+      "pixelChannelDifferences": 0,
+      "optionRepaint": 1,
+      "reducedRepaints": 0,
+      "reducedUpdates": 0,
+      "liveMotionReduced": true,
+      "ownedPixelsBefore": 431880,
+      "ownedPixelsAfter": 0,
+      "errors": [],
+      "profile": "mobile",
+      "cpu": 4
+    }
+  ],
+  "limitations": [
+    "Headless Chrome device/CPU emulation, not physical devices.",
+    "Ink timing measures JS canvas-command submission only, excluding raster/GPU/display latency. Use perf-bench.mjs for frame intervals.",
+    "Readback occurs only for a separate one-shot raster parity assertion, outside all timed regions."
+  ],
+  "environment": {
+    "date": "2026-12-11T00:31:27.540Z",
+    "chrome": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "ok": true
+}

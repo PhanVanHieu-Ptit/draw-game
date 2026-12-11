@@ -1,0 +1,9 @@
+FAIL: 320x568 standard: rails stay outside arena and header
+FAIL: 320x568 compact: rails stay outside arena and header
+FAIL: 390x844 standard: rails stay outside arena and header
+FAIL: 390x844 compact: rails stay outside arena and header
+FAIL: 568x320 standard: rails stay outside arena and header
+FAIL: 568x320 compact: rails stay outside arena and header
+FAIL: 844x390 standard: rails stay outside arena and header
+FAIL: 844x390 compact: rails stay outside arena and header
+82/90 checks passed

@@ -829,6 +829,15 @@ export class ParticleSystem {
     ctx.restore();
   }
 
+  destroy() {
+    this.clear();
+    for (const sprite of this._sprites.values()) {
+      if (sprite?.canvas) sprite.canvas.width = sprite.canvas.height = 0;
+    }
+    this._sprites.clear();
+    this.onFloatingText = this.onClearTexts = null;
+  }
+
   clear() {
     for (let i = 0; i < this.activeParticleCount; i++) {
       this.particlePool[i].reset();

@@ -1,0 +1,131 @@
+PASSED 320x568/menu and dialogs
+PASSED 320x568/HUD, alternate controls and practice
+PASSED 320x568/keyboard focus, names and motion
+PASSED 320x568/measurable text contrast
+PASSED 320x568/real spawn, gestures, shortcuts, pause and combo
+PASSED 320x568/save and restore after reload
+PASSED 320x568/rotation, interrupted input and safe area
+PASSED 320x568/all journey errors
+PASSED 360x800/menu and dialogs
+PASSED 360x800/HUD, alternate controls and practice
+PASSED 360x800/keyboard focus, names and motion
+PASSED 360x800/measurable text contrast
+PASSED 360x800/real spawn, gestures, shortcuts, pause and combo
+PASSED 360x800/save and restore after reload
+PASSED 360x800/rotation, interrupted input and safe area
+PASSED 360x800/all journey errors
+PASSED 375x812/menu and dialogs
+PASSED 375x812/HUD, alternate controls and practice
+PASSED 375x812/keyboard focus, names and motion
+PASSED 375x812/measurable text contrast
+PASSED 375x812/real spawn, gestures, shortcuts, pause and combo
+PASSED 375x812/save and restore after reload
+PASSED 375x812/rotation, interrupted input and safe area
+PASSED 375x812/all journey errors
+PASSED 390x844/menu and dialogs
+PASSED 390x844/HUD, alternate controls and practice
+PASSED 390x844/keyboard focus, names and motion
+PASSED 390x844/measurable text contrast
+PASSED 390x844/real spawn, gestures, shortcuts, pause and combo
+PASSED 390x844/save and restore after reload
+PASSED 390x844/rotation, interrupted input and safe area
+PASSED 390x844/all journey errors
+PASSED 430x932/menu and dialogs
+PASSED 430x932/HUD, alternate controls and practice
+PASSED 430x932/keyboard focus, names and motion
+PASSED 430x932/measurable text contrast
+PASSED 430x932/real spawn, gestures, shortcuts, pause and combo
+PASSED 430x932/save and restore after reload
+PASSED 430x932/rotation, interrupted input and safe area
+PASSED 430x932/all journey errors
+PASSED 768x1024/menu and dialogs
+PASSED 768x1024/HUD, alternate controls and practice
+PASSED 768x1024/keyboard focus, names and motion
+PASSED 768x1024/measurable text contrast
+PASSED 768x1024/real spawn, gestures, shortcuts, pause and combo
+PASSED 768x1024/save and restore after reload
+PASSED 768x1024/rotation, interrupted input and safe area
+PASSED 768x1024/all journey errors
+PASSED 1024x768/menu and dialogs
+PASSED 1024x768/HUD, alternate controls and practice
+PASSED 1024x768/keyboard focus, names and motion
+PASSED 1024x768/measurable text contrast
+PASSED 1024x768/real spawn, gestures, shortcuts, pause and combo
+PASSED 1024x768/save and restore after reload
+PASSED 1024x768/rotation, interrupted input and safe area
+PASSED 1024x768/all journey errors
+PASSED 1280x720/menu and dialogs
+PASSED 1280x720/HUD, alternate controls and practice
+PASSED 1280x720/keyboard focus, names and motion
+PASSED 1280x720/measurable text contrast
+PASSED 1280x720/real spawn, gestures, shortcuts, pause and combo
+PASSED 1280x720/save and restore after reload
+PASSED 1280x720/rotation, interrupted input and safe area
+PASSED 1280x720/all journey errors
+PASSED 1440x900/menu and dialogs
+PASSED 1440x900/HUD, alternate controls and practice
+PASSED 1440x900/keyboard focus, names and motion
+PASSED 1440x900/measurable text contrast
+PASSED 1440x900/real spawn, gestures, shortcuts, pause and combo
+PASSED 1440x900/save and restore after reload
+PASSED 1440x900/rotation, interrupted input and safe area
+PASSED 1440x900/all journey errors
+PASSED 1920x1080/menu and dialogs
+PASSED 1920x1080/HUD, alternate controls and practice
+PASSED 1920x1080/keyboard focus, names and motion
+PASSED 1920x1080/measurable text contrast
+PASSED 1920x1080/real spawn, gestures, shortcuts, pause and combo
+PASSED 1920x1080/save and restore after reload
+PASSED 1920x1080/rotation, interrupted input and safe area
+PASSED 1920x1080/all journey errors
+PASSED 568x320/menu and dialogs
+PASSED 568x320/HUD, alternate controls and practice
+PASSED 800x360/menu and dialogs
+PASSED 800x360/HUD, alternate controls and practice
+PASSED 812x375/menu and dialogs
+PASSED 812x375/HUD, alternate controls and practice
+PASSED 844x390/menu and dialogs
+PASSED 844x390/HUD, alternate controls and practice
+PASSED 932x430/menu and dialogs
+PASSED 932x430/HUD, alternate controls and practice
+PASSED 720x1280/menu and dialogs
+PASSED 720x1280/HUD, alternate controls and practice
+PASSED 900x1440/menu and dialogs
+PASSED 900x1440/HUD, alternate controls and practice
+PASSED 1080x1920/menu and dialogs
+PASSED 1080x1920/HUD, alternate controls and practice
+PASSED 320x568/load and assets
+PASSED 320x568/performance 10 enemies
+PASSED 320x568/performance 30 enemies
+PASSED 360x800/load and assets
+PASSED 360x800/performance 10 enemies
+PASSED 360x800/performance 30 enemies
+PASSED 375x812/load and assets
+PASSED 375x812/performance 10 enemies
+PASSED 375x812/performance 30 enemies
+PASSED 390x844/load and assets
+PASSED 390x844/performance 10 enemies
+PASSED 390x844/performance 30 enemies
+PASSED 430x932/load and assets
+PASSED 430x932/performance 10 enemies
+PASSED 430x932/performance 30 enemies
+PASSED 768x1024/load and assets
+PASSED 768x1024/performance 10 enemies
+PASSED 768x1024/performance 30 enemies
+PASSED 1024x768/load and assets
+PASSED 1024x768/performance 10 enemies
+PASSED 1024x768/performance 30 enemies
+PASSED 1280x720/load and assets
+PASSED 1280x720/performance 10 enemies
+PASSED 1280x720/performance 30 enemies
+PASSED 1440x900/load and assets
+PASSED 1440x900/performance 10 enemies
+PASSED 1440x900/performance 30 enemies
+PASSED 1920x1080/load and assets
+PASSED 1920x1080/performance 10 enemies
+PASSED 1920x1080/performance 30 enemies
+PASSED 320x568/retained memory over 8 gameplay cycles
+PASSED 1440x900/retained memory over 8 gameplay cycles
+PASSED desktop/sustained 30s casting with recorder enabled
+PASSED standalone/offline gameplay and worker
+{"passed":130,"failed":0,"manualReviewRequired":true}

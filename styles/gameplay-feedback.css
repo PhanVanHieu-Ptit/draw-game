@@ -136,7 +136,8 @@
 @media (max-width: 767px), (orientation: landscape) and (max-height: 520px), (max-width: 1024px) and (any-pointer: coarse) {
   #game-wrapper:has(#hud-playing.active, #pause-screen.active) {
     --edge: 4px;
-    --hud-height: 52px;
+    /* 44px controls + padding; protection and combo must fit above the threat rail. */
+    --hud-height: 60px;
     --notice-height: 28px;
     --feedback-height: 36px;
   }

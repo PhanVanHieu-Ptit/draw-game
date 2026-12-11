@@ -37,7 +37,7 @@ import { AudioSystem } from '../systems/AudioSystem.js';
 import { HapticSystem } from '../systems/HapticSystem.js';
 import { InputHandler } from '../systems/InputHandler.js';
 import { BackgroundRenderer } from '../systems/BackgroundRenderer.js';
-import { QualityManager, installShadowBlurScaler } from '../systems/QualityManager.js';
+import { QualityManager, installShadowBlurScaler, uninstallShadowBlurScaler } from '../systems/QualityManager.js';
 import { DangerIndicator } from '../systems/DangerIndicator.js';
 import { PracticeSession } from '../systems/PracticeSession.js';
 import { EventSystem } from '../systems/EventSystem.js';
@@ -122,7 +122,8 @@ export class Game {
     });
     this.clipResult = null;
     this._boostShown = 0;
-    Enemy.onGoldenEscape = (e) => this._onGoldenEscaped(e);
+    this._goldenEscapeHandler = (e) => this._onGoldenEscaped(e);
+    Enemy.onGoldenEscape = this._goldenEscapeHandler;
 
     // Object Pools for Projectile and Enemy entities
     this.projectilePool = new ObjectPool(
@@ -437,13 +438,15 @@ export class Game {
         this.hapticSystem.setEnabled(value);
         break;
       case 'screenShake':
-        this.particleSystem.setShakeEnabled(value && !this.settings.get('reducedEffects'));
+        this.particleSystem.setShakeEnabled(value && this.quality?.screenShake !== false && !this.settings.get('reducedEffects'));
         break;
       case 'trailEffect':
       case 'reducedEffects':
+        this._bgLastRender = -Infinity;
         this.inputHandler.setTrailOptions(this.settings.get('trailEffect'), this.settings.get('reducedEffects'));
-        this.particleSystem.setShakeEnabled(this.settings.get('screenShake') && !this.settings.get('reducedEffects'));
+        this.particleSystem.setShakeEnabled(this.settings.get('screenShake') && this.quality?.screenShake !== false && !this.settings.get('reducedEffects'));
         Enemy.reducedMotion = !!this.settings.get('reducedEffects');
+        if (this.liveEffects) this.liveEffects.reducedMotion = Enemy.reducedMotion;
         if (this.player) this.player.reducedMotion = Enemy.reducedMotion;
         document.getElementById('game-wrapper')?.setAttribute?.('data-reduced-motion', String(Enemy.reducedMotion));
         break;
@@ -686,6 +689,7 @@ export class Game {
     const q = this.quality;
     if (!q) return;
     this._pausedFrameDrawn = false;
+    this._bgLastRender = -Infinity;
 
     this.lightScale = q.lightScale;
 
@@ -1352,7 +1356,7 @@ export class Game {
 
   update(dt) {
     if (this.stateMachine.getCurrentStateName() === GAME_STATES.PLAYING && !(this.resumeCountdown > 0)) this._configurationTime = (this._configurationTime || 0) + dt;
-    if (this.backgroundRenderer) {
+    if (this.backgroundRenderer && this.quality?.backgroundAnimations !== false && !this.settings?.get('reducedEffects')) {
       this.backgroundRenderer.update(dt);
     }
     if (this.liveEffects && this.liveEffects.active) this.liveEffects.update(dt, this.width, this.height, this.quality ? this.quality.tier : 'high');
@@ -1388,7 +1392,8 @@ export class Game {
    * @param {number} level 1-based level index
    */
   _renderLevelBackground(level) {
-    const animated = this.quality ? this.quality.backgroundAnimations : true;
+    const animated = (this.quality ? this.quality.backgroundAnimations : true) && !this.settings?.get('reducedEffects');
+    this.backgroundRenderer.reducedMotion = !animated;
     const interval = !animated ? 999999999 : (this.quality ? this.quality.bgIntervalMs : 0);
     const bg = (interval > 0 || !animated) ? this._ensureBackgroundLayer() : null;
 
@@ -1433,8 +1438,26 @@ export class Game {
     }
     this.uiManager?.destroy?.();
     this.audioSystem?.destroy?.();
-    this.particleSystem?.clear?.();
+    if (this.particleSystem?.destroy) this.particleSystem.destroy();
+    else this.particleSystem?.clear?.();
     this.inputHandler?.destroy?.();
+    uninstallShadowBlurScaler(this.ctx);
+    uninstallShadowBlurScaler(this._bgCtx);
+    // A module-level callback otherwise keeps the last destroyed game (and all its buffers) alive.
+    if (Enemy.onGoldenEscape === this._goldenEscapeHandler) Enemy.onGoldenEscape = null;
+    this._goldenEscapeHandler = null;
+    // Release instance-owned backing stores even when a debugger or embedder retains this Game.
+    for (const key of ['lightCanvas', '_bgCanvas', 'playerLightStamp', 'projectileLightStamp',
+      'enemyLightStamp', 'strokeLightStamp', 'playerHaloStamp']) {
+      const canvas = this[key];
+      if (canvas) canvas.width = canvas.height = 0;
+      this[key] = null;
+    }
+    for (const canvas of this._haloCache?.values() || []) {
+      if (canvas) canvas.width = canvas.height = 0;
+    }
+    this._haloCache?.clear();
+    this.lightCtx = this._bgCtx = this._vignetteGrad = null;
   }
 
   /**

@@ -14,3 +14,14 @@ export const GATES = {
   baselineRegressionRatio: 1.25,
 };
 
+// Logical arena coordinates intentionally expand on compact screens. Validate the actual
+// CSS-to-world mapping rather than requiring logical and display pixels to be identical.
+export function arenaInputReady(ready) {
+  const zoom = ready.zoom ?? 1;
+  return ready.enabled && !ready.queued && ready.hit === 'gameCanvas' && Number.isFinite(zoom) && zoom > 0 &&
+    Math.abs(ready.logical.width * zoom - ready.display.width) <= 1 &&
+    Math.abs(ready.logical.height * zoom - ready.display.height) <= 1 &&
+    ready.display.width > 0 && ready.display.height > 0 &&
+    ready.centerError?.x <= 1e-6 && ready.centerError?.y <= 1e-6;
+}
+

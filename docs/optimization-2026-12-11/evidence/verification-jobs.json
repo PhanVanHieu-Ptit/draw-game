@@ -1,0 +1,112 @@
+[
+  {
+    "name": "before-repeat",
+    "command": [
+      "node",
+      "scripts/perf-bench.mjs",
+      "--root",
+      "/tmp/arcane-perf-2026-12-11/before",
+      "--label",
+      "before-repeat",
+      "--matrix",
+      "quick",
+      "--profiles",
+      "desktop",
+      "--scenarios",
+      "menu,story",
+      "--seconds",
+      "5",
+      "--only",
+      "frames",
+      "--out",
+      "/tmp/arcane-perf-2026-12-11/before-repeat.json"
+    ],
+    "exitCode": 0,
+    "seconds": 31.76
+  },
+  {
+    "name": "focused-after",
+    "command": [
+      "node",
+      "scripts/validate-performance-followup.mjs",
+      "--root",
+      "/tmp/arcane-perf-2026-12-11/after",
+      "--out",
+      "/tmp/arcane-perf-2026-12-11/focused-after.json",
+      "--assert"
+    ],
+    "exitCode": 0,
+    "seconds": 1.98
+  },
+  {
+    "name": "after-bench",
+    "command": [
+      "node",
+      "scripts/perf-bench.mjs",
+      "--root",
+      "/tmp/arcane-perf-2026-12-11/after",
+      "--label",
+      "after-2026-12-11-hud-final",
+      "--matrix",
+      "full",
+      "--seconds",
+      "5",
+      "--only",
+      "load,frames,recognize",
+      "--out",
+      "/tmp/arcane-perf-2026-12-11/after.json"
+    ],
+    "exitCode": 0,
+    "seconds": 482.78
+  },
+  {
+    "name": "qa-browser",
+    "command": [
+      "node",
+      "scripts/qa/browser.mjs",
+      "--root",
+      "/tmp/arcane-perf-2026-12-11/after",
+      "--file",
+      "/tmp/arcane-perf-2026-12-11/after/arcane-paws-standalone.html",
+      "--out",
+      "/tmp/arcane-perf-2026-12-11/qa",
+      "--seconds",
+      "3",
+      "--cycles",
+      "8",
+      "--soak",
+      "30"
+    ],
+    "exitCode": 0,
+    "seconds": 429.22
+  },
+  {
+    "name": "pointer",
+    "command": [
+      "node",
+      "scripts/validate-pointer-input.mjs",
+      "--root",
+      "/tmp/arcane-perf-2026-12-11/after",
+      "--out",
+      "/tmp/arcane-perf-2026-12-11/pointer.json",
+      "--screenshots",
+      "/tmp/arcane-perf-2026-12-11/pointer-screenshots"
+    ],
+    "exitCode": 0,
+    "seconds": 145.0
+  },
+  {
+    "name": "lifecycle",
+    "command": [
+      "node",
+      "scripts/validate-lifecycle.mjs",
+      "--root",
+      "/tmp/arcane-perf-2026-12-11/after",
+      "--out",
+      "/tmp/arcane-perf-2026-12-11/lifecycle.json",
+      "--assert"
+    ],
+    "exitCode": 0,
+    "seconds": 3.31
+  }
+]

@@ -1,0 +1,14 @@
+PASS unchanged active and fading ink reuses geometry; new endpoint invalidates; raw samples stay exact
+PASS Path2D-free rendering retains exact corners and endpoints
+PASS all fallback recognition jobs settle and release timers on destroy, including worker failure
+PASS published defaults retain store identity, listeners and explicit player choices without saving defaults
+PASS startup owns live-ops refresh; destroy removes interval and visibility listener
+PASS published startup updates existing game and UI subscribers, then cleans both
+PASS destroy during startup never starts a late game
+PASS quality changes invalidate an existing same-size background; reduced effects freeze it
+PASS victory audio is cancelled on exit and destruction
+PASS player preferences do not re-enable screen shake suppressed by the low graphics tier
+PASS static rooftop scenery cannot cache a lightning flash indefinitely
+PASS destroy releases owned raster buffers and static enemy callback without removing another owner
+PASS destroy unhooks persistent canvas contexts; a new game can install its own graphics policy
+Performance Follow-up Tests: 13 Passed, 0 Failed

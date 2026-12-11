@@ -85,6 +85,7 @@ export class SettingsStore {
   constructor(storage, defaults = {}) {
     this._storage = storage !== undefined ? storage : SettingsStore._defaultStorage();
     this._listeners = [];
+    this._explicitKeys = new Set();
     this._values = SettingsStore.effectiveDefaults();
     for (const [key, value] of Object.entries(defaults)) {
       const clean = sanitizeSetting(key, value);
@@ -126,7 +127,10 @@ export class SettingsStore {
       if (!parsed || typeof parsed !== 'object') return;
       for (const key of Object.keys(DEFAULT_SETTINGS)) {
         const clean = sanitizeSetting(key, parsed[key]);
-        if (clean !== undefined) this._values[key] = clean;
+        if (clean !== undefined) {
+          this._values[key] = clean;
+          this._explicitKeys.add(key);
+        }
       }
     } catch (e) { /* corrupt JSON: fall back to defaults */ }
   }
@@ -146,6 +150,17 @@ export class SettingsStore {
     return { ...this._values };
   }
 
+  /** Apply deployment defaults in place; subscribers and explicit player choices survive startup. */
+  applyDefaults(defaults) {
+    for (const [key, value] of Object.entries(defaults)) {
+      if (!(key in DEFAULT_SETTINGS) || this._explicitKeys.has(key)) continue;
+      const clean = sanitizeSetting(key, value);
+      if (clean === undefined || clean === this._values[key]) continue;
+      this._values[key] = clean;
+      this._emit(key, clean);
+    }
+  }
+
   /**
    * @param {string} key
    * @param {*} value
@@ -154,7 +169,9 @@ export class SettingsStore {
   set(key, value) {
     if (!(key in DEFAULT_SETTINGS)) return false;
     const clean = sanitizeSetting(key, value);
-    if (clean === undefined || clean === this._values[key]) return false;
+    if (clean === undefined) return false;
+    this._explicitKeys.add(key);
+    if (clean === this._values[key]) return false;
     this._values[key] = clean;
     this._save();
     this._emit(key, clean);
