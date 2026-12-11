@@ -347,9 +347,17 @@ export function installShadowBlurScaler(ctx, getBlur) {
         desc.set.call(this, v * getBlur());
       }
     });
-    Object.defineProperty(ctx, '__shadowScalerInstalled', { value: true });
+    Object.defineProperty(ctx, '__shadowScalerInstalled', { value: true, configurable: true });
     return true;
   } catch (e) {
     return false;
   }
+}
+
+/** Release the quality callback held by a context that can outlive its Game (e.g. a reused DOM canvas). */
+export function uninstallShadowBlurScaler(ctx) {
+  if (!ctx?.__shadowScalerInstalled) return false;
+  delete ctx.shadowBlur;
+  delete ctx.__shadowScalerInstalled;
+  return true;
 }

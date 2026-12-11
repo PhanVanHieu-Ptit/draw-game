@@ -1,0 +1,1079 @@
+{
+  "date": "2026-12-11T00:46:41.220Z",
+  "environment": "Headless Chrome, CDP emulated input; timings end at canvas draw submission, not physical display",
+  "profiles": [
+    {
+      "profile": "desktop",
+      "strokes": [
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        }
+      ],
+      "alignmentErrorLogicalPixels": 0,
+      "workerActive": true,
+      "eventToInkMs": {
+        "samples": 1014,
+        "p50": 16.299999982118607,
+        "p95": 17.799999982118607,
+        "max": 19.200000017881393
+      },
+      "recognitionRoundTripMs": {
+        "samples": 24,
+        "p50": 16.69999998807907,
+        "p95": 17.5,
+        "max": 17.69999998807907
+      },
+      "runtimeErrors": [],
+      "practiceWorkerScoring": true
+    },
+    {
+      "profile": "laptop",
+      "strokes": [
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "mouse",
+          "intervalMs": 8,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        }
+      ],
+      "alignmentErrorLogicalPixels": 0,
+      "workerActive": true,
+      "eventToInkMs": {
+        "samples": 338,
+        "p50": 16.69999998807907,
+        "p95": 18.30000001192093,
+        "max": 19
+      },
+      "recognitionRoundTripMs": {
+        "samples": 8,
+        "p50": 16.599999994039536,
+        "p95": 17.599999994039536,
+        "max": 17.599999994039536
+      },
+      "runtimeErrors": []
+    },
+    {
+      "profile": "tablet",
+      "strokes": [
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 1,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "pen",
+          "intervalMs": 20,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        }
+      ],
+      "alignmentErrorLogicalPixels": 1.6077746776921858e-13,
+      "workerActive": true,
+      "eventToInkMs": {
+        "samples": 1006,
+        "p50": 16.900000005960464,
+        "p95": 67.59999999403954,
+        "max": 69.2999999821186
+      },
+      "recognitionRoundTripMs": {
+        "samples": 24,
+        "p50": 16,
+        "p95": 18.099999994039536,
+        "max": 18.400000005960464
+      },
+      "runtimeErrors": [],
+      "cancelResets": true
+    },
+    {
+      "profile": "mobile",
+      "strokes": [
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        }
+      ],
+      "alignmentErrorLogicalPixels": 8.038873388460929e-14,
+      "workerActive": true,
+      "eventToInkMs": {
+        "samples": 330,
+        "p50": 66.40000000596046,
+        "p95": 67.90000000596046,
+        "max": 69.2999999821186
+      },
+      "recognitionRoundTripMs": {
+        "samples": 8,
+        "p50": 16.30000001192093,
+        "p95": 17.700000017881393,
+        "max": 17.700000017881393
+      },
+      "runtimeErrors": [],
+      "cancelResets": true,
+      "multiTouchSingleCast": true,
+      "orientationRecovery": true
+    },
+    {
+      "profile": "mobile-landscape",
+      "strokes": [
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 8,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "horizontal",
+          "gesture": "horizontal",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "vertical",
+          "gesture": "vertical",
+          "score": 1,
+          "reason": null,
+          "samples": 4
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "caret",
+          "gesture": "caret",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "v_shape",
+          "gesture": "v_shape",
+          "score": 1,
+          "reason": null,
+          "samples": 6
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "lightning",
+          "gesture": "lightning",
+          "score": 0.934,
+          "reason": null,
+          "samples": 8
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "heart",
+          "gesture": "heart",
+          "score": 0.995,
+          "reason": null,
+          "samples": 26
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "circle",
+          "gesture": "circle",
+          "score": 0.88,
+          "reason": null,
+          "samples": 130
+        },
+        {
+          "pointerType": "touch",
+          "intervalMs": 1,
+          "expected": "spiral",
+          "gesture": "spiral",
+          "score": 0.969,
+          "reason": null,
+          "samples": 162
+        }
+      ],
+      "alignmentErrorLogicalPixels": 6.355287432313019e-14,
+      "workerActive": true,
+      "eventToInkMs": {
+        "samples": 330,
+        "p50": 49.5,
+        "p95": 50.79999998211861,
+        "max": 51.70000001788139
+      },
+      "recognitionRoundTripMs": {
+        "samples": 8,
+        "p50": 15.699999988079071,
+        "p95": 16.80000001192093,
+        "max": 16.80000001192093
+      },
+      "runtimeErrors": [],
+      "cancelResets": true
+    }
+  ],
+  "chrome": {
+    "date": "2026-12-11T00:46:41.685Z",
+    "chrome": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  }
+}

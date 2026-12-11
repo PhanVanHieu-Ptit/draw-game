@@ -1,0 +1,343 @@
+
+> draw-game@1.0.0 test:admin
+> npm --prefix admin test && npm --prefix admin run test:ui
+
+
+> arcane-paws-admin@0.1.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: strict shared schema rejects missing, unknown, non-finite and out of range fields
+ok 1 - strict shared schema rejects missing, unknown, non-finite and out of range fields
+  ---
+  duration_ms: 2.023083
+  type: 'test'
+  ...
+# Subtest: atomic version lifecycle, stale writes, rollback and environment isolation
+ok 2 - atomic version lifecycle, stale writes, rollback and environment isolation
+  ---
+  duration_ms: 368.527583
+  type: 'test'
+  ...
+# Subtest: designer can edit and validate but cannot review, publish or rollback
+ok 3 - designer can edit and validate but cannot review, publish or rollback
+  ---
+  duration_ms: 90.376875
+  type: 'test'
+  ...
+# Subtest: runtime fallback, compatibility rejection and immutable run pin
+ok 4 - runtime fallback, compatibility rejection and immutable run pin
+  ---
+  duration_ms: 0.618958
+  type: 'test'
+  ...
+# Subtest: strict content validation, references, phases, timeline conflicts and deterministic schedule
+ok 5 - strict content validation, references, phases, timeline conflicts and deterministic schedule
+  ---
+  duration_ms: 3.003792
+  type: 'test'
+  ...
+# Subtest: content uses isolated revisioned lifecycle and delivers only published values
+ok 6 - content uses isolated revisioned lifecycle and delivers only published values
+  ---
+  duration_ms: 13.7215
+  type: 'test'
+  ...
+# Subtest: what an admin schedules is exactly what the game plays: challenge, seed, board, overlay and announcement
+ok 7 - what an admin schedules is exactly what the game plays: challenge, seed, board, overlay and announcement
+  ---
+  duration_ms: 353.703791
+  type: 'test'
+  ...
+# Subtest: two games, one schedule: both derive the same challenge and board; an offline one falls back to the cache and earns nothing
+ok 8 - two games, one schedule: both derive the same challenge and board; an offline one falls back to the cache and earns nothing
+  ---
+  duration_ms: 101.9205
+  type: 'test'
+  ...
+# Subtest: time moves events on the server and the game follows after its next refresh, without anyone touching the admin
+ok 9 - time moves events on the server and the game follows after its next refresh, without anyone touching the admin
+  ---
+  duration_ms: 63.388083
+  type: 'test'
+  ...
+# Subtest: rewards: earned once on a trusted clock; a claim for a run that was under way when the admin cancelled the event is refused
+ok 10 - rewards: earned once on a trusted clock; a claim for a run that was under way when the admin cancelled the event is refused
+  ---
+  duration_ms: 62.601041
+  type: 'test'
+  ...
+# Subtest: versioned rules: a running event cannot be edited under a player; a draft cycle on an upcoming one bumps the version and the board
+ok 11 - versioned rules: a running event cannot be edited under a player; a draft cycle on an upcoming one bumps the version and the board
+  ---
+  duration_ms: 63.47775
+  type: 'test'
+  ...
+# Subtest: feature flags published by the admin switch the game's behaviour, per kind, after the next refresh
+ok 12 - feature flags published by the admin switch the game's behaviour, per kind, after the next refresh
+  ---
+  duration_ms: 54.657459
+  type: 'test'
+  ...
+# Subtest: the game rejects a tampered answer from the real endpoint as a whole and keeps playing on what it had
+ok 13 - the game rejects a tampered answer from the real endpoint as a whole and keeps playing on what it had
+  ---
+  duration_ms: 52.925458
+  type: 'test'
+  ...
+# Subtest: roles: Super Admin publishes, Content Editor prepares drafts, everyone else is locked out of live operations
+ok 14 - roles: Super Admin publishes, Content Editor prepares drafts, everyone else is locked out of live operations
+  ---
+  duration_ms: 1.997209
+  type: 'test'
+  ...
+# Subtest: every admin endpoint needs a session, the request header and permission; the schedule endpoint is public and read-only
+ok 15 - every admin endpoint needs a session, the request header and permission; the schedule endpoint is public and read-only
+  ---
+  duration_ms: 224.72425
+  type: 'test'
+  ...
+# Subtest: an Analyst cannot read or touch live operations, and is refused before anything is written
+ok 16 - an Analyst cannot read or touch live operations, and is refused before anything is written
+  ---
+  duration_ms: 148.083041
+  type: 'test'
+  ...
+# Subtest: a Content Editor prepares drafts but cannot schedule, cancel or change flags
+ok 17 - a Content Editor prepares drafts but cannot schedule, cancel or change flags
+  ---
+  duration_ms: 111.057833
+  type: 'test'
+  ...
+# Subtest: a draft is created, edited into new versions, scheduled, published, and unscheduled again
+ok 18 - a draft is created, edited into new versions, scheduled, published, and unscheduled again
+  ---
+  duration_ms: 76.965459
+  type: 'test'
+  ...
+# Subtest: time moves a scheduled event to active and then completed; the public schedule follows the clock without writing
+ok 19 - time moves a scheduled event to active and then completed; the public schedule follows the clock without writing
+  ---
+  duration_ms: 58.063208
+  type: 'test'
+  ...
+# Subtest: a server that was down for the whole window still records the true history, in order
+ok 20 - a server that was down for the whole window still records the true history, in order
+  ---
+  duration_ms: 51.976541
+  type: 'test'
+  ...
+# Subtest: activation is idempotent: by hand, by the clock, twice, and after a lost response
+ok 21 - activation is idempotent: by hand, by the clock, twice, and after a lost response
+  ---
+  duration_ms: 54.998542
+  type: 'test'
+  ...
+# Subtest: an event cannot go through a transition it does not allow; a stale revision is a conflict
+ok 22 - an event cannot go through a transition it does not allow; a stale revision is a conflict
+  ---
+  duration_ms: 58.257334
+  type: 'test'
+  ...
+# Subtest: the schedule is validated as a whole: one daily per day, overlays that cannot coexist, and nothing in the past
+ok 23 - the schedule is validated as a whole: one daily per day, overlays that cannot coexist, and nothing in the past
+  ---
+  duration_ms: 62.71325
+  type: 'test'
+  ...
+# Subtest: scheduling is timezone-safe: wall-clock times are resolved on the server and ambiguous or missing ones are refused
+ok 24 - scheduling is timezone-safe: wall-clock times are resolved on the server and ambiguous or missing ones are refused
+  ---
+  duration_ms: 50.626042
+  type: 'test'
+  ...
+# Subtest: event rules and rewards are validated strictly on the server, whatever the editor sent
+ok 25 - event rules and rewards are validated strictly on the server, whatever the editor sent
+  ---
+  duration_ms: 52.982917
+  type: 'test'
+  ...
+# Subtest: an event id exists once per environment; environments are isolated
+ok 26 - an event id exists once per environment; environments are isolated
+  ---
+  duration_ms: 49.434958
+  type: 'test'
+  ...
+# Subtest: feature flags: strict, publish-only, visible in the public schedule, no-ops are not recorded
+ok 27 - feature flags: strict, publish-only, visible in the public schedule, no-ops are not recorded
+  ---
+  duration_ms: 49.304958
+  type: 'test'
+  ...
+# Subtest: generators create valid drafts deterministically and report what they skipped
+ok 28 - generators create valid drafts deterministically and report what they skipped
+  ---
+  duration_ms: 57.708583
+  type: 'test'
+  ...
+# Subtest: preview validates and finds conflicts without saving anything
+ok 29 - preview validates and finds conflicts without saving anything
+  ---
+  duration_ms: 48.994
+  type: 'test'
+  ...
+# Subtest: conflicts are decided inside the serialized write, so racing requests cannot both win
+ok 30 - conflicts are decided inside the serialized write, so racing requests cannot both win
+  ---
+  duration_ms: 48.099541
+  type: 'test'
+  ...
+# Subtest: history is persisted, filterable and pageable; audit records every administrative action
+ok 31 - history is persisted, filterable and pageable; audit records every administrative action
+  ---
+  duration_ms: 49.69675
+  type: 'test'
+  ...
+# Subtest: cancelling a published event keeps it in the public schedule as cancelled, so cached copies drop it
+ok 32 - cancelling a published event keeps it in the public schedule as cancelled, so cached copies drop it
+  ---
+  duration_ms: 49.081875
+  type: 'test'
+  ...
+# Subtest: the public schedule exposes only player-facing fields
+ok 33 - the public schedule exposes only player-facing fields
+  ---
+  duration_ms: 48.813625
+  type: 'test'
+  ...
+# Subtest: state survives a restart: events, flags and history are read back from disk
+ok 34 - state survives a restart: events, flags and history are read back from disk
+  ---
+  duration_ms: 91.295958
+  type: 'test'
+  ...
+# Subtest: the dashboard counts scheduled and running events across environments
+ok 35 - the dashboard counts scheduled and running events across environments
+  ---
+  duration_ms: 48.749709
+  type: 'test'
+  ...
+# Subtest: live-ops request bodies are capped at 64 KiB, to the byte
+ok 36 - live-ops request bodies are capped at 64 KiB, to the byte
+  ---
+  duration_ms: 44.858958
+  type: 'test'
+  ...
+# Subtest: event text is stored exactly as written and served as data: no markup is rewritten or executed server-side
+ok 37 - event text is stored exactly as written and served as data: no markup is rewritten or executed server-side
+  ---
+  duration_ms: 46.49075
+  type: 'test'
+  ...
+# Subtest: all roles enforce least privilege and unknown roles deny
+ok 38 - all roles enforce least privilege and unknown roles deny
+  ---
+  duration_ms: 0.889209
+  type: 'test'
+  ...
+# Subtest: session protection, drafts, audit, unknown metrics, logout
+ok 39 - session protection, drafts, audit, unknown metrics, logout
+  ---
+  duration_ms: 270.61675
+  type: 'test'
+  ...
+# Subtest: sessions expire and login attempts are throttled
+ok 40 - sessions expire and login attempts are throttled
+  ---
+  duration_ms: 317.972041
+  type: 'test'
+  ...
+# Subtest: server refuses missing or weak bootstrap secrets
+ok 41 - server refuses missing or weak bootstrap secrets
+  ---
+  duration_ms: 0.27525
+  type: 'test'
+  ...
+# Subtest: server denies privileged direct API requests for Analyst
+ok 42 - server denies privileged direct API requests for Analyst
+  ---
+  duration_ms: 49.496458
+  type: 'test'
+  ...
+# Subtest: request bodies split inside a multi-byte character keep every character (>= 1 MB)
+ok 43 - request bodies split inside a multi-byte character keep every character (>= 1 MB)
+  ---
+  duration_ms: 109.358417
+  type: 'test'
+  ...
+# Subtest: request body limits are measured in bytes, and invalid JSON is still a 400
+ok 44 - request body limits are measured in bytes, and invalid JSON is still a 400
+  ---
+  duration_ms: 48.209042
+  type: 'test'
+  ...
+# Subtest: migration preserves all source content, ordering, English translations, scene replay and reactions
+ok 45 - migration preserves all source content, ordering, English translations, scene replay and reactions
+  ---
+  duration_ms: 10
+  type: 'test'
+  ...
+# Subtest: validation detects missing targets, unreachable nodes, cycles, malformed branches, expressions and ending rules
+ok 46 - validation detects missing targets, unreachable nodes, cycles, malformed branches, expressions and ending rules
+  ---
+  duration_ms: 4.081875
+  type: 'test'
+  ...
+# Subtest: preview branches, predicates, promises, memories, rewards and isolated state use the same engine
+ok 47 - preview branches, predicates, promises, memories, rewards and isolated state use the same engine
+  ---
+  duration_ms: 1.451792
+  type: 'test'
+  ...
+# Subtest: interactive game dialogue pauses at a choice and resumes the selected path
+ok 48 - interactive game dialogue pauses at a choice and resumes the selected path
+  ---
+  duration_ms: 8.043208
+  type: 'test'
+  ...
+# Subtest: published loader rejects drafts and invalid releases, retaining last good content
+ok 49 - published loader rejects drafts and invalid releases, retaining last good content
+  ---
+  duration_ms: 2.0705
+  type: 'test'
+  ...
+# Subtest: API persists drafts, rejects conflicts/invalid publish, publishes immutable releases and audits
+ok 50 - API persists drafts, rejects conflicts/invalid publish, publishes immutable releases and audits
+  ---
+  duration_ms: 323.796208
+  type: 'test'
+  ...
+# Subtest: API denies story writes and reads to unsupported roles
+ok 51 - API denies story writes and reads to unsupported roles
+  ---
+  duration_ms: 98.665875
+  type: 'test'
+  ...
+# Subtest: custom graph collections survive progress reload without changing original pledge unlocks
+ok 52 - custom graph collections survive progress reload without changing original pledge unlocks
+  ---
+  duration_ms: 2.734541
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1763.437209
+
+> arcane-paws-admin@0.1.0 test:ui
+> vitest run
+
+
+ RUN  v5.1.0 /Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/admin
+
+
+ Test Files  5 passed (5)
+      Tests  28 passed (28)
+   Start at  06:56:08
+   Duration  6.96s (import 44%, tests 41%, environment 13%, setup 2%, transform 1%)
+

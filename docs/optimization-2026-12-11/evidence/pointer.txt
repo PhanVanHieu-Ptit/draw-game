@@ -1,0 +1,35 @@
+desktop {
+  strokes: 24,
+  worker: true,
+  alignment: 0,
+  inkP95: 17.799999982118607,
+  recognitionP95: 17.5
+}
+laptop {
+  strokes: 8,
+  worker: true,
+  alignment: 0,
+  inkP95: 18.30000001192093,
+  recognitionP95: 17.599999994039536
+}
+tablet {
+  strokes: 32,
+  worker: true,
+  alignment: 1.6077746776921858e-13,
+  inkP95: 67.59999999403954,
+  recognitionP95: 18.099999994039536
+}
+mobile {
+  strokes: 24,
+  worker: true,
+  alignment: 8.038873388460929e-14,
+  inkP95: 67.90000000596046,
+  recognitionP95: 17.700000017881393
+}
+mobile-landscape {
+  strokes: 16,
+  worker: true,
+  alignment: 6.355287432313019e-14,
+  inkP95: 50.79999998211861,
+  recognitionP95: 16.80000001192093
+}

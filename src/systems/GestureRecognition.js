@@ -25,20 +25,24 @@ export class GestureRecognition {
 
   // A blocked worker (CSP/private iframe) falls back after yielding to the renderer.
   _fallback(job) {
-    setTimeout(() => {
+    const id = ++this.sequence;
+    job.timer = setTimeout(() => {
+      this.pending.delete(id);
       if (!this.destroyed) job.resolve(job.target ? this.engine.scoreFor(job.points, job.target) : this.engine.recognize(job.points));
       else job.resolve(null);
     }, 0);
+    this.pending.set(id, job);
   }
 
   _failWorker() {
     this.worker?.terminate();
     this.worker = null;
-    for (const job of this.pending.values()) {
+    const jobs = [...this.pending.values()];
+    this.pending.clear();
+    for (const job of jobs) {
       clearTimeout(job.timer);
       this._fallback(job);
     }
-    this.pending.clear();
   }
 
   recognize(points) { return this._request(points); }

@@ -16,6 +16,7 @@ export class BackgroundRenderer {
     this.mistParticles = [];
     this.wisps = [];
     this.lightningFlash = 0;
+    this.reducedMotion = false;
 
     this._initParticles(45);
     this._initMist(18);
@@ -1052,7 +1053,7 @@ export class BackgroundRenderer {
     }
 
     // 6. Searing Lightning Sky Flash
-    if (this.lightningFlash > 0 || Math.random() < 0.0035) {
+    if (!this.reducedMotion && (this.lightningFlash > 0 || Math.random() < 0.0035)) {
       ctx.save();
       ctx.fillStyle = 'rgba(254, 205, 211, 0.38)';
       ctx.fillRect(0, 0, w, h);

@@ -232,7 +232,7 @@ export class VictoryState extends State {
 
     // Triumphant cat vocalization & celebratory haptic
     if (this.game.audioSystem && typeof this.game.audioSystem.playCatMeow === 'function') {
-      setTimeout(() => {
+      this._meowTimer = this.game._resources.timeout(() => {
         this.game.audioSystem.playCatMeow('triumphant');
       }, 700);
     }
@@ -263,6 +263,8 @@ export class VictoryState extends State {
   }
 
   exit() {
+    this.game._resources.clearTimeout(this._meowTimer);
+    this._meowTimer = null;
     this.game.uiManager.hideScreen(GAME_STATES.VICTORY);
   }
 

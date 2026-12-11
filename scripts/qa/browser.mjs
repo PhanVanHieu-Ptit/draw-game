@@ -4,11 +4,13 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { Bench, gestureTemplates, buildStroke, drawStroke } from '../perf-bench.mjs';
-import { VIEWPORTS, GATES } from './config.mjs';
+import { VIEWPORTS, GATES, arenaInputReady } from './config.mjs';
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => { const i = args.indexOf(`--${name}`); return i < 0 ? fallback : args[i + 1]; };
 const out = path.resolve(option('out', 'test-results/qa/browser'));
+const root = path.resolve(option('root', 'dist'));
+const standaloneFile = path.resolve(option('file', 'arcane-paws-standalone.html'));
 const seconds = Number(option('seconds', 5));
 const cycles = Number(option('cycles', 12));
 const soakSeconds = Number(option('soak', 60));
@@ -256,8 +258,8 @@ async function rotationAndSafeArea(page, v) {
     // The HUD/rune pad changes arena geometry. Let ResizeObserver and the queued
     // resize frame finish before capturing a stroke intended for the rotation.
     await settle(page);
-    const ready=await page.eval(`(() => {const g=__ARCANE_GAME__,r=g.canvas.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,enabled:g.inputHandler.isEnabled,queued:!!g._resizeQueued,logical:{width:g.width,height:g.height},display:{width:r.width,height:r.height},hit:document.elementFromPoint(x,y)?.id};})()`);
-    check(ready.enabled&&!ready.queued&&ready.hit==='gameCanvas'&&Math.abs(ready.logical.width-ready.display.width)<=1&&Math.abs(ready.logical.height-ready.display.height)<=1,'Arena ready before rotation stroke',ready);
+    const ready=await page.eval(`(() => {const g=__ARCANE_GAME__,r=g.canvas.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,p=g.inputHandler._getCanvasPoint({clientX:x,clientY:y,timeStamp:0});return {x,y,zoom:g.arenaZoom,enabled:g.inputHandler.isEnabled,queued:!!g._resizeQueued,logical:{width:g.width,height:g.height},display:{width:r.width,height:r.height},centerError:{x:Math.abs(p.x-g.width/2),y:Math.abs(p.y-g.height/2)},hit:document.elementFromPoint(x,y)?.id};})()`);
+    check(arenaInputReady(ready),'Arena ready before rotation stroke',ready);
     const p={x:ready.x,y:ready.y};
     await page.send('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',buttons:1,clickCount:1});
     check(await page.eval('__ARCANE_GAME__.inputHandler.isDrawing'),'Stroke started before resize');
@@ -323,7 +325,7 @@ async function standalone() {
   try{await test('standalone/offline gameplay and worker',page,async()=>{
     const requests=[];page.on('Network.requestWillBeSent',e=>requests.push(e.request.url));
     await page.send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
-    await b.load(page,pathToFileURL(path.resolve('arcane-paws-standalone.html')).href);
+    await b.load(page,pathToFileURL(standaloneFile).href);
     await page.eval(`__ARCANE_GAME__.settings.set('highlight',false);__bench.play();__ARCANE_GAME__.settings.set('altInput',true)`);await settle(page);
     await click(page,'#rune-pad button',true);
     const state=await page.eval(`({running:__ARCANE_GAME__.isRunning,worker:!!__ARCANE_GAME__.inputHandler.recognition.worker,casts:__ARCANE_GAME__.metrics.spellsCast,errors:__perf.errors})`);
@@ -359,8 +361,8 @@ async function sustainedMemory(url) {
 function xml(s){return String(s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));}
 try {
   await b.start();report.environment=b.meta;
-  report.bundleSha256=createHash('sha256').update(fs.readFileSync('dist/index.html')).digest('hex');
-  const url=await b.serveRoot(path.resolve('dist')),templates=await gestureTemplates();
+  report.bundleSha256=createHash('sha256').update(fs.readFileSync(path.join(root,'index.html'))).digest('hex');
+  const url=await b.serveRoot(root),templates=await gestureTemplates();
   for(const v of VIEWPORTS) {
     const page=await newPage(v,url);page.qaUrl=url;
     try{await responsive(page,v);await accessibility(page,v);await gameplay(page,v,templates);await rotationAndSafeArea(page,v);await test(`${v.id}/all journey errors`,page,()=>noErrors(page));}finally{await page.close();}

@@ -1,0 +1,12 @@
+✅ PASS: Zero external JS script tags (100% inlined JS).
+✅ PASS: Zero local external CSS link tags (100% inlined CSS).
+
+🎉 Single-file bundle successfully exported!
+📦 Output locations:
+   - /private/tmp/arcane-perf-2026-12-11/export-run/dist/arcane-paws-standalone.html (827.67 KB)
+   - /private/tmp/arcane-perf-2026-12-11/export-run/arcane-paws-standalone.html (827.67 KB)
+
+💡 How to run offline:
+   - Simply double click 'arcane-paws-standalone.html' in Finder/Explorer (file:/// protocol).
+💡 How to embed in an iframe on any website:
+   <iframe src="arcane-paws-standalone.html" width="100%" height="700" style="border:none; overflow:hidden;" allow="autoplay"></iframe>

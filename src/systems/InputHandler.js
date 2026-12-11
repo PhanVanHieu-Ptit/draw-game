@@ -71,6 +71,7 @@ export class InputHandler {
     this._generation = 0;
     this.recognition = typeof Worker === 'function' ? new GestureRecognition(gestureEngine) : null;
     this.visualPoints = [];
+    this._activeInk = null;
     this.trailMode = 'full';
     this.reducedEffects = false;
     this._mapping = null; // cached client->logical mapping, valid for the duration of one stroke
@@ -122,6 +123,7 @@ export class InputHandler {
     this._mapping = null;
     this.currentPoints = [];
     this.visualPoints = [];
+    this._activeInk = null;
     this.lastPoint = null;
     try {
       if (id != null && this.canvas.hasPointerCapture?.(id)) this.canvas.releasePointerCapture(id);
@@ -376,6 +378,7 @@ export class InputHandler {
       // Clear active stroke points
       this.currentPoints = [];
       this.visualPoints = [];
+      this._activeInk = null;
 
       // Recognize gesture via GestureEngine
       if (rawStroke.length >= 2 && this.engine) {
@@ -539,13 +542,19 @@ export class InputHandler {
     // 1. Render fading strokes
     for (let i = 0; i < this.fadingStrokes.length; i++) {
       const stroke = this.fadingStrokes[i];
-      this._drawStrokeLine(ctx, stroke.points, colors.glow, stroke.alpha * 0.75, colors.mid);
+      stroke.ink ||= this._prepareInk(stroke.points);
+      this._drawStrokeLine(ctx, stroke.points, colors.glow, stroke.alpha * 0.75, colors.mid, stroke.ink);
     }
 
     // 2. Render current active stroke with vibrant neon glow
     if (this.currentPoints.length > 0) {
-      const points = this.lastPoint ? [...this.visualPoints, this.lastPoint] : this.visualPoints;
-      this._drawStrokeLine(ctx, points, colors.active, 1.0, colors.mid);
+      let cached = this._activeInk;
+      if (!cached || cached.source !== this.visualPoints || cached.length !== this.visualPoints.length || cached.endpoint !== this.lastPoint) {
+        const points = this.lastPoint ? [...this.visualPoints, this.lastPoint] : this.visualPoints;
+        cached = this._activeInk = { source: this.visualPoints, length: this.visualPoints.length,
+          endpoint: this.lastPoint, ink: this._prepareInk(points) };
+      }
+      this._drawStrokeLine(ctx, cached.ink.points, colors.active, 1.0, colors.mid, cached.ink);
     }
   }
 
@@ -570,51 +579,58 @@ export class InputHandler {
   /**
    * Draw stroke with smooth quadratic curve interpolation, multi-layered neon glow, and solid white core
    */
-  _drawStrokeLine(ctx, points, glowColor, alpha, midColor = '#f472b6') {
-    if (!points.length) return;
-    points = simplifyInk(points);
+  _prepareInk(points) {
+    const simplified = simplifyInk(points);
+    const path = typeof Path2D === 'function' ? new Path2D() : null;
+    if (path && simplified.length) this._traceInk(path, simplified);
+    return { points: simplified, path };
+  }
 
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    const strokeScale = this.strokeScale;
-
-    // Spatially sampled visual points are independent from the raw recognition stroke.
+  // Retained geometry contains no colour, alpha or width, so cosmetic changes remain live.
+  _traceInk(ctx, points) {
     const n = points.length;
     const stride = 1;
     const lastIdx = n - 1;
 
-    // Helper to trace smoothed path with quadratic mid-points
-    const traceSmoothPath = () => {
-      ctx.beginPath();
-      ctx.moveTo(points[0].x, points[0].y);
-      if (n <= 2) {
-        ctx.lineTo(points[n - 1].x + (points[0].x === points[n - 1].x ? 0.01 : 0), points[n - 1].y);
-        return;
-      }
-      for (let i = stride; i < lastIdx; i += stride) {
-        const cur = points[i];
-        const next = points[Math.min(i + stride, lastIdx)];
-        const xc = (cur.x + next.x) / 2;
-        const yc = (cur.y + next.y) / 2;
-        const prev = points[i - stride];
-        const ax = cur.x - prev.x, ay = cur.y - prev.y;
-        const bx = next.x - cur.x, by = next.y - cur.y;
-        const cosine = (ax * bx + ay * by) / (Math.hypot(ax, ay) * Math.hypot(bx, by) || 1);
-        // Keep intentional corners (V, caret, bolt); smooth only gentle direction changes.
-        if (cosine < 0.6) ctx.lineTo(cur.x, cur.y);
-        else ctx.quadraticCurveTo(cur.x, cur.y, xc, yc);
-      }
-      ctx.lineTo(points[lastIdx].x, points[lastIdx].y);
-    };
+    ctx.moveTo(points[0].x, points[0].y);
+    if (n <= 2) {
+      ctx.lineTo(points[n - 1].x + (points[0].x === points[n - 1].x ? 0.01 : 0), points[n - 1].y);
+      return;
+    }
+    for (let i = stride; i < lastIdx; i += stride) {
+      const cur = points[i];
+      const next = points[Math.min(i + stride, lastIdx)];
+      const xc = (cur.x + next.x) / 2;
+      const yc = (cur.y + next.y) / 2;
+      const prev = points[i - stride];
+      const ax = cur.x - prev.x, ay = cur.y - prev.y;
+      const bx = next.x - cur.x, by = next.y - cur.y;
+      const cosine = (ax * bx + ay * by) / (Math.hypot(ax, ay) * Math.hypot(bx, by) || 1);
+      // Keep intentional corners (V, caret, bolt); smooth only gentle direction changes.
+      if (cosine < 0.6) ctx.lineTo(cur.x, cur.y);
+      else ctx.quadraticCurveTo(cur.x, cur.y, xc, yc);
+    }
+    ctx.lineTo(points[lastIdx].x, points[lastIdx].y);
+  }
 
-    traceSmoothPath();
+  _drawStrokeLine(ctx, points, glowColor, alpha, midColor = '#f472b6', ink = null) {
+    if (!points.length) return;
+    ink ||= this._prepareInk(points);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    const strokeScale = this.strokeScale;
+    if (!ink.path) {
+      ctx.beginPath();
+      this._traceInk(ctx, ink.points);
+    }
+    const stroke = () => { if (ink.path) ctx.stroke(ink.path); else ctx.stroke(); };
+
     if (this.reducedEffects || this.trailMode === 'minimal') {
       ctx.lineWidth = 4.8 * strokeScale;
       ctx.strokeStyle = midColor;
-      ctx.stroke();
+      stroke();
       ctx.restore();
       return;
     }
@@ -624,39 +640,39 @@ export class InputHandler {
       ctx.shadowBlur = 22 * strokeScale;
       ctx.lineWidth = 8.5 * strokeScale;
       ctx.strokeStyle = glowColor;
-      ctx.stroke();
+      stroke();
 
       // Layer 2: Medium Radiant Glow
       ctx.shadowBlur = 10 * strokeScale;
       ctx.lineWidth = 4.8 * strokeScale;
       ctx.strokeStyle = midColor;
-      ctx.stroke();
+      stroke();
 
       // Layer 3: Inner bright white hot core
       ctx.shadowBlur = 0;
       ctx.lineWidth = 2.4 * strokeScale;
       ctx.strokeStyle = '#ffffff';
-      ctx.stroke();
+      stroke();
     } else {
       // Shadow-free neon: stacked translucent strokes fake the glow at a fraction of the cost.
       // The path is traced once and stroked repeatedly.
       ctx.globalAlpha = alpha * 0.22;
       ctx.lineWidth = 17 * strokeScale;
       ctx.strokeStyle = glowColor;
-      ctx.stroke();
+      stroke();
 
       ctx.globalAlpha = alpha * 0.5;
       ctx.lineWidth = 9 * strokeScale;
-      ctx.stroke();
+      stroke();
 
       ctx.globalAlpha = alpha;
       ctx.lineWidth = 4.8 * strokeScale;
       ctx.strokeStyle = midColor;
-      ctx.stroke();
+      stroke();
 
       ctx.lineWidth = 2.4 * strokeScale;
       ctx.strokeStyle = '#ffffff';
-      ctx.stroke();
+      stroke();
     }
 
     ctx.restore();

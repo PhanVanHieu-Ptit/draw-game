@@ -150,6 +150,7 @@ docs/                   Documentation (below)
 | [docs/story-cms.md](docs/story-cms.md) | Story and dialogue CMS |
 | [docs/live-operations.md](docs/live-operations.md) | Live operations: daily and weekly challenges, events, rewards, feature flags, offline behaviour |
 | [docs/gesture-recognition-report.md](docs/gesture-recognition-report.md) | Gesture recognition evaluation |
+| [docs/optimization-2026-12-11/RESULTS.md](docs/optimization-2026-12-11/RESULTS.md) | Current performance/UX audit, retained ink geometry, quality policy and teardown fixes, production measurements and device-emulation checks |
 | [docs/optimization-2026-12-04/RESULTS.md](docs/optimization-2026-12-04/RESULTS.md) | Follow-up lifecycle, audio and reduced-motion fixes; fresh measured validation |
 | [docs/optimization-2026-12-03/RESULTS.md](docs/optimization-2026-12-03/RESULTS.md) | Prior optimization audit, implemented fixes, measured comparisons and remaining validation |
 | [docs/ai-planning/](docs/ai-planning/) | Roadmap, backlog and sprint plan (Vietnamese); `tasks.json` is the source of truth |

@@ -1,0 +1,100 @@
+
+> draw-game@1.0.0 test
+> node scripts/run-tests.mjs
+
+▶ audio-lifecycle ... ✅ 0.0s
+▶ ui-lifecycle ... ✅ 0.0s
+▶ startup-loading ... ✅ 0.0s
+▶ highlight-lifecycle ... ✅ 0.0s
+▶ qa-workflow ... ✅ 1.1s
+▶ screen-mode ... ✅ 0.0s
+▶ gameplay-feedback ... ✅ 0.0s
+▶ combat ... ✅ 0.0s
+▶ pointer-input ... ✅ 0.3s
+▶ gesture-recognition ... ✅ 0.1s
+▶ gesture-enhancements ... ✅ 0.0s
+▶ performance-system ... ✅ 0.0s
+▶ visual-effects ... ✅ 0.0s
+▶ sound-system ... ✅ 0.1s
+▶ new-features ... ✅ 0.0s
+▶ doodle-levels-story ... ✅ 0.0s
+▶ story-character-expansion ... ✅ 0.0s
+▶ character-visuals ... ✅ 0.0s
+▶ difficulty-scaling ... ✅ 0.0s
+▶ boss-retreat-all-minions ... ✅ 0.0s
+▶ boss-spawn-deadlock-prevention ... ✅ 0.0s
+▶ share-card-haptic-catsfx ... ✅ 0.0s
+▶ boss-gradual-arrival ... ✅ 0.0s
+▶ final-boss-half-screen-right ... ✅ 0.0s
+▶ tactical-rune-requirement ... ✅ 1.8s
+▶ mobile-optimization ... ✅ 0.4s
+▶ endless-mode ... ✅ 0.1s
+▶ meta-features ... ✅ 0.1s
+▶ enemy-render-performance ... ✅ 0.1s
+▶ engagement-features ... ✅ 1.8s
+▶ story-lore ... ✅ 0.1s
+▶ powerups-freeze-blast ... ✅ 0.0s
+▶ gesture-momo-sound ... ✅ 0.0s
+▶ test-runner ... ✅ 1.9s
+▶ no-hotlinks ... ✅ 0.1s
+▶ live-ops-contract ... ✅ 0.1s
+▶ live-ops-client ... ✅ 0.3s
+▶ audio-loading ... ✅ 0.1s
+▶ accessibility ... ✅ 0.0s
+▶ load-performance ... ✅ 0.0s
+▶ runtime-lifecycle ... ✅ 0.1s
+▶ particle-sprites ... ✅ 0.0s
+▶ rendering-performance ... ✅ 0.0s
+
+=== Test summary ===
+suite                           result          passed   time
+audio-lifecycle                 PASS            3        0.0s
+ui-lifecycle                    PASS            4        0.0s
+startup-loading                 PASS            4        0.0s
+highlight-lifecycle             PASS            6        0.0s
+qa-workflow                     PASS            4        1.1s
+screen-mode                     PASS            8        0.0s
+gameplay-feedback               PASS            15       0.0s
+combat                          PASS            -        0.0s
+pointer-input                   PASS            -        0.3s
+gesture-recognition             PASS            -        0.1s
+gesture-enhancements            PASS            21       0.0s
+performance-system              PASS            30       0.0s
+visual-effects                  PASS            46       0.0s
+sound-system                    PASS            51       0.1s
+new-features                    PASS            29       0.0s
+doodle-levels-story             PASS            60       0.0s
+story-character-expansion       PASS            69       0.0s
+character-visuals               PASS            138      0.0s
+difficulty-scaling              PASS            45       0.0s
+boss-retreat-all-minions        PASS            28       0.0s
+boss-spawn-deadlock-prevention  PASS            -        0.0s
+share-card-haptic-catsfx        PASS            41       0.0s
+boss-gradual-arrival            PASS            -        0.0s
+final-boss-half-screen-right    PASS            40       0.0s
+tactical-rune-requirement       PASS            17       1.8s
+mobile-optimization             PASS            87       0.4s
+endless-mode                    PASS            13       0.1s
+meta-features                   PASS            160      0.1s
+enemy-render-performance        PASS            46       0.1s
+engagement-features             PASS            170      1.8s
+story-lore                      PASS            175      0.1s
+powerups-freeze-blast           PASS            34       0.0s
+gesture-momo-sound              PASS            72       0.0s
+test-runner                     PASS            21       1.9s
+no-hotlinks                     PASS            7        0.1s
+live-ops-contract               PASS            62       0.1s
+live-ops-client                 PASS            58       0.3s
+audio-loading                   PASS            12       0.1s
+accessibility                   PASS            16       0.0s
+load-performance                PASS            5        0.0s
+runtime-lifecycle               PASS            11       0.1s
+particle-sprites                PASS            3        0.0s
+rendering-performance           PASS            11       0.0s
+center-cat-boss-tutorial        QUARANTINED     -        not run — TST-04: Outdated test: fails with a TypeError on the first tutorial minion after WaveSystem changed.
+boss-minions-and-scary-face     QUARANTINED     -        not run — TST-05: Outdated expectations (level 1 now has 12 minions, new concurrent-minion caps) plus one RNG-dependent assertion.
+monster-sounds                  QUARANTINED     -        not run — TST-06: Outdated test: its fake projectile lacks the cast identity the combat refactor requires.
+
+43/43 suites passed, 0 failed, 3 quarantined (not run; use --include-quarantine) | ~1622 assertions reported passed (parsed from output) | 9.4s
+
+✅ GREEN
