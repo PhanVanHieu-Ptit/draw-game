@@ -4,6 +4,7 @@
  */
 
 import { GAME_STATES } from './Constants.js';
+const NO_ENEMIES = [];
 
 export class State {
   constructor(name, game) {
@@ -308,7 +309,7 @@ export class PracticeState extends State {
   update(dt) {
     const g = this.game;
     g.player.setDrawing(g.inputHandler.isDrawing, g.inputHandler.lastPoint);
-    g.player.update(dt, []);
+    g.player.update(dt, NO_ENEMIES);
     g.particleSystem.update(dt);
     g.inputHandler.update(dt);
     g.practice.update(dt);
@@ -359,7 +360,9 @@ export class StateMachine {
 
     this.currentState = nextState;
     this.game._pausedFrameDrawn = false;
+    this.game._resetFrameTiming = true;
     this.currentState.enter(previousStateName, payload);
+    this.game._resumeFrameLoop?.();
   }
 
   update(dt) {

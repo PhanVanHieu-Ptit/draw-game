@@ -50,6 +50,8 @@ The [performance audit](docs/performance/AUDIT.md) records the measured baseline
 
 Run `npm run test:qa` for the complete [responsive, gameplay, performance and UX regression workflow](docs/qa/README.md): the ten required viewports, rotated layouts, production build/export, Node suites, real Chrome input, screenshots, retained-memory checks, JSON/JUnit reports and CI quality gates. Device and visual review instructions, budgets and limitations are documented there.
 
+The [game loop report](docs/game-loop-2026-12-11/RESULTS.md) covers fixed 60 Hz simulation, the 60/30 FPS setting, visibility and pause handling, actual rendered-frame p95/p99, CPU measurements, and the OffscreenCanvas/Worker experiment. After building, use `npm run perf:loop -- --out test-results/loop.json`, `npm run perf:loop -- --rates 30 --out test-results/loop-30.json`, and `npm run test:loop:browser`. `npm run perf:background-worker` runs the isolated feasibility experiment; it does not enable a worker in the game.
+
 The game interface uses dark plum surfaces with the ink outlines, lavender shadows and spring feedback of [Sakuga VFX](https://sakuga-vfx.vercel.app/gallery/). Theme tokens live in `styles/sakuga.css`; `src/ui/SakugaEffects.js` adds feedback to the existing native controls without replacing their input or save behavior. Its shared canvas runs only during interactions and respects both system reduced motion and the game's reduced-effects setting. After building, run `npm run test:style` to check controls, motion preferences, cleanup and dialog layouts in local Chrome; screenshots and results go to `test-results/sakuga/`.
 
 ## Quick start: the admin app
@@ -150,6 +152,7 @@ docs/                   Documentation (below)
 | [docs/story-cms.md](docs/story-cms.md) | Story and dialogue CMS |
 | [docs/live-operations.md](docs/live-operations.md) | Live operations: daily and weekly challenges, events, rewards, feature flags, offline behaviour |
 | [docs/gesture-recognition-report.md](docs/gesture-recognition-report.md) | Gesture recognition evaluation |
+| [docs/game-loop-2026-12-11/RESULTS.md](docs/game-loop-2026-12-11/RESULTS.md) | Fixed timestep, 60/30 FPS rendering, lifecycle verification, before/after measurements and worker feasibility |
 | [docs/optimization-2026-12-11/RESULTS.md](docs/optimization-2026-12-11/RESULTS.md) | Current performance/UX audit, retained ink geometry, quality policy and teardown fixes, production measurements and device-emulation checks |
 | [docs/optimization-2026-12-04/RESULTS.md](docs/optimization-2026-12-04/RESULTS.md) | Follow-up lifecycle, audio and reduced-motion fixes; fresh measured validation |
 | [docs/optimization-2026-12-03/RESULTS.md](docs/optimization-2026-12-03/RESULTS.md) | Prior optimization audit, implemented fixes, measured comparisons and remaining validation |

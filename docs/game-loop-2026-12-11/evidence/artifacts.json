@@ -1,0 +1,17 @@
+{
+  "baselineCommit": "4f353914bf796572991749005f51baca8e8a8c9f",
+  "artifacts": [
+    {
+      "file": "test-results/game-loop-before/index.html",
+      "sha256": "1ad872d44758aee0c024cd4d0eb3c5e7cb4588f04e21d4dc4f8e192272f9acab"
+    },
+    {
+      "file": "dist/index.html",
+      "sha256": "4debdfa1072b856ce959eee6a3020c017518bbc3961268420bf590df12cefba2"
+    },
+    {
+      "file": "arcane-paws-standalone.html",
+      "sha256": "e2f170c75988873188aede2732b6c8dc188ad2828166ced1a8c6e74251c9c853"
+    }
+  ]
+}

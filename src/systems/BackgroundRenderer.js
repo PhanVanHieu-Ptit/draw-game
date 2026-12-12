@@ -10,6 +10,20 @@
  * - Level 5: Castle Spires Under Blood Harvest Moon (Đỉnh tháp pháo đài dưới trăng máu)
  */
 
+const BOOK_COLORS = ['#991b1b', '#1e40af', '#065f46', '#854d0e', '#581c87', '#831843', '#374151', '#701a75'];
+const ORBITS = [
+  { r: 38, speed: 1.1, color: '#38bdf8', size: 4 },
+  { r: 60, speed: 0.7, color: '#ec4899', size: 5 },
+  { r: 82, speed: 0.45, color: '#a855f7', size: 6 }
+];
+const POTIONS = [
+  { x: -36, y: -2, col: '#34d399', shape: 'flask' },
+  { x: -10, y: -2, col: '#f43f5e', shape: 'round' },
+  { x: 14, y: -2, col: '#38bdf8', shape: 'tube' },
+  { x: 38, y: -2, col: '#fbbf24', shape: 'flask' }
+];
+const WEB_ANGLES = [0, 0.26, 0.52, 0.78, 1.04, 1.3, 1.57];
+
 export class BackgroundRenderer {
   constructor() {
     this.particles = [];
@@ -172,19 +186,17 @@ export class BackgroundRenderer {
     ctx.lineWidth = 1.2;
     const stoneH = 36;
     const stoneW = 80;
+    ctx.beginPath();
     for (let y = 0; y < h * 0.85; y += stoneH) {
       const offset = (Math.floor(y / stoneH) % 2) * (stoneW / 2);
-      ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(w, y);
-      ctx.stroke();
       for (let x = -offset; x < w; x += stoneW) {
-        ctx.beginPath();
         ctx.moveTo(x, y);
         ctx.lineTo(x, y + stoneH);
-        ctx.stroke();
       }
     }
+    ctx.stroke();
 
     // 2. Grand Gothic Rose & Pointed Stained-Glass Arch Window
     const winW = Math.min(260, w * (isMobile ? 0.38 : 0.28));
@@ -300,7 +312,6 @@ export class BackgroundRenderer {
     // Shelves with ancient leather-bound grimoires
     const shelfCount = 4;
     const shelfH = height / shelfCount;
-    const bookColors = ['#991b1b', '#1e40af', '#065f46', '#854d0e', '#581c87', '#831843', '#374151', '#701a75'];
 
     for (let s = 0; s < shelfCount; s++) {
       const sy = y + s * shelfH;
@@ -324,7 +335,7 @@ export class BackgroundRenderer {
       while (curX < x + width - 20) {
         const bookW = 9 + (bookIdx % 4) * 3;
         const bookH = shelfH * 0.62 + (bookIdx % 3) * 8;
-        const color = bookColors[bookIdx % bookColors.length];
+        const color = BOOK_COLORS[bookIdx % BOOK_COLORS.length];
 
         ctx.fillStyle = color;
         ctx.fillRect(curX, sy + shelfH - 10 - bookH, bookW, bookH);
@@ -752,16 +763,11 @@ export class BackgroundRenderer {
     ctx.fill();
 
     // Antique Brass Orbital Rings & Planets
-    const orbits = [
-      { r: 38, speed: 1.1, color: '#38bdf8', size: 4 },
-      { r: 60, speed: 0.7, color: '#ec4899', size: 5 },
-      { r: 82, speed: 0.45, color: '#a855f7', size: 6 }
-    ];
 
     ctx.strokeStyle = 'rgba(234, 179, 8, 0.35)';
     ctx.lineWidth = 1.6;
 
-    for (const orb of orbits) {
+    for (const orb of ORBITS) {
       ctx.beginPath();
       ctx.ellipse(0, 0, orb.r, orb.r * 0.48, 0.25, 0, Math.PI * 2);
       ctx.stroke();
@@ -792,14 +798,8 @@ export class BackgroundRenderer {
     ctx.fillRect(-55, 55, 110, 8);
 
     // Glowing alchemical vials & flasks
-    const potions = [
-      { x: -36, y: -2, col: '#34d399', shape: 'flask' },
-      { x: -10, y: -2, col: '#f43f5e', shape: 'round' },
-      { x: 14, y: -2, col: '#38bdf8', shape: 'tube' },
-      { x: 38, y: -2, col: '#fbbf24', shape: 'flask' }
-    ];
 
-    for (const pot of potions) {
+    for (const pot of POTIONS) {
       ctx.fillStyle = pot.col;
       ctx.shadowColor = pot.col;
       ctx.shadowBlur = 12;
@@ -923,12 +923,12 @@ export class BackgroundRenderer {
     // Fluted pillar lines
     ctx.strokeStyle = 'rgba(74, 222, 128, 0.15)';
     ctx.lineWidth = 1.5;
+    ctx.beginPath();
     for (let px = x + 8; px < x + width - 6; px += 8) {
-      ctx.beginPath();
       ctx.moveTo(px, y);
       ctx.lineTo(px, y + height);
-      ctx.stroke();
     }
+    ctx.stroke();
 
     // Capital & Base
     ctx.fillStyle = '#22543d';
@@ -1351,8 +1351,7 @@ export class BackgroundRenderer {
     ctx.lineWidth = 1;
 
     // Radial spokes
-    const angles = [0, 0.26, 0.52, 0.78, 1.04, 1.3, 1.57];
-    for (const a of angles) {
+    for (const a of WEB_ANGLES) {
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(Math.cos(a) * size, Math.sin(a) * size);
@@ -1362,8 +1361,8 @@ export class BackgroundRenderer {
     // Concentric web arcs
     for (let r = 20; r <= size; r += 18) {
       ctx.beginPath();
-      for (let i = 0; i < angles.length; i++) {
-        const a = angles[i];
+      for (let i = 0; i < WEB_ANGLES.length; i++) {
+        const a = WEB_ANGLES[i];
         const px = Math.cos(a) * r;
         const py = Math.sin(a) * r;
         if (i === 0) ctx.moveTo(px, py);

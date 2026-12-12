@@ -1,4 +1,6 @@
 import { RUNES } from '../core/Constants.js';
+const NO_ENEMIES = [];
+const ALL_RUNES = Object.keys(RUNES);
 
 /** One message per surface. Lower-priority events are consumed, never queued into stale advice. */
 export class FeedbackChannel {
@@ -29,7 +31,7 @@ export function enemyIdentity(enemy) {
 }
 
 /** Time to collision, rather than spawn order or hue, selects the one urgent target. */
-export function selectThreat(enemies, player, width, height) {
+export function selectThreat(enemies, player, width, height, result = {}) {
   let best = null;
   let bestETA = Infinity;
   for (const enemy of enemies) {
@@ -42,17 +44,22 @@ export function selectThreat(enemies, player, width, height) {
     const eta = speed > 0 ? gap / speed : Infinity;
     if (eta < bestETA) { best = enemy; bestETA = eta; }
   }
-  if (!best) return null;
+  if (!best) { result.enemy = null; return null; }
   const dx = best.x - player.x;
   const dy = best.y - player.y;
   const direction = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? '→' : '←') : (dy > 0 ? '↓' : '↑');
   const outside = best.x < 0 || best.y < 0 || best.x > width || best.y > height;
-  return { enemy: best, eta: bestETA, urgent: bestETA <= 2.2, direction, outside,
-    rune: best.symbolsHidden ? null : RUNES[best.symbolQueue?.[0]] };
+  result.enemy = best;
+  result.eta = bestETA;
+  result.urgent = bestETA <= 2.2;
+  result.direction = direction;
+  result.outside = outside;
+  result.rune = best.symbolsHidden ? null : RUNES[best.symbolQueue?.[0]];
+  return result;
 }
 
 /** Boss lives are phases, not equal HP: show actual rune depletion within the current phase. */
-export function bossProgress(boss) {
+export function bossProgress(boss, result = {}) {
   const max = Math.max(1, boss.maxBossLives || 1);
   const lives = Math.max(0, boss.bossLives ?? 1);
   const phase = Math.max(0, Math.min(max - 1, max - lives));
@@ -61,7 +68,14 @@ export function bossProgress(boss) {
   const transition = !!boss.isRetreating;
   const fraction = lives === 0 ? 0 : transition && boss.phaseClearedOnRetreat
     ? lives / max : ((lives - 1) + Math.min(1, queue / total)) / max;
-  return { max, lives, phase: phase + 1, queue, total, transition, fraction: Math.max(0, fraction) };
+  result.max = max;
+  result.lives = lives;
+  result.phase = phase + 1;
+  result.queue = queue;
+  result.total = total;
+  result.transition = transition;
+  result.fraction = Math.max(0, fraction);
+  return result;
 }
 
 /** Presentation only. Every value comes from the running simulation; this never writes combat state. */
@@ -71,6 +85,8 @@ export class GameplayHUD {
     this.nodes = new Map();
     this.cache = new Map();
     this.cooldowns = new Map();
+    this._threat = {};
+    this._bossProgress = {};
   }
   node(id) {
     if (!this.nodes.has(id)) this.nodes.set(id, document.getElementById(id));
@@ -97,10 +113,15 @@ export class GameplayHUD {
     this.text('player-protection', player.isInvulnerable ? `🛡 ${Math.max(0, player.invulnerableTimer).toFixed(1)}s` : '');
     this.attr('player-protection', 'aria-label', player.isInvulnerable ? `Bảo vệ tạm thời: ${Math.ceil(player.invulnerableTimer)} giây` : 'Có thể nhận sát thương');
 
-    const enemies = g.enemies || [];
+    const enemies = g.enemies || NO_ENEMIES;
     const ws = g.waveSystem;
-    const boss = enemies.find(e => e.isBoss && !e.isDead);
-    const hostile = enemies.filter(e => !e.isDead && !e.isHeartGhost && !e.isGolden).length;
+    let boss = null, hostile = 0;
+    for (let i = 0; i < enemies.length; i++) {
+      const enemy = enemies[i];
+      if (enemy.isDead) continue;
+      if (!boss && enemy.isBoss) boss = enemy;
+      if (!enemy.isHeartGhost && !enemy.isGolden) hostile++;
+    }
     if (ws) {
       const total = Math.max(0, ws.totalEnemiesInWave || 0);
       const unspawned = Math.max(0, total - (ws.enemiesSpawnedInWave || 0));
@@ -108,7 +129,7 @@ export class GameplayHUD {
     }
     this.attr('boss-status', 'data-visible', !!boss);
     if (boss) {
-      const b = bossProgress(boss);
+      const b = bossProgress(boss, this._bossProgress);
       this.text('boss-label', `♛ ${b.transition ? 'CHUYỂN PHA' : `PHA ${b.phase}/${b.max}`} · ${b.lives}/${b.max} ♥ · ${b.queue} ấn ký`);
       this.attr('boss-meter', 'aria-valuenow', Math.round(b.fraction * 100));
       this.attr('boss-meter', 'aria-valuetext', `${b.lives} mạng, ${b.queue} ấn ký còn lại${b.transition ? ', đang lùi lại' : ''}`);
@@ -120,7 +141,7 @@ export class GameplayHUD {
       }
     }
 
-    const threat = selectThreat(enemies, player, g.width, g.height);
+    const threat = selectThreat(enemies, player, g.width, g.height, this._threat);
     // Only the selected threat gets an additional warning marker in the arena.
     for (const enemy of enemies) {
       enemy.feedbackUrgent = enemy === threat?.enemy && threat.urgent;
@@ -139,7 +160,7 @@ export class GameplayHUD {
     const enabled = cooldown > 0;
     this.attr('spell-cooldowns', 'data-visible', enabled);
     if (enabled) {
-      const loadout = g.combat?.rules.flags.spellLoadout ? g.combat.rules.loadout : Object.keys(RUNES);
+      const loadout = g.combat?.rules.flags.spellLoadout ? g.combat.rules.loadout : ALL_RUNES;
       const key = loadout.join(',');
       if (this.cache.get('loadout') !== key) {
         this.cache.set('loadout', key);

@@ -25,7 +25,7 @@ export const QUALITY_TIERS = {
     dprCapDesktop: 2.0,
     lightScale: 0.5,     // lightmap resolution relative to the screen
     particleFactor: 1,   // multiplier on the particle budget
-    bgIntervalMs: 0,     // 0 = repaint the animated background every frame
+    bgIntervalMs: 0,     // direct rendering wins over an extra full-resolution blit on the high tier
     dynamicLighting: true,
     shadowEffects: true,
     glowEffects: true,

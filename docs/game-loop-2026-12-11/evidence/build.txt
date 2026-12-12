@@ -1,0 +1,31 @@
+
+> draw-game@1.0.0 build
+> vite build && node scripts/export-bundle.js
+
+vite v8.3.5 building client environment for production...
+
+ WARN  inlineDynamicImports option is ignored because codeSplitting: false is set.
+
+transforming...
+✓ 72 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-DsmzGKEL.js
+[plugin vite:singlefile] Inlining: style-D9RVteG6.css
+computing gzip size...
+dist/index.html  850.02 kB │ gzip: 228.34 kB
+
+✓ built in 128ms
+✅ PASS: Zero external JS script tags (100% inlined JS).
+✅ PASS: Zero local external CSS link tags (100% inlined CSS).
+
+🎉 Single-file bundle successfully exported!
+📦 Output locations:
+   - /Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/dist/arcane-paws-standalone.html (829.59 KB)
+   - /Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/arcane-paws-standalone.html (829.59 KB)
+
+💡 How to run offline:
+   - Simply double click 'arcane-paws-standalone.html' in Finder/Explorer (file:/// protocol).
+💡 How to embed in an iframe on any website:
+   <iframe src="arcane-paws-standalone.html" width="100%" height="700" style="border:none; overflow:hidden;" allow="autoplay"></iframe>
