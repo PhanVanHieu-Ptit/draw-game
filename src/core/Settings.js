@@ -37,6 +37,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   screenShake: true,
   missHints: true,
   quality: 'auto',
+  frameRate: 60,
   trailEffect: 'full',
   reducedEffects: false,
   compactHud: false,
@@ -71,6 +72,7 @@ export function sanitizeSetting(key, value) {
   if (key === 'sensitivity') return SENSITIVITY_OPTIONS.includes(value) ? value : undefined;
   if (key === 'trailEffect') return ['full', 'simple', 'minimal'].includes(value) ? value : undefined;
   if (key === 'quality') return QUALITY_OPTIONS.includes(value) ? value : undefined;
+  if (key === 'frameRate') return [30, 60].includes(Number(value)) ? Number(value) : undefined;
   if (key === 'assist') {
     const n = Number(value);
     return ASSIST_OPTIONS.includes(n) ? n : undefined;

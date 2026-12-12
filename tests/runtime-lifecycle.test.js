@@ -64,9 +64,9 @@ try {
   });
   check('a paused arena is painted once and repaints after invalidation', () => {
     requests.clear(); const g = arena(); g.start(); g.stateMachine.changeState(GAME_STATES.PAUSE);
-    frame(g, 100); frame(g, 116); frame(g, 132); assert.equal(g.renders, 1);
-    g._pausedFrameDrawn = false; frame(g, 148); assert.equal(g.renders, 2);
-    g.stateMachine.changeState(GAME_STATES.PLAYING); frame(g, 164); frame(g, 180); assert.equal(g.renders, 4);
+    frame(g, 100); assert.equal(g.renders, 1); assert.equal(requests.size, 0, 'pause parks the rAF chain');
+    g._invalidateFrame(); frame(g, 148); assert.equal(g.renders, 2); assert.equal(requests.size, 0);
+    g.stateMachine.changeState(GAME_STATES.PLAYING); frame(g, 164); frame(g, 181); assert.equal(g.renders, 4);
   });
   check('hiding cancels work; repeated visible notifications resume one loop with manual pause intact', () => {
     requests.clear(); const g = arena(); g.start(); g.stateMachine.changeState(GAME_STATES.PLAYING);

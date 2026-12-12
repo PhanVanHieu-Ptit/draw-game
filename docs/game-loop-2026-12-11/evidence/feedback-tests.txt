@@ -1,0 +1,17 @@
+PASS: urgent feedback survives routine events; no delayed queue or duplicate extension
+PASS: time to collision selects an urgent fast enemy ahead of spawn order
+PASS: hidden runes stay hidden and safe enemies do not generate attack warnings
+PASS: enemy identities include distinct symbols and names without colour dependence
+PASS: boss progress follows rune depletion and remains stable at phase handoff
+PASS: compact HUD preference validates and persists without changing assists
+PASS: cooldown rejection gives immediate remaining time without changing score, damage, or ready time
+PASS: resume provides three full seconds and input stays disabled until complete
+PASS: the game cooldown clock freezes during pause and the full resume countdown
+PASS: Perfect Cast and multiple targets share one feedback message; latest failure replaces it
+PASS: HUD reflects cooldown, invulnerability, wave and boss values without mutating mechanics
+PASS: catch-up ticks feedback lifetimes while HUD presentation runs only once per rendered frame
+PASS: crowd and reduced effects reduce particles while retaining hit feedback
+PASS: enemy pool reuse clears the selected urgent marker
+PASS: rune rows remain inside portrait and short landscape arenas, including visual bob and urgent marker
+PASS: fully offscreen enemies do not leave detached rune indicators in the arena
+16 passed

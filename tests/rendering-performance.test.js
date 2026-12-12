@@ -239,23 +239,7 @@ check('ParticleSystem update loop executes without NaN or decay math regressions
   }
 });
 
-// -------------------------------------------------------------
-// 5. Delta Time Clamping & Fixed-Timestep Guard
-// -------------------------------------------------------------
-console.log('\n--- 5. Testing Frame Delta Time Clamping ---');
-
-check('Large delta times (e.g. background tab suspension) are safely clamped', () => {
-  // Logic verified from Game.js loop implementation:
-  // If rawDt > 0.25 (e.g. 5.0 seconds when tab suspended), dt is clamped to 1/60s (0.01667s)
-  const simulateDeltaClamping = (rawDt) => {
-    if (rawDt > 0.25) return 1 / 60;
-    return rawDt;
-  };
-
-  assert.equal(simulateDeltaClamping(3.5), 1 / 60, 'Suspension delta 3.5s clamped to 16.7ms');
-  assert.equal(simulateDeltaClamping(0.5), 1 / 60, 'Long lag delta 0.5s clamped to 16.7ms');
-  assert.equal(simulateDeltaClamping(0.016), 0.016, 'Normal 60fps delta passes through untouched');
-});
+// Actual loop timing, suspension and fixed-step assertions live in game-loop.test.js.
 
 console.log(`\n========================================`);
 console.log(`Rendering Performance Tests: ${passed} Passed, 0 Failed`);

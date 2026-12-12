@@ -4,8 +4,8 @@ import { freezeConfig, defaults, SCHEMA_VERSION } from '../../shared/game-config
  * @file Game.js
  * @description Master Game Coordinator implementing Core Loop, Clean Architecture, 
  * Dynamic Lighting with Vignette, Screen Shake, and Particle integrations.
- * Upgraded with Object Pooling for Enemies, Projectiles, and Particles to guarantee stable 60+ FPS,
- * exact deltaTime scaling across high-refresh monitors (60Hz, 120Hz, 144Hz), and Retina DPR calibration.
+ * Pools enemies, projectiles and particles; simulates at fixed 60 Hz with 60/30 FPS presentation,
+ * adaptive graphics quality and capped Retina DPR.
  */
 
 import { GAME_STATES, RUNES, COMBO_CONFIG, STORAGE_KEYS, PLAYER_CONFIG, ACADEMY_CHARACTERS, INTRO_TIMING } from './Constants.js';
@@ -49,6 +49,10 @@ const COUNTDOWN_STEP = 1;
 const COUNTDOWN_STEPS = 3;
 /** Combo counts that trigger a short slow-motion "wow" moment */
 const SLOWMO_COMBOS = [5, 10, 20, 35];
+const FIXED_STEP = 1 / 60;
+const MAX_FRAME_DELTA = 0.05;
+const MAX_UPDATE_STEPS = 3;
+const FRAME_TOLERANCE_MS = 0.5;
 
 export class Game {
   constructor(canvas, combatOptions = {}) {
@@ -257,6 +261,9 @@ export class Game {
     this.isRunning = false;
     this._rafId = 0;
     this._boundLoop = (ts) => this.loop(ts);
+    this._updateAccumulator = 0;
+    this._nextRenderTime = 0;
+    this._inFrame = false;
 
     // Background stars / ambient dust
     this.stars = this._createAmbientStars(65);
@@ -414,8 +421,12 @@ export class Game {
    * @param {*} value
    */
   _applySetting(key, value) {
-    this._pausedFrameDrawn = false;
+    this._invalidateFrame();
     switch (key) {
+      case 'frameRate':
+        this._resetFrameTiming = true;
+        this.quality?.resetSampling(1500);
+        break;
       case 'masterVolume':
         this.audioSystem.setVolume((value / 100) * AUDIO_SCALE.master);
         break;
@@ -669,11 +680,14 @@ export class Game {
   _suspendFrameLoop() {
     if (this._rafId) cancelAnimationFrame(this._rafId);
     this._rafId = 0;
+    this._updateAccumulator = 0;
+    this._resetFrameTiming = true;
   }
 
   _resumeFrameLoop() {
-    if (!this.isRunning || this._rafId || (typeof document !== 'undefined' && document.hidden)) return;
+    if (this._destroyed || !this.isRunning || this._rafId || this._inFrame || (typeof document !== 'undefined' && document.hidden)) return;
     this.lastTime = performance.now();
+    this._resetFrameTiming = true;
     this._rafId = requestAnimationFrame(this._boundLoop);
   }
 
@@ -682,13 +696,18 @@ export class Game {
     this.stateMachine.changeState(GAME_STATES.PAUSE);
   }
 
+  _invalidateFrame() {
+    this._pausedFrameDrawn = false;
+    this._resumeFrameLoop();
+  }
+
   /**
    * Push the current quality tier into every subsystem that has a quality-dependent knob.
    */
   _applyQuality() {
     const q = this.quality;
     if (!q) return;
-    this._pausedFrameDrawn = false;
+    this._invalidateFrame();
     this._bgLastRender = -Infinity;
 
     this.lightScale = q.lightScale;
@@ -755,7 +774,7 @@ export class Game {
     const sizeKey = `${displayWidth}x${displayHeight}:${arenaZoom}@${dpr}/${this.lightScale}${resScale !== 1.0 ? '@' + resScale : ''}`;
     if (sizeKey === this._sizeKey) return;
     this._sizeKey = sizeKey;
-    this._pausedFrameDrawn = false;
+    this._invalidateFrame();
     const scaleX = this.width > 0 ? width / this.width : 1;
     const scaleY = this.height > 0 ? height / this.height : 1;
 
@@ -1303,52 +1322,71 @@ export class Game {
   }
 
   start() {
-    if (this.isRunning) return;
+    if (this._destroyed || this.isRunning) return;
     this.stateMachine.changeState(GAME_STATES.MENU);
     this.isRunning = true;
     this._resumeFrameLoop();
   }
 
   /**
-   * Main Game Loop with accurate deltaTime calculation
-   * Ensures identical physics across 60Hz, 120Hz, 144Hz, and 240Hz monitors
+   * One rAF chain, fixed 60Hz simulation and independently paced 60/30Hz rendering.
+   * At most 3 simulation steps per callback; discard suspension time instead of catching up.
    * @param {DOMHighResTimeStamp} timestamp 
    */
   loop(timestamp) {
+    if (this._inFrame) return;
     this._rafId = 0;
-    if (!this.isRunning) return;
+    if (!this.isRunning || this._destroyed) return;
     if (typeof document !== 'undefined' && document.hidden) return;
-
-    if (!this.lastTime) {
-      this.lastTime = timestamp;
-    }
-
-    // Normalized delta time clamped to [0.001, 0.05] (20 FPS floor)
-    // Prevents spiraling tunneling or jump lag when tab is backgrounded
-    const rawDt = (timestamp - this.lastTime) / 1000;
-    const isTabSuspension = rawDt > 0.25;
-    const sampleDt = isTabSuspension ? 0.01667 : rawDt;
-    const dt = Math.min(0.05, Math.max(0.001, isTabSuspension ? 0.01667 : rawDt));
-    this.lastTime = timestamp;
-
+    this._inFrame = true;
     try {
-      const paused = this.stateMachine.getCurrentStateName() === GAME_STATES.PAUSE;
-      // A pause freezes the arena. Keep its pixels until size, quality or state invalidates them.
-      if (!paused || !this._pausedFrameDrawn) {
-        if (!paused && this.quality) this.quality.sampleFrame(sampleDt * 1000);
-        // Separate sub-steps for simulation stability when frame delta drops below 30 FPS
-        if (dt > 0.033 && this.stateMachine.getCurrentStateName() === GAME_STATES.PLAYING) {
-          const subDt = dt / 2;
-          this.update(subDt);
-          this.update(subDt);
-        } else {
-          this.update(dt);
-        }
-        this.render();
-        this._pausedFrameDrawn = paused;
+      if (!Number.isFinite(timestamp)) { this._resetFrameTiming = true; return; }
+      const rawDt = (timestamp - this.lastTime) / 1000;
+      const reset = this._resetFrameTiming || !Number.isFinite(rawDt) || rawDt < 0 || rawDt > 0.25;
+      if (reset) {
+        this._updateAccumulator = 0;
+        this._nextRenderTime = timestamp;
+        this._resetFrameTiming = false;
+        this._lastRenderTime = timestamp;
       }
+      this.lastTime = timestamp;
+      const paused = this.stateMachine.getCurrentStateName() === GAME_STATES.PAUSE;
+      if (paused) {
+        this._updateAccumulator = 0;
+        if (!this._pausedFrameDrawn) { this.render(); this._pausedFrameDrawn = true; }
+        return;
+      }
+      this._updateAccumulator = (this._updateAccumulator || 0) + (reset ? 0 : Math.min(MAX_FRAME_DELTA, rawDt));
+      const targetFps = this.settings?.get('frameRate') === 30 ? 30 : 60;
+      const interval = 1000 / targetFps;
+      if (timestamp + FRAME_TOLERANCE_MS < (this._nextRenderTime || 0)) return;
+
+      // Normalize the intentional 30 FPS interval to the quality controller's 60 FPS thresholds.
+      if (!reset && timestamp > this._lastRenderTime) {
+        this.quality?.sampleFrame((timestamp - this._lastRenderTime) * targetFps / 60);
+      }
+      this._lastRenderTime = timestamp;
+      let steps = 0;
+      while (this._updateAccumulator + 1e-9 >= FIXED_STEP && steps < MAX_UPDATE_STEPS) {
+        this._updateAccumulator -= FIXED_STEP;
+        this.update(FIXED_STEP);
+        steps++;
+        // A collision may end a run during a sub-step. No old-world time enters the next state.
+        if (this._resetFrameTiming || !this.isRunning || this._destroyed || (typeof document !== 'undefined' && document.hidden)) {
+          this._updateAccumulator = 0;
+          break;
+        }
+      }
+      if (steps === MAX_UPDATE_STEPS) this._updateAccumulator = Math.max(0, this._updateAccumulator) % FIXED_STEP;
+      if (!this.isRunning || this._destroyed || (typeof document !== 'undefined' && document.hidden)) return;
+      this.render();
+      const next = (this._nextRenderTime || timestamp) + interval;
+      this._nextRenderTime = next > timestamp - FRAME_TOLERANCE_MS ? next : timestamp + interval;
+      this._pausedFrameDrawn = false;
     } finally {
-      if (this.isRunning && !(typeof document !== 'undefined' && document.hidden)) {
+      this._inFrame = false;
+      const paused = this.stateMachine.getCurrentStateName() === GAME_STATES.PAUSE;
+      if (this.isRunning && !this._destroyed && !this._rafId && !(paused && this._pausedFrameDrawn) && !(typeof document !== 'undefined' && document.hidden)) {
         this._rafId = requestAnimationFrame(this._boundLoop);
       }
     }
@@ -1369,10 +1407,7 @@ export class Game {
       const renderScale = (this.effectiveDpr || this.dpr) * (this.arenaZoom || 1);
       this.ctx.scale(renderScale, renderScale);
 
-      // Clear background
-      this.ctx.clearRect(0, 0, this.width, this.height);
-
-      // Render animated Level Environment (Google Doodle 2016)
+      // Every level paints an opaque full-arena background, replacing a redundant clear.
       const curLevel = this.waveSystem.currentLevelIndex || 1;
       this._renderLevelBackground(curLevel);
       // Event look (colour wash, snow, petals...): over the scenery, under ghosts and Momo
@@ -1407,7 +1442,6 @@ export class Game {
       const bctx = this._bgCtx;
       const renderScale = (this.effectiveDpr || this.dpr) * (this.arenaZoom || 1);
       bctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
-      bctx.clearRect(0, 0, this.width, this.height);
       this.backgroundRenderer.render(bctx, this.width, this.height, level, now / 1000);
       this._bgLevel = level;
       this._bgLastRender = now;
@@ -1513,7 +1547,6 @@ export class Game {
     // Presentation budget only: keep hit silhouettes readable when many targets react together.
     this.particleSystem.feedbackDensity = this.settings?.get('reducedEffects') ? 0.25 : this.enemies.length >= 8 ? 0.5 : 1;
     this.metrics.activeSeconds = (this.metrics.activeSeconds || 0) + dt;
-    this.uiManager.updateRunTime?.(this.metrics.activeSeconds);
     // 1. Update Player with dynamic drawing stroke coordinates
     this.player.setDrawing(this.inputHandler.isDrawing, this.inputHandler.lastPoint);
     this.player.update(dt, this.enemies);
@@ -2015,7 +2048,7 @@ export class Game {
     }
 
     // Simulation time only: pause/countdown never enters updatePlaying.
-    const combo = tickCombo(this.comboCount, this.comboTimer, dt);
+    const combo = tickCombo(this.comboCount, this.comboTimer, dt, this._comboTick ||= {});
     if (this.comboCount > 0 && combo.count === 0) this.combat.emit('combo:expired');
     this.comboCount = combo.count;
     this.comboTimer = combo.timer;
@@ -2028,16 +2061,13 @@ export class Game {
       if (Math.abs(this.score - this.displayedScore) < 1) {
         this.displayedScore = this.score;
       }
-      this.uiManager.updateScore(this.displayedScore);
     }
 
     // 7. Update Systems
     this.particleSystem.update(dt);
     this.inputHandler.update(dt);
 
-    // 8. Update Combo UI
-    const decayPercent = this.comboCount > 0 ? (this.comboTimer / this.comboDecayTime) : 0;
-    this.uiManager.updateCombo(this.comboCount, this.comboMultiplier, decayPercent);
+    // Feedback lifetimes follow simulation time. DOM presentation runs once before painting.
     this.uiManager.updateGameplayFeedback?.(dt);
   }
 
@@ -2046,6 +2076,7 @@ export class Game {
    * @param {CanvasRenderingContext2D} ctx 
    */
   renderPlaying(ctx) {
+    this.uiManager?.renderGameplayFeedback?.();
     ctx.save();
 
     // 1. Screen Shake with translational displacement and subtle camera roll

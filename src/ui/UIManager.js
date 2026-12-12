@@ -983,12 +983,20 @@ export class UIManager {
 
   /** Feedback lifetimes use simulation time, so a paused run never loses a countdown or cooldown. */
   updateGameplayFeedback(dt) {
-    this.gameplayHUD?.update();
     this._noticeChannel?.tick(dt);
     this._castChannel?.tick(dt);
     if (!this._noticeChannel?.current) this.gameplayNotice?.classList.remove('show');
     if (!this._castChannel?.current) this.gestureFeedback?.classList.remove('show');
     this._comboBreakTime = Math.max(0, (this._comboBreakTime || 0) - dt);
+  }
+
+  /** Present only the final state of a frame, even when simulation needed multiple steps. */
+  renderGameplayFeedback() {
+    const g = this.game;
+    this.updateRunTime(g.metrics.activeSeconds || 0);
+    this.updateScore(g.displayedScore);
+    this.updateCombo(g.comboCount, g.comboMultiplier, g.comboCount > 0 ? g.comboTimer / g.comboDecayTime : 0);
+    this.gameplayHUD?.update();
   }
 
   showCombatFeedback(text, kind = 'info', priority = 1, duration = 1.6) {

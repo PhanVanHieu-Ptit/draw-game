@@ -125,6 +125,24 @@ check('HUD reflects cooldown, invulnerability, wave and boss values without muta
   assert.equal(nodes.get('wave-progress').textContent, 'ĐỢT 2 · CÒN 7');
   assert.equal(game._spellReadyAt.horizontal, 6); assert.equal(game.player.hp, 1);
 });
+check('catch-up ticks feedback lifetimes while HUD presentation runs only once per rendered frame', () => {
+  const ui = Object.create(UIManager.prototype);
+  const counts = { hud: 0, score: 0, combo: 0, time: 0 };
+  ui.game = { metrics: { activeSeconds: 2 }, displayedScore: 12, comboCount: 5, comboMultiplier: 2, comboTimer: 1, comboDecayTime: 2 };
+  ui.gameplayHUD = { update() { counts.hud++; } };
+  ui.updateRunTime = () => counts.time++;
+  ui.updateScore = () => counts.score++;
+  ui.updateCombo = () => counts.combo++;
+  ui._castChannel = new FeedbackChannel(); ui._castChannel.post('casting', { duration: 1 });
+  ui.updateGameplayFeedback(1 / 60); ui.updateGameplayFeedback(1 / 60);
+  assert.deepEqual(counts, { hud: 0, score: 0, combo: 0, time: 0 });
+  assert.ok(Math.abs(ui._castChannel.current.remaining - (1 - 2 / 60)) < 1e-9);
+  ui.renderGameplayFeedback(); assert.deepEqual(counts, { hud: 1, score: 1, combo: 1, time: 1 });
+  const threatStorage = {}, bossStorage = {};
+  const boss = ghost({ isBoss: true, symbolQueue: ['vertical'] });
+  assert.equal(selectThreat([boss], player, 400, 300, threatStorage), threatStorage);
+  assert.equal(bossProgress(boss, bossStorage), bossStorage);
+});
 check('crowd and reduced effects reduce particles while retaining hit feedback', () => {
   const ps = new ParticleSystem(300);
   ps.emitHitBurst(0, 0, '#fff', 16); const normal = ps.activeParticleCount;

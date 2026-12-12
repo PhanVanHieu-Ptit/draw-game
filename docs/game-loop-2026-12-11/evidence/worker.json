@@ -1,0 +1,179 @@
+{
+  "rows": [
+    {
+      "profile": "desktop",
+      "supported": true,
+      "w": 1440,
+      "h": 900,
+      "mode": "main",
+      "frames": 151,
+      "fps": 30.128294658676435,
+      "endToEndMs": {
+        "n": 151,
+        "mean": 0.9099337776370396,
+        "p95": 1.4000000059604645,
+        "p99": 1.5999999940395355
+      },
+      "mainSubmissionMs": {
+        "n": 151,
+        "mean": 0.9079470225912056,
+        "p95": 1.4000000059604645,
+        "p99": 1.5
+      },
+      "workerJobMs": {
+        "n": 0,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0
+      },
+      "frameMs": {
+        "n": 150,
+        "mean": 33.323999999960265,
+        "p95": 34.5,
+        "p99": 34.70000001788139
+      },
+      "mainThreadBusyPct": 4.326879776258539,
+      "rendererCpuPct": 6.740815461198295
+    },
+    {
+      "profile": "desktop",
+      "supported": true,
+      "w": 1440,
+      "h": 900,
+      "mode": "worker",
+      "frames": 151,
+      "fps": 30.121082763196334,
+      "endToEndMs": {
+        "n": 151,
+        "mean": 1.3099337739265517,
+        "p95": 2,
+        "p99": 2.199999988079071
+      },
+      "mainSubmissionMs": {
+        "n": 151,
+        "mean": 0.039735098745649226,
+        "p95": 0.10000002384185791,
+        "p99": 0.10000002384185791
+      },
+      "workerJobMs": {
+        "n": 151,
+        "mean": 1.0496688751590173,
+        "p95": 1.600000023841858,
+        "p99": 1.800000011920929
+      },
+      "frameMs": {
+        "n": 150,
+        "mean": 33.326000000039734,
+        "p95": 34.400000005960464,
+        "p99": 34.599999994039536
+      },
+      "mainThreadBusyPct": 1.969706907167549,
+      "rendererCpuPct": 9.68759767097761
+    },
+    {
+      "profile": "mobile",
+      "supported": true,
+      "w": 390,
+      "h": 600,
+      "mode": "main",
+      "frames": 151,
+      "fps": 30.124087299860705,
+      "endToEndMs": {
+        "n": 151,
+        "mean": 0.9807947023420145,
+        "p95": 1.4000000059604645,
+        "p99": 1.699999988079071
+      },
+      "mainSubmissionMs": {
+        "n": 151,
+        "mean": 0.9801324507258585,
+        "p95": 1.4000000059604645,
+        "p99": 1.699999988079071
+      },
+      "workerJobMs": {
+        "n": 0,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0
+      },
+      "frameMs": {
+        "n": 150,
+        "mean": 33.32533333341281,
+        "p95": 34.30000001192093,
+        "p99": 34.599999994039536
+      },
+      "mainThreadBusyPct": 4.623872084480776,
+      "rendererCpuPct": 79.69442656387804
+    },
+    {
+      "profile": "mobile",
+      "supported": true,
+      "w": 390,
+      "h": 600,
+      "mode": "worker",
+      "frames": 151,
+      "fps": 30.106669325092213,
+      "endToEndMs": {
+        "n": 151,
+        "mean": 0.694039735573017,
+        "p95": 1.0999999940395355,
+        "p99": 1.199999988079071
+      },
+      "mainSubmissionMs": {
+        "n": 151,
+        "mean": 0.018543045844463323,
+        "p95": 0.09999999403953552,
+        "p99": 0.19999998807907104
+      },
+      "workerJobMs": {
+        "n": 151,
+        "mean": 0.31986755014255347,
+        "p95": 0.5,
+        "p99": 0.5999999940395355
+      },
+      "frameMs": {
+        "n": 150,
+        "mean": 33.33933333337307,
+        "p95": 34.30000001192093,
+        "p99": 34.69999998807907
+      },
+      "mainThreadBusyPct": 1.6147067176057757,
+      "rendererCpuPct": 81.094642462816
+    }
+  ],
+  "limitations": [
+    "Isolated background workload, not a full-game worker integration.",
+    "HTML canvas and worker draw the same level at 30 Hz; worker includes bitmap transfer and main-thread blit."
+  ],
+  "meta": {
+    "date": "2026-12-11T14:47:53.093Z",
+    "chrome": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  }
+}

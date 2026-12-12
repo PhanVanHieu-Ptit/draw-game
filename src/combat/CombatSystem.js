@@ -13,11 +13,18 @@ export const COMBAT_DEFAULTS = {
 };
 
 export function comboMultiplier(count, tiers = COMBO_CONFIG.TIERS) {
-  return tiers.find(t => count >= t.min && count <= t.max)?.mult ?? 1;
+  for (let i = 0; i < tiers.length; i++) {
+    const tier = tiers[i];
+    if (count >= tier.min && count <= tier.max) return tier.mult;
+  }
+  return 1;
 }
-export function tickCombo(count, timer, dt) {
+export function tickCombo(count, timer, dt, result = {}) {
   const remaining = Math.max(0, timer - Math.max(0, dt));
-  return { count: remaining > 0 ? count : 0, timer: remaining, multiplier: remaining > 0 ? comboMultiplier(count) : 1 };
+  result.count = remaining > 0 ? count : 0;
+  result.timer = remaining;
+  result.multiplier = remaining > 0 ? comboMultiplier(count) : 1;
+  return result;
 }
 export function evaluatePerfect(result, duration, thresholds) {
   return !result.synthetic && Number.isFinite(result.score) && result.score >= thresholds.minScore &&
