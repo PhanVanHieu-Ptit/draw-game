@@ -152,8 +152,8 @@ export class PracticeSession {
     };
     if (input.recognition) {
       this._livePending = true;
-      input.recognition.scoreFor(pts.slice(), this.target).then(apply).finally(() => { this._livePending = false; });
-    } else apply(this.game.gestureEngine.scoreFor(pts, this.target));
+      input.recognition.scoreFor(pts.slice(), this.target, input.strokeViewport).then(apply).finally(() => { this._livePending = false; });
+    } else apply(this.game.gestureEngine.scoreFor(pts, this.target, input.strokeViewport));
   }
 
   /**
@@ -167,12 +167,12 @@ export class PracticeSession {
     const game = this.game;
     if (!scored && game.inputHandler?.recognition) {
       const generation = this._attemptGeneration;
-      return game.inputHandler.recognition.scoreFor(rawStroke, this.target).then(result => {
+      return game.inputHandler.recognition.scoreFor(rawStroke, this.target, game.inputHandler?.strokeViewport).then(result => {
         if (result && this.active && generation === this._attemptGeneration) return this.handleStroke(rawStroke, result);
         return null;
       });
     }
-    const r = scored || game.gestureEngine.scoreFor(rawStroke, this.target);
+    const r = scored || game.gestureEngine.scoreFor(rawStroke, this.target, game.inputHandler?.strokeViewport);
     const verdict = describeAttempt(r, this.target);
     const rune = RUNES[this.target];
 

@@ -1,78 +1,95 @@
-# Gesture recognition evaluation
+# Eight-rune recognition — 12 December 2026
 
-For the current pointer pipeline and browser measurements, see [Touch input verification](touch-input-report.md).
+The recognizer still returns the existing eight rune IDs: `horizontal`, `vertical`, `caret`, `v_shape`, `lightning`, `heart`, `circle`, `spiral`. Spell execution, damage/status effects, cooldowns, equipment and the enemy's active-symbol order are unchanged. Finished strokes are delivered in release order, including races between worker and fallback responses.
 
-Measured 2026-11-07 with Node v22.22.3 on the development machine. Results describe synthetic fixtures, not a human usability study or a mobile frame-rate guarantee.
+## Accuracy and fixtures
 
-## Baseline and decision
+Compare the same **572 deterministic synthetic strokes** against the pre-change engine at `64e1589fd8e21e4dd0922de2e930d10f2608741d` and the current engine. This corpus expands the original 294 fixtures with analytic hearts at different starting phases, ellipses, inward/outward spirals at different angles, freehand noise, narrow/wide angles, repeated loops, jitter, rounded U/arches, diamonds, triangles, figure-eights, chevrons and incomplete shapes. Traversal directions, scales, density and timestamps vary. These tests support regression decisions; they do **not** establish human/device accuracy or a production false-positive rate. Thresholds were developed against this corpus, not a held-out human dataset.
 
-The baseline at `fec3cf1c5b08cf131d5c2d7d5580f0b5441a325b` already uses arc-length resampling, bounding-box normalization, directional template distance, and geometry gates. Retain that algorithm. Orientation remains significant: rotating a horizontal line must not turn it into a vertical spell. Templates permit reversed strokes; circles support both windings and several start positions.
-
-Observed weaknesses:
-
-- Geometry indexed point 31 even when pointCount changed; geometry distances assumed boxSize 100.
-- Reversing an inward spiral does not produce the independently generated outward template. Three noisy reversed variants failed.
-- Broad global acceptance admitted a half-circle as V and a square as circle. Candidate scores had no runner-up separation requirement.
-- Practice scored the same stroke twice. Invalid coordinates and excessive input had no explicit rejection.
-- Input could mix pointer IDs, omitted release coordinates, and recognized cancelled strokes. Low-sample strokes could be mistaken for taps regardless of distance.
-
-Changes keep the baseline matcher, add reversed spiral templates, class-specific score floors, a configurable margin between distinct geometrically valid candidates, and canonical geometry units. Resampling remains independent of event timing. Mouse, touch, and pen use the same Pointer Events path with coalesced samples and pointer ownership. Recognition runs on release, never every frame. The current input pipeline retains up to 8,192 raw samples plus one overflow sentinel; longer strokes are rejected without altering their geometry. Visual ink uses an independent spatial sample set and bounded-error simplification. Practice analysis is reused.
-
-## Accuracy
-
-Fixtures contain 288 positive strokes: eight shapes × three scales (35%, 100%, 400%) × three sampling densities × both traversal directions × clean/noisy input. Deterministic noise is relative to shape size. Timestamps and event density vary to simulate drawing speed. Negative fixtures cover diagonal/incomplete angle, half-circle, retraced line, tap and square. Full existing tests additionally cover open circles, different circle start points, spiral winding and bolt variants.
-
-| Metric | Baseline | Improved |
+| Metric | Before | After |
 | --- | ---: | ---: |
-| Correct classification including rejection | 289/294 (98.30%) | 294/294 (100%) |
-| Positive recognition | 285/288 | 288/288 |
-| False negatives / wrong positive labels | 3 | 0 |
-| Negative false positives | 2/6 | 0/6 |
+| Correct classification/rejection | 479/572 | 572/572 |
+| Invalid strokes incorrectly accepted | 57/132 | 0/132 |
+| Valid strokes rejected | 22/440 | 0/440 |
+| Valid strokes classified as another rune | 14/440 | 0/440 |
 
-Seven classes scored 36/36 at baseline; spiral scored 33/36. All eight now score 36/36. Rejected baseline false positives had similarity 0.715 (half-circle → V) and 0.761 (square → circle); the new 0.78 floors reject these while preserving tested valid strokes. These floors are tuned on this fixture set: unseen human strokes may need different settings. A half-circle can legitimately be intended as a rounded V; the default favors distinct angular shapes.
-
-Regression tests also cover nondefault pointCount/boxSize, immutability, invalid values, resource limits, ambiguous templates, configurable thresholds, a single Practice analysis, pointer isolation/cancellation, release coordinates and replay. Ambiguity rejection compares different spell classes, never variants of the same spell.
-
-## Performance
-
-After 500 warm-up calls, time 3,000 individual recognitions using `performance.now()`, with the same fixture schedule for both versions. Compilation is excluded and happens once at construction. Allocation/GC and host scheduling are included in call timings.
-
-| Recognition latency (ms) | Baseline | Improved |
+| Expected class | Before correct | After correct |
 | --- | ---: | ---: |
-| Median | 0.062 | 0.095 |
-| p95 | 0.134 | 0.176 |
-| p99 | 0.196 | 0.241 |
-| Maximum | 0.382 | 0.431 |
+| horizontal | 40/40 | 40/40 |
+| vertical | 40/40 | 40/40 |
+| caret | 44/44 | 44/44 |
+| v_shape | 44/44 | 44/44 |
+| lightning | 36/36 | 36/36 |
+| heart | 40/52 | 52/52 |
+| circle | 44/52 | 52/52 |
+| spiral | 116/132 | 132/132 |
+| reject | 75/132 | 132/132 |
 
-Added comparisons cost about 0.033 ms at median on this machine. Measurements fit comfortably within a 16.7 ms frame budget here. Browser/device profiling with real stylus and touch input is still needed to establish mobile frame pacing. This benchmark does not time Canvas rendering or browser event dispatch.
+Raw reports contain class counts, confusion matrices, failure IDs and timing distributions: [before](performance/gesture-before-2026-12-12.json), [after](../tests/fixtures/gesture-evaluation.json). All 132 negative fixtures are additionally rejected at easy, normal and strict sensitivity. Strict mode intentionally rejects more positive variants; the table uses normal defaults.
 
-## Configuration and API
+## Input and preprocessing
+
+1. Only an enabled arena receives primary `pointerdown`; mouse, touch and stylus share the same Pointer Events path. Other pointers/buttons and bubbled UI events cannot start or join the stroke. `getCoalescedEvents()` is optional and guarded; samples retain chronology, drop duplicate aggregate events and include the release endpoint. Interruptions and stale queued callbacks never cast.
+2. Client coordinates map into logical arena coordinates using its cached rectangle and logical width/height. DPR is used by the backing canvas, never applied twice to input. Raw points remain unchanged for ink, replay and combat timing.
+3. Recognition optionally scales logical coordinates isotropically by `600 / min(width, height)`. This makes minimum stroke length/span consistent as a fraction of the arena without stretching angles on wide/tall screens. Calls without a viewport retain their original coordinate units.
+4. Reject malformed input, more than 8,192 samples, path length below 15, or span below 12. The span guard rejects stationary jitter even if repeated motion accumulates substantial length. Existing tap interactions use the same arena-relative length basis.
+5. Bounded spatial simplification removes redundant points with at most 0.2% stroke-span deviation. Endpoints and meaningful corners survive. A monotonic projection check preserves collinear reversals, which ordinary spatial RDP could erase. A scan budget retains remaining points if exhausted. A separate 2% coarse pass rejects excessive travel before resampling: repeated loops must not alias into one circle at a fixed sample count.
+6. Normalize the shape bounding box **before** equal-arc-length resampling to 32 points. This gives circles/ellipses consistent parametrization. Nearly 1D strokes retain aspect ratio so tiny jitter cannot inflate into a 2D shape.
+7. Apply one smoothing pass to gentle turns only (cosine >= 0.85), bounded to 0.3% of box size. Endpoints and sharp turns stay fixed. Templates use the same normalization/resampling/smoothing path. Sampling and smoothing can be disabled independently.
+8. Match templates and rank **geometrically valid** classes. An invalid circle candidate no longer hides a valid spiral. Horizontal/vertical strokes require direction, straightness and little backtracking; ∧/∨ require separated endpoints and a sharp central extremum; lightning requires opposed sharp bends; hearts need two upper lobes and a central cleft; circles require consistent curvature, limited turning and stable radius; spirals require sufficient turning and radius change. Hearts support both windings and multiple starting vertices; spiral templates cover start angles every 30°.
+
+On the positive corpus, spatial sampling reduces 69,008 points to 35,581 before fixed 32-point matching. No matching runs in `pointermove`; completed strokes are recognized at release. Ink appears from contact on the regular render loop, independently of recognition, using the existing corner-aware quadratic trail, exact live endpoint and reduced-effects settings.
+
+## Feedback, configuration and API
 
 ```js
 const engine = new GestureEngine({
   minScore: 0.65,
-  thresholds: { caret: 0.78, v_shape: 0.78, circle: 0.78 },
+  thresholds: { caret: 0.78, v_shape: 0.78, circle: 0.78,
+    heart: 0.78, lightning: 0.76, spiral: 0.76 },
   minMargin: 0.025,
   minPathLength: 15,
-  pointCount: 32, // integer 8..256
+  minSpan: 12,
+  maxPathRatio: 8,       // coarse length / normalized box size
+  samplingTolerance: 0.002,
+  smoothing: 0.003,
+  pointCount: 32,       // constructor supports 8..256; geometry tuned/tested at default 32
   boxSize: 100,
   oneDThreshold: 0.25,
   maxInputPoints: 8192
 });
+const result = engine.recognize(logicalPoints, {width: game.width, height: game.height});
+const practiceScore = engine.scoreResult(result, 'heart'); // reuse completed analysis
 ```
 
-The default effective class threshold is `max(minScore, thresholds[class] ?? 0)`. `setSensitivity()` updates the global floor and shifts class floors by −0.10 for easy / +0.10 for strict, so the preference affects all eight gestures. Default normal behavior is unchanged. Length is in logical canvas units; InputHandler maps CSS/client coordinates to logical dimensions without using device pixel ratio. Shape matching removes translation and scale. Strokes shorter than the logical-unit minimum remain deliberate accidental-touch rejections.
+`gesture`, `candidate`, `score`, `confidence`, `margin`, `reason` remain available. Confidence is template similarity in [0,1], **not a calibrated probability**. `scores` and `geometryReasons` expose per-class analysis for reuse in Practice; no second matching pass is needed at release. `scoreFor(points, target, viewport?)` remains supported. Worker and main-thread methods accept the same optional logical viewport.
 
-`recognize()` preserves `gesture`, `score`, `candidate`, `reason`, and adds `confidence` (same normalized similarity as score) and `margin` (best minus runner-up score). Confidence is a similarity measure, not a calibrated probability. New rejection codes are `ambiguous`, `invalid_input`, and `too_complex`; existing geometry and low-score codes remain. Vietnamese feedback uses the existing miss-hint setting and guide overlay.
+Acceptance uses unrounded scores: `max(minScore, classFloor + sensitivityShift)` and the margin to the next geometrically valid class. Easy/normal/strict use shifts −0.10/0/+0.10 and preserve geometric guards. Constructor validation rejects invalid preprocessing/threshold settings; floors above 1 can intentionally disable a class.
 
-Practice includes an accessible replay button and R shortcut. Replay progressively traces the captured stroke; the existing template toggle and miss guides show the intended shape and drawing direction. `inputHandler.replayLastStroke()` is also available programmatically. Keyboard spell casting and on-screen rune buttons continue to call the existing assisted-casting path.
+Rejected strokes use existing HUD feedback, labeled match percentage, optional Vietnamese hints and guide overlays. New hints distinguish curved lines, backtracking, rounded angles, narrow angle endpoints, missing heart clefts, irregular circles, changing circle radius and insufficient spiraling. Cancellations are discarded; invalid completed strokes never enter the spell path as valid runes.
 
-## Reproduction and validation
+## Latency and scheduling
 
-- `npm run test:gestures`: new fixtures/input regressions and existing 21 gesture tests pass.
-- `npm run evaluate:gestures`: writes `tests/fixtures/gesture-evaluation.json`.
-- `node scripts/evaluate-gestures.js --baseline`: loads the frozen Git revision and writes `tests/fixtures/gesture-baseline.json`; requires that revision in local history.
-- `npm run build`: passes and refreshes the standalone exports.
-- `npm test`: gesture tests and other suites run; the engagement suite reports one failure, “ghosts generated during a blood moon are faster,” in unchanged WaveSystem behavior. That suite reports the failure without a failing process exit code, so console output must be inspected.
+A ready inline worker performs recognition. A worker still loading at release immediately uses the deferred local fallback rather than waiting for startup; failed/hung workers fall back after a 120 ms watchdog (previously 1,500 ms). Timer/event-loop scheduling can add delay; this is not a hard real-time bound. Settings/templates are snapshotted per request. Pause/reset/destruction invalidate results and clean timers. Practice reuses the finished result and keeps its existing throttled live scoring.
 
-The small rejection set cannot establish production false-positive rates. Gather anonymized, consented human stroke fixtures across devices before tightening additional geometry rules or changing recognizer families.
+Node `v22.22.3` benchmark: 500 warm-up calls, then 3,000 individual recognitions on the same fixture schedule. Allocations/GC and host scheduling are included; template compilation and browser rendering are excluded.
+
+| Recognition latency (ms) | Before | After |
+| --- | ---: | ---: |
+| Median | 0.094 | 0.049 |
+| p95 | 0.170 | 0.113 |
+| p99 | 0.247 | 0.289 |
+| Maximum | 0.792 | 0.593 |
+
+Dense 8,001-point spiral p95: 0.521 → 0.326 ms (200 calls). Actual Node worker round trip p95: 0.547 ms (500 requests). A permanently loading worker returned through cold fallback in 1.757 ms in this run. Template compilation increased from 4.456 to 10.313 ms; it occurs at engine/worker construction, outside per-stroke timings. p99 and maxima are reported even when they worsen; no physical-device speedup is inferred.
+
+## Verification and reproduction
+
+- `npm run test:gestures`: 572 classification/rejection fixtures, sampling error/immutability and anti-aliasing guards, 360 pointer matrix strokes, all 572 fixtures through the actual worker, preprocessing/viewport parity, sensitivity/thresholds, cold/hung/error fallback, release ordering, Practice reuse, visual corners/endpoints, lifecycle cleanup and the existing 21 enhancement tests.
+- `npm test`: 45/45 active suites pass; three existing quarantined suites are excluded by the project manifest.
+- `npm run build`: updates the three tracked single-file exports.
+- `npm run evaluate:gestures`: writes the current report and exits nonzero on classification regressions.
+- `node scripts/evaluate-gestures.js --baseline-ref 64e1589fd8e21e4dd0922de2e930d10f2608741d --out /tmp/gesture-before.json`: reproduces the comparison against the same expanded fixtures. `--baseline` retains the older historical revision option.
+- Real Chrome: 104/104 matrix strokes across desktop, laptop, tablet, mobile portrait/landscape; active workers, float-tolerance coordinate alignment, cancellation, multi-touch, rotation and Practice checks passed. [Browser matrix evidence](performance/gesture-pointer-2026-12-12.json). This matrix preceded the final repeated-loop guard; the rebuilt final export also passed desktop/mobile/offline smoke checks, including all eight drawn/keyboard runes, native menu scrolling, zoom-aware logical dimensions, DPR backing dimensions and zero external requests offline. [Final smoke evidence](performance/gesture-final-smoke-2026-12-12.json).
+
+Browser timing includes event dispatch, messaging, scheduling and scene rendering; it differs from the Node algorithm benchmark. The Chrome harness uses emulated input/DPR, not physical touch/stylus hardware. Physical Safari/iPadOS/Android checks and consented human stroke data remain necessary to tune production false-positive/false-negative tradeoffs.

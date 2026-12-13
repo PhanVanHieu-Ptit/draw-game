@@ -2444,7 +2444,7 @@ export class Game {
   onGestureRecognized(result, rawStroke) {
     const stateName = this.stateMachine.getCurrentStateName();
     if (stateName === GAME_STATES.PRACTICE) {
-      this.practice.handleStroke(rawStroke);
+      this.practice.handleStroke(rawStroke, this.gestureEngine.scoreResult(result, this.practice.target));
       return;
     }
     if (stateName !== GAME_STATES.PLAYING) return;

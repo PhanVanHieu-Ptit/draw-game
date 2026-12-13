@@ -1,6 +1,6 @@
 # Arcane Paws: Spellscribe
 
-A 2D browser arcade game in the style of Magic Cat Academy. You play Momo, a witch cat standing at the centre of the screen, and defend her against waves of ghosts by drawing spell gestures (strokes) on the canvas with a mouse or touch. The game UI and story are Vietnamese by default.
+A 2D browser arcade game in the style of Magic Cat Academy. You play Momo, a witch cat standing at the centre of the screen, and defend her against waves of ghosts by drawing spell gestures (strokes) on the canvas with a mouse, touch or stylus. The game UI and story are Vietnamese by default.
 
 The repository holds three things:
 
@@ -104,7 +104,7 @@ Root (`package.json`):
 | `npm run test:admin` | Admin backend tests (`node --test`) and UI tests (`vitest`) |
 | `npm run test:all` | `npm test` and then `npm run test:admin` |
 | `npm run test:combat`, `test:gestures`, `test:story` | A single area of tests |
-| `npm run evaluate:gestures` | Gesture recognition evaluation (see [docs/gesture-recognition-report.md](docs/gesture-recognition-report.md)) |
+| `npm run evaluate:gestures` | Accuracy/rejection fixtures and recognition/worker latency benchmark (see [docs/gesture-recognition-report.md](docs/gesture-recognition-report.md)) |
 
 Admin scripts (`admin/package.json`): `dev`, `server`, `server:start`, `build`, `preview`, `test`, `test:ui`, `format`.
 

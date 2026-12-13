@@ -7,7 +7,7 @@ import { GestureRecognition } from '../src/systems/GestureRecognition.js';
 import { GestureEngine } from '../src/GestureEngine.js';
 import { SettingsStore } from '../src/core/Settings.js';
 import { UIManager } from '../src/ui/UIManager.js';
-import { shapes, fixtures, negatives, interpolate } from './fixtures/gestures.js';
+import { shapes, evaluationFixtures, interpolate } from './fixtures/gestures.js';
 
 function target(extra = {}) {
   const listeners = new Map();
@@ -137,7 +137,8 @@ const service = new GestureRecognition(engine, () => {
   return { postMessage: data => w.postMessage(data), terminate: () => w.terminate(),
     set onmessage(fn) { w.on('message', data => fn({ data })); }, set onerror(fn) { w.on('error', fn); }, set onmessageerror(fn) { w.on('messageerror', fn); } };
 });
-for (const fixture of [...fixtures, ...negatives]) assert.deepEqual(await service.recognize(fixture.points), engine.recognize(fixture.points), fixture.id);
+await service.ready;
+for (const fixture of evaluationFixtures) assert.deepEqual(await service.recognize(fixture.points), engine.recognize(fixture.points), fixture.id);
 for (const sensitivity of ['easy', 'strict', 'normal']) {
   engine.setSensitivity(sensitivity);
   assert.deepEqual(await service.recognize(shapes.circle), engine.recognize(shapes.circle));
@@ -228,3 +229,60 @@ console.log('Practice target invalidation and camera-independent ink rendering p
   assert.equal(prevented, false); assert.equal(canvas.style.touchAction, 'none');
   input.destroy(); delete window.PointerEvent;
 }
+
+// Ordered delivery protects the enemy's symbol sequence when worker/fallback replies race.
+{
+ const {input,canvas,calls}=setup();const resolve=[];
+ input.recognition={recognize:()=>new Promise(r=>resolve.push(r)),destroy(){}};
+ draw(canvas,shapes.horizontal);draw(canvas,shapes.vertical);
+ resolve[1]({gesture:'vertical'});await Promise.resolve();assert.equal(calls.length,0);
+ resolve[0]({gesture:'horizontal'});await Promise.resolve();
+ assert.deepEqual(calls.map(c=>c.result.gesture),['horizontal','vertical']);
+ input.destroy();
+}
+// A cold or permanently loading worker cannot hold the first result hostage.
+{
+ const e=new GestureEngine();
+ const cold=new GestureRecognition(e,()=>new Promise(()=>{}));
+ const pending=cold.recognize(shapes.horizontal);
+ e.thresholds.horizontal=1.01; // later settings cannot change the queued stroke
+ const result=await Promise.race([pending,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(new Error('cold worker stalled feedback')),80);timer.unref();})]);
+ assert.equal(result.gesture,'horizontal');cold.destroy();
+}
+// Exercise the hung-worker timeout and ignore a late worker response after fallback.
+{
+ let worker;
+ const e=new GestureEngine(), service=new GestureRecognition(e,()=>worker={postMessage(){},terminate(){}});
+ await service.ready;
+ const pending=service.recognize(shapes.circle);
+ const [id]=service.pending.keys();
+ assert.equal((await pending).gesture,'circle');assert.equal(service.worker,null);assert.equal(service.pending.size,0);
+ worker.onmessage({data:{id,result:{gesture:'wrong'}}});assert.equal(service.pending.size,0);service.destroy();
+}
+// Viewport and every preprocessing setting are synchronized with the real worker.
+{
+ const e=new GestureEngine({minSpan:18,samplingTolerance:.001,smoothing:.002});
+ const service=new GestureRecognition(e,()=>{
+  const source=`import {parentPort} from 'node:worker_threads';globalThis.self={postMessage:m=>parentPort.postMessage(m)};await import(${JSON.stringify(workerURL)});parentPort.on('message',data=>self.onmessage({data}));`;
+  const w=new NodeWorker(new URL(`data:text/javascript,${encodeURIComponent(source)}`));
+  return {postMessage:data=>w.postMessage(data),terminate:()=>w.terminate(),set onmessage(fn){w.on('message',data=>fn({data}));},set onerror(fn){w.on('error',fn);},set onmessageerror(fn){w.on('messageerror',fn);}};
+ });
+ await service.ready;
+ for(const viewport of [{width:320,height:568},{width:1920,height:1080}]) for(const [name,points] of Object.entries(shapes)) {
+  assert.deepEqual(await service.recognize(points,viewport),e.recognize(points,viewport));
+  assert.deepEqual(await service.scoreFor(points,name,viewport),e.scoreFor(points,name,viewport));
+ }
+ const invalidViewport={width:0,height:600};
+ assert.deepEqual(await service.recognize(shapes.horizontal,invalidViewport),e.recognize(shapes.horizontal,invalidViewport));
+ assert.deepEqual(await service.scoreFor(shapes.horizontal,'horizontal',invalidViewport),e.scoreFor(shapes.horizontal,'horizontal',invalidViewport));
+ service.destroy();
+}
+// Bubbled UI controls and malformed down events never acquire the drawing pointer.
+{
+ const {input,canvas,calls}=setup();
+ canvas.fire('pointerdown',event({x:10,y:10},'touch',{target:{}}));assert.equal(input.isDrawing,false);
+ canvas.fire('pointerdown',event({x:NaN,y:10}));assert.equal(input.isDrawing,false);
+ draw(canvas,[{x:10,y:10},{x:11,y:10}]);assert.equal(calls.at(-1).result.gesture,null);assert.equal(calls.at(-1).result.reason,'too_short');
+ input.destroy();
+}
+console.log('Release ordering, cold start, frozen fallback settings, timeout recovery and worker preprocessing parity passed.');
