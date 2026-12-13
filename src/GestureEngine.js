@@ -9,7 +9,9 @@
  * - 'v_shape'    : Chữ V (Đi xuống rồi đi lên)
  * - 'caret'      : Đỉnh núi / Chữ V ngược ∧ (Đi lên rồi đi xuống)
  * - 'lightning'  : Tia sét ziczac (⚡)
- * - 'heart'      : Trái tim đơn giản hóa (❤️)
+ * - 'heart'      : Trái tim (❤️)
+ * - 'circle'     : Vòng tròn
+ * - 'spiral'     : Xoắn ốc
  */
 
 import { RUNES } from './core/Constants.js';
@@ -46,50 +48,27 @@ export function pathLength(points) {
  * @returns {Array<{x: number, y: number}>}
  */
 export function resample(points, n = 32) {
-  if (!points || points.length === 0) return [];
-  if (points.length === 1) return Array(n).fill({ x: points[0].x, y: points[0].y });
-
-  const totalLen = pathLength(points);
-  if (totalLen === 0) return Array(n).fill({ x: points[0].x, y: points[0].y });
-
-  const interval = totalLen / (n - 1);
-  const resampled = [{ x: points[0].x, y: points[0].y }];
-  let accumulatedDist = 0;
-
-  // Clone mảng điểm để không làm biến dạng dữ liệu gốc của caller
-  const pts = points.map(p => ({ x: p.x, y: p.y }));
-
-  for (let i = 1; i < pts.length; i++) {
-    const p1 = pts[i - 1];
-    const p2 = pts[i];
-    const d = distance(p1, p2);
-
-    if (d === 0) continue;
-
-    if (accumulatedDist + d >= interval) {
-      const t = (interval - accumulatedDist) / d;
-      const q = {
-        x: p1.x + t * (p2.x - p1.x),
-        y: p1.y + t * (p2.y - p1.y)
-      };
-      resampled.push(q);
-      pts[i - 1] = q; // Dịch điểm bắt đầu của đoạn hiện tại thành q
-      accumulatedDist = 0;
-      i--; // Tiếp tục xét phần còn lại của đoạn thẳng vừa cắt
-    } else {
-      accumulatedDist += d;
+  if (!Number.isInteger(n) || n < 2) throw new RangeError('resample count must be at least 2');
+  if (!points?.length) return [];
+  const total = pathLength(points);
+  if (!total) return Array.from({ length: n }, () => ({ ...points[0] }));
+  const out = [{ x: points[0].x, y: points[0].y }];
+  let segment = 1, travelled = 0;
+  let length = distance(points[0], points[1]);
+  // Monotonic arc-length cursor: O(input points + output points), no splices or input mutation.
+  for (let i = 1; i < n - 1; i++) {
+    const target = total * i / (n - 1);
+    while (segment < points.length - 1 && travelled + length < target) {
+      travelled += length;
+      segment++;
+      length = distance(points[segment - 1], points[segment]);
     }
+    const a = points[segment - 1], b = points[segment];
+    const t = length ? Math.max(0, Math.min(1, (target - travelled) / length)) : 0;
+    out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
   }
-
-  // Bù đắp sai số số thực để luôn đảm bảo đúng n điểm
-  while (resampled.length < n) {
-    resampled.push({ ...pts[pts.length - 1] });
-  }
-  if (resampled.length > n) {
-    resampled.length = n;
-  }
-
-  return resampled;
+  out.push({ x: points.at(-1).x, y: points.at(-1).y });
+  return out;
 }
 
 /**
@@ -161,7 +140,8 @@ export function normalizeBoundingBox(points, size = 100, oneDThreshold = 0.25) {
 export function pathDistance(pts1, pts2) {
   let d = 0;
   for (let i = 0; i < pts1.length; i++) {
-    d += distance(pts1[i], pts2[i]);
+    const dx = pts1[i].x - pts2[i].x, dy = pts1[i].y - pts2[i].y;
+    d += Math.sqrt(dx * dx + dy * dy);
   }
   return d / pts1.length;
 }
@@ -214,7 +194,7 @@ function generateCircleRawTemplates() {
  */
 function generateSpiralRawTemplates() {
   const list = [];
-  const startAngles = [0, 90, 180, 270];
+  const startAngles = Array.from({ length: 12 }, (_, i) => i * 30);
   const turnOptions = [1.25, 1.55, 1.85];
 
   for (const deg of startAngles) {
@@ -310,10 +290,7 @@ const DEFAULT_RAW_TEMPLATES = {
     // 7. Tia sét góc nhọn từ trên chéo xuống
     [{ x: 30, y: 0 }, { x: 80, y: 35 }, { x: 20, y: 55 }, { x: 75, y: 100 }],
     [{ x: 70, y: 0 }, { x: 20, y: 35 }, { x: 80, y: 55 }, { x: 25, y: 100 }],
-    // 8. Tia sét zic-zac 2 đoạn gập nhọn
-    [{ x: 20, y: 15 }, { x: 80, y: 50 }, { x: 20, y: 85 }],
-    [{ x: 80, y: 15 }, { x: 20, y: 50 }, { x: 80, y: 85 }],
-    // 9. Nét vẩy sét nhanh trong thực chiến
+    // 8. Nét vẩy sét nhanh trong thực chiến
     [{ x: 75, y: 10 }, { x: 35, y: 45 }, { x: 65, y: 45 }, { x: 25, y: 90 }],
     [{ x: 25, y: 10 }, { x: 65, y: 45 }, { x: 35, y: 45 }, { x: 75, y: 90 }]
   ],
@@ -352,6 +329,87 @@ const DEFAULT_RAW_TEMPLATES = {
   spiral: generateSpiralRawTemplates()
 };
 
+/** Spatial sampling with bounded deviation, preserving endpoints and significant corners.
+ * Budget exhaustion keeps remaining segments intact instead of removing unexamined points.
+ * Raw capture stays available to replay, practice and combat timing.
+ */
+export function sampleStroke(points, tolerance) {
+  if (points.length < 3 || tolerance <= 0) return points;
+  const keep = new Uint8Array(points.length);
+  keep[0] = keep[points.length - 1] = 1;
+  const stack = [[0, points.length - 1]];
+  let budget = 65536;
+  while (stack.length) {
+    const [start, end] = stack.pop();
+    if (budget < end - start) {
+      keep.fill(1, start, end + 1);
+      continue;
+    }
+    const a = points[start], b = points[end];
+    const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+    let max = tolerance * tolerance, split = -1;
+    let progress = 0, progressIndex = start;
+    for (let i = start + 1; i < end; i++) {
+      budget--;
+      const p = points[i];
+      const t = len2 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2)) : 0;
+      // Spatial deviation alone would erase a collinear out-and-back stroke.
+      if (len2 && (progress - t) * Math.sqrt(len2) > tolerance) {
+        split = progressIndex > start ? progressIndex : i;
+        break;
+      }
+      if (t > progress) { progress = t; progressIndex = i; }
+      const error = (p.x - a.x - t * dx) ** 2 + (p.y - a.y - t * dy) ** 2;
+      if (error > max) { max = error; split = i; }
+    }
+    if (split >= 0) { keep[split] = 1; stack.push([start, split], [split, end]); }
+  }
+  return points.filter((_, i) => keep[i]);
+}
+
+/** One gentle pass only; no smoothing across sharp corners, endpoints never move. */
+export function smoothStroke(points, maxDisplacement) {
+  if (maxDisplacement <= 0) return points;
+  return points.map((p, i) => {
+    if (!i || i === points.length - 1) return p;
+    const a = points[i - 1], b = points[i + 1];
+    const ax = p.x - a.x, ay = p.y - a.y, bx = b.x - p.x, by = b.y - p.y;
+    const cosine = (ax * bx + ay * by) / (Math.hypot(ax, ay) * Math.hypot(bx, by) || 1);
+    if (cosine < 0.85) return p;
+    const dx = (a.x + b.x - 2 * p.x) * 0.125, dy = (a.y + b.y - 2 * p.y) * 0.125;
+    const factor = Math.min(1, maxDisplacement / (Math.hypot(dx, dy) || 1));
+    return { x: p.x + dx * factor, y: p.y + dy * factor };
+  });
+}
+
+/** Isotropic play-area normalization: one unit basis for every viewport, independent of DPR.
+ * Width/height must be logical canvas dimensions, never backing-store pixel dimensions.
+ */
+export function normalizePlayArea(points, viewport) {
+  if (!viewport) return points;
+  const { width, height } = viewport;
+  if (![width, height].every(v => Number.isFinite(v) && v > 0)) return null;
+  const scale = 600 / Math.min(width, height);
+  return Array.isArray(points) ? points.map(p => p && ({ ...p, x: p.x * scale, y: p.y * scale })) : points;
+}
+
+function curveFeatures(points) {
+  let turn = 0, absoluteTurn = 0, maxTurn = 0;
+  for (let i = 1; i < points.length - 1; i++) {
+    const a = points[i - 1], b = points[i], c = points[i + 1];
+    const ax = b.x - a.x, ay = b.y - a.y, bx = c.x - b.x, by = c.y - b.y;
+    if (Math.hypot(ax, ay) < 1e-6 || Math.hypot(bx, by) < 1e-6) continue;
+    const angle = Math.atan2(ax * by - ay * bx, ax * bx + ay * by);
+    turn += angle; absoluteTurn += Math.abs(angle); maxTurn = Math.max(maxTurn, Math.abs(angle));
+  }
+  const radii = points.map(p => Math.hypot(p.x - 50, p.y - 50));
+  const edge = Math.max(2, Math.floor(points.length / 6));
+  const mean = a => a.reduce((v, n) => v + n, 0) / a.length;
+  return { turn: Math.abs(turn), consistency: Math.abs(turn) / (absoluteTurn || 1), maxTurn,
+    radialChange: Math.abs(mean(radii.slice(0, edge)) - mean(radii.slice(-edge))),
+    length: pathLength(points), closure: distance(points[0], points.at(-1)) };
+}
+
 /**
  * Class GestureEngine
  * Động cơ nhận diện cử chỉ 2D thời gian thực.
@@ -360,21 +418,35 @@ export class GestureEngine {
   /**
    * Khởi tạo GestureEngine
    * @param {Object} [options={}]
-   * @param {number} [options.minScore=0.70] Điểm khớp tối thiểu để chấp nhận cử chỉ (0..1)
-   * @param {number} [options.minPathLength=15] Độ dài nét vẽ tối thiểu (chống click vô tình < 15px)
+   * @param {number} [options.minScore=0.65] Điểm khớp tối thiểu để chấp nhận cử chỉ (0..1)
+   * @param {number} [options.minPathLength=15] Minimum length in 600-unit play-area space (or input units without viewport)
    * @param {number} [options.pointCount=32] Số điểm resampling
    * @param {number} [options.boxSize=100] Kích thước hộp chuẩn hóa
    */
   constructor(options = {}) {
     this.minScore = options.minScore ?? 0.65;
     this.sensitivity = 'normal';
-    this.thresholds = { caret: 0.78, v_shape: 0.78, circle: 0.78, ...options.thresholds };
+    this.thresholds = { caret: 0.78, v_shape: 0.78, circle: 0.78, heart: 0.78, spiral: 0.76, lightning: 0.76, ...options.thresholds };
+    this.samplingTolerance = options.samplingTolerance ?? 0.002; // fraction of stroke span
+    this.smoothing = options.smoothing ?? 0.003; // maximum displacement as fraction of boxSize
+    this.minSpan = options.minSpan ?? 12;
+    this.maxPathRatio = options.maxPathRatio ?? 8;
     this.minMargin = options.minMargin ?? 0.025;
     this.maxInputPoints = options.maxInputPoints ?? 8192;
     this.oneDThreshold = options.oneDThreshold ?? 0.25;
     if (!Number.isInteger(options.pointCount ?? 32) || (options.pointCount ?? 32) < 8 || (options.pointCount ?? 32) > 256 ||
         !Number.isFinite(options.boxSize ?? 100) || (options.boxSize ?? 100) <= 0) {
       throw new RangeError('pointCount must be an integer from 8 to 256 and boxSize must be positive');
+    }
+    if (![this.samplingTolerance, this.smoothing, this.minSpan, options.minPathLength ?? 15].every(v => Number.isFinite(v) && v >= 0) ||
+        this.samplingTolerance > 0.01 || this.smoothing > 0.01) {
+      throw new RangeError('sampling/smoothing must be 0..0.01; minimum lengths must be nonnegative');
+    }
+    if (![this.minScore, this.minMargin, ...Object.values(this.thresholds)].every(v => Number.isFinite(v) && v >= 0) ||
+        !Number.isInteger(this.maxInputPoints) || this.maxInputPoints < 2 ||
+        !Number.isFinite(this.maxPathRatio) || this.maxPathRatio <= 0 ||
+        !Number.isFinite(this.oneDThreshold) || this.oneDThreshold <= 0 || this.oneDThreshold >= 1) {
+      throw new RangeError('score thresholds must be finite and nonnegative; input limit and 1D threshold must be valid');
     }
     this.minPathLength = options.minPathLength ?? 15;
     this.pointCount = options.pointCount ?? 32;
@@ -385,8 +457,23 @@ export class GestureEngine {
 
     // Biên dịch sẵn toàn bộ template về 32 điểm chuẩn hóa 100x100
     this._compileTemplates(DEFAULT_RAW_TEMPLATES);
+    // One closed contour is enough; compile both windings at each starting vertex.
+    for (const stroke of DEFAULT_RAW_TEMPLATES.heart.slice(0, 1)) {
+      const loop = stroke.slice(0, -1);
+      for (let i = 0; i < loop.length; i++) {
+        const rotated = [...loop.slice(i), ...loop.slice(0, i), loop[i]];
+        this.addTemplate('heart', rotated);
+        this.addTemplate('heart', [...rotated].reverse());
+      }
+    }
     // Inward/outward spirals are not exact time reversals; compile both explicitly.
     for (const stroke of DEFAULT_RAW_TEMPLATES.spiral) this.addTemplate('spiral', [...stroke].reverse());
+  }
+
+  _prepareStroke(points) {
+    // Normalize before arc-length resampling so an ellipse and a circle share parametrization.
+    const normalized = normalizeBoundingBox(points, this.boxSize, this.oneDThreshold);
+    return smoothStroke(resample(normalized, this.pointCount), this.boxSize * this.smoothing);
   }
 
   /**
@@ -397,8 +484,7 @@ export class GestureEngine {
     this.templates = [];
     for (const [name, strokeList] of Object.entries(rawTemplatesMap)) {
       for (const rawStroke of strokeList) {
-        const resampled = resample(rawStroke, this.pointCount);
-        const normalized = normalizeBoundingBox(resampled, this.boxSize, this.oneDThreshold);
+        const normalized = this._prepareStroke(rawStroke);
         this.templates.push({
           name,
           points: normalized
@@ -414,8 +500,7 @@ export class GestureEngine {
    */
   addTemplate(name, points) {
     if (!points || points.length < 2) return;
-    const resampled = resample(points, this.pointCount);
-    const normalized = normalizeBoundingBox(resampled, this.boxSize, this.oneDThreshold);
+    const normalized = this._prepareStroke(points);
     this.templates.push({ name, points: normalized });
   }
 
@@ -443,16 +528,21 @@ export class GestureEngine {
    * @param {Array<{x: number, y: number}>} normalizedPoints
    * @returns {string|null} 'tilted' | 'short' | 'off_center' | 'shallow' | 'no_zigzag' | 'bad_ratio' | 'open' | null
    */
-  _checkGeometry(gesture, rawBox, normalizedPoints) {
+  _checkGeometry(gesture, rawBox, normalizedPoints, features = null) {
     // Geometry thresholds use a canonical 100-unit space, independent of boxSize.
-    normalizedPoints = normalizedPoints.map(p => ({x: p.x * 100 / this.boxSize, y: p.y * 100 / this.boxSize}));
+    if (!features) normalizedPoints = normalizedPoints.map(p => ({x: p.x * 100 / this.boxSize, y: p.y * 100 / this.boxSize}));
     const { width, height } = rawBox;
     const aspect = width / Math.max(1e-5, height);
+    features ||= curveFeatures(normalizedPoints);
 
     switch (gesture) {
       case 'horizontal': {
         // Nét ngang bắt buộc width phải vượt trội so với height
-        if (aspect < 1.7) return 'tilted';
+        if (aspect < 3) return 'tilted';
+        if (features.closure / features.length < 0.92) return 'backtrack';
+        const lineStart = normalizedPoints[0], lineEnd = normalizedPoints.at(-1);
+        const lx = lineEnd.x - lineStart.x, ly = lineEnd.y - lineStart.y;
+        if (normalizedPoints.some(p => Math.abs(lx * (p.y - lineStart.y) - ly * (p.x - lineStart.x)) / (features.closure || 1) > 9)) return 'not_straight';
         // Điểm đầu và điểm cuối phải quét ngang rõ rệt
         const dx = Math.abs(normalizedPoints[normalizedPoints.length - 1].x - normalizedPoints[0].x);
         return dx >= 65 ? null : 'short';
@@ -460,13 +550,19 @@ export class GestureEngine {
 
       case 'vertical': {
         // Nét dọc bắt buộc height phải vượt trội so với width
-        if (aspect > 1 / 1.7) return 'tilted';
+        if (aspect > 1 / 3) return 'tilted';
+        if (features.closure / features.length < 0.92) return 'backtrack';
+        const lineStart = normalizedPoints[0], lineEnd = normalizedPoints.at(-1);
+        const lx = lineEnd.x - lineStart.x, ly = lineEnd.y - lineStart.y;
+        if (normalizedPoints.some(p => Math.abs(lx * (p.y - lineStart.y) - ly * (p.x - lineStart.x)) / (features.closure || 1) > 9)) return 'not_straight';
         // Điểm đầu và điểm cuối phải quét dọc rõ rệt
         const dy = Math.abs(normalizedPoints[normalizedPoints.length - 1].y - normalizedPoints[0].y);
         return dy >= 65 ? null : 'short';
       }
 
       case 'v_shape': {
+        if (Math.abs(normalizedPoints[0].x - normalizedPoints.at(-1).x) < 65) return 'narrow_ends';
+        if (features.maxTurn < 0.65) return 'rounded';
         // Chữ V: Đi xuống rồi đi lên
         const startY = normalizedPoints[0].y;
         const endY = normalizedPoints[normalizedPoints.length - 1].y;
@@ -485,6 +581,8 @@ export class GestureEngine {
       }
 
       case 'caret': {
+        if (Math.abs(normalizedPoints[0].x - normalizedPoints.at(-1).x) < 65) return 'narrow_ends';
+        if (features.maxTurn < 0.65) return 'rounded';
         // Chữ V ngược: Đi lên rồi đi xuống
         const startY = normalizedPoints[0].y;
         const endY = normalizedPoints[normalizedPoints.length - 1].y;
@@ -503,37 +601,38 @@ export class GestureEngine {
       }
 
       case 'lightning': {
-        // Tia sét: Nét vẽ ziczac phải có ít nhất 1 lần gập góc / đảo chiều trên trục X hoặc Y
-        // (Ví dụ Z-shape: Trái -> Phải -> Chéo trái -> Phải: 2 lần đảo chiều X)
-        // (Hoặc tia sét thẳng đứng: Đi xuống -> Chéo lên/ngang -> Đi xuống: đảo chiều X hoặc Y)
-        let dirX = 0, xReversals = 0;
-        let dirY = 0, yReversals = 0;
-        for (let i = 1; i < normalizedPoints.length; i++) {
-          const dx = normalizedPoints[i].x - normalizedPoints[i - 1].x;
-          const dy = normalizedPoints[i].y - normalizedPoints[i - 1].y;
-          if (Math.abs(dx) > 1.2) {
-            const sx = Math.sign(dx);
-            if (dirX !== 0 && sx !== dirX) xReversals++;
-            dirX = sx;
-          }
-          if (Math.abs(dy) > 1.2) {
-            const sy = Math.sign(dy);
-            if (dirY !== 0 && sy !== dirY) yReversals++;
-            dirY = sy;
-          }
+        const corners = sampleStroke(normalizedPoints, 5);
+        let positive = 0, negative = 0;
+        for (let i = 1; i < corners.length - 1; i++) {
+          const a = corners[i - 1], b = corners[i], c = corners[i + 1];
+          const ax = b.x - a.x, ay = b.y - a.y, bx = c.x - b.x, by = c.y - b.y;
+          const angle = Math.atan2(ax * by - ay * bx, ax * bx + ay * by);
+          if (angle > 0.65) positive++;
+          if (angle < -0.65) negative++;
         }
-        return (xReversals >= 1 || yReversals >= 1) ? null : 'no_zigzag';
+        return positive >= 1 && negative >= 1 && corners.length <= 6 ? null : 'no_zigzag';
       }
 
       case 'heart': {
         // Trái tim: Chiều cao và chiều rộng tương đương, không thể là nét dẹt 1D
         if (aspect < 0.35 || aspect > 2.8) return 'bad_ratio';
+        // Two upper lobes separated by an inward cleft; a circle/diamond has no cleft.
+        const left = normalizedPoints.filter(p => p.x < 40);
+        const right = normalizedPoints.filter(p => p.x > 60);
+        const center = normalizedPoints.filter(p => p.x >= 40 && p.x <= 60 && p.y < 55);
+        const topLeft = Math.min(...left.map(p => p.y));
+        const topRight = Math.min(...right.map(p => p.y));
+        const cleft = Math.max(-Infinity, ...center.map(p => p.y));
+        if (!center.length || cleft - Math.max(topLeft, topRight) < 9) return 'no_cleft';
+        if (features.closure > 65) return 'open';
         return null;
       }
 
       case 'circle': {
         // Vòng tròn (Frost Nova): Tỷ lệ khung tương đối vuông vức (không phải nét 1D)
         if (aspect < 0.35 || aspect > 2.8) return 'bad_ratio';
+        if (features.turn < 4.1 || features.turn > 7.5 || features.consistency < 0.88 || features.maxTurn > 0.9) return 'not_round';
+        if (features.radialChange > 15) return 'radial_change';
         // Điểm đầu và cuối tương đối gần nhau (< 72px trong ô 100x100 cho phép vẽ nhanh 75%-85% vòng)
         const closeDist = distance(normalizedPoints[0], normalizedPoints[normalizedPoints.length - 1]);
         if (closeDist > 72) return 'open';
@@ -546,8 +645,9 @@ export class GestureEngine {
         // Xoắn ốc / Cơn lốc cuộn gió (Gale Shockwave):
         // Nét vẽ 2D dạng cuộn xoáy dài (hỗ trợ cả vẽ cuộn vào trong lẫn xoắn từ tâm ra ngoài)
         if (aspect < 0.35 || aspect > 2.8) return 'bad_ratio';
+        if (features.turn < 5.7 || features.consistency < 0.8 || features.radialChange < 16) return 'no_spiral';
         const totalCurve = pathLength(normalizedPoints);
-        return totalCurve >= 115 ? null : 'short';
+        return totalCurve >= 210 ? null : 'short';
       }
 
       default:
@@ -566,7 +666,7 @@ export class GestureEngine {
   _analyze(rawPoints) {
     // 1. Kiểm tra đầu vào hợp lệ
     if (!rawPoints || !Array.isArray(rawPoints) || rawPoints.length < 2) {
-      return { status: 'no_input' };
+      return { status: rawPoints?.length === 1 ? 'too_short' : 'no_input' };
     }
 
     if (rawPoints.length > this.maxInputPoints) return { status: 'too_complex' };
@@ -581,14 +681,20 @@ export class GestureEngine {
       return { status: 'too_short' };
     }
 
-    // 3. Resampling nét vẽ về đúng 32 điểm
-    const resampled = resample(rawPoints, this.pointCount);
-
-    // 4. Lưu thông số Bounding Box nét gốc để dùng cho Heuristic Gate
     const rawBox = getBoundingBox(rawPoints);
+    const span = Math.max(rawBox.width, rawBox.height);
+    if (!Number.isFinite(span)) return { status: 'invalid_input' };
+    // Reject stationary jitter even if its accumulated path is long.
+    if (span < this.minSpan) return { status: 'too_short' };
+    const sampled = sampleStroke(rawPoints, span * this.samplingTolerance);
 
-    // 5. Bounding Box Normalization về 100x100
-    const normalized = normalizeBoundingBox(resampled, this.boxSize, this.oneDThreshold);
+    // Check coarse travel BEFORE fixed-count resampling: many repeated loops can otherwise
+    // alias into a single circle. A 2% coarse pass ignores hand jitter for this guard only.
+    const coarse = sampleStroke(normalizeBoundingBox(sampled, 100, this.oneDThreshold), 2);
+    if (pathLength(coarse) > this.maxPathRatio * 100) return { status: 'too_complex' };
+
+    // Bounding normalization, arc-length resampling, then a bounded smoothing pass.
+    const normalized = this._prepareStroke(sampled);
 
     // 6. Tính toán Template Matching (Thuật toán Dollar $1 với khoảng cách Euclidean)
     // Đường chéo tham chiếu của ô 100x100 là 100 * sqrt(2) ≈ 141.42
@@ -612,7 +718,11 @@ export class GestureEngine {
       }
     }
 
-    return { status: 'ok', rawBox, normalized, bestGesture, bestScore, perGesture };
+    const canonical = normalized.map(p => ({ x: p.x * 100 / this.boxSize, y: p.y * 100 / this.boxSize }));
+    const features = curveFeatures(canonical);
+    const geometryReasons = Object.fromEntries(Object.keys(perGesture).map(name =>
+      [name, this._checkGeometry(name, rawBox, canonical, features)]));
+    return { status: 'ok', rawBox, normalized, bestGesture, bestScore, perGesture, geometryReasons };
   }
 
   /**
@@ -635,8 +745,9 @@ export class GestureEngine {
    * @param {Array<{x: number, y: number, timestamp?: number}>} rawPoints Mảng các điểm thu thập từ Pointer Events
    * @returns {{ gesture: string | null, score: number, candidate: string | null, reason: string | null }}
    */
-  recognize(rawPoints) {
-    return this._recognizeAnalysis(this._analyze(rawPoints));
+  recognize(rawPoints, viewport = null) {
+    if (viewport && !normalizePlayArea([], viewport)) return this._recognizeAnalysis({ status: 'invalid_input' });
+    return this._recognizeAnalysis(this._analyze(normalizePlayArea(rawPoints, viewport)));
   }
 
   _recognizeAnalysis(a) {
@@ -644,16 +755,18 @@ export class GestureEngine {
       return { gesture: null, score: 0, confidence: 0, margin: 0, candidate: null, reason: a.status };
     }
 
-    const { bestGesture, bestScore, rawBox, normalized } = a;
+    // Rank only geometrically valid classes. An invalid circle must not hide a valid spiral.
+    const ranked = Object.entries(a.perGesture).filter(([name]) => !a.geometryReasons[name])
+      .sort((a, b) => b[1] - a[1]);
+    const [bestGesture, bestScore] = ranked[0] || [a.bestGesture, a.bestScore];
     const roundedBest = Number(Math.max(0, bestScore).toFixed(3));
-    const runnerUp = Math.max(0, ...Object.entries(a.perGesture)
-      .filter(([name]) => name !== bestGesture && !this._checkGeometry(name, rawBox, normalized))
-      .map(([, score]) => score));
+    const runnerUp = ranked[1]?.[1] || 0;
     const margin = Math.max(0, bestScore - runnerUp);
-    const details = { confidence: roundedBest, margin: Number(margin.toFixed(3)) };
+    const details = { confidence: roundedBest, margin: Number(margin.toFixed(3)),
+      scores: a.perGesture, geometryReasons: a.geometryReasons };
 
     // 7. Xác thực hình học (Heuristic Validation Gate)
-    const geometryFail = bestGesture ? this._checkGeometry(bestGesture, rawBox, normalized) : null;
+    const geometryFail = a.geometryReasons[bestGesture];
     if (geometryFail) {
       return { gesture: null, score: roundedBest, ...details, candidate: bestGesture, reason: geometryFail };
     }
@@ -684,24 +797,16 @@ export class GestureEngine {
    *   accuracy: độ giống 0..1 với mẫu của cử chỉ mục tiêu (0 nếu nét quá ngắn)
    *   reason: null khi đạt; ngược lại là mã lý do (xem getMissHint)
    */
-  scoreFor(rawPoints, target) {
-    const a = this._analyze(rawPoints);
-    if (a.status !== 'ok') {
-      return { passed: false, accuracy: 0, recognizedAs: null, reason: a.status };
-    }
+  scoreFor(rawPoints, target, viewport = null) {
+    return this.scoreResult(this.recognize(rawPoints, viewport), target);
+  }
 
-    const accuracy = Number((a.perGesture[target] || 0).toFixed(3));
-    const recognized = this._recognizeAnalysis(a);
-    const passed = recognized.gesture === target;
-
-    let reason = null;
-    if (!passed) {
-      const geometryFail = this._checkGeometry(target, a.rawBox, a.normalized);
-      if (geometryFail) reason = geometryFail;
-      else if (recognized.gesture && recognized.gesture !== target) reason = 'confused';
-      else reason = recognized.reason || 'low_score';
-    }
-
+  /** Reuse a completed recognition in practice instead of matching the same stroke twice. */
+  scoreResult(recognized, target) {
+    const accuracy = Number((recognized.scores?.[target] || 0).toFixed(3));
+    const passed = typeof target === 'string' && recognized.gesture === target;
+    const reason = passed ? null : (recognized.geometryReasons?.[target] ||
+      (recognized.gesture ? 'confused' : recognized.reason) || 'low_score');
     return { passed, accuracy, recognizedAs: recognized.gesture, reason };
   }
 }
@@ -739,6 +844,14 @@ export const GESTURE_TIPS = {
 };
 
 const MISS_HINTS = {
+  narrow_ends: 'Mở rộng hai đầu nét sang hai bên của góc nhọn',
+  not_straight: 'Nét còn cong — kéo một đường thẳng hơn',
+  rounded: 'Góc còn tròn — bẻ góc nhọn rõ hơn',
+  backtrack: 'Nét bị kéo ngược — vẽ một đường dứt khoát',
+  no_cleft: 'Trái tim cần hai thuỳ trên và rãnh ở giữa',
+  not_round: 'Vẽ một vòng cong đều, tránh góc nhọn hoặc lặp vòng',
+  radial_change: 'Vòng bị cuộn vào — giữ bán kính đều khi vẽ vòng tròn',
+  no_spiral: 'Xoắn thêm một vòng và thu nhỏ hoặc mở rộng vòng xoắn',
   ambiguous: 'Nét giống nhiều ấn ký — vẽ rõ góc hoặc vòng xoắn hơn',
   invalid_input: 'Nét bị gián đoạn — thử vẽ lại một nét liền',
   too_complex: 'Nét quá dài — thử vẽ gọn hơn',

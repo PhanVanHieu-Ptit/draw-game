@@ -1,0 +1,667 @@
+{
+  "samples": 572,
+  "positives": 440,
+  "negatives": 132,
+  "correct": 479,
+  "falsePositives": 57,
+  "falseNegatives": 22,
+  "wrongClasses": 14,
+  "perGesture": {
+    "horizontal": {
+      "correct": 40,
+      "total": 40
+    },
+    "vertical": {
+      "correct": 40,
+      "total": 40
+    },
+    "caret": {
+      "correct": 44,
+      "total": 44
+    },
+    "v_shape": {
+      "correct": 44,
+      "total": 44
+    },
+    "lightning": {
+      "correct": 36,
+      "total": 36
+    },
+    "heart": {
+      "correct": 40,
+      "total": 52
+    },
+    "circle": {
+      "correct": 44,
+      "total": 52
+    },
+    "spiral": {
+      "correct": 116,
+      "total": 132
+    },
+    "reject": {
+      "correct": 75,
+      "total": 132
+    }
+  },
+  "confusion": {
+    "horizontal": {
+      "horizontal": 40
+    },
+    "vertical": {
+      "vertical": 40
+    },
+    "caret": {
+      "caret": 44
+    },
+    "v_shape": {
+      "v_shape": 44
+    },
+    "lightning": {
+      "lightning": 36
+    },
+    "heart": {
+      "heart": 40,
+      "circle": 2,
+      "reject": 10
+    },
+    "circle": {
+      "circle": 44,
+      "reject": 8
+    },
+    "spiral": {
+      "spiral": 116,
+      "circle": 12,
+      "reject": 4
+    },
+    "reject": {
+      "reject": 75,
+      "circle": 18,
+      "spiral": 6,
+      "v_shape": 6,
+      "caret": 6,
+      "lightning": 9,
+      "horizontal": 12
+    }
+  },
+  "failures": [
+    {
+      "id": "analytic-heart/0.65/false/0",
+      "expected": "heart",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-heart/0.65/false/1",
+      "expected": "heart",
+      "actual": null,
+      "reason": "low_score"
+    },
+    {
+      "id": "analytic-heart/0.65/true/0",
+      "expected": "heart",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-heart/0.65/true/1",
+      "expected": "heart",
+      "actual": null,
+      "reason": "low_score"
+    },
+    {
+      "id": "analytic-heart/2.2/false/0",
+      "expected": "heart",
+      "actual": null,
+      "reason": "low_score"
+    },
+    {
+      "id": "analytic-heart/2.2/false/1",
+      "expected": "heart",
+      "actual": null,
+      "reason": "low_score"
+    },
+    {
+      "id": "analytic-heart/2.2/true/0",
+      "expected": "heart",
+      "actual": null,
+      "reason": "low_score"
+    },
+    {
+      "id": "analytic-heart/2.2/true/1",
+      "expected": "heart",
+      "actual": null,
+      "reason": "low_score"
+    },
+    {
+      "id": "analytic-heart/4.4/false/0",
+      "expected": "heart",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "analytic-heart/4.4/false/1",
+      "expected": "heart",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "analytic-heart/4.4/true/0",
+      "expected": "heart",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "analytic-heart/4.4/true/1",
+      "expected": "heart",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "ellipse/1.5/false/0",
+      "expected": "circle",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "ellipse/1.5/false/1",
+      "expected": "circle",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "ellipse/1.5/true/0",
+      "expected": "circle",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "ellipse/1.5/true/1",
+      "expected": "circle",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "ellipse/2.5/false/0",
+      "expected": "circle",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "ellipse/2.5/false/1",
+      "expected": "circle",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "ellipse/2.5/true/0",
+      "expected": "circle",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "ellipse/2.5/true/1",
+      "expected": "circle",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "analytic-spiral/0.35/1.25/true/false/0",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/0.35/1.25/true/true/0",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/0.9/1.25/false/false/0",
+      "expected": "spiral",
+      "actual": null,
+      "reason": "low_score"
+    },
+    {
+      "id": "analytic-spiral/0.9/1.25/false/false/1",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/0.9/1.25/false/true/0",
+      "expected": "spiral",
+      "actual": null,
+      "reason": "low_score"
+    },
+    {
+      "id": "analytic-spiral/0.9/1.25/false/true/1",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/0.9/1.25/true/false/0",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/0.9/1.25/true/false/1",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/0.9/1.25/true/true/0",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/0.9/1.25/true/true/1",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/1.9/1.25/true/false/0",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/1.9/1.25/true/true/0",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/2.7/1.25/false/false/0",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/2.7/1.25/false/true/0",
+      "expected": "spiral",
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "analytic-spiral/2.7/1.25/true/false/1",
+      "expected": "spiral",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "analytic-spiral/2.7/1.25/true/true/1",
+      "expected": "spiral",
+      "actual": null,
+      "reason": "ambiguous"
+    },
+    {
+      "id": "reject/thirty-circles-alias/0.4/false",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/thirty-circles-alias/0.4/true",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/thirty-circles-alias/1/false",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/thirty-circles-alias/1/true",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/thirty-circles-alias/3/false",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/thirty-circles-alias/3/true",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/thirty-two-circles-alias/0.4/false",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/thirty-two-circles-alias/0.4/true",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/thirty-two-circles-alias/1/false",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/thirty-two-circles-alias/1/true",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/thirty-two-circles-alias/3/false",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/thirty-two-circles-alias/3/true",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/circle-and-a-half/0.4/false",
+      "expected": null,
+      "actual": "spiral",
+      "reason": null
+    },
+    {
+      "id": "reject/circle-and-a-half/0.4/true",
+      "expected": null,
+      "actual": "spiral",
+      "reason": null
+    },
+    {
+      "id": "reject/circle-and-a-half/1/false",
+      "expected": null,
+      "actual": "spiral",
+      "reason": null
+    },
+    {
+      "id": "reject/circle-and-a-half/1/true",
+      "expected": null,
+      "actual": "spiral",
+      "reason": null
+    },
+    {
+      "id": "reject/circle-and-a-half/3/false",
+      "expected": null,
+      "actual": "spiral",
+      "reason": null
+    },
+    {
+      "id": "reject/circle-and-a-half/3/true",
+      "expected": null,
+      "actual": "spiral",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-u/0.4/false",
+      "expected": null,
+      "actual": "v_shape",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-u/0.4/true",
+      "expected": null,
+      "actual": "v_shape",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-u/1/false",
+      "expected": null,
+      "actual": "v_shape",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-u/1/true",
+      "expected": null,
+      "actual": "v_shape",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-u/3/false",
+      "expected": null,
+      "actual": "v_shape",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-u/3/true",
+      "expected": null,
+      "actual": "v_shape",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-arch/0.4/false",
+      "expected": null,
+      "actual": "caret",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-arch/0.4/true",
+      "expected": null,
+      "actual": "caret",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-arch/1/false",
+      "expected": null,
+      "actual": "caret",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-arch/1/true",
+      "expected": null,
+      "actual": "caret",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-arch/3/false",
+      "expected": null,
+      "actual": "caret",
+      "reason": null
+    },
+    {
+      "id": "reject/rounded-arch/3/true",
+      "expected": null,
+      "actual": "caret",
+      "reason": null
+    },
+    {
+      "id": "reject/diamond/0.4/false",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/diamond/0.4/true",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/diamond/1/false",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/diamond/1/true",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/diamond/3/false",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/diamond/3/true",
+      "expected": null,
+      "actual": "circle",
+      "reason": null
+    },
+    {
+      "id": "reject/right-chevron/0.4/false",
+      "expected": null,
+      "actual": "lightning",
+      "reason": null
+    },
+    {
+      "id": "reject/right-chevron/1/false",
+      "expected": null,
+      "actual": "lightning",
+      "reason": null
+    },
+    {
+      "id": "reject/right-chevron/3/false",
+      "expected": null,
+      "actual": "lightning",
+      "reason": null
+    },
+    {
+      "id": "reject/left-chevron/0.4/false",
+      "expected": null,
+      "actual": "lightning",
+      "reason": null
+    },
+    {
+      "id": "reject/left-chevron/1/false",
+      "expected": null,
+      "actual": "lightning",
+      "reason": null
+    },
+    {
+      "id": "reject/left-chevron/3/false",
+      "expected": null,
+      "actual": "lightning",
+      "reason": null
+    },
+    {
+      "id": "reject/looped-line/0.4/false",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/looped-line/0.4/true",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/looped-line/1/false",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/looped-line/1/true",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/looped-line/3/false",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/looped-line/3/true",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/shallow-bump/0.4/false",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/shallow-bump/0.4/true",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/shallow-bump/1/false",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/shallow-bump/1/true",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/shallow-bump/3/false",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/shallow-bump/3/true",
+      "expected": null,
+      "actual": "horizontal",
+      "reason": null
+    },
+    {
+      "id": "reject/open-heart/0.4/false",
+      "expected": null,
+      "actual": "lightning",
+      "reason": null
+    },
+    {
+      "id": "reject/open-heart/1/false",
+      "expected": null,
+      "actual": "lightning",
+      "reason": null
+    },
+    {
+      "id": "reject/open-heart/3/false",
+      "expected": null,
+      "actual": "lightning",
+      "reason": null
+    }
+  ],
+  "latencyMs": {
+    "samples": 3000,
+    "median": 0.09420799999998053,
+    "p95": 0.1700840000000312,
+    "p99": 0.24666600000000471,
+    "max": 0.7922090000000139
+  },
+  "denseLatencyMs": {
+    "inputPoints": 8001,
+    "samples": 200,
+    "median": 0.46062500000005,
+    "p95": 0.5214999999999463,
+    "p99": 0.6610410000000115,
+    "max": 0.7904170000000477
+  },
+  "compilationMs": 4.456333000000001,
+  "templates": 157,
+  "runtime": "v22.22.3",
+  "baselineRevision": "64e1589fd8e21e4dd0922de2e930d10f2608741d",
+  "method": "Synthetic fixtures; 500 warm-up calls, 3000 timed recognitions; timings include allocations/GC, exclude template compilation and canvas/browser/display."
+}

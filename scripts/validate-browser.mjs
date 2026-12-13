@@ -36,12 +36,17 @@ try {
       await screenshot(page, `${profile}-menu`);
       row.layout = await page.eval(`(() => {
         const g = __ARCANE_GAME__, wrapper = document.getElementById('game-wrapper'), canvas = g.canvas;
-        return { viewport: [innerWidth, innerHeight], canvas: [g.width, g.height], arena: [canvas.parentElement.clientWidth, canvas.parentElement.clientHeight], scrollWidth: document.documentElement.scrollWidth,
+        return { viewport: [innerWidth, innerHeight], canvas: [g.width, g.height],
+          display: [g.displayWidth, g.displayHeight], arenaZoom: g.arenaZoom,
+          backing: [canvas.width, canvas.height], effectiveDpr: g.effectiveDpr,
+          arena: [canvas.parentElement.clientWidth, canvas.parentElement.clientHeight], scrollWidth: document.documentElement.scrollWidth,
           wrapperTouch: getComputedStyle(wrapper).touchAction, canvasTouch: getComputedStyle(canvas).touchAction,
           viewportMeta: document.querySelector('meta[name=viewport]').content };
       })()`);
       check('noHorizontalOverflow', row.layout.scrollWidth <= row.layout.viewport[0]);
-      check('canvasMatchesArena', row.layout.canvas.every((v, i) => v === row.layout.arena[i]));
+      check('canvasMatchesArena', row.layout.display.every((v, i) => v === row.layout.arena[i]));
+      check('logicalCanvasMatchesZoom', row.layout.canvas.every((v, i) => Math.abs(v * row.layout.arenaZoom - row.layout.display[i]) < 1e-6));
+      check('backingCanvasMatchesDpr', row.layout.backing.every((v, i) => v === Math.round(row.layout.display[i] * row.layout.effectiveDpr)));
       check('zoomAllowed', !/user-scalable=no|maximum-scale=1(?:\D|$)/.test(row.layout.viewportMeta) && row.layout.wrapperTouch !== 'none');
       await page.eval("document.getElementById('btn-open-settings').focus()");
       await key(page, 'Enter'); await sleep(450);

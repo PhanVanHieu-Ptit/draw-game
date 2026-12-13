@@ -1,3 +1,5 @@
+import { normalizePlayArea } from '../GestureEngine.js';
+
 /** Off-thread recognition, including in the single-file offline build. */
 export class GestureRecognition {
   constructor(engine, createWorker = null) {
@@ -9,7 +11,8 @@ export class GestureRecognition {
       ? Promise.resolve().then(createWorker)
       : import('../workers/gesture.worker.js?worker&inline').then(({ default: WorkerClass }) => new WorkerClass())
     ).then(worker => {
-      if (this.destroyed) { worker.terminate(); return; }
+      if (this.destroyed) { worker?.terminate(); return; }
+      if (!worker) return;
       this.worker = worker;
       worker.onerror = event => { event.preventDefault?.(); this._failWorker(); };
       worker.onmessageerror = () => this._failWorker();
@@ -28,7 +31,7 @@ export class GestureRecognition {
     const id = ++this.sequence;
     job.timer = setTimeout(() => {
       this.pending.delete(id);
-      if (!this.destroyed) job.resolve(job.target ? this.engine.scoreFor(job.points, job.target) : this.engine.recognize(job.points));
+      if (!this.destroyed) job.resolve(job.target ? job.engine.scoreFor(job.points, job.target) : job.engine.recognize(job.points));
       else job.resolve(null);
     }, 0);
     this.pending.set(id, job);
@@ -45,21 +48,27 @@ export class GestureRecognition {
     }
   }
 
-  recognize(points) { return this._request(points); }
+  recognize(points, viewport = null) { return this._request(points, null, viewport); }
 
-  scoreFor(points, target) { return this._request(points, target); }
+  scoreFor(points, target, viewport = null) { return this._request(points, target, viewport); }
 
-  async _request(points, target = null) {
-    await this.ready;
+  async _request(points, target = null, viewport = null) {
     if (this.destroyed) return null;
+    if (viewport && !normalizePlayArea([], viewport)) {
+      return target ? this.engine.scoreFor(points, target, viewport) : this.engine.recognize(points, viewport);
+    }
     return new Promise(resolve => {
-      const job = { points, target, resolve };
+      points = normalizePlayArea(points, viewport);
+      const snapshot = Object.assign(Object.create(Object.getPrototypeOf(this.engine)), this.engine,
+        { thresholds: { ...this.engine.thresholds } });
+      snapshot.templates = this.engine.templates?.slice();
+      const job = { points, target, resolve, engine: snapshot };
       if (!this.worker) { this._fallback(job); return; }
       const id = ++this.sequence;
       const e = this.engine;
       // Snapshot settings for this stroke. Keep custom compiled templates in sync as well.
       const config = Object.fromEntries(['minScore', 'thresholds', 'minMargin', 'maxInputPoints',
-        'oneDThreshold', 'minPathLength', 'pointCount', 'boxSize', 'sensitivity'].map(key => [key, e[key]]));
+        'oneDThreshold', 'minPathLength', 'minSpan', 'maxPathRatio', 'samplingTolerance', 'smoothing', 'pointCount', 'boxSize', 'sensitivity'].map(key => [key, e[key]]));
       const signature = JSON.stringify(config);
       if (signature !== this.signature || e.templates !== this.templates || e.templates.length !== this.templateCount) {
         config.templates = e.templates;
@@ -67,7 +76,7 @@ export class GestureRecognition {
         this.templates = e.templates;
         this.templateCount = e.templates.length;
       }
-      job.timer = setTimeout(() => this._failWorker(), 1500);
+      job.timer = setTimeout(() => this._failWorker(), 120);
       this.pending.set(id, job);
       try { this.worker.postMessage({ id, points, target, config }); }
       catch { this._failWorker(); }

@@ -69,6 +69,7 @@ export class InputHandler {
     this.isEnabled = false;
     this._cleanups = [];
     this._generation = 0;
+    this._completedStrokes = [];
     this.recognition = typeof Worker === 'function' ? new GestureRecognition(gestureEngine) : null;
     this.visualPoints = [];
     this._activeInk = null;
@@ -117,6 +118,7 @@ export class InputHandler {
   /** Discard an interrupted stroke without casting, including any held pointer capture. */
   cancelStroke() {
     this._generation++;
+    this._completedStrokes.length = 0;
     const id = this.activePointerId;
     this.activePointerId = null;
     this.isDrawing = false;
@@ -168,6 +170,7 @@ export class InputHandler {
     return {
       left: rect.left,
       top: rect.top,
+      width: logicalW, height: logicalH,
       scaleX: rect.width > 0 ? logicalW / rect.width : 1,
       scaleY: rect.height > 0 ? logicalH / rect.height : 1
     };
@@ -212,7 +215,7 @@ export class InputHandler {
     if (reduced || mode === 'minimal') this.fadingStrokes = [];
   }
 
-  /** Never smooth, interpolate or decimate recognition input. Reject pathological long input instead. */
+  /** Keep captured input faithful; bounded sampling and smoothing belong to the recognizer. */
   _appendPoint(e) {
     const pt = this._getCanvasPoint(e);
     if (!Number.isFinite(pt.x) || !Number.isFinite(pt.y)) return;
@@ -230,7 +233,10 @@ export class InputHandler {
   _collectSamples(e) {
     let samples = [];
     try { samples = e.getCoalescedEvents?.() || []; } catch { /* unsupported context */ }
-    for (const sample of samples) this._appendPoint(sample);
+    for (const sample of samples) {
+      if (sample.pointerId !== undefined && sample.pointerId !== e.pointerId) continue;
+      this._appendPoint(sample);
+    }
     this._appendPoint(e); // deduplicates the final coalesced sample when it equals the event
   }
 
@@ -258,6 +264,10 @@ export class InputHandler {
     });
     this._listen(this.canvas, 'pointerdown', (e) => {
       if (!this.isEnabled || this.isDrawing || e.isPrimary === false || (e.button !== undefined && e.button !== 0)) return;
+      if (e.target && e.target !== this.canvas) return; // bubbled UI controls cannot start a spell
+      if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
+      this._mapping = this._computeMapping();
+      this.strokeViewport = { width: this._mapping.width, height: this._mapping.height };
       // First primary contact owns the entire stroke. Other fingers/palms never join or cast.
       if (e.cancelable) e.preventDefault();
       this.activePointerId = e.pointerId;
@@ -267,7 +277,6 @@ export class InputHandler {
         // Fallback for browsers without pointer capture
       }
       this.isDrawing = true;
-      this._mapping = this._computeMapping();
       const pt = this._getCanvasPoint(e);
       this.currentPoints = [pt];
       this.lastPoint = pt;
@@ -354,9 +363,8 @@ export class InputHandler {
       // Check for tap / click: a stroke that barely travelled. Judged by the distance actually drawn,
       // NOT by how far the end is from the start: a closed shape (heart, circle) ends where it began,
       // and used to be swallowed as a "tap on Momo" whenever it was drawn around the cat.
-      const isTap = rawStroke.length >= 1 && (
-        strokeLength(rawStroke) < 25
-      );
+      const arenaScale = 600 / Math.min(this.strokeViewport.width, this.strokeViewport.height);
+      const isTap = rawStroke.length >= 1 && strokeLength(rawStroke) * arenaScale < 25;
 
       if (isTap && typeof this.onTap === 'function') {
         const handled = this.onTap(rawStroke[0]);
@@ -381,13 +389,22 @@ export class InputHandler {
       this._activeInk = null;
 
       // Recognize gesture via GestureEngine
-      if (rawStroke.length >= 2 && this.engine) {
+      if (rawStroke.length >= 1 && this.engine) {
         const generation = this._generation;
+        const entry = { rawStroke, done: false, result: null };
+        this._completedStrokes.push(entry);
         const deliver = result => {
-          if (result && this.isEnabled && generation === this._generation) this.onGestureRecognized?.(result, rawStroke);
+          if (!this.isEnabled || generation !== this._generation) return;
+          entry.done = true;
+          entry.result = result;
+          // Preserve release order even if cold-start fallback and worker replies finish out of order.
+          while (this._completedStrokes[0]?.done) {
+            const next = this._completedStrokes.shift();
+            if (next.result) this.onGestureRecognized?.(next.result, next.rawStroke);
+          }
         };
-        if (this.recognition) this.recognition.recognize(rawStroke).then(deliver);
-        else deliver(this.engine.recognize(rawStroke));
+        if (this.recognition) this.recognition.recognize(rawStroke, this.strokeViewport).then(deliver, () => deliver(null));
+        else deliver(this.engine.recognize(rawStroke, this.strokeViewport));
       }
     };
 

@@ -1,5 +1,7 @@
 # Spell drawing and touch input verification
 
+> Historical verification from November 2026. Current recognition behavior, thresholds, 572-fixture evaluation and December browser checks are documented in [the current recognition report](gesture-recognition-report.md). Raw capture remains faithful; recognition now performs bounded spatial sampling and smoothing.
+
 Verified on 20 November 2026. The recognizer's normal thresholds and template matching algorithm are preserved. The current default fixture result is **294/294**, including all 288 positive variants and six rejection fixtures.
 
 ## Behavior
