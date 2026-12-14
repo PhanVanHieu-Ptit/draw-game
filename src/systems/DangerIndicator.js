@@ -10,6 +10,8 @@
  * expensive to rebuild), so a frame costs a couple of drawImage calls.
  */
 
+import { CanvasCache } from '../core/CanvasCache.js';
+
 const EDGE_INSET = 28;        // how far from the screen edge an arrow sits
 const MAX_ARROWS = 10;
 const BEAT_INTERVAL = 0.82;   // seconds between heartbeats on the last heart
@@ -21,7 +23,7 @@ export class DangerIndicator {
     this.critical = false;
     this._beatTimer = 0;
     this._beatAge = 10;      // seconds since the last beat
-    this._vignettes = new Map();
+    this._vignettes = new CanvasCache(4, 64 * 1024);
     /** @type {Array<{x:number, y:number, angle:number, fast:boolean, size:number}>} reused every frame */
     this._arrows = [];
     // Pre-allocated arrow records, so collecting arrows never allocates during play
@@ -175,6 +177,8 @@ export class DangerIndicator {
     ctx.drawImage(sprite, 0, 0, w, h);
     ctx.restore();
   }
+
+  destroy() { this._vignettes.clear(); this._arrows.length = 0; }
 
   _getVignette(color) {
     if (this._vignettes.has(color)) return this._vignettes.get(color);

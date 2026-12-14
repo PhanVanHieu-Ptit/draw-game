@@ -12,8 +12,12 @@ import { PLAYER_CONFIG } from '../core/Constants.js';
 import { MOMO_SPRITES } from './momoSprites.js';
 import { drawHat } from './Hats.js';
 
+const NO_ENEMIES = [];
+const WAND_COLORS = { horizontal: '#fbbf24', vertical: '#38bdf8', caret: '#f97316',
+  v_shape: '#c084fc', heart: '#f43f5e', lightning: '#34d399' };
+
 export class Player extends Entity {
-  constructor(canvasWidth, canvasHeight) {
+  constructor(canvasWidth, canvasHeight, { lazy = false } = {}) {
     super(canvasWidth / 2, canvasHeight / 2);
     this.canvasWidth = canvasWidth;
     this.canvasHeight = canvasHeight;
@@ -61,56 +65,93 @@ export class Player extends Entity {
     this.spriteSheets = {};
     this.spritesLoaded = {};
     this.spriteLoaded = false;
-    this._initSpriteSheets();
+    this._spriteJobs = new Map();
+    this._spriteFailures = new Map();
+    if (!lazy) this._initSpriteSheets();
   }
 
   /**
    * Preload official Google Doodle sprite sheets
    * @private
    */
-  _initSpriteSheets() {
-    if (typeof Image === 'undefined') return;
-    // file:// cannot fetch these local HTTP assets reliably. Use the existing vector
-    // character immediately instead of twelve failed URL attempts at every offline launch.
-    if (typeof location !== 'undefined' && location.protocol === 'file:') return;
+  _initSpriteSheets(names = ['level1-png-sprite.png', 'level1-png1-sprite.png']) {
+    return Promise.all(names.map(name => this.loadSpriteSheet(name)));
+  }
 
-    const sheetsToLoad = [
-      'level1-png-sprite.png',
-      'level1-png1-sprite.png',
-      'main-png-sprite.png'
-    ];
-
-    sheetsToLoad.forEach(sheetName => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-
-      this.spriteSheets[sheetName] = img;
-      this.spritesLoaded[sheetName] = false;
-
-      img.onload = () => {
+  loadSpriteSheet(sheetName) {
+    if (this._destroyed || typeof Image === 'undefined' ||
+      (typeof location !== 'undefined' && location.protocol === 'file:')) return Promise.resolve(null);
+    // Fixed manifest: arbitrary input cannot grow these maps indefinitely.
+    if (!['level1-png-sprite.png', 'level1-png1-sprite.png', 'main-png-sprite.png'].includes(sheetName)) return Promise.resolve(null);
+    if (this.spritesLoaded[sheetName]) return Promise.resolve(this.spriteSheets[sheetName]);
+    if (this._spriteJobs.has(sheetName)) return this._spriteJobs.get(sheetName).promise;
+    if (Date.now() - (this._spriteFailures.get(sheetName) ?? -Infinity) < 60000) return Promise.resolve(null);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    let complete;
+    const promise = new Promise(resolve => { complete = resolve; });
+    let done = false;
+    const finish = resource => {
+      if (done) { resource?.close?.(); return; }
+      done = true;
+      clearTimeout(timer);
+      img.onload = img.onerror = null;
+      this._spriteJobs.delete(sheetName);
+      const bytes = image => (image.width || 0) * (image.height || 0) * 4;
+      const retained = Object.values(this.spriteSheets).reduce((sum, image) => sum + bytes(image), 0);
+      const success = resource && !this._destroyed && retained + bytes(resource) <= 16 * 1024 * 1024;
+      if (success) {
+        this.spriteSheets[sheetName] = resource;
         this.spritesLoaded[sheetName] = true;
-        this.spriteLoaded = Object.values(this.spritesLoaded).some(v => v);
-      };
+      } else {
+        this._spriteFailures.set(sheetName, Date.now());
+        resource?.close?.();
+        // A valid tiny source aborts the request without creating a broken-image shadow tree.
+        img.src = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+      }
+      this.spriteLoaded = Object.values(this.spritesLoaded).some(Boolean);
+      complete(success ? resource : null);
+    };
+    const timer = setTimeout(() => finish(null), 8000);
+    this._spriteJobs.set(sheetName, { promise, cancel: () => finish(null) });
+    const candidateUrls = [
+      `assets/${sheetName}`,
+      `/assets/${sheetName}`,
+      sheetName,
+      `/${sheetName}`
+    ];
+    let index = 0;
+    img.onload = () => {
+      img.onload = img.onerror = null;
+      // ImageBitmap has an explicit native-memory lifecycle. Older browsers keep the Image fallback.
+      if (typeof createImageBitmap === 'function') createImageBitmap(img).then(finish, () => finish(img));
+      else finish(img);
+    };
+    img.onerror = () => { if (index < candidateUrls.length) img.src = candidateUrls[index++]; else finish(null); };
+    img.src = candidateUrls[index++];
+    return promise;
+  }
 
-      const candidateUrls = [
-        `assets/${sheetName}`,
-        `/assets/${sheetName}`,
-        sheetName,
-        `/${sheetName}`
-        // Own-origin copies only: never fall back to another site's server (tests/no-hotlinks.test.js).
-        // If none loads, Momo is drawn as vectors.
-      ];
+  releaseUnusedSprites(names = []) {
+    const keep = new Set(names);
+    for (const [name, job] of this._spriteJobs) if (!keep.has(name)) {
+      job.cancel(); this._spriteFailures.delete(name); // cancellation is not a load failure
+    }
+    for (const name of Object.keys(this.spriteSheets)) if (!keep.has(name)) {
+      this.spriteSheets[name].onload = this.spriteSheets[name].onerror = null;
+      this.spriteSheets[name].close?.();
+      delete this.spriteSheets[name];
+      delete this.spritesLoaded[name];
+    }
+    this.spriteLoaded = Object.values(this.spritesLoaded).some(Boolean);
+  }
 
-      let urlIdx = 0;
-      const tryNextUrl = () => {
-        if (urlIdx < candidateUrls.length) {
-          img.src = candidateUrls[urlIdx++];
-        }
-      };
-
-      img.onerror = () => tryNextUrl();
-      tryNextUrl();
-    });
+  destroy() {
+    if (this._destroyed) return;
+    this._destroyed = true;
+    this.releaseUnusedSprites();
+    this._spriteFailures.clear();
+    this.drawPoint = null;
   }
 
   resize(width, height) {
@@ -274,7 +315,7 @@ export class Player extends Entity {
     };
   }
 
-  update(dt, enemies = []) {
+  update(dt, enemies = NO_ENEMIES) {
     this.time += dt;
 
     // 1. Update wand angle and arm positioning:
@@ -561,11 +602,9 @@ export class Player extends Entity {
     const destH = frame.h * scale;
 
     // Head sits in the upper-left part of the frame (measured on the idle frames)
-    this._headAnchor = {
-      x: -destW / 2 + offX * scale + frame.w * 0.37 * scale,
-      y: -destH / 2 - 14 + offY * scale + frame.h * 0.05 * scale,
-      w: Math.max(30, frame.w * 0.62 * scale)
-    };
+    this._headAnchor.x = -destW / 2 + offX * scale + frame.w * 0.37 * scale;
+    this._headAnchor.y = -destH / 2 - 14 + offY * scale + frame.h * 0.05 * scale;
+    this._headAnchor.w = Math.max(30, frame.w * 0.62 * scale);
 
     ctx.save();
     // Authentic Google Doodle frame positioning with per-animation offsets
@@ -590,7 +629,7 @@ export class Player extends Entity {
    * @private
    */
   _renderVectorMomo(ctx) {
-    this._headAnchor = { x: -2, y: -38, w: 44 };
+    this._headAnchor.x = -2; this._headAnchor.y = -38; this._headAnchor.w = 44;
     ctx.save();
 
     // 1. Long sleek black tail with graceful sinusoidal wag
@@ -806,15 +845,7 @@ export class Player extends Entity {
     const localX = tip.x - this.x;
     const localY = tip.y - this.y;
 
-    const gestureColors = {
-      horizontal: '#fbbf24',
-      vertical: '#38bdf8',
-      caret: '#f97316',
-      v_shape: '#c084fc',
-      heart: '#f43f5e',
-      lightning: '#34d399'
-    };
-    const flareColor = this.isDrawing ? '#38bdf8' : (gestureColors[this.castGesture] || '#fbbf24');
+    const flareColor = this.isDrawing ? '#38bdf8' : (WAND_COLORS[this.castGesture] || '#fbbf24');
 
     // Wand tip stardust flare
     ctx.fillStyle = '#ffffff';

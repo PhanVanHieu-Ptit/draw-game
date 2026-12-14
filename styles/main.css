@@ -4452,3 +4452,18 @@ html, body {
 .run-liveops { margin-top: 8px; padding: 8px 10px; font-size: 0.8rem; color: #fde68a; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.35); border-radius: 10px; overflow-wrap: anywhere; }
 .run-liveops .refused { color: #94a3b8; }
 @media (max-width: 480px) { .event-state { margin-left: 0; width: 100%; } }
+/* Asset counts come from settled load/decode jobs; no simulated percentage. */
+.asset-progress {
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 10000;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: #f8fafc;
+  background: rgba(15, 10, 30, 0.94);
+  font-size: 13px;
+  pointer-events: none;
+}
+.asset-progress[hidden] { display: none; }

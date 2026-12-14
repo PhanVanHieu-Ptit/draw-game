@@ -1,0 +1,3072 @@
+{
+  "root": "/Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/dist",
+  "cycles": 10,
+  "samples": [
+    {
+      "cycle": -1,
+      "stage": "initial-menu",
+      "heapBytes": 3042056,
+      "embedderHeapBytes": 2097896,
+      "dom": {
+        "documents": 1,
+        "nodes": 2469,
+        "jsEventListeners": 163
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 0,
+        "audioBytes": 0,
+        "imageCount": 1,
+        "imageBytes": 846060,
+        "canvasCount": 7,
+        "canvasBytes": 1833080,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 0,
+      "stage": "gameplay",
+      "heapBytes": 3896156,
+      "embedderHeapBytes": 2248976,
+      "dom": {
+        "documents": 1,
+        "nodes": 2534,
+        "jsEventListeners": 176
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 366,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 13,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 0,
+      "stage": "pause",
+      "heapBytes": 3903108,
+      "embedderHeapBytes": 2267224,
+      "dom": {
+        "documents": 1,
+        "nodes": 2534,
+        "jsEventListeners": 176
+      },
+      "resources": {
+        "frames": 0,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 349,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 13,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 0,
+      "stage": "resume",
+      "heapBytes": 4047116,
+      "embedderHeapBytes": 2517720,
+      "dom": {
+        "documents": 1,
+        "nodes": 2534,
+        "jsEventListeners": 176
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 349,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 13,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 0,
+      "stage": "gameover",
+      "heapBytes": 3944812,
+      "embedderHeapBytes": 2510304,
+      "dom": {
+        "documents": 1,
+        "nodes": 2592,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 279,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 23,
+        "canvasBytes": 1989456,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 0,
+      "stage": "restart",
+      "heapBytes": 3995160,
+      "embedderHeapBytes": 2419256,
+      "dom": {
+        "documents": 1,
+        "nodes": 2584,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 12,
+        "projectiles": 0,
+        "enemyPool": 28,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 23,
+        "canvasBytes": 2932888,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 0,
+      "stage": "menu",
+      "heapBytes": 3994696,
+      "embedderHeapBytes": 2723632,
+      "dom": {
+        "documents": 1,
+        "nodes": 2584,
+        "jsEventListeners": 163
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 1,
+        "audioBytes": 17484068,
+        "imageCount": 1,
+        "imageBytes": 846060,
+        "canvasCount": 23,
+        "canvasBytes": 1989456,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "stage": "gameplay",
+      "heapBytes": 4045196,
+      "embedderHeapBytes": 2425072,
+      "dom": {
+        "documents": 1,
+        "nodes": 2587,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 365,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "stage": "pause",
+      "heapBytes": 4075192,
+      "embedderHeapBytes": 2399648,
+      "dom": {
+        "documents": 1,
+        "nodes": 2587,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 0,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 365,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "stage": "resume",
+      "heapBytes": 4080556,
+      "embedderHeapBytes": 2423400,
+      "dom": {
+        "documents": 1,
+        "nodes": 2587,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 365,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "stage": "gameover",
+      "heapBytes": 4269564,
+      "embedderHeapBytes": 2854088,
+      "dom": {
+        "documents": 1,
+        "nodes": 2580,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 332,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "stage": "restart",
+      "heapBytes": 4193700,
+      "embedderHeapBytes": 2680016,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 12,
+        "projectiles": 0,
+        "enemyPool": 28,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 2896384,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 1,
+      "stage": "menu",
+      "heapBytes": 4123204,
+      "embedderHeapBytes": 2562776,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 163
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 1,
+        "audioBytes": 17484068,
+        "imageCount": 1,
+        "imageBytes": 846060,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "stage": "gameplay",
+      "heapBytes": 4239500,
+      "embedderHeapBytes": 2419792,
+      "dom": {
+        "documents": 1,
+        "nodes": 2581,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 363,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "stage": "pause",
+      "heapBytes": 4238800,
+      "embedderHeapBytes": 2394600,
+      "dom": {
+        "documents": 1,
+        "nodes": 2581,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 0,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 361,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "stage": "resume",
+      "heapBytes": 4318264,
+      "embedderHeapBytes": 2650632,
+      "dom": {
+        "documents": 1,
+        "nodes": 2581,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 361,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "stage": "gameover",
+      "heapBytes": 4243228,
+      "embedderHeapBytes": 2460264,
+      "dom": {
+        "documents": 1,
+        "nodes": 2580,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 309,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "stage": "restart",
+      "heapBytes": 4271120,
+      "embedderHeapBytes": 2409528,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 12,
+        "projectiles": 0,
+        "enemyPool": 28,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 2896384,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 2,
+      "stage": "menu",
+      "heapBytes": 4269076,
+      "embedderHeapBytes": 2568656,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 163
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 1,
+        "audioBytes": 17484068,
+        "imageCount": 1,
+        "imageBytes": 846060,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 3,
+      "stage": "gameplay",
+      "heapBytes": 4383260,
+      "embedderHeapBytes": 2800352,
+      "dom": {
+        "documents": 1,
+        "nodes": 2582,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 356,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 3,
+      "stage": "pause",
+      "heapBytes": 4298944,
+      "embedderHeapBytes": 2401112,
+      "dom": {
+        "documents": 1,
+        "nodes": 2581,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 0,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 356,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 3,
+      "stage": "resume",
+      "heapBytes": 4299012,
+      "embedderHeapBytes": 2424880,
+      "dom": {
+        "documents": 1,
+        "nodes": 2581,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 356,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 3,
+      "stage": "gameover",
+      "heapBytes": 4310364,
+      "embedderHeapBytes": 2464672,
+      "dom": {
+        "documents": 1,
+        "nodes": 2580,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 325,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 3,
+      "stage": "restart",
+      "heapBytes": 4311932,
+      "embedderHeapBytes": 2411448,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 12,
+        "projectiles": 0,
+        "enemyPool": 28,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 2896384,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 3,
+      "stage": "menu",
+      "heapBytes": 4320760,
+      "embedderHeapBytes": 2572832,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 163
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 1,
+        "audioBytes": 17484068,
+        "imageCount": 1,
+        "imageBytes": 846060,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 4,
+      "stage": "gameplay",
+      "heapBytes": 4383844,
+      "embedderHeapBytes": 2427328,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 366,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 4,
+      "stage": "pause",
+      "heapBytes": 4383220,
+      "embedderHeapBytes": 2402200,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 0,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 366,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 4,
+      "stage": "resume",
+      "heapBytes": 4385076,
+      "embedderHeapBytes": 2425968,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 366,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 4,
+      "stage": "gameover",
+      "heapBytes": 4545364,
+      "embedderHeapBytes": 2683032,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 319,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 4,
+      "stage": "restart",
+      "heapBytes": 4430968,
+      "embedderHeapBytes": 2650384,
+      "dom": {
+        "documents": 1,
+        "nodes": 2564,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 12,
+        "projectiles": 0,
+        "enemyPool": 28,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 2896384,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 4,
+      "stage": "menu",
+      "heapBytes": 4401728,
+      "embedderHeapBytes": 2706504,
+      "dom": {
+        "documents": 1,
+        "nodes": 2564,
+        "jsEventListeners": 163
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 1,
+        "audioBytes": 17484068,
+        "imageCount": 1,
+        "imageBytes": 846060,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 5,
+      "stage": "gameplay",
+      "heapBytes": 4419256,
+      "embedderHeapBytes": 2432152,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 365,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 5,
+      "stage": "pause",
+      "heapBytes": 4418368,
+      "embedderHeapBytes": 2407072,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 0,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 365,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 5,
+      "stage": "resume",
+      "heapBytes": 4418420,
+      "embedderHeapBytes": 2430904,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 365,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 5,
+      "stage": "gameover",
+      "heapBytes": 4418120,
+      "embedderHeapBytes": 2453512,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 333,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 5,
+      "stage": "restart",
+      "heapBytes": 4466876,
+      "embedderHeapBytes": 2635200,
+      "dom": {
+        "documents": 1,
+        "nodes": 2564,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 12,
+        "projectiles": 0,
+        "enemyPool": 28,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 2896384,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 5,
+      "stage": "menu",
+      "heapBytes": 4422244,
+      "embedderHeapBytes": 2561416,
+      "dom": {
+        "documents": 1,
+        "nodes": 2564,
+        "jsEventListeners": 163
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 1,
+        "audioBytes": 17484068,
+        "imageCount": 1,
+        "imageBytes": 846060,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 6,
+      "stage": "gameplay",
+      "heapBytes": 4427460,
+      "embedderHeapBytes": 2436088,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 365,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 6,
+      "stage": "pause",
+      "heapBytes": 4427580,
+      "embedderHeapBytes": 2410864,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 0,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 365,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 6,
+      "stage": "resume",
+      "heapBytes": 4427632,
+      "embedderHeapBytes": 2434696,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 365,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 6,
+      "stage": "gameover",
+      "heapBytes": 4586968,
+      "embedderHeapBytes": 2716072,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 319,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 6,
+      "stage": "restart",
+      "heapBytes": 4472676,
+      "embedderHeapBytes": 2641496,
+      "dom": {
+        "documents": 1,
+        "nodes": 2564,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 12,
+        "projectiles": 0,
+        "enemyPool": 28,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 2896384,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 6,
+      "stage": "menu",
+      "heapBytes": 4429968,
+      "embedderHeapBytes": 2566712,
+      "dom": {
+        "documents": 1,
+        "nodes": 2564,
+        "jsEventListeners": 163
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 1,
+        "audioBytes": 17484068,
+        "imageCount": 1,
+        "imageBytes": 846060,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 7,
+      "stage": "gameplay",
+      "heapBytes": 4467348,
+      "embedderHeapBytes": 2441488,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 357,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 7,
+      "stage": "pause",
+      "heapBytes": 4466576,
+      "embedderHeapBytes": 2415912,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 0,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 357,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 7,
+      "stage": "resume",
+      "heapBytes": 4561772,
+      "embedderHeapBytes": 2663424,
+      "dom": {
+        "documents": 1,
+        "nodes": 2573,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 357,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 7,
+      "stage": "gameover",
+      "heapBytes": 4623752,
+      "embedderHeapBytes": 2729464,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 308,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 7,
+      "stage": "restart",
+      "heapBytes": 4469932,
+      "embedderHeapBytes": 2426224,
+      "dom": {
+        "documents": 1,
+        "nodes": 2564,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 12,
+        "projectiles": 0,
+        "enemyPool": 28,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 2896384,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 7,
+      "stage": "menu",
+      "heapBytes": 4491744,
+      "embedderHeapBytes": 2694128,
+      "dom": {
+        "documents": 1,
+        "nodes": 2564,
+        "jsEventListeners": 163
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 0,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 1,
+        "audioBytes": 17484068,
+        "imageCount": 1,
+        "imageBytes": 846060,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 8,
+      "stage": "gameplay",
+      "heapBytes": 4557372,
+      "embedderHeapBytes": 2448040,
+      "dom": {
+        "documents": 1,
+        "nodes": 2581,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 363,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 8,
+      "stage": "pause",
+      "heapBytes": 4560896,
+      "embedderHeapBytes": 2422256,
+      "dom": {
+        "documents": 1,
+        "nodes": 2581,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 0,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 363,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 8,
+      "stage": "resume",
+      "heapBytes": 4561108,
+      "embedderHeapBytes": 2445896,
+      "dom": {
+        "documents": 1,
+        "nodes": 2581,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 363,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 8,
+      "stage": "gameover",
+      "heapBytes": 4610696,
+      "embedderHeapBytes": 2489344,
+      "dom": {
+        "documents": 1,
+        "nodes": 2580,
+        "jsEventListeners": 179
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 327,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 16,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 8,
+      "stage": "restart",
+      "heapBytes": 4655012,
+      "embedderHeapBytes": 2630312,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 179
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 12,
+        "projectiles": 0,
+        "enemyPool": 28,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 2896384,
+        "oneShots": 16,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 8,
+      "stage": "menu",
+      "heapBytes": 4609864,
+      "embedderHeapBytes": 2596648,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 163
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 1,
+        "audioBytes": 17484068,
+        "imageCount": 1,
+        "imageBytes": 846060,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 9,
+      "stage": "gameplay",
+      "heapBytes": 4726368,
+      "embedderHeapBytes": 2729408,
+      "dom": {
+        "documents": 1,
+        "nodes": 2582,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 362,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 9,
+      "stage": "pause",
+      "heapBytes": 4642940,
+      "embedderHeapBytes": 2373576,
+      "dom": {
+        "documents": 1,
+        "nodes": 2581,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 0,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 362,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 9,
+      "stage": "resume",
+      "heapBytes": 4643040,
+      "embedderHeapBytes": 2397216,
+      "dom": {
+        "documents": 1,
+        "nodes": 2581,
+        "jsEventListeners": 177
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 362,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 18,
+        "canvasBytes": 2902468,
+        "oneShots": 14,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 9,
+      "stage": "gameover",
+      "heapBytes": 4813508,
+      "embedderHeapBytes": 2714912,
+      "dom": {
+        "documents": 1,
+        "nodes": 2580,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 327,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 9,
+      "stage": "restart",
+      "heapBytes": 4653140,
+      "embedderHeapBytes": 2384056,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 178
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 12,
+        "projectiles": 0,
+        "enemyPool": 28,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 2,
+        "audioBytes": 27459916,
+        "imageCount": 2,
+        "imageBytes": 12709820,
+        "canvasCount": 17,
+        "canvasBytes": 2896384,
+        "oneShots": 15,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 9,
+      "stage": "menu",
+      "heapBytes": 4650604,
+      "embedderHeapBytes": 2545600,
+      "dom": {
+        "documents": 1,
+        "nodes": 2572,
+        "jsEventListeners": 163
+      },
+      "resources": {
+        "frames": 1,
+        "timers": 1,
+        "intervals": 1,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 40,
+        "projectilePool": 50,
+        "particles": 0,
+        "audioBuffers": 1,
+        "audioBytes": 17484068,
+        "imageCount": 1,
+        "imageBytes": 846060,
+        "canvasCount": 17,
+        "canvasBytes": 1952952,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 27,
+            "bytes": 576408,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 24,
+        "document": 8,
+        "canvas": 9,
+        "restart": 1
+      }
+    },
+    {
+      "cycle": 10,
+      "stage": "destroy",
+      "heapBytes": 4406536,
+      "embedderHeapBytes": 2303232,
+      "dom": {
+        "documents": 1,
+        "nodes": 2518,
+        "jsEventListeners": 7
+      },
+      "resources": {
+        "frames": 0,
+        "timers": 0,
+        "intervals": 0,
+        "enemies": 0,
+        "projectiles": 0,
+        "enemyPool": 0,
+        "projectilePool": 0,
+        "particles": 0,
+        "audioBuffers": 0,
+        "audioBytes": 0,
+        "imageCount": 0,
+        "imageBytes": 0,
+        "canvasCount": 0,
+        "canvasBytes": 0,
+        "oneShots": 0,
+        "loadingTracks": 0,
+        "recorder": false,
+        "native": {
+          "sharedEnemy": {
+            "sprites": 0,
+            "bytes": 0,
+            "gradients": 0
+          },
+          "pendingImages": 0,
+          "ownedTimers": 0,
+          "ownedIntervals": 0,
+          "recorderStreams": 0
+        },
+        "errors": []
+      },
+      "listeners": {
+        "window": 4,
+        "document": 0,
+        "canvas": 0,
+        "restart": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Headless Chromium, synthetic bounded combat; forced GC measures retained heap, not peak allocation.",
+    "Decoded audio/image and canvas bytes are estimates outside JS heap; browser/GPU caches are not measured.",
+    "Growth thresholds detect regressions in this workload; they do not prove absence of every leak."
+  ],
+  "meta": {
+    "date": "2026-12-14T00:19:23.797Z",
+    "chrome": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "retainedGrowth": {
+    "warmupCycles": 3,
+    "heapBytes": 381528,
+    "domNodes": 0,
+    "eventListeners": 0,
+    "canvasBytes": 0,
+    "audioBytes": 0
+  },
+  "stageGrowth": {
+    "gameplay": {
+      "heapBytes": 486868,
+      "domNodes": 1,
+      "eventListeners": 0,
+      "canvasBytes": 0,
+      "audioBytes": 0
+    },
+    "pause": {
+      "heapBytes": 404140,
+      "domNodes": 0,
+      "eventListeners": 0,
+      "canvasBytes": 0,
+      "audioBytes": 0
+    },
+    "resume": {
+      "heapBytes": 324776,
+      "domNodes": 0,
+      "eventListeners": 0,
+      "canvasBytes": 0,
+      "audioBytes": 0
+    },
+    "gameover": {
+      "heapBytes": 570280,
+      "domNodes": 0,
+      "eventListeners": 0,
+      "canvasBytes": 0,
+      "audioBytes": 0
+    },
+    "restart": {
+      "heapBytes": 382020,
+      "domNodes": 0,
+      "eventListeners": 0,
+      "canvasBytes": 0,
+      "audioBytes": 0
+    },
+    "menu": {
+      "heapBytes": 381528,
+      "domNodes": 0,
+      "eventListeners": 0,
+      "canvasBytes": 0,
+      "audioBytes": 0
+    }
+  },
+  "ok": true,
+  "assertionsEnabled": true
+}

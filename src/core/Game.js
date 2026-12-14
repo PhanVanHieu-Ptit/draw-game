@@ -13,6 +13,8 @@ import { CombatSystem, comboMultiplier, tickCombo } from '../combat/CombatSystem
 import { StateMachine } from './StateMachine.js';
 import { SettingsStore, AUDIO_SCALE } from './Settings.js';
 import { ResourceScope } from './ResourceScope.js';
+import { CanvasCache } from './CanvasCache.js';
+import { SceneAssets } from './SceneAssets.js';
 import { ProgressStore } from './ProgressStore.js';
 import { evaluateAchievements, bestiaryId } from './Achievements.js';
 import { UpgradeState, UPGRADES, rollUpgradeChoices, shouldOfferUpgrade } from './Upgrades.js';
@@ -81,6 +83,7 @@ export class Game {
 
     // Ghost glows are cached sprites (not per-frame shadowBlur): size them for the starting tier now,
     // so the first squad that spawns does not have to build them mid-fight.
+    Enemy.retainRenderResources(this);
     Enemy.setGlowScale(this.quality.glowScale);
     Enemy.setPixelRatio(this.dpr);
     Enemy.prewarmGlow();
@@ -145,7 +148,8 @@ export class Game {
     );
 
     // Active Entity Collections
-    this.player = new Player(this.width, this.height);
+    this.player = new Player(this.width, this.height, { lazy: true });
+    this.sceneAssets = new SceneAssets(this.player, this.audioSystem, progress => this.uiManager?.updateAssetProgress(progress));
     this.enemies = [];
     this.projectiles = [];
 
@@ -274,6 +278,7 @@ export class Game {
 
     // Hook Wave & Level System events with Screen Shake & Visual Announcements
     this.waveSystem.onLevelStart = (lvlNum, lvlData) => {
+      this.prepareScreenAssets(GAME_STATES.PLAYING, { startLevel: lvlNum });
       this.bossEntranceWarningActive = false;
       this.bossEntranceWarningTimer = 0;
       this.uiManager.updateLevel(lvlNum, lvlData);
@@ -564,7 +569,7 @@ export class Game {
    * @returns {HTMLCanvasElement|null}
    */
   _getProjectileHalo(color) {
-    if (!this._haloCache) this._haloCache = new Map();
+    if (!this._haloCache) this._haloCache = new CanvasCache(32, 3 * 1024 * 1024);
     let sprite = this._haloCache.get(color);
     if (sprite !== undefined) return sprite;
 
@@ -1191,7 +1196,7 @@ export class Game {
     // Upgrades only last for one run: undo their effects on the player before it is reset
     this.upgrades.reset();
     this.upgradePending = false;
-    clearTimeout(this._upgradeTimer);
+    this._resources?.clearTimeout(this._upgradeTimer);
     this._levelStartDamage = 0;
     this.storyDirector.cancel();
     this._pendingLore = null;
@@ -1449,15 +1454,64 @@ export class Game {
     this.ctx.drawImage(bg, 0, 0, this.width, this.height);
   }
 
+  prepareScreenAssets(screen, payload = {}) {
+    if (this._destroyed || !this.sceneAssets) return;
+    if (screen !== GAME_STATES.PLAYING && screen !== GAME_STATES.PAUSE) {
+      this._resources.clearTimeout(this._upgradeTimer);
+      this._upgradeTimer = null;
+      this.upgradePending = false;
+    }
+    this._assetLoad = this.sceneAssets.preload(screen, payload.startLevel || this.waveSystem.currentLevelIndex);
+  }
+
+  /** On-demand diagnostics; kept outside the render/update hot path. */
+  getResourceStats() {
+    return {
+      sharedEnemy: Enemy.renderResourceStats(),
+      pendingImages: this.player._spriteJobs.size,
+      ownedTimers: this._resources.timeouts.size,
+      ownedIntervals: this._resources.intervals.size,
+      recorderStreams: this.highlight.stream?.getTracks().filter(track => track.readyState === 'live').length || 0,
+    };
+  }
+
+  releaseRunResources() {
+    this._highlightGeneration = (this._highlightGeneration || 0) + 1;
+    this._resources?.clearTimeout(this._upgradeTimer);
+    this._upgradeTimer = null;
+    this.upgradePending = false;
+    this.storyDirector?.cancel();
+    this.audioSystem?.stopBGM();
+    this.audioSystem?.stopOneShots();
+    this.audioSystem?.stopDraw();
+    this.highlight?.discard();
+    this.clipResult = null;
+    this.uiManager?.meta?.setClip(null);
+    if (this.enemies) this.enemyPool?.releaseAll(this.enemies);
+    if (this.projectiles) this.projectilePool?.releaseAll(this.projectiles);
+    this.enemyPool?.trim(40);
+    this.projectilePool?.trim(50);
+    if (this.waveSystem) this.waveSystem.spawnQueue.length = 0;
+    this.particleSystem?.clear();
+    this.inputHandler?.clear();
+  }
+
   destroy() {
     if (this._destroyed) return;
     this._destroyed = true;
+    this.sceneAssets?.dispose();
+    this.releaseRunResources();
+    this.player?.destroy?.();
+    this.danger?.destroy?.();
+    this.enemyPool?.trim();
+    this.projectilePool?.trim();
+    Enemy.releaseRenderResources(this);
     this.isRunning = false;
     this._suspendFrameLoop();
     if (this._resizeRafId) cancelAnimationFrame(this._resizeRafId);
     this._resizeRafId = 0;
     this._resizeQueued = false;
-    clearTimeout(this._upgradeTimer);
+    this._resources?.clearTimeout(this._upgradeTimer);
     this._resources?.dispose();
     this.highlight?.discard();
     if (this._arenaObserver) {
@@ -2852,8 +2906,8 @@ export class Game {
     this.waveSystem.intermissionHold = true;
 
     // Give the "stage complete" banner a moment before covering the screen
-    clearTimeout(this._upgradeTimer);
-    this._upgradeTimer = setTimeout(() => {
+    this._resources?.clearTimeout(this._upgradeTimer);
+    this._upgradeTimer = this._resources.timeout(() => {
       if (!this.upgradePending) return;
       this.uiManager.meta.showUpgradePicker(choices, (id) => this.pickUpgrade(id), this._pendingLore);
       this._pendingLore = null;
@@ -3655,6 +3709,7 @@ export class Game {
   }
 
   _beginHighlight() {
+    this._highlightGeneration = (this._highlightGeneration || 0) + 1;
     if (!this.highlight) return;
     this.highlight.discard();
     if (this._highlightAllowed()) this.highlight.begin();
@@ -3663,7 +3718,9 @@ export class Game {
   /** End of a run: finish recording and hand the best moment to the end screen */
   _collectHighlight() {
     if (!this.highlight || !this.highlight.supported) return;
+    const generation = this._highlightGeneration;
     this.highlight.end().then((clip) => {
+      if (this._destroyed || generation !== this._highlightGeneration) return;
       this.clipResult = clip;
       if (this.uiManager && this.uiManager.meta) this.uiManager.meta.setClip(clip);
     }).catch(() => { /* no clip is fine */ });
