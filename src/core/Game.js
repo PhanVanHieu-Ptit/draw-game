@@ -45,6 +45,7 @@ import { PracticeSession } from '../systems/PracticeSession.js';
 import { EventSystem } from '../systems/EventSystem.js';
 import { HighlightRecorder } from '../systems/HighlightRecorder.js';
 import { UIManager } from '../ui/UIManager.js';
+import { GameplayLayout } from '../ui/GameplayLayout.js';
 
 /** 3-2-1 shown after resuming from pause: seconds per number, and how many numbers */
 const COUNTDOWN_STEP = 1;
@@ -273,6 +274,10 @@ export class Game {
     this.stars = this._createAmbientStars(65);
 
     // Setup events
+    const layoutRoot = this.canvas.closest?.('#game-wrapper');
+    if (layoutRoot && typeof ResizeObserver !== 'undefined' && typeof MutationObserver !== 'undefined') {
+      this.gameplayLayout = new GameplayLayout(layoutRoot);
+    }
     this._bindResize();
     this.resize();
 
@@ -763,10 +768,9 @@ export class Game {
     const parent = this.canvas.parentElement;
     const displayWidth = parent && parent.clientWidth > 0 ? parent.clientWidth : window.innerWidth;
     const displayHeight = parent && parent.clientHeight > 0 ? parent.clientHeight : window.innerHeight;
-    const compactViewport = window.innerWidth <= 767 ||
-      (window.innerWidth > window.innerHeight && window.innerHeight <= 520) ||
-      (isMobile && window.innerWidth <= 1024);
-    const arenaZoom = compactViewport ? (Math.min(window.innerWidth, window.innerHeight) <= 600 ? 0.72 : 0.86) : 1;
+    // One scale for both axes: expand the visible world on small arenas without stretching art
+    // or introducing a different X/Y scale into gesture recognition. Density affects buffers only.
+    const arenaZoom = Math.min(1, Math.max(0.72, Math.min(displayWidth / 560, displayHeight / 480)));
     const width = displayWidth / arenaZoom;
     const height = displayHeight / arenaZoom;
     const sizeChanged = width !== this.width || height !== this.height;
@@ -1499,6 +1503,7 @@ export class Game {
   destroy() {
     if (this._destroyed) return;
     this._destroyed = true;
+    this.gameplayLayout?.destroy();
     this.sceneAssets?.dispose();
     this.releaseRunResources();
     this.player?.destroy?.();

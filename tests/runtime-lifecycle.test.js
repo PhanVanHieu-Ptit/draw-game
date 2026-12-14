@@ -5,6 +5,7 @@ import { GAME_STATES } from '../src/core/Constants.js';
 import { StateMachine } from '../src/core/StateMachine.js';
 import { Enemy } from '../src/entities/Enemy.js';
 import { PracticeSession } from '../src/systems/PracticeSession.js';
+import { chooseGameplayLayout } from '../src/ui/GameplayLayout.js';
 
 let checks = 0;
 function check(name, fn) { fn(); checks++; console.log(`  ✅ PASS: ${name}`); }
@@ -28,10 +29,22 @@ function arena() {
 }
 function frame(g, t) { const cb = requests.get(g._rafId); requests.delete(g._rafId); cb(t); }
 try {
+  check('HUD follows both safe dimensions and content budget regardless of input device', () => {
+    assert.equal(chooseGameplayLayout(382, 844).layout, 'compact');
+    assert.equal(chooseGameplayLayout(760, 1024).layout, 'comfortable');
+    assert.equal(chooseGameplayLayout(1016, 768).layout, 'roomy');
+    assert.equal(chooseGameplayLayout(1440, 480).layout, 'compact');
+    assert.equal(chooseGameplayLayout(760, 1024, 800).layout, 'compact');
+    assert.equal(chooseGameplayLayout(1440, 900, 800, true).layout, 'compact');
+    assert.equal(chooseGameplayLayout(560, 320).sideRunes, true);
+    assert.equal(chooseGameplayLayout(480, 262).sideRunes, true);
+    assert.equal(chooseGameplayLayout(560, 240).sideRunes, false);
+    assert.equal(chooseGameplayLayout(382, 844).sideRunes, false);
+  });
   check('destroy cancels queued resize/orientation work and removes browser listeners', () => {
     const oldWindow = globalThis.window, oldDocument = globalThis.document;
     const oldSet = globalThis.setTimeout, oldClear = globalThis.clearTimeout;
-    const timers = new Map(); let timerId = 0, resized = 0;
+    const timers = new Map(); let timerId = 0, resized = 0, layoutDestroyed = 0;
     function target() {
       const listeners = new Map();
       return { listeners,
@@ -46,11 +59,13 @@ try {
       globalThis.clearTimeout = id => timers.delete(id);
       requests.clear();
       const g = arena(); g.resize = () => resized++;
+      g.gameplayLayout = { destroy() { layoutDestroyed++; } };
       g._bindResize(); window.dispatch('resize'); window.dispatch('orientationchange');
       assert.ok(requests.size && timers.size, 'reproduction must queue both kinds of work');
       g.destroy(); g.destroy();
       for (const fn of [...requests.values(), ...timers.values()]) fn();
       assert.equal(resized, 0, 'no queued callback may resize a destroyed game');
+      assert.equal(layoutDestroyed, 1, 'layout observers and their queued frame are disposed once');
       assert.equal(requests.size, 0); assert.equal(timers.size, 0);
       assert.ok([...window.listeners.values(), ...document.listeners.values()].every(set => set.size === 0));
     } finally {

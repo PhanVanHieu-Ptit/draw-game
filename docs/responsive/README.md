@@ -1,5 +1,7 @@
 # Responsive layout implementation
 
+Current gameplay layout: [mobile-first update, 2026-12-14](mobile-first-2026-12-14.md), including measured HUD docks, a landscape rune rail, a single desktop HUD row and the DPR validation matrix. The historical dimensions below describe the earlier implementation.
+
 The purple glass panels, antique gold trim, rune colors, typography and character artwork remain in place. The game now has a bounded arena with separate HUD and feedback docks. The arena uses logical CSS pixels; devicePixelRatio changes its rendering density. Its maximum desktop width is 1600px, including the surrounding docks.
 
 ### Mobile gameplay space

@@ -45,6 +45,7 @@ const screenshots = option('screenshots', 'docs/responsive/screenshots');
 const b = new Bench({});
 const report = {
   game: [],
+  density: [],
   admin: [],
   resize: {},
   notes: [
@@ -53,7 +54,7 @@ const report = {
 };
 const settle = (page) =>
   page.eval(
-    'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))',
+    'new Promise(resolve => {let n=6;const next=()=>--n?requestAnimationFrame(next):resolve();requestAnimationFrame(next)})',
   );
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const measure = `(() => {
@@ -298,6 +299,10 @@ try {
       "__ARCANE_GAME__.settings.set('highlight',false);__bench.play();__bench.park(5);__ARCANE_GAME__.uiManager.updateCombo(12,3,0.7);__ARCANE_GAME__.uiManager.updateScore(123456789);__ARCANE_GAME__.uiManager.updateHearts(6,6)",
     );
     await settle(page);
+    row.playingLayout = await page.eval(`(() => {
+      const root=document.getElementById('game-wrapper'),g=__ARCANE_GAME__,r=g.canvas.getBoundingClientRect();
+      return {mode:root.dataset.playLayout,arena:{width:r.width,height:r.height},zoom:g.arenaZoom};
+    })()`);
     row.checks.hudAndArenaDoNotOverlap = await page.eval(`(() => {
       const arena=document.getElementById('gameCanvas').getBoundingClientRect(), dock=document.querySelector('.hud-dock').getBoundingClientRect(),footer=document.querySelector('.hud-bottom-bar').getBoundingClientRect();
       return dock.bottom <= arena.top + 1 && footer.top >= arena.bottom - 1;
@@ -371,6 +376,28 @@ try {
         .join(', ') || 'PASS',
     );
   }
+  // Repeat real input at fractional and integer densities. The world and its aspect ratio
+  // must depend on the CSS arena alone, even when quality caps the backing-store DPR.
+  for (const [width, height] of [[320,568], [430,932], [768,1024], [1024,768], [1280,800], [1920,1080]]) {
+    let logicalSize;
+    for (const dpr of [1, 1.5, 2, 3]) {
+      await page.eval('__ARCANE_GAME__.quitToMenu()');
+      await viewport(page, width, height, dpr);
+      await page.eval('__bench.play();__bench.park(5)');
+      await settle(page);
+      const row = { width, height, dpr, checks: {} };
+      report.density.push(row);
+      const current = await page.eval(`(() => {
+        const g=__ARCANE_GAME__, r=g.canvas.getBoundingClientRect();
+        return {width:g.width,height:g.height,sx:r.width/g.width,sy:r.height/g.height,
+          buffer:g.canvas.width===Math.round(g.displayWidth*g.effectiveDpr)&&g.canvas.height===Math.round(g.displayHeight*g.effectiveDpr)};
+      })()`);
+      logicalSize ||= current;
+      row.checks.densityDoesNotChangeWorld = Math.abs(current.width-logicalSize.width)<0.01 && Math.abs(current.height-logicalSize.height)<0.01;
+      row.checks.uniformScaleAndBuffer = Math.abs(current.sx-current.sy)<0.001 && current.buffer;
+      row.checks.realPointerMapping = await stroke(page, templates, width <= 1024);
+    }
+  }
   // Resize a captured stroke, then draw again across density and safe-area changes.
   await page.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await page.eval('__ARCANE_GAME__.quitToMenu();__bench.play()');
@@ -428,6 +455,7 @@ try {
   );
   await page.close();
 
+  if (!args.includes('--game-only')) {
   const adminUrl = await serveAdmin(),
     admin = await b.newPage('desktop');
   await admin.send('Page.navigate', { url: adminUrl });
@@ -494,18 +522,19 @@ try {
     const r=field.getBoundingClientRect();return {simulated:true,focused:document.activeElement===field,fieldReachable:r.y>=0&&r.bottom<=innerHeight,noOverflow:document.documentElement.scrollWidth<=innerWidth};
   })()`);
   await admin.close();
+  }
 } finally {
   await b.stop();
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
 }
 const failed =
-  [...report.game, ...report.admin].some((r) =>
+  [...report.game, ...report.density, ...report.admin].some((r) =>
     Object.values(r.checks).some((v) => !v),
   ) ||
   Object.values(report.resize).some((v) => !v) ||
   report.adminEditors?.some((r) => !r.fits) ||
-  !report.keyboardViewport?.fieldReachable ||
-  !report.keyboardViewport?.noOverflow;
+  (!args.includes('--game-only') && (!report.keyboardViewport?.fieldReachable ||
+  !report.keyboardViewport?.noOverflow));
 console.log(`Report: ${out}`);
 if (failed) process.exitCode = 1;
