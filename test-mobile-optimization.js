@@ -344,7 +344,8 @@ console.log('\n--- 6. Game integration (resize, tiers, background layer, auto-pa
   parent.clientWidth = 390;
   game.resize();
   assert(widthWrites === 1, 'resize() re-allocates once when the logical size changes');
-  assert(game.width === 390 && game.height === 800, 'Logical size is updated');
+  assert(Math.abs(game.width * game.arenaZoom - 390) < 0.001 && Math.abs(game.height * game.arenaZoom - 800) < 0.001,
+    'Logical size follows the actual arena with one uniform camera scale');
 
   // --- tiers propagate
   game.quality.setTier('low');
@@ -478,8 +479,9 @@ console.log('\n--- 6. Game integration (resize, tiers, background layer, auto-pa
   assert(game.arenaZoom === 0.72, 'Landscape phone retains the wider camera');
   window.innerWidth = 768; window.innerHeight = 1024;
   game.resize();
-  assert(game.arenaZoom === 0.86, 'Tablet uses a gentler zoom reduction');
+  assert(game.arenaZoom === 0.72, 'Changing the device viewport alone preserves the camera for the same arena');
   window.innerWidth = 1280; window.innerHeight = 720;
+  parent.clientWidth = 1200; parent.clientHeight = 540;
   game.resize();
   assert(game.arenaZoom === 1 && game.width === parent.clientWidth && game.height === parent.clientHeight,
     'Returning to desktop restores the original camera');

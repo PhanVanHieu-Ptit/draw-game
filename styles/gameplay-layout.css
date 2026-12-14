@@ -1,0 +1,194 @@
+/* Safe bounds and measured docks are the sole source of arena geometry during a run. */
+#game-wrapper[data-play-layout]:has(#hud-playing.active, #pause-screen.active) {
+  --edge: 4px;
+  --hud-height: var(--play-hud, 60px);
+  --notice-height: var(--play-notice, 32px);
+  --feedback-height: var(--play-feedback, 40px);
+}
+#game-wrapper[data-play-layout] #game-arena { border-radius: 12px; }
+#game-wrapper[data-play-layout]:has(#pause-screen.active) #hud-playing {
+  display: flex;
+  visibility: hidden;
+}
+#game-wrapper[data-play-layout] #hud-playing { padding: 0; }
+#game-wrapper[data-play-layout] #hud-playing .hud-dock {
+  position: absolute;
+  top: calc(var(--sat) + 4px);
+  left: max(var(--edge), var(--sal));
+  right: max(var(--edge), var(--sar));
+  width: auto;
+}
+#game-wrapper[data-play-layout] #hud-playing .hud-top-bar {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'hearts center controls';
+  min-height: 44px;
+  gap: 8px;
+}
+#game-wrapper[data-play-layout] #hud-playing .hud-center-panel { display: flex; gap: 2px; }
+#game-wrapper[data-play-layout] #hud-playing .hud-score-row { gap: 8px; }
+#game-wrapper[data-play-layout] #hud-playing .score-counter {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(1.05rem, 2.4vw, 1.65rem);
+}
+#game-wrapper[data-play-layout] #hud-playing .wave-badge-row { display: flex; justify-self: center; }
+#game-wrapper[data-play-layout] #hud-playing .hud-right-panel { gap: 4px; }
+#game-wrapper[data-play-layout] #hud-playing .health-group { flex-direction: column; align-items: flex-start; gap: 2px; }
+#game-wrapper[data-play-layout] #hud-playing .hud-hearts-panel { flex-wrap: nowrap; padding: 5px 6px; }
+#game-wrapper[data-play-layout] #hud-playing .hud-status-bar { display: none; }
+#game-wrapper[data-play-layout] #hud-playing .hud-bottom-bar {
+  position: absolute;
+  left: max(var(--edge), var(--sal));
+  right: max(var(--edge), var(--sar));
+  bottom: calc(var(--sab) + 4px);
+  height: auto;
+  min-height: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 28px;
+  align-content: end;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  overflow: visible;
+}
+#game-wrapper[data-play-layout] #hud-playing #gesture-feedback {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  max-width: 100%;
+  justify-self: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  transform: none;
+  font-size: 0.7rem;
+  padding: 4px 8px;
+}
+#game-wrapper[data-play-layout] #hud-playing .phrase-chain { grid-column: 2; grid-row: 1; font-size: 0.7rem; }
+#game-wrapper[data-play-layout] #hud-playing :is(.gesture-hint, .assist-badge) { display: none; }
+#game-wrapper[data-play-layout] #hud-playing #rune-pad {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: repeat(4, minmax(44px, 56px));
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+}
+#game-wrapper[data-side-runes='false'] #hud-playing .hud-bottom-bar:has(#rune-pad:not(.hidden)) {
+  grid-template-rows: 28px auto;
+}
+#game-wrapper[data-play-layout]:has(#hud-playing.active) .game-notices {
+  top: calc(var(--sat) + var(--hud-height));
+  left: max(var(--edge), var(--sal));
+  right: max(var(--edge), var(--sar));
+  display: flex;
+  height: calc(var(--notice-height) - 4px);
+  max-height: calc(var(--notice-height) - 4px);
+  gap: 0;
+  pointer-events: none;
+}
+#game-wrapper[data-play-layout] .game-notices .combat-readout {
+  flex: 0 0 auto;
+  max-height: 80px;
+  padding: 2px 6px;
+  border-radius: 7px;
+}
+#game-wrapper[data-play-layout] .combat-summary { flex-wrap: nowrap; gap: 6px; min-height: 20px; }
+#game-wrapper[data-play-layout] .combat-readout .boss-status[data-visible='true'] {
+  order: 0;
+  flex: 0 1 40%;
+  min-width: 0;
+  max-width: 380px;
+}
+#game-wrapper[data-play-layout] #boss-label { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#game-wrapper[data-play-layout] .threat-cue { min-width: 0; margin-left: auto; overflow: hidden; text-overflow: ellipsis; }
+#game-wrapper[data-play-layout] .game-notices :is(.notice-messages, .gameplay-notice) { display: none; }
+#game-wrapper[data-play-layout] .spell-cooldowns { margin-top: 2px; }
+#game-wrapper[data-play-layout] .cooldown-chip { min-width: 0; padding: 1px 0; }
+
+/* Compact is the mobile-first baseline. It also serves a short desktop window. */
+#game-wrapper[data-play-layout='compact'] #hud-playing :is(.heart-icon:not(:first-child), .hud-timer,
+  .hud-diff-pill, .score-label, .combo-time, .combo-bar-wrap, .combo-container:not(.active), #btn-mute) { display: none; }
+#game-wrapper[data-play-layout='compact'] #hud-playing .hud-top-bar { gap: 6px; }
+#game-wrapper[data-play-layout='compact'] #hud-playing .health-value { margin-left: 3px; font-size: 0.65rem; }
+#game-wrapper[data-play-layout='compact'] #hud-playing .player-protection { font-size: 0.6rem; }
+#game-wrapper[data-play-layout='compact'] #hud-playing .combo-container { flex: 0 0 auto; }
+#game-wrapper[data-play-layout='compact'] #hud-playing .combo-mult { font-size: 0.65rem; }
+#game-wrapper[data-play-layout='compact'] #hud-playing .wave-badge { padding: 1px 5px; font-size: 0.55rem; }
+#game-wrapper[data-play-layout='compact'] .combat-readout .wave-progress { display: none; }
+#game-wrapper[data-play-layout='compact'] .combat-readout .boss-status { font-size: 0.58rem; }
+#game-wrapper[data-play-layout='compact'] .threat-cue { font-size: 0.63rem; }
+#game-wrapper[data-play-layout='compact'] .cooldown-chip { font-size: 0.57rem; }
+
+/* Extra information earns space only when both dimensions can afford it. */
+#game-wrapper[data-play-layout]:not([data-play-layout='compact']) #hud-playing :is(.hud-timer, .hud-diff-pill, .score-label, #btn-mute) { display: inline-flex; }
+#game-wrapper[data-play-layout]:not([data-play-layout='compact']) #hud-playing .heart-icon { display: inline; }
+#game-wrapper[data-play-layout]:not([data-play-layout='compact']) #hud-playing #rune-pad { grid-template-columns: repeat(8, minmax(44px, 56px)); }
+#game-wrapper[data-play-layout='roomy'] #hud-playing .hud-dock {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(180px, 25%) auto;
+  grid-template-areas: 'hearts center status controls';
+  align-items: center;
+  gap: 8px;
+}
+#game-wrapper[data-play-layout='roomy'] #hud-playing .hud-top-bar { display: contents; }
+#game-wrapper[data-play-layout='roomy'] #hud-playing .hud-status-bar {
+  grid-area: status;
+  display: flex;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+}
+#game-wrapper[data-play-layout='roomy'] #hud-playing .hud-companion-badge { display: flex; }
+#game-wrapper[data-play-layout='roomy'] #hud-playing .hud-status-bar .hud-companion-badge { flex: 1 1 auto; max-width: none; min-width: 0; }
+#game-wrapper[data-play-layout='roomy'] #hud-playing .buff-row:empty { display: none; }
+#game-wrapper[data-play-layout='roomy']:has(#hud-playing.active) .game-notices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+#game-wrapper[data-play-layout='roomy'] .game-notices .combat-readout { grid-column: 1; grid-row: 1; }
+#game-wrapper[data-play-layout='roomy'] .game-notices .notice-messages {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  max-height: 100%;
+}
+#game-wrapper[data-play-layout='roomy'] .game-notices .gameplay-notice.show {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+  max-height: 100%;
+  overflow: hidden;
+}
+#game-wrapper[data-play-layout='roomy'] .game-notices:has(.gameplay-notice.show) .notice-messages { display: none; }
+
+/* On short wide arenas, eight touch targets use a two-column side dock. */
+#game-wrapper[data-side-runes='true']:has(#hud-playing.active, #pause-screen.active) #game-arena {
+  right: calc(max(var(--edge), var(--sar)) + 104px);
+}
+#game-wrapper[data-side-runes='true'] #hud-playing .hud-bottom-bar { right: calc(max(var(--edge), var(--sar)) + 104px); }
+#game-wrapper[data-side-runes='true']:has(#hud-playing.active) .game-notices {
+  right: calc(max(var(--edge), var(--sar)) + 104px);
+}
+#game-wrapper[data-side-runes='true'] #hud-playing #rune-pad {
+  position: fixed;
+  /* Fixed to the centered wrapper's bounds, including a possible desktop letterbox. */
+  right: max(calc((100vw - 1600px) / 2 + 4px), var(--sar), 4px);
+  top: calc(var(--sat) + var(--hud-height));
+  bottom: calc(var(--sab) + 4px);
+  width: 96px;
+  grid-template-columns: repeat(2, 44px);
+  align-content: center;
+}
+@container game (min-width: 540px) {
+  #game-wrapper[data-side-runes='false'] #hud-playing #rune-pad {
+    grid-template-columns: repeat(8, minmax(44px, 56px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #game-wrapper[data-play-layout] #game-arena { transition: none; }
+}

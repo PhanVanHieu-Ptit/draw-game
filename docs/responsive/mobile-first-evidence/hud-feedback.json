@@ -1,0 +1,1624 @@
+{
+  "checks": [
+    {
+      "name": "320x568 standard: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "320x568 standard: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "320x568 standard: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "320x568 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "320x568 standard: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "320x568 standard: mobile hides secondary information",
+      "pass": true
+    },
+    {
+      "name": "320x568 compact: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "320x568 compact: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "320x568 compact: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "320x568 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "320x568 compact: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "320x568 compact: mobile hides secondary information",
+      "pass": true
+    },
+    {
+      "name": "390x844 standard: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "390x844 standard: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "390x844 standard: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "390x844 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "390x844 standard: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "390x844 standard: mobile hides secondary information",
+      "pass": true
+    },
+    {
+      "name": "390x844 compact: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "390x844 compact: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "390x844 compact: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "390x844 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "390x844 compact: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "390x844 compact: mobile hides secondary information",
+      "pass": true
+    },
+    {
+      "name": "768x1024 standard: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "768x1024 standard: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "768x1024 standard: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "768x1024 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "768x1024 compact: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "768x1024 compact: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "768x1024 compact: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "768x1024 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "1024x768 standard: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "1024x768 standard: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "1024x768 standard: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "1024x768 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "1024x768 compact: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "1024x768 compact: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "1024x768 compact: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "1024x768 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "1440x900 standard: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "1440x900 standard: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "1440x900 standard: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "1440x900 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "1440x900 compact: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "1440x900 compact: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "1440x900 compact: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "1440x900 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "1920x1080 standard: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "1920x1080 standard: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "1920x1080 standard: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "1920x1080 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "1920x1080 compact: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "1920x1080 compact: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "1920x1080 compact: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "1920x1080 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "568x320 standard: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "568x320 standard: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "568x320 standard: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "568x320 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "568x320 standard: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "568x320 standard: mobile hides secondary information",
+      "pass": true
+    },
+    {
+      "name": "568x320 compact: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "568x320 compact: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "568x320 compact: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "568x320 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "568x320 compact: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "568x320 compact: mobile hides secondary information",
+      "pass": true
+    },
+    {
+      "name": "844x390 standard: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "844x390 standard: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "844x390 standard: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "844x390 standard: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "844x390 standard: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "844x390 standard: mobile hides secondary information",
+      "pass": true
+    },
+    {
+      "name": "844x390 compact: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "844x390 compact: rails stay outside arena and header",
+      "pass": true
+    },
+    {
+      "name": "844x390 compact: visible combo and 44px controls",
+      "pass": true
+    },
+    {
+      "name": "844x390 compact: all eight cooldowns and no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "844x390 compact: mobile reserves most of the screen for play",
+      "pass": true
+    },
+    {
+      "name": "844x390 compact: mobile hides secondary information",
+      "pass": true
+    },
+    {
+      "name": "320x568: alternative input and incorrect-gesture hint stay outside arena",
+      "pass": true
+    },
+    {
+      "name": "568x320: alternative input and incorrect-gesture hint stay outside arena",
+      "pass": true
+    },
+    {
+      "name": "844x390: alternative input and incorrect-gesture hint stay outside arena",
+      "pass": true
+    },
+    {
+      "name": "short landscape safe areas keep rune targets clear of the arena and threat rail",
+      "pass": true
+    },
+    {
+      "name": "urgent target hides routine dialogue and toasts",
+      "pass": true
+    },
+    {
+      "name": "boss phase announcement resists routine hit messages",
+      "pass": true
+    },
+    {
+      "name": "cooldown attempt changes no HP, score, combo or ready time",
+      "pass": true
+    },
+    {
+      "name": "reduced motion preserves static cues and removes CSS animations",
+      "pass": true
+    },
+    {
+      "name": "pause and resume freeze gameplay timers and reject casts throughout 3-2-1",
+      "pass": true
+    },
+    {
+      "name": "the pause button remains usable during resume countdown",
+      "pass": true
+    },
+    {
+      "name": "all runtime error checks",
+      "pass": true
+    }
+  ],
+  "layouts": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "arena": {
+        "x": 4,
+        "y": 109,
+        "right": 316,
+        "bottom": 532,
+        "width": 312,
+        "height": 423,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 58,
+        "right": 316,
+        "bottom": 105,
+        "width": 312,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 55,
+      "cast": {
+        "x": 46.65625,
+        "y": 536,
+        "right": 277.328125,
+        "bottom": 564,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 118.828125,
+        "y": 15,
+        "right": 199.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 268
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 316
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": false
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "arena": {
+        "x": 4,
+        "y": 109,
+        "right": 316,
+        "bottom": 532,
+        "width": 312,
+        "height": 423,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 58,
+        "right": 316,
+        "bottom": 105,
+        "width": 312,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 55,
+      "cast": {
+        "x": 46.65625,
+        "y": 536,
+        "right": 277.328125,
+        "bottom": 564,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 118.828125,
+        "y": 15,
+        "right": 199.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 268
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 316
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "arena": {
+        "x": 4,
+        "y": 109,
+        "right": 386,
+        "bottom": 808,
+        "width": 382,
+        "height": 699,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 58,
+        "right": 386,
+        "bottom": 105,
+        "width": 382,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 55,
+      "cast": {
+        "x": 81.65625,
+        "y": 812,
+        "right": 312.328125,
+        "bottom": 840,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 153.828125,
+        "y": 15,
+        "right": 234.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 338
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 386
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "arena": {
+        "x": 4,
+        "y": 109,
+        "right": 386,
+        "bottom": 808,
+        "width": 382,
+        "height": 699,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 58,
+        "right": 386,
+        "bottom": 105,
+        "width": 382,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 55,
+      "cast": {
+        "x": 81.65625,
+        "y": 812,
+        "right": 312.328125,
+        "bottom": 840,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 153.828125,
+        "y": 15,
+        "right": 234.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 338
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 386
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "arena": {
+        "x": 4,
+        "y": 121,
+        "right": 764,
+        "bottom": 988,
+        "width": 760,
+        "height": 867,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 68,
+        "right": 764,
+        "bottom": 117,
+        "width": 760,
+        "height": 49,
+        "overflow": false
+      },
+      "hudBottom": 65,
+      "cast": {
+        "x": 270.65625,
+        "y": 992,
+        "right": 501.328125,
+        "bottom": 1020,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 391.71875,
+        "y": 4,
+        "right": 483.203125,
+        "bottom": 39,
+        "width": 91.484375,
+        "height": 35,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 668
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 716
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 764
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": false
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "arena": {
+        "x": 4,
+        "y": 110,
+        "right": 764,
+        "bottom": 988,
+        "width": 760,
+        "height": 878,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 59,
+        "right": 764,
+        "bottom": 106,
+        "width": 760,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 56,
+      "cast": {
+        "x": 270.65625,
+        "y": 992,
+        "right": 501.328125,
+        "bottom": 1020,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 343.84375,
+        "y": 15.484375,
+        "right": 424.390625,
+        "bottom": 27.484375,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 716
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 764
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "arena": {
+        "x": 4,
+        "y": 132,
+        "right": 1020,
+        "bottom": 732,
+        "width": 1016,
+        "height": 600,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 68,
+        "right": 1020,
+        "bottom": 128,
+        "width": 1016,
+        "height": 60,
+        "overflow": false
+      },
+      "hudBottom": 65,
+      "cast": {
+        "x": 398.65625,
+        "y": 736,
+        "right": 629.328125,
+        "bottom": 764,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 398.3125,
+        "y": 4,
+        "right": 489.796875,
+        "bottom": 39,
+        "width": 91.484375,
+        "height": 35,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 924
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 972
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1020
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": false
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "arena": {
+        "x": 4,
+        "y": 114,
+        "right": 1020,
+        "bottom": 732,
+        "width": 1016,
+        "height": 618,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 63,
+        "right": 1020,
+        "bottom": 110,
+        "width": 1016,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 60,
+      "cast": {
+        "x": 398.65625,
+        "y": 736,
+        "right": 629.328125,
+        "bottom": 764,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 475.4375,
+        "y": 17.5,
+        "right": 555.984375,
+        "bottom": 29.5,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 972
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1020
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "arena": {
+        "x": 4,
+        "y": 133,
+        "right": 1436,
+        "bottom": 864,
+        "width": 1432,
+        "height": 731,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 69,
+        "right": 1436,
+        "bottom": 129,
+        "width": 1432,
+        "height": 60,
+        "overflow": false
+      },
+      "hudBottom": 66,
+      "cast": {
+        "x": 606.65625,
+        "y": 868,
+        "right": 837.328125,
+        "bottom": 896,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 559.9375,
+        "y": 4.5,
+        "right": 651.421875,
+        "bottom": 39.5,
+        "width": 91.484375,
+        "height": 35,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1340
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1388
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1436
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "arena": {
+        "x": 4,
+        "y": 117,
+        "right": 1436,
+        "bottom": 864,
+        "width": 1432,
+        "height": 747,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 66,
+        "right": 1436,
+        "bottom": 113,
+        "width": 1432,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 63,
+      "cast": {
+        "x": 606.65625,
+        "y": 868,
+        "right": 837.328125,
+        "bottom": 896,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 685.0625,
+        "y": 18.984375,
+        "right": 765.609375,
+        "bottom": 30.984375,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1388
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1436
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "arena": {
+        "x": 164,
+        "y": 133,
+        "right": 1756,
+        "bottom": 1044,
+        "width": 1592,
+        "height": 911,
+        "overflow": false
+      },
+      "rail": {
+        "x": 164,
+        "y": 69,
+        "right": 1756,
+        "bottom": 129,
+        "width": 1592,
+        "height": 60,
+        "overflow": false
+      },
+      "hudBottom": 66,
+      "cast": {
+        "x": 846.65625,
+        "y": 1048,
+        "right": 1077.328125,
+        "bottom": 1076,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 779.9375,
+        "y": 4.5,
+        "right": 871.421875,
+        "bottom": 39.5,
+        "width": 91.484375,
+        "height": 35,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1660
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1708
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1756
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": false
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "arena": {
+        "x": 164,
+        "y": 117,
+        "right": 1756,
+        "bottom": 1044,
+        "width": 1592,
+        "height": 927,
+        "overflow": false
+      },
+      "rail": {
+        "x": 164,
+        "y": 66,
+        "right": 1756,
+        "bottom": 113,
+        "width": 1592,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 63,
+      "cast": {
+        "x": 846.65625,
+        "y": 1048,
+        "right": 1077.328125,
+        "bottom": 1076,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 925.0625,
+        "y": 18.984375,
+        "right": 1005.609375,
+        "bottom": 30.984375,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1708
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 1756
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": true
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "arena": {
+        "x": 4,
+        "y": 109,
+        "right": 564,
+        "bottom": 284,
+        "width": 560,
+        "height": 175,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 58,
+        "right": 564,
+        "bottom": 105,
+        "width": 560,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 55,
+      "cast": {
+        "x": 170.65625,
+        "y": 288,
+        "right": 401.328125,
+        "bottom": 316,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 242.828125,
+        "y": 15,
+        "right": 323.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 516
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 564
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": false
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "arena": {
+        "x": 4,
+        "y": 109,
+        "right": 564,
+        "bottom": 284,
+        "width": 560,
+        "height": 175,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 58,
+        "right": 564,
+        "bottom": 105,
+        "width": 560,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 55,
+      "cast": {
+        "x": 170.65625,
+        "y": 288,
+        "right": 401.328125,
+        "bottom": 316,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 242.828125,
+        "y": 15,
+        "right": 323.375,
+        "bottom": 27,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 516
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 564
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "arena": {
+        "x": 4,
+        "y": 110,
+        "right": 840,
+        "bottom": 354,
+        "width": 836,
+        "height": 244,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 59,
+        "right": 840,
+        "bottom": 106,
+        "width": 836,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 56,
+      "cast": {
+        "x": 308.65625,
+        "y": 358,
+        "right": 539.328125,
+        "bottom": 386,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 382.40625,
+        "y": 15.5,
+        "right": 462.953125,
+        "bottom": 27.5,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 792
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 840
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": false
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "arena": {
+        "x": 4,
+        "y": 110,
+        "right": 840,
+        "bottom": 354,
+        "width": 836,
+        "height": 244,
+        "overflow": false
+      },
+      "rail": {
+        "x": 4,
+        "y": 59,
+        "right": 840,
+        "bottom": 106,
+        "width": 836,
+        "height": 47,
+        "overflow": false
+      },
+      "hudBottom": 56,
+      "cast": {
+        "x": 308.65625,
+        "y": 358,
+        "right": 539.328125,
+        "bottom": 386,
+        "width": 230.671875,
+        "height": 28,
+        "overflow": false
+      },
+      "combo": {
+        "x": 382.40625,
+        "y": 15.5,
+        "right": 462.953125,
+        "bottom": 27.5,
+        "width": 80.546875,
+        "height": 12,
+        "overflow": false
+      },
+      "controls": [
+        {
+          "width": 44,
+          "height": 44,
+          "right": 792
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "right": 840
+        }
+      ],
+      "noPageOverflow": true,
+      "cooldowns": 8,
+      "cooldownOverflow": false,
+      "readoutOverflow": false,
+      "errors": [],
+      "compact": true
+    }
+  ],
+  "limitations": [
+    "Chrome emulation; physical devices and listening tests were not performed."
+  ],
+  "altLayouts": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "arenaBottom": 436,
+      "arenaRight": 316,
+      "arenaHeight": 327,
+      "items": [
+        {
+          "width": 114.375,
+          "height": 28,
+          "top": 440,
+          "left": 104.8125,
+          "right": 219.1875,
+          "bottom": 468
+        },
+        {
+          "width": 56,
+          "height": 44,
+          "top": 472,
+          "left": 46,
+          "right": 102,
+          "bottom": 516
+        },
+        {
+          "width": 56,
+          "height": 44,
+          "top": 472,
+          "left": 106,
+          "right": 162,
+          "bottom": 516
+        },
+        {
+          "width": 56,
+          "height": 44,
+          "top": 472,
+          "left": 166,
+          "right": 222,
+          "bottom": 516
+        },
+        {
+          "width": 56,
+          "height": 44,
+          "top": 472,
+          "left": 226,
+          "right": 282,
+          "bottom": 516
+        },
+        {
+          "width": 56,
+          "height": 44,
+          "top": 520,
+          "left": 46,
+          "right": 102,
+          "bottom": 564
+        },
+        {
+          "width": 56,
+          "height": 44,
+          "top": 520,
+          "left": 106,
+          "right": 162,
+          "bottom": 564
+        },
+        {
+          "width": 56,
+          "height": 44,
+          "top": 520,
+          "left": 166,
+          "right": 222,
+          "bottom": 564
+        },
+        {
+          "width": 56,
+          "height": 44,
+          "top": 520,
+          "left": 226,
+          "right": 282,
+          "bottom": 564
+        }
+      ],
+      "buttons": 8
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "arenaBottom": 284,
+      "arenaRight": 460,
+      "arenaHeight": 175,
+      "items": [
+        {
+          "width": 114.375,
+          "height": 28,
+          "top": 288,
+          "left": 228.8125,
+          "right": 343.1875,
+          "bottom": 316
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 93,
+          "left": 470,
+          "right": 514,
+          "bottom": 137
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 93,
+          "left": 518,
+          "right": 562,
+          "bottom": 137
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 141,
+          "left": 470,
+          "right": 514,
+          "bottom": 185
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 141,
+          "left": 518,
+          "right": 562,
+          "bottom": 185
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 189,
+          "left": 470,
+          "right": 514,
+          "bottom": 233
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 189,
+          "left": 518,
+          "right": 562,
+          "bottom": 233
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 237,
+          "left": 470,
+          "right": 514,
+          "bottom": 281
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 237,
+          "left": 518,
+          "right": 562,
+          "bottom": 281
+        }
+      ],
+      "buttons": 8
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "arenaBottom": 354,
+      "arenaRight": 736,
+      "arenaHeight": 244,
+      "items": [
+        {
+          "width": 114.375,
+          "height": 28,
+          "top": 358,
+          "left": 366.8125,
+          "right": 481.1875,
+          "bottom": 386
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 128.5,
+          "left": 746,
+          "right": 790,
+          "bottom": 172.5
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 128.5,
+          "left": 794,
+          "right": 838,
+          "bottom": 172.5
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 176.5,
+          "left": 746,
+          "right": 790,
+          "bottom": 220.5
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 176.5,
+          "left": 794,
+          "right": 838,
+          "bottom": 220.5
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 224.5,
+          "left": 746,
+          "right": 790,
+          "bottom": 268.5
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 224.5,
+          "left": 794,
+          "right": 838,
+          "bottom": 268.5
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 272.5,
+          "left": 746,
+          "right": 790,
+          "bottom": 316.5
+        },
+        {
+          "width": 44,
+          "height": 44,
+          "top": 272.5,
+          "left": 794,
+          "right": 838,
+          "bottom": 316.5
+        }
+      ],
+      "buttons": 8
+    }
+  ],
+  "ok": true
+}

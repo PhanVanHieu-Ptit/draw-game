@@ -1,0 +1,1459 @@
+{
+  "game": [
+    {
+      "width": 320,
+      "height": 568,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 320,
+        "height": 568,
+        "scrollWidth": 320,
+        "overflow": [],
+        "arena": {
+          "x": 12,
+          "y": 274,
+          "width": 296,
+          "height": 196,
+          "right": 308,
+          "bottom": 470
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "compact",
+        "arena": {
+          "width": 308,
+          "height": 445
+        },
+        "zoom": 0.72
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 568,
+        "height": 320,
+        "scrollWidth": 568,
+        "overflow": [],
+        "arena": {
+          "x": 14,
+          "y": 118,
+          "width": 540,
+          "height": 148,
+          "right": 554,
+          "bottom": 266
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "compact",
+        "arena": {
+          "width": 556,
+          "height": 197
+        },
+        "zoom": 0.72
+      }
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 360,
+        "height": 640,
+        "scrollWidth": 360,
+        "overflow": [],
+        "arena": {
+          "x": 12,
+          "y": 274,
+          "width": 336,
+          "height": 268,
+          "right": 348,
+          "bottom": 542
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "compact",
+        "arena": {
+          "width": 348,
+          "height": 517
+        },
+        "zoom": 0.72
+      }
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 640,
+        "height": 360,
+        "scrollWidth": 640,
+        "overflow": [],
+        "arena": {
+          "x": 14,
+          "y": 118,
+          "width": 612,
+          "height": 188,
+          "right": 626,
+          "bottom": 306
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "compact",
+        "arena": {
+          "width": 628,
+          "height": 237
+        },
+        "zoom": 0.72
+      }
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 375,
+        "height": 667,
+        "scrollWidth": 375,
+        "overflow": [],
+        "arena": {
+          "x": 12,
+          "y": 274,
+          "width": 351,
+          "height": 295,
+          "right": 363,
+          "bottom": 569
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "compact",
+        "arena": {
+          "width": 363,
+          "height": 544
+        },
+        "zoom": 0.72
+      }
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 667,
+        "height": 375,
+        "scrollWidth": 667,
+        "overflow": [],
+        "arena": {
+          "x": 14,
+          "y": 118,
+          "width": 639,
+          "height": 203,
+          "right": 653,
+          "bottom": 321
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "compact",
+        "arena": {
+          "width": 655,
+          "height": 252
+        },
+        "zoom": 0.72
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "overflow": [],
+        "arena": {
+          "x": 12,
+          "y": 274,
+          "width": 366,
+          "height": 472,
+          "right": 378,
+          "bottom": 746
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "compact",
+        "arena": {
+          "width": 378,
+          "height": 721
+        },
+        "zoom": 0.72
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 844,
+        "height": 390,
+        "scrollWidth": 844,
+        "overflow": [],
+        "arena": {
+          "x": 14,
+          "y": 118,
+          "width": 816,
+          "height": 218,
+          "right": 830,
+          "bottom": 336
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "compact",
+        "arena": {
+          "width": 832,
+          "height": 267
+        },
+        "zoom": 0.72
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 430,
+        "height": 932,
+        "scrollWidth": 430,
+        "overflow": [],
+        "arena": {
+          "x": 12,
+          "y": 274,
+          "width": 406,
+          "height": 560,
+          "right": 418,
+          "bottom": 834
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "compact",
+        "arena": {
+          "width": 418,
+          "height": 809
+        },
+        "zoom": 0.7464285714285714
+      }
+    },
+    {
+      "width": 932,
+      "height": 430,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 932,
+        "height": 430,
+        "scrollWidth": 932,
+        "overflow": [],
+        "arena": {
+          "x": 14,
+          "y": 118,
+          "width": 904,
+          "height": 258,
+          "right": 918,
+          "bottom": 376
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "compact",
+        "arena": {
+          "width": 920,
+          "height": 307
+        },
+        "zoom": 0.72
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 768,
+        "height": 1024,
+        "scrollWidth": 768,
+        "overflow": [],
+        "arena": {
+          "x": 18,
+          "y": 214,
+          "width": 732,
+          "height": 712,
+          "right": 750,
+          "bottom": 926
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "comfortable",
+        "arena": {
+          "width": 756,
+          "height": 884
+        },
+        "zoom": 1
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 1024,
+        "height": 768,
+        "scrollWidth": 1024,
+        "overflow": [],
+        "arena": {
+          "x": 18,
+          "y": 214,
+          "width": 988,
+          "height": 456,
+          "right": 1006,
+          "bottom": 670
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "roomy",
+        "arena": {
+          "width": 1012,
+          "height": 596
+        },
+        "zoom": 1
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 1280,
+        "height": 800,
+        "scrollWidth": 1280,
+        "overflow": [],
+        "arena": {
+          "x": 18,
+          "y": 214,
+          "width": 1244,
+          "height": 488,
+          "right": 1262,
+          "bottom": 702
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "roomy",
+        "arena": {
+          "width": 1268,
+          "height": 628
+        },
+        "zoom": 1
+      }
+    },
+    {
+      "width": 800,
+      "height": 1280,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 800,
+        "height": 1280,
+        "scrollWidth": 800,
+        "overflow": [],
+        "arena": {
+          "x": 18,
+          "y": 214,
+          "width": 764,
+          "height": 968,
+          "right": 782,
+          "bottom": 1182
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "comfortable",
+        "arena": {
+          "width": 788,
+          "height": 1140
+        },
+        "zoom": 1
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 1440,
+        "height": 900,
+        "scrollWidth": 1440,
+        "overflow": [],
+        "arena": {
+          "x": 18,
+          "y": 214,
+          "width": 1404,
+          "height": 588,
+          "right": 1422,
+          "bottom": 802
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "roomy",
+        "arena": {
+          "width": 1428,
+          "height": 728
+        },
+        "zoom": 1
+      }
+    },
+    {
+      "width": 900,
+      "height": 1440,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 900,
+        "height": 1440,
+        "scrollWidth": 900,
+        "overflow": [],
+        "arena": {
+          "x": 18,
+          "y": 214,
+          "width": 864,
+          "height": 1128,
+          "right": 882,
+          "bottom": 1342
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "comfortable",
+        "arena": {
+          "width": 888,
+          "height": 1300
+        },
+        "zoom": 1
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 1920,
+        "height": 1080,
+        "scrollWidth": 1920,
+        "overflow": [],
+        "arena": {
+          "x": 178,
+          "y": 214,
+          "width": 1564,
+          "height": 768,
+          "right": 1742,
+          "bottom": 982
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "roomy",
+        "arena": {
+          "width": 1588,
+          "height": 908
+        },
+        "zoom": 1
+      }
+    },
+    {
+      "width": 1080,
+      "height": 1920,
+      "checks": {
+        "noHorizontalOverflow": true,
+        "menuButtonsReachable": true,
+        "dialogControlsReachable": true,
+        "hudAndArenaDoNotOverlap": true,
+        "controlsVisibleAnd44px": true,
+        "essentialHudDoesNotOverlap": true,
+        "canvasAndDprMatch": true,
+        "pointerCoordinatesAccurate": true,
+        "noScrollWhileDrawing": true,
+        "alternativeRunesFit": true,
+        "practiceFits": true,
+        "practiceControlsClear": true,
+        "practiceDrawingSurfaceClear": true,
+        "noRuntimeErrors": true
+      },
+      "dialogs": {
+        "settings-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "companion-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "codex-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        },
+        "story-screen": {
+          "active": true,
+          "reachable": true,
+          "noOverflow": true
+        }
+      },
+      "layout": {
+        "width": 1080,
+        "height": 1920,
+        "scrollWidth": 1080,
+        "overflow": [],
+        "arena": {
+          "x": 18,
+          "y": 214,
+          "width": 1044,
+          "height": 1608,
+          "right": 1062,
+          "bottom": 1822
+        },
+        "controls": []
+      },
+      "playingLayout": {
+        "mode": "roomy",
+        "arena": {
+          "width": 1068,
+          "height": 1748
+        },
+        "zoom": 1
+      }
+    }
+  ],
+  "density": [
+    {
+      "width": 320,
+      "height": 568,
+      "dpr": 1,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "dpr": 1.5,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "dpr": 2,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "dpr": 3,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "dpr": 1,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "dpr": 1.5,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "dpr": 2,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "dpr": 3,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dpr": 1,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dpr": 1.5,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "dpr": 3,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "dpr": 1,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "dpr": 1.5,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "dpr": 2,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "dpr": 3,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "dpr": 1,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "dpr": 1.5,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "dpr": 2,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "dpr": 3,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1.5,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 2,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 3,
+      "checks": {
+        "densityDoesNotChangeWorld": true,
+        "uniformScaleAndBuffer": true,
+        "realPointerMapping": true
+      }
+    }
+  ],
+  "admin": [],
+  "resize": {
+    "strokeStartedBeforeRotation": true,
+    "rotationPausesAndPreservesRun": true,
+    "rotationBackPreservesRun": true,
+    "interruptedStrokeCancelled": true,
+    "safeInsets": true,
+    "pointerAfterResizeAndInsets": true
+  },
+  "notes": [
+    "Chrome viewport/touch emulation; no physical-device or OS-keyboard testing. Admin data uses local fixtures."
+  ],
+  "meta": {
+    "date": "2026-12-14T15:00:28.781Z",
+    "chrome": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  }
+}

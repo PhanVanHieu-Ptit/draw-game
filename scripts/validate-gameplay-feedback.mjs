@@ -13,7 +13,7 @@ fs.mkdirSync(`${out}/screenshots`, { recursive: true });
 const b = new Bench({});
 const report = { checks: [], layouts: [], limitations: ['Chrome emulation; physical devices and listening tests were not performed.'] };
 const check = (name, pass) => { report.checks.push({ name, pass: !!pass }); if (!pass) console.error(`FAIL: ${name}`); };
-const settle = p => p.eval('new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))');
+const settle = p => p.eval('new Promise(r => {let n=6;const next=()=>--n?requestAnimationFrame(next):r();requestAnimationFrame(next)})');
 async function screenshot(page, name) {
   // The simulation is stopped for fixtures. Paint again after ResizeObserver settles,
   // otherwise a viewport change can clear the canvas between render and capture.
@@ -97,14 +97,29 @@ try {
     const m=await page.eval(`(() => {
       const arena=document.getElementById('game-arena').getBoundingClientRect();
       const items=[...document.querySelectorAll('#rune-pad button,#gesture-feedback,.gesture-hint.show')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height,top:r.top,left:r.left,right:r.right,bottom:r.bottom};});
-      return {arenaBottom:arena.bottom,arenaHeight:arena.height,items,buttons:document.querySelectorAll('#rune-pad button').length};
+      return {arenaBottom:arena.bottom,arenaRight:arena.right,arenaHeight:arena.height,items,buttons:document.querySelectorAll('#rune-pad button').length};
     })()`);
     (report.altLayouts ||= []).push({viewport:[width,height],...m});
-    check(`${width}x${height}: alternative input and incorrect-gesture hint stay outside arena`,m.buttons===8&&m.items.every(i=>i.top>=m.arenaBottom-1&&i.left>=0&&i.right<=width+1&&i.bottom<=height+1));
+    check(`${width}x${height}: alternative input and incorrect-gesture hint stay outside arena`,m.buttons===8&&m.items.every(i=>(i.top>=m.arenaBottom-1||i.left>=m.arenaRight-1)&&i.left>=0&&i.right<=width+1&&i.bottom<=height+1));
     await screenshot(page,`${width}x${height}-rune-pad`);
     await page.eval(`__ARCANE_GAME__.settings.set('altInput',false)`);
     await settle(page);
   }
+  await page.send('Emulation.setDeviceMetricsOverride',{width:568,height:320,deviceScaleFactor:3,mobile:false});
+  await page.eval(`(() => {
+    const g=__ARCANE_GAME__;if(g.stateMachine.getCurrentStateName()!=='PLAYING')g.stateMachine.changeState('PLAYING');g.cancelResumeCountdown();g.settings.set('altInput',true);
+    for(const [name,value] of Object.entries({sat:24,sab:34,sal:44,sar:44}))document.documentElement.style.setProperty('--'+name,value+'px');
+  })()`);
+  await settle(page);
+  check('short landscape safe areas keep rune targets clear of the arena and threat rail',await page.eval(`(() => {
+    const a=document.getElementById('game-arena').getBoundingClientRect(),rail=document.getElementById('game-notices').getBoundingClientRect();
+    const clear=(r,b)=>r.right<=b.left+1||r.left>=b.right-1||r.bottom<=b.top+1||r.top>=b.bottom-1;
+    return [...document.querySelectorAll('#rune-pad button')].every(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=44&&r.right<=innerWidth-44&&r.top>=24&&r.bottom<=innerHeight-34&&clear(r,a)&&clear(r,rail)});
+  })()`));
+  await screenshot(page,'landscape-safe-areas');
+  await page.eval(`(() => {__ARCANE_GAME__.settings.set('altInput',false);for(const name of ['sat','sab','sal','sar'])document.documentElement.style.removeProperty('--'+name)})()`);
+  await page.send('Emulation.setDeviceMetricsOverride',{width:844,height:390,deviceScaleFactor:1,mobile:false});
+  await settle(page);
   check('urgent target hides routine dialogue and toasts',await page.eval(`(() => {
     const g=__ARCANE_GAME__;g.uiManager.dialogueToast.classList.add('show');g.uiManager.meta.showToast('routine');
     g.uiManager.updateGameplayFeedback(0);
@@ -116,6 +131,7 @@ try {
     g.uiManager.showGameplayNotice('CHUYỂN PHA','#fff',4);
     g.uiManager.showGameplayNotice('routine','#fff');
     g.uiManager.updateGameplayFeedback(0);
+    g.uiManager.renderGameplayFeedback();
     return g.uiManager.gameplayNotice.textContent==='CHUYỂN PHA'&&document.getElementById('boss-label').textContent.includes('CHUYỂN PHA');
   })()`));
   check('cooldown attempt changes no HP, score, combo or ready time',await page.eval(`(() => {
