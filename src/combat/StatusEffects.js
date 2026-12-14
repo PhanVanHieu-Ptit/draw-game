@@ -7,11 +7,16 @@ export class StatusEffects {
   apply(id, duration, strength = 1) {
     if (!this.definitions[id] || !Number.isFinite(duration) || duration <= 0) return false;
     const old = this.active.get(id);
-    this.active.set(id, { remaining: Math.max(old?.remaining || 0, duration), strength });
+    if (old) {
+      old.remaining = Math.max(old.remaining, duration);
+      old.strength = strength;
+    } else {
+      this.active.set(id, { remaining: duration, strength });
+    }
     return true;
   }
   tick(dt) {
-    if (!Number.isFinite(dt) || dt <= 0) return;
+    if (this.active.size === 0 || !Number.isFinite(dt) || dt <= 0) return;
     for (const [id, effect] of this.active) {
       effect.remaining -= dt;
       if (effect.remaining <= 0) this.active.delete(id);
@@ -19,6 +24,7 @@ export class StatusEffects {
   }
   clear() { this.active.clear(); }
   get speedMultiplier() {
+    if (this.active.size === 0) return 1;
     let scale = 1;
     for (const [id] of this.active) scale *= this.definitions[id].speedMultiplier ?? 1;
     return scale;

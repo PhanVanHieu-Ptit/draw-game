@@ -11,6 +11,7 @@
     { "id": "screen-mode", "file": "tests/screen-mode.test.js", "area": "mobile" },
     { "id": "gameplay-feedback", "file": "tests/gameplay-feedback.test.js", "area": "gameplay" },
     { "id": "combat", "file": "tests/combat.test.js", "area": "combat" },
+    { "id": "combat-performance", "file": "tests/combat-performance.test.js", "area": "performance" },
     { "id": "pointer-input", "file": "tests/pointer-input.test.js", "area": "gestures" },
     { "id": "gesture-recognition", "file": "tests/gesture-recognition.test.js", "area": "gestures" },
     { "id": "gesture-enhancements", "file": "test-gesture-enhancements.js", "area": "gestures" },

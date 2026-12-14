@@ -114,11 +114,16 @@ export class ParticleSystem {
   }
 
   /**
-   * Cap the number of simultaneously live particles (clamped to the pre-allocated pool).
+   * Cap live particles to the pre-allocated pool. Zero disables emission and clears live particles.
    * @param {number} limit
    */
   setActiveLimit(limit) {
-    this.activeLimit = Math.max(1, Math.min(this.maxParticles, Math.floor(limit)));
+    if (!Number.isFinite(limit)) return;
+    this.activeLimit = Math.max(0, Math.min(this.maxParticles, Math.floor(limit)));
+    // A quality downgrade takes effect now, including particles already on screen.
+    while (this.activeParticleCount > this.activeLimit) {
+      this.particlePool[--this.activeParticleCount].reset();
+    }
   }
 
   /**
@@ -179,14 +184,9 @@ export class ParticleSystem {
       p.active = true;
       return p;
     }
-    // Pool exhausted: recycle the oldest active particle (index 0)
-    const p = this.particlePool[0];
-    // Move it to the end of active pool
-    this.particlePool.copyWithin(0, 1, this.activeParticleCount);
-    this.particlePool[this.activeParticleCount - 1] = p;
-    p.reset();
-    p.active = true;
-    return p;
+    // Effects are expendable. Stop emission at the budget instead of shifting the
+    // entire active pool for every spark in a multi-target hit (O(bursts * particles)).
+    return null;
   }
 
   /**
@@ -625,18 +625,21 @@ export class ParticleSystem {
       const alpha = Math.max(0, Math.min(1, p.life));
       ctx.globalAlpha = alpha;
 
-      if (glow && p.type !== 'ring' && typeof ctx.drawImage === 'function') {
+      if (p.type !== 'ring' && typeof ctx.drawImage === 'function') {
         const sprite = this._getParticleSprite(p, dpr);
         if (sprite) {
+          const size = p.type === 'magic_spark' ? p.size * (0.3 + 0.7 * p.life)
+            : p.type === 'smoke' ? p.size : Math.max(p.type === 'gravity_spark' ? 0.6 : 0.5, p.size * p.life);
+          const half = sprite.half * size / sprite.size;
           ctx.shadowBlur = 0;
           if (p.type === 'magic_spark' && p.rotation) {
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rotation);
-            ctx.drawImage(sprite.canvas, -sprite.half, -sprite.half, sprite.half * 2, sprite.half * 2);
+            ctx.drawImage(sprite.canvas, -half, -half, half * 2, half * 2);
             ctx.restore();
           } else {
-            ctx.drawImage(sprite.canvas, p.x - sprite.half, p.y - sprite.half, sprite.half * 2, sprite.half * 2);
+            ctx.drawImage(sprite.canvas, p.x - half, p.y - half, half * 2, half * 2);
           }
           continue;
         }
@@ -644,13 +647,18 @@ export class ParticleSystem {
 
       if (p.type === 'ring') {
         ctx.strokeStyle = p.color;
-        ctx.lineWidth = Math.max(1, 3.0 * p.life);
-        if (glow) {
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 12;
-        }
+        ctx.shadowBlur = 0;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        // Expanding rings cannot share a fixed raster without stretching their line
+        // width. A translucent wide stroke avoids a live blur for each target.
+        if (glow) {
+          ctx.globalAlpha = alpha * 0.22;
+          ctx.lineWidth = Math.max(2, 9 * p.life);
+          ctx.stroke();
+          ctx.globalAlpha = alpha;
+        }
+        ctx.lineWidth = Math.max(1, 3.0 * p.life);
         ctx.stroke();
       } else if (p.type === 'magic_spark') {
         const s = p.size * (0.3 + 0.7 * p.life);
@@ -746,17 +754,16 @@ export class ParticleSystem {
     const magic = p.type === 'magic_spark';
     const gravity = p.type === 'gravity_spark';
     const smoke = p.type === 'smoke';
-    const rawSize = magic ? p.size * (0.3 + 0.7 * p.life)
-      : smoke ? p.size : Math.max(gravity ? 0.6 : 0.5, p.size * p.life);
-    // Quarter-pixel bins keep a shrinking particle smooth while allowing nearby sizes to share a sprite.
-    const size = Math.max(0.5, Math.round(rawSize * 4) / 4);
+    // Rasterise once per shape/colour, then scale at draw time. Size/life bins used
+    // to churn the 256-entry cache during mass hits, rebuilding blurred canvases.
+    const size = smoke ? 8 : 4;
     const core = magic || (gravity && p.life > 0.4);
-    const key = `${p.type}|${p.color}|${size}|${core}`;
+    const key = `${p.type}|${p.color}|${core}|${this.glow}`;
     if (this._sprites.has(key)) return this._sprites.get(key);
     let sprite = null;
     try {
-      const blur = magic ? 10 : gravity ? 9 : smoke ? 14 : 8;
-      const half = Math.ceil(size * (magic ? 1.8 : 1) + blur * 2 / dpr + 2);
+      const blur = this.glow ? (magic ? 10 : gravity ? 9 : smoke ? 14 : 8) : 0;
+      const half = Math.ceil(size * (!this.glow && !smoke ? 2.6 : magic ? 1.8 : 1) + blur * 2 / dpr + 2);
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = Math.ceil(half * 2 * dpr);
       const g = canvas.getContext('2d');
@@ -764,6 +771,13 @@ export class ParticleSystem {
         g.setTransform(dpr, 0, 0, dpr, half * dpr, half * dpr);
         g.fillStyle = g.shadowColor = p.color;
         g.shadowBlur = blur;
+        if (!this.glow && !smoke) {
+          g.globalAlpha = 0.28;
+          g.beginPath();
+          g.arc(0, 0, size * (magic ? 2.6 : 2.4), 0, Math.PI * 2);
+          g.fill();
+          g.globalAlpha = 1;
+        }
         g.beginPath();
         if (magic) {
           const s = size * 1.8;
@@ -780,12 +794,52 @@ export class ParticleSystem {
           g.arc(0, 0, magic ? Math.max(0.8, size * 0.45) : size * 0.45, 0, Math.PI * 2);
           g.fill();
         }
-        sprite = { canvas, half };
+        sprite = { canvas, half, size };
       }
     } catch (e) { /* Keep the vector renderer on browsers without an offscreen 2D context. */ }
     if (this._sprites.size >= 256) this._sprites.delete(this._sprites.keys().next().value);
     this._sprites.set(key, sprite);
     return sprite;
+  }
+
+  /** Shared projectile head raster; quality and DPR are part of the cache identity. */
+  renderProjectileHead(ctx, projectile) {
+    if (typeof ctx.drawImage !== 'function' || typeof document === 'undefined' || !document.createElement) return false;
+    const dpr = ctx.canvas && ctx.canvas.clientWidth > 0 ? ctx.canvas.width / ctx.canvas.clientWidth : 1;
+    if (dpr !== this._spriteDpr) {
+      this._sprites.clear();
+      this._spriteDpr = dpr;
+    }
+    const { radius, color, glowColor } = projectile;
+    const key = `projectile|${radius}|${color}|${glowColor}|${this.glow}`;
+    let sprite = this._sprites.get(key);
+    if (sprite === undefined) {
+      sprite = null;
+      try {
+        const blur = this.glow ? 16 : 0;
+        const half = Math.ceil(radius + 5 + blur * 2 / dpr);
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = Math.ceil(half * 2 * dpr);
+        const g = canvas.getContext('2d');
+        if (g) {
+          g.setTransform(dpr, 0, 0, dpr, half * dpr, half * dpr);
+          g.fillStyle = '#ffffff';
+          g.shadowColor = glowColor;
+          g.shadowBlur = blur;
+          g.beginPath(); g.arc(0, 0, radius, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = color;
+          g.lineWidth = 2.5;
+          g.beginPath(); g.arc(0, 0, radius + 3, 0, Math.PI * 2); g.stroke();
+          sprite = { canvas, half };
+        }
+      } catch (e) { /* Standalone/vector fallback remains available. */ }
+      if (this._sprites.size >= 256) this._sprites.delete(this._sprites.keys().next().value);
+      this._sprites.set(key, sprite);
+    }
+    if (!sprite) return false;
+    ctx.shadowBlur = 0;
+    ctx.drawImage(sprite.canvas, projectile.x - sprite.half, projectile.y - sprite.half, sprite.half * 2, sprite.half * 2);
+    return true;
   }
 
   /**

@@ -1,0 +1,29 @@
+{
+  "label": "before",
+  "node": "v22.22.3",
+  "particles": 700,
+  "bursts": 10000,
+  "samples": [
+    {
+      "trial": 0,
+      "ms": 2304.247833,
+      "active": 700
+    },
+    {
+      "trial": 1,
+      "ms": 2264.161958,
+      "active": 700
+    },
+    {
+      "trial": 2,
+      "ms": 2244.314292,
+      "active": 700
+    },
+    {
+      "trial": 3,
+      "ms": 2243.6860000000006,
+      "active": 700
+    }
+  ],
+  "note": "Isolated saturated-pool emission CPU benchmark, not browser FPS. First trial includes JIT warmup. Excess visual emissions may be dropped."
+}

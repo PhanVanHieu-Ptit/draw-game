@@ -1,0 +1,262 @@
+{
+  "label": "after",
+  "seconds": 4,
+  "trials": 1,
+  "rows": [
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "scenario": "spells100",
+      "trial": 1,
+      "seconds": 4,
+      "frames": 239,
+      "fps": 59.6,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.8,
+      "jsUpdateMs": 0.224,
+      "jsRenderMs": 2.839,
+      "jsRenderP95": 5.1,
+      "mainThreadBusyPct": 31,
+      "scriptPct": 16,
+      "layoutPct": 1.21,
+      "stylePct": 2.02,
+      "styleRecalcs": 730,
+      "layouts": 399,
+      "rendererCpuPct": 53.4,
+      "gpuCpuPct": 43.9,
+      "browserCpuPct": 1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.8,
+      "nodes": 2822,
+      "listeners": 443,
+      "tierAfter": "high",
+      "particlesAfter": 743,
+      "enemiesAfter": 100,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 239,
+        "mean": 16.66317991631799,
+        "p95": 17.5,
+        "p99": 17.800000000745058
+      },
+      "retainedHeapBeforeMB": 3.8329505920410156,
+      "retainedHeapAfterMB": 4.821704864501953,
+      "peakParticles": 800,
+      "peakProjectiles": 300,
+      "minEnemies": 15,
+      "maxEnemies": 100,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 5348,
+        "playerNarrow": 0,
+        "projectileCandidates": 6626,
+        "projectileNarrow": 404,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 5348,
+            "ms": 1.300000011920929
+          },
+          "playerCollision": {
+            "calls": 5348,
+            "ms": 0.6000000089406967
+          },
+          "projectileUpdate": {
+            "calls": 7026,
+            "ms": 3.100000012665987
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 2.699999999254942
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 53.60000001266599
+          },
+          "enemyRender": {
+            "calls": 5148,
+            "ms": 71.19999998807907
+          },
+          "projectileRender": {
+            "calls": 6426,
+            "ms": 10.300000011920929
+          },
+          "hitEmission": {
+            "calls": 200,
+            "ms": 0.30000000074505806
+          },
+          "deathEmission": {
+            "calls": 200,
+            "ms": 0.09999999776482582
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "scenario": "spells100",
+      "trial": 1,
+      "seconds": 4,
+      "frames": 234,
+      "fps": 58.2,
+      "frameMs": {
+        "mean": 17.02,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 33.4,
+        "max": 33.4
+      },
+      "pctOver20ms": 2.1,
+      "pctOver33ms": 0.9,
+      "pctOver50ms": 0,
+      "renderFps": 58.5,
+      "jsUpdateMs": 0.554,
+      "jsRenderMs": 7.854,
+      "jsRenderP95": 12.2,
+      "mainThreadBusyPct": 74.3,
+      "scriptPct": 44,
+      "layoutPct": 2.35,
+      "stylePct": 5.14,
+      "styleRecalcs": 467,
+      "layouts": 235,
+      "rendererCpuPct": 109.6,
+      "gpuCpuPct": 28.1,
+      "browserCpuPct": 0.4,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 6.5,
+      "nodes": 2818,
+      "listeners": 495,
+      "tierAfter": "medium",
+      "particlesAfter": 380,
+      "enemiesAfter": 81,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 235,
+        "mean": 17.097872340425532,
+        "p95": 22.400000002235174,
+        "p99": 27.5
+      },
+      "retainedHeapBeforeMB": 3.4047698974609375,
+      "retainedHeapAfterMB": 4.636634826660156,
+      "peakParticles": 380,
+      "peakProjectiles": 300,
+      "minEnemies": 28,
+      "maxEnemies": 100,
+      "diagnostics": {
+        "steps": 63,
+        "playerCandidates": 5879,
+        "playerNarrow": 0,
+        "projectileCandidates": 3127,
+        "projectileNarrow": 196,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 5879,
+            "ms": 5.599999997764826
+          },
+          "playerCollision": {
+            "calls": 5879,
+            "ms": 4.100000001490116
+          },
+          "particleUpdate": {
+            "calls": 63,
+            "ms": 3.800000000745058
+          },
+          "particleRender": {
+            "calls": 54,
+            "ms": 160.29999999701977
+          },
+          "enemyRender": {
+            "calls": 4969,
+            "ms": 310.99999998882413
+          },
+          "projectileUpdate": {
+            "calls": 3327,
+            "ms": 8.900000002235174
+          },
+          "projectileRender": {
+            "calls": 1677,
+            "ms": 18.199999999254942
+          },
+          "hitEmission": {
+            "calls": 100,
+            "ms": 0
+          },
+          "deathEmission": {
+            "calls": 100,
+            "ms": 0.10000000149011612
+          }
+        }
+      },
+      "errors": []
+    }
+  ],
+  "limitations": [
+    "Headless Chrome on one host. Mobile uses viewport/touch/DPR and 4x CPU emulation, not a physical phone.",
+    "Enemy counts use controlled moving fixtures; spells100 fires 15 casts in one task every 750ms and refills killed targets every 150ms.",
+    "Fixed quality and 60 FPS target. No recording. Production enemy movement, animation, combat, particle update and drawing remain enabled.",
+    "Frame intervals are actual game render intervals. JS timings exclude deferred GPU/raster work; heap excludes textures and audio buffers.",
+    "Collision/stage counters run in a separate one-second pass. Narrow checks count circle-distance tests after AABB rejection.",
+    "Retained heap uses forced GC outside the timing window; short samples do not establish absence of long-term memory leaks."
+  ],
+  "meta": {
+    "date": "2026-12-13T01:47:15.612Z",
+    "chrome": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  }
+}

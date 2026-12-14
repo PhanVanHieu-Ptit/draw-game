@@ -1,0 +1,4070 @@
+{
+  "label": "after",
+  "seconds": 5,
+  "trials": 2,
+  "rows": [
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "scenario": "10",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.053,
+      "jsRenderMs": 0.96,
+      "jsRenderP95": 2,
+      "mainThreadBusyPct": 11.5,
+      "scriptPct": 5.4,
+      "layoutPct": 0.32,
+      "stylePct": 0.68,
+      "styleRecalcs": 311,
+      "layouts": 200,
+      "rendererCpuPct": 16.9,
+      "gpuCpuPct": 25.3,
+      "browserCpuPct": 6.4,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.7,
+      "nodes": 2609,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.66655518394898,
+        "p95": 17.400000002235174,
+        "p99": 17.600000001490116
+      },
+      "retainedHeapBeforeMB": 3.2051239013671875,
+      "retainedHeapAfterMB": 3.703777313232422,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 10,
+      "maxEnemies": 10,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 600,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 600,
+            "ms": 0.7000000029802322
+          },
+          "playerCollision": {
+            "calls": 600,
+            "ms": 0.6000000052154064
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.29999999329447746
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0.10000000149011612
+          },
+          "enemyRender": {
+            "calls": 600,
+            "ms": 28.5
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "scenario": "10",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.086,
+      "jsRenderMs": 1.433,
+      "jsRenderP95": 2.1,
+      "mainThreadBusyPct": 16.5,
+      "scriptPct": 8.1,
+      "layoutPct": 0.47,
+      "stylePct": 0.94,
+      "styleRecalcs": 310,
+      "layouts": 204,
+      "rendererCpuPct": 23.5,
+      "gpuCpuPct": 35.4,
+      "browserCpuPct": 0.4,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.3,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.664882943146303,
+        "p95": 17.5,
+        "p99": 17.699999999254942
+      },
+      "retainedHeapBeforeMB": 3.160259246826172,
+      "retainedHeapAfterMB": 3.6957054138183594,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 10,
+      "maxEnemies": 10,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 600,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 600,
+            "ms": 0.8999999985098839
+          },
+          "playerCollision": {
+            "calls": 600,
+            "ms": 1.1999999955296516
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.10000000149011612
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0.10000000149011612
+          },
+          "enemyRender": {
+            "calls": 600,
+            "ms": 37.69999999925494
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "scenario": "10",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 301,
+      "fps": 59.9,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60.1,
+      "jsUpdateMs": 0.061,
+      "jsRenderMs": 1.145,
+      "jsRenderP95": 1.7,
+      "mainThreadBusyPct": 13.6,
+      "scriptPct": 6.5,
+      "layoutPct": 0.34,
+      "stylePct": 0.73,
+      "styleRecalcs": 312,
+      "layouts": 205,
+      "rendererCpuPct": 21.8,
+      "gpuCpuPct": 33.2,
+      "browserCpuPct": 4,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.4,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 301,
+        "mean": 16.66777408637874,
+        "p95": 17.300000000745058,
+        "p99": 17.5
+      },
+      "retainedHeapBeforeMB": 3.1313095092773438,
+      "retainedHeapAfterMB": 3.711456298828125,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 10,
+      "maxEnemies": 10,
+      "simulationStepsPerSecond": 60.4,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 600,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 600,
+            "ms": 0.5000000037252903
+          },
+          "playerCollision": {
+            "calls": 600,
+            "ms": 0.6999999992549419
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.09999999776482582
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0.09999999776482582
+          },
+          "enemyRender": {
+            "calls": 600,
+            "ms": 42.50000000372529
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "scenario": "10",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.1,
+      "jsRenderMs": 1.472,
+      "jsRenderP95": 2.1,
+      "mainThreadBusyPct": 16.9,
+      "scriptPct": 8.3,
+      "layoutPct": 0.52,
+      "stylePct": 1.04,
+      "styleRecalcs": 310,
+      "layouts": 204,
+      "rendererCpuPct": 22.2,
+      "gpuCpuPct": 37,
+      "browserCpuPct": 1.6,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.4,
+      "nodes": 2609,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.66287625417811,
+        "p95": 17.600000001490116,
+        "p99": 18.199999999254942
+      },
+      "retainedHeapBeforeMB": 3.165618896484375,
+      "retainedHeapAfterMB": 3.7154808044433594,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 10,
+      "maxEnemies": 10,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 600,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 600,
+            "ms": 0.8000000081956387
+          },
+          "playerCollision": {
+            "calls": 600,
+            "ms": 0.5000000037252903
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.7000000029802322
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0.3999999985098839
+          },
+          "enemyRender": {
+            "calls": 600,
+            "ms": 36.400000013411045
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "scenario": "30",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.6,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.8,
+      "jsUpdateMs": 0.054,
+      "jsRenderMs": 1.484,
+      "jsRenderP95": 2.2,
+      "mainThreadBusyPct": 15.2,
+      "scriptPct": 8.5,
+      "layoutPct": 0.31,
+      "stylePct": 0.64,
+      "styleRecalcs": 311,
+      "layouts": 204,
+      "rendererCpuPct": 20.7,
+      "gpuCpuPct": 28.8,
+      "browserCpuPct": 0.3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.1,
+      "nodes": 2610,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 30,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 300,
+        "mean": 16.66700000000497,
+        "p95": 17.599999997764826,
+        "p99": 17.900000002235174
+      },
+      "retainedHeapBeforeMB": 3.1475257873535156,
+      "retainedHeapAfterMB": 3.803050994873047,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 30,
+      "maxEnemies": 30,
+      "simulationStepsPerSecond": 60.2,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 1800,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 1800,
+            "ms": 0.7999999970197678
+          },
+          "playerCollision": {
+            "calls": 1800,
+            "ms": 0.4999999962747097
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.10000000149011612
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0.10000000149011612
+          },
+          "enemyRender": {
+            "calls": 1800,
+            "ms": 38.69999999552965
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "scenario": "30",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.045,
+      "jsRenderMs": 0.908,
+      "jsRenderP95": 1.6,
+      "mainThreadBusyPct": 10.7,
+      "scriptPct": 5.3,
+      "layoutPct": 0.22,
+      "stylePct": 0.47,
+      "styleRecalcs": 310,
+      "layouts": 204,
+      "rendererCpuPct": 15.9,
+      "gpuCpuPct": 21.4,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.6,
+      "nodes": 2589,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 30,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.668227424751656,
+        "p95": 17.300000000745058,
+        "p99": 17.599999997764826
+      },
+      "retainedHeapBeforeMB": 2.9371185302734375,
+      "retainedHeapAfterMB": 3.7587661743164062,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 30,
+      "maxEnemies": 30,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 1800,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 1800,
+            "ms": 0.6999999955296516
+          },
+          "playerCollision": {
+            "calls": 1800,
+            "ms": 0.3999999985098839
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.10000000149011612
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 1800,
+            "ms": 23.100000005215406
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "scenario": "30",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.037,
+      "jsRenderMs": 1.103,
+      "jsRenderP95": 2.1,
+      "mainThreadBusyPct": 12.8,
+      "scriptPct": 6.3,
+      "layoutPct": 0.23,
+      "stylePct": 0.46,
+      "styleRecalcs": 310,
+      "layouts": 204,
+      "rendererCpuPct": 18.8,
+      "gpuCpuPct": 24.5,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.4,
+      "nodes": 2589,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 30,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.664214046827727,
+        "p95": 17.5,
+        "p99": 17.800000000745058
+      },
+      "retainedHeapBeforeMB": 2.939228057861328,
+      "retainedHeapAfterMB": 3.7589035034179688,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 30,
+      "maxEnemies": 30,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 1800,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 1800,
+            "ms": 0.4000000059604645
+          },
+          "playerCollision": {
+            "calls": 1800,
+            "ms": 0.19999999925494194
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 1800,
+            "ms": 23.400000002235174
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "scenario": "30",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.034,
+      "jsRenderMs": 0.914,
+      "jsRenderP95": 1.3,
+      "mainThreadBusyPct": 11.2,
+      "scriptPct": 5.3,
+      "layoutPct": 0.19,
+      "stylePct": 0.42,
+      "styleRecalcs": 310,
+      "layouts": 204,
+      "rendererCpuPct": 16.7,
+      "gpuCpuPct": 21,
+      "browserCpuPct": 4.4,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.9,
+      "nodes": 2609,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 30,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.667558528433077,
+        "p95": 17.200000002980232,
+        "p99": 17.900000002235174
+      },
+      "retainedHeapBeforeMB": 3.1161766052246094,
+      "retainedHeapAfterMB": 3.7569923400878906,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 30,
+      "maxEnemies": 30,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 1800,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 1800,
+            "ms": 0.6999999955296516
+          },
+          "playerCollision": {
+            "calls": 1800,
+            "ms": 0.6999999955296516
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.20000000298023224
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 1800,
+            "ms": 40.69999999925494
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "scenario": "50",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.038,
+      "jsRenderMs": 1.442,
+      "jsRenderP95": 1.7,
+      "mainThreadBusyPct": 14.9,
+      "scriptPct": 8.4,
+      "layoutPct": 0.2,
+      "stylePct": 0.36,
+      "styleRecalcs": 310,
+      "layouts": 205,
+      "rendererCpuPct": 20.7,
+      "gpuCpuPct": 26.9,
+      "browserCpuPct": 2.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.3,
+      "nodes": 2611,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 50,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.66622073579592,
+        "p95": 17.600000001490116,
+        "p99": 18.699999999254942
+      },
+      "retainedHeapBeforeMB": 3.273242950439453,
+      "retainedHeapAfterMB": 3.783538818359375,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 50,
+      "maxEnemies": 50,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 3000,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 3000,
+            "ms": 1
+          },
+          "playerCollision": {
+            "calls": 3000,
+            "ms": 0.7999999970197678
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 3000,
+            "ms": 65.49999997764826
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "scenario": "50",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.034,
+      "jsRenderMs": 1.433,
+      "jsRenderP95": 1.8,
+      "mainThreadBusyPct": 14.8,
+      "scriptPct": 8.4,
+      "layoutPct": 0.19,
+      "stylePct": 0.36,
+      "styleRecalcs": 310,
+      "layouts": 205,
+      "rendererCpuPct": 20.3,
+      "gpuCpuPct": 27.2,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.2,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 50,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.664214046827727,
+        "p95": 17.600000001490116,
+        "p99": 18.800000000745058
+      },
+      "retainedHeapBeforeMB": 3.4397354125976562,
+      "retainedHeapAfterMB": 3.7825546264648438,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 50,
+      "maxEnemies": 50,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 3000,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 3000,
+            "ms": 1.2999999895691872
+          },
+          "playerCollision": {
+            "calls": 3000,
+            "ms": 0.5999999977648258
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.29999999701976776
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0.19999999925494194
+          },
+          "enemyRender": {
+            "calls": 3000,
+            "ms": 63.69999999180436
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "scenario": "50",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.038,
+      "jsRenderMs": 1.482,
+      "jsRenderP95": 1.8,
+      "mainThreadBusyPct": 15.3,
+      "scriptPct": 8.7,
+      "layoutPct": 0.19,
+      "stylePct": 0.36,
+      "styleRecalcs": 310,
+      "layouts": 205,
+      "rendererCpuPct": 20.8,
+      "gpuCpuPct": 28.1,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.3,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 50,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.663879598662206,
+        "p95": 17.600000001490116,
+        "p99": 18.899999998509884
+      },
+      "retainedHeapBeforeMB": 3.3163681030273438,
+      "retainedHeapAfterMB": 3.781871795654297,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 50,
+      "maxEnemies": 50,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 3000,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 3000,
+            "ms": 0.8000000007450581
+          },
+          "playerCollision": {
+            "calls": 3000,
+            "ms": 0.5999999977648258
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.09999999776482582
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 3000,
+            "ms": 60.79999999701977
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "scenario": "50",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.04,
+      "jsRenderMs": 1.517,
+      "jsRenderP95": 1.8,
+      "mainThreadBusyPct": 16.3,
+      "scriptPct": 9,
+      "layoutPct": 0.19,
+      "stylePct": 0.38,
+      "styleRecalcs": 310,
+      "layouts": 205,
+      "rendererCpuPct": 22.3,
+      "gpuCpuPct": 28.3,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.1,
+      "nodes": 2611,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 50,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.665217391311824,
+        "p95": 17.699999999254942,
+        "p99": 18.899999998509884
+      },
+      "retainedHeapBeforeMB": 3.157573699951172,
+      "retainedHeapAfterMB": 3.7833175659179688,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 50,
+      "maxEnemies": 50,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 3000,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 3000,
+            "ms": 0.4999999925494194
+          },
+          "playerCollision": {
+            "calls": 3000,
+            "ms": 0.6999999992549419
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.10000000149011612
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0.09999999776482582
+          },
+          "enemyRender": {
+            "calls": 3000,
+            "ms": 63.30000001937151
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "scenario": "100",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.04,
+      "jsRenderMs": 1.834,
+      "jsRenderP95": 2.1,
+      "mainThreadBusyPct": 18,
+      "scriptPct": 10.9,
+      "layoutPct": 0.17,
+      "stylePct": 0.32,
+      "styleRecalcs": 310,
+      "layouts": 205,
+      "rendererCpuPct": 24.7,
+      "gpuCpuPct": 29.3,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.3,
+      "nodes": 2610,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 100,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.658193979935604,
+        "p95": 17.599999997764826,
+        "p99": 19
+      },
+      "retainedHeapBeforeMB": 2.985260009765625,
+      "retainedHeapAfterMB": 3.8667755126953125,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 100,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 6000,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 6000,
+            "ms": 1.6000000014901161
+          },
+          "playerCollision": {
+            "calls": 6000,
+            "ms": 1.3000000081956387
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.30000000074505806
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 6000,
+            "ms": 92.50000000745058
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "scenario": "100",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.056,
+      "jsRenderMs": 2.038,
+      "jsRenderP95": 3.7,
+      "mainThreadBusyPct": 20.1,
+      "scriptPct": 12.1,
+      "layoutPct": 0.2,
+      "stylePct": 0.41,
+      "styleRecalcs": 310,
+      "layouts": 205,
+      "rendererCpuPct": 27.2,
+      "gpuCpuPct": 33.9,
+      "browserCpuPct": 0.7,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.1,
+      "nodes": 2589,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 100,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.66789297658614,
+        "p95": 17.600000001490116,
+        "p99": 18.800000000745058
+      },
+      "retainedHeapBeforeMB": 2.9600563049316406,
+      "retainedHeapAfterMB": 3.852519989013672,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 100,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 6000,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 6000,
+            "ms": 1.4000000059604645
+          },
+          "playerCollision": {
+            "calls": 6000,
+            "ms": 1.3000000156462193
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.10000000149011612
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 6000,
+            "ms": 94.90000000596046
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "scenario": "100",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.04,
+      "jsRenderMs": 1.835,
+      "jsRenderP95": 2.2,
+      "mainThreadBusyPct": 18.2,
+      "scriptPct": 10.9,
+      "layoutPct": 0.18,
+      "stylePct": 0.35,
+      "styleRecalcs": 310,
+      "layouts": 204,
+      "rendererCpuPct": 24.8,
+      "gpuCpuPct": 29.9,
+      "browserCpuPct": 0.4,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.2,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 100,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.665217391311824,
+        "p95": 17.600000001490116,
+        "p99": 18.899999998509884
+      },
+      "retainedHeapBeforeMB": 3.373126983642578,
+      "retainedHeapAfterMB": 3.8329315185546875,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 100,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 6100,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 6100,
+            "ms": 1.1000000014901161
+          },
+          "playerCollision": {
+            "calls": 6100,
+            "ms": 1.2999999970197678
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0.09999999776482582
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 6100,
+            "ms": 94.69999999552965
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "scenario": "100",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.038,
+      "jsRenderMs": 1.831,
+      "jsRenderP95": 2,
+      "mainThreadBusyPct": 18.1,
+      "scriptPct": 10.9,
+      "layoutPct": 0.15,
+      "stylePct": 0.31,
+      "styleRecalcs": 310,
+      "layouts": 204,
+      "rendererCpuPct": 24.6,
+      "gpuCpuPct": 29.2,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.8,
+      "nodes": 2610,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 100,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.66655518394898,
+        "p95": 17.600000001490116,
+        "p99": 18.899999998509884
+      },
+      "retainedHeapBeforeMB": 3.2085800170898438,
+      "retainedHeapAfterMB": 3.8637466430664062,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 100,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 6000,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 6000,
+            "ms": 1.7000000029802322
+          },
+          "playerCollision": {
+            "calls": 6000,
+            "ms": 1.2000000104308128
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 6000,
+            "ms": 95.6000000089407
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "scenario": "spells100",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 22,
+      "fps": 4.4,
+      "frameMs": {
+        "mean": 221.96,
+        "p50": 216.7,
+        "p95": 266.7,
+        "p99": 266.7,
+        "max": 266.7
+      },
+      "pctOver20ms": 100,
+      "pctOver33ms": 100,
+      "pctOver50ms": 100,
+      "renderFps": 4.6,
+      "jsUpdateMs": 0.598,
+      "jsRenderMs": 5.374,
+      "jsRenderP95": 6.6,
+      "mainThreadBusyPct": 5.9,
+      "scriptPct": 3.3,
+      "layoutPct": 0.11,
+      "stylePct": 0.14,
+      "styleRecalcs": 77,
+      "layouts": 45,
+      "rendererCpuPct": 13.9,
+      "gpuCpuPct": 41.9,
+      "browserCpuPct": 0.9,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 23,
+      "slowEvents": 0,
+      "heapMB": 4.6,
+      "nodes": 2865,
+      "listeners": 309,
+      "tierAfter": "high",
+      "particlesAfter": 800,
+      "enemiesAfter": 100,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 22,
+        "mean": 221.32727272723886,
+        "p95": 265.0999999977648,
+        "p99": 267.6000000014901
+      },
+      "retainedHeapBeforeMB": 3.2079505920410156,
+      "retainedHeapAfterMB": 4.6236114501953125,
+      "peakParticles": 800,
+      "peakProjectiles": 774,
+      "minEnemies": 78,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 12,
+      "projectilesCreated": 512,
+      "enemiesCreated": 0,
+      "freeProjectiles": 0,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 9,
+        "playerCandidates": 866,
+        "playerNarrow": 0,
+        "projectileUpdates": 6366,
+        "projectileStaleUpdates": 3072,
+        "projectileDistanceChecks": 6366,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 866,
+            "ms": 0.30000000074505806
+          },
+          "playerCollision": {
+            "calls": 866,
+            "ms": 0.09999999776482582
+          },
+          "projectileUpdate": {
+            "calls": 6366,
+            "ms": 4.899999991059303
+          },
+          "hitEmission": {
+            "calls": 35,
+            "ms": 0.10000000149011612
+          },
+          "deathEmission": {
+            "calls": 35,
+            "ms": 0.6999999992549419
+          },
+          "particleUpdate": {
+            "calls": 9,
+            "ms": 0.30000000074505806
+          },
+          "particleRender": {
+            "calls": 4,
+            "ms": 9.099999997764826
+          },
+          "enemyRender": {
+            "calls": 365,
+            "ms": 4.800000000745058
+          },
+          "projectileRender": {
+            "calls": 2661,
+            "ms": 3.099999997764826
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "scenario": "spells100",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.169,
+      "jsRenderMs": 2.23,
+      "jsRenderP95": 3,
+      "mainThreadBusyPct": 24.4,
+      "scriptPct": 12.8,
+      "layoutPct": 0.78,
+      "stylePct": 1.4,
+      "styleRecalcs": 908,
+      "layouts": 501,
+      "rendererCpuPct": 40.2,
+      "gpuCpuPct": 32.1,
+      "browserCpuPct": 0.4,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5,
+      "nodes": 2678,
+      "listeners": 411,
+      "tierAfter": "high",
+      "particlesAfter": 800,
+      "enemiesAfter": 31,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.668227424739197,
+        "p95": 17.600000001490116,
+        "p99": 19
+      },
+      "retainedHeapBeforeMB": 2.9612655639648438,
+      "retainedHeapAfterMB": 4.7844085693359375,
+      "peakParticles": 800,
+      "peakProjectiles": 300,
+      "minEnemies": 15,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 222,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 5453,
+        "playerNarrow": 0,
+        "projectileUpdates": 4341,
+        "projectileStaleUpdates": 224,
+        "projectileDistanceChecks": 4117,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 5453,
+            "ms": 0.9000000059604645
+          },
+          "playerCollision": {
+            "calls": 5453,
+            "ms": 0.6999999992549419
+          },
+          "projectileUpdate": {
+            "calls": 4341,
+            "ms": 1.6999999955296516
+          },
+          "hitEmission": {
+            "calls": 112,
+            "ms": 0
+          },
+          "deathEmission": {
+            "calls": 112,
+            "ms": 0.10000000149011612
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 1.5000000074505806
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 40.30000002682209
+          },
+          "enemyRender": {
+            "calls": 5341,
+            "ms": 63.49999998137355
+          },
+          "projectileRender": {
+            "calls": 4005,
+            "ms": 5.200000002980232
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "scenario": "spells100",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.167,
+      "jsRenderMs": 2.232,
+      "jsRenderP95": 3,
+      "mainThreadBusyPct": 24.3,
+      "scriptPct": 12.8,
+      "layoutPct": 0.8,
+      "stylePct": 1.42,
+      "styleRecalcs": 907,
+      "layouts": 501,
+      "rendererCpuPct": 40.1,
+      "gpuCpuPct": 32.6,
+      "browserCpuPct": 0.3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.3,
+      "nodes": 2672,
+      "listeners": 410,
+      "tierAfter": "high",
+      "particlesAfter": 799,
+      "enemiesAfter": 33,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.6668896321145,
+        "p95": 17.800000000745058,
+        "p99": 19.399999998509884
+      },
+      "retainedHeapBeforeMB": 2.9873695373535156,
+      "retainedHeapAfterMB": 4.632331848144531,
+      "peakParticles": 800,
+      "peakProjectiles": 300,
+      "minEnemies": 15,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 219,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 5447,
+        "playerNarrow": 0,
+        "projectileUpdates": 4347,
+        "projectileStaleUpdates": 226,
+        "projectileDistanceChecks": 4121,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 5447,
+            "ms": 1.5000000074505806
+          },
+          "playerCollision": {
+            "calls": 5447,
+            "ms": 0.30000000447034836
+          },
+          "projectileUpdate": {
+            "calls": 4347,
+            "ms": 1.0000000037252903
+          },
+          "hitEmission": {
+            "calls": 113,
+            "ms": 0
+          },
+          "deathEmission": {
+            "calls": 113,
+            "ms": 0
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 1.5000000037252903
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 39.100000005215406
+          },
+          "enemyRender": {
+            "calls": 5334,
+            "ms": 63.600000001490116
+          },
+          "projectileRender": {
+            "calls": 4008,
+            "ms": 4.899999991059303
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "scenario": "spells100",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 19,
+      "fps": 3.8,
+      "frameMs": {
+        "mean": 249.11,
+        "p50": 250,
+        "p95": 316.7,
+        "p99": 316.7,
+        "max": 316.7
+      },
+      "pctOver20ms": 100,
+      "pctOver33ms": 100,
+      "pctOver50ms": 100,
+      "renderFps": 4,
+      "jsUpdateMs": 0.976,
+      "jsRenderMs": 7.83,
+      "jsRenderP95": 12.1,
+      "mainThreadBusyPct": 7.2,
+      "scriptPct": 4.1,
+      "layoutPct": 0.26,
+      "stylePct": 0.17,
+      "styleRecalcs": 66,
+      "layouts": 37,
+      "rendererCpuPct": 17.4,
+      "gpuCpuPct": 56.2,
+      "browserCpuPct": 14.6,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 20,
+      "slowEvents": 0,
+      "heapMB": 5.9,
+      "nodes": 3030,
+      "listeners": 317,
+      "tierAfter": "high",
+      "particlesAfter": 800,
+      "enemiesAfter": 100,
+      "canvas": "2808x1320",
+      "dpr": 2,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 19,
+        "mean": 249.0894736841713,
+        "p95": 318.5,
+        "p99": 318.5
+      },
+      "retainedHeapBeforeMB": 2.9871063232421875,
+      "retainedHeapAfterMB": 4.907115936279297,
+      "peakParticles": 800,
+      "peakProjectiles": 1416,
+      "minEnemies": 71,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 8.4,
+      "projectilesCreated": 877,
+      "enemiesCreated": 0,
+      "freeProjectiles": 0,
+      "particleLimit": 800,
+      "diagnostics": {
+        "steps": 0,
+        "playerCandidates": 0,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "particleRender": {
+            "calls": 3,
+            "ms": 3.1999999955296516
+          },
+          "enemyRender": {
+            "calls": 300,
+            "ms": 4.50000000372529
+          },
+          "projectileRender": {
+            "calls": 4548,
+            "ms": 5.5
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "scenario": "10",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.023,
+      "jsRenderMs": 0.938,
+      "jsRenderP95": 2,
+      "mainThreadBusyPct": 9.8,
+      "scriptPct": 5.5,
+      "layoutPct": 0.28,
+      "stylePct": 0.46,
+      "styleRecalcs": 301,
+      "layouts": 194,
+      "rendererCpuPct": 81.4,
+      "gpuCpuPct": 8,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.2,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.66655518394898,
+        "p95": 17.300000000745058,
+        "p99": 17.699999999254942
+      },
+      "retainedHeapBeforeMB": 3.2434921264648438,
+      "retainedHeapAfterMB": 3.6951866149902344,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 10,
+      "maxEnemies": 10,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 600,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 600,
+            "ms": 0.20000000298023224
+          },
+          "playerCollision": {
+            "calls": 600,
+            "ms": 0.5000000037252903
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0.10000000149011612
+          },
+          "enemyRender": {
+            "calls": 600,
+            "ms": 29.399999994784594
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "scenario": "10",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.01,
+      "jsRenderMs": 0.863,
+      "jsRenderP95": 1.9,
+      "mainThreadBusyPct": 8.8,
+      "scriptPct": 5,
+      "layoutPct": 0.2,
+      "stylePct": 0.37,
+      "styleRecalcs": 300,
+      "layouts": 194,
+      "rendererCpuPct": 81.1,
+      "gpuCpuPct": 7.4,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.3,
+      "nodes": 2591,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.665551839464882,
+        "p95": 17.399999998509884,
+        "p99": 17.800000000745058
+      },
+      "retainedHeapBeforeMB": 3.2457199096679688,
+      "retainedHeapAfterMB": 3.70269775390625,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 10,
+      "maxEnemies": 10,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 600,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 600,
+            "ms": 0.09999999776482582
+          },
+          "playerCollision": {
+            "calls": 600,
+            "ms": 0.5999999977648258
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0.3999999985098839
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0.5
+          },
+          "enemyRender": {
+            "calls": 600,
+            "ms": 32.599999994039536
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "scenario": "10",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.016,
+      "jsRenderMs": 0.839,
+      "jsRenderP95": 1.6,
+      "mainThreadBusyPct": 8.9,
+      "scriptPct": 4.9,
+      "layoutPct": 0.27,
+      "stylePct": 0.38,
+      "styleRecalcs": 301,
+      "layouts": 193,
+      "rendererCpuPct": 81.2,
+      "gpuCpuPct": 7.4,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.3,
+      "nodes": 2591,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 300,
+        "mean": 16.665333333325883,
+        "p95": 17.5,
+        "p99": 17.899999998509884
+      },
+      "retainedHeapBeforeMB": 3.2452621459960938,
+      "retainedHeapAfterMB": 3.682628631591797,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 10,
+      "maxEnemies": 10,
+      "simulationStepsPerSecond": 60.2,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 600,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 600,
+            "ms": 0.30000000447034836
+          },
+          "playerCollision": {
+            "calls": 600,
+            "ms": 0.09999999776482582
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0.19999999925494194
+          },
+          "enemyRender": {
+            "calls": 600,
+            "ms": 30.500000022351742
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "scenario": "10",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.118,
+      "jsRenderMs": 2.014,
+      "jsRenderP95": 3,
+      "mainThreadBusyPct": 21.1,
+      "scriptPct": 11.7,
+      "layoutPct": 0.63,
+      "stylePct": 1.67,
+      "styleRecalcs": 300,
+      "layouts": 192,
+      "rendererCpuPct": 85.8,
+      "gpuCpuPct": 13.7,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.2,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.662207357859533,
+        "p95": 17.899999998509884,
+        "p99": 18.200000002980232
+      },
+      "retainedHeapBeforeMB": 3.230976104736328,
+      "retainedHeapAfterMB": 3.678821563720703,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 10,
+      "maxEnemies": 10,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 610,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 610,
+            "ms": 1.2999999970197678
+          },
+          "playerCollision": {
+            "calls": 610,
+            "ms": 1.7000000067055225
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0.3999999985098839
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0.10000000149011612
+          },
+          "enemyRender": {
+            "calls": 610,
+            "ms": 69.89999998360872
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "scenario": "30",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.018,
+      "jsRenderMs": 1.877,
+      "jsRenderP95": 2.9,
+      "mainThreadBusyPct": 17.8,
+      "scriptPct": 11.1,
+      "layoutPct": 0.34,
+      "stylePct": 0.46,
+      "styleRecalcs": 300,
+      "layouts": 191,
+      "rendererCpuPct": 84.3,
+      "gpuCpuPct": 10.1,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.3,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 30,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.665217391299365,
+        "p95": 17.600000001490116,
+        "p99": 18
+      },
+      "retainedHeapBeforeMB": 3.2470054626464844,
+      "retainedHeapAfterMB": 3.7582015991210938,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 30,
+      "maxEnemies": 30,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 1830,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 1830,
+            "ms": 1.5000000037252903
+          },
+          "playerCollision": {
+            "calls": 1830,
+            "ms": 3.200000010430813
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0.7999999970197678
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 1830,
+            "ms": 115
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "scenario": "30",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.101,
+      "jsRenderMs": 3.065,
+      "jsRenderP95": 4.1,
+      "mainThreadBusyPct": 30.9,
+      "scriptPct": 18.2,
+      "layoutPct": 0.66,
+      "stylePct": 1.67,
+      "styleRecalcs": 300,
+      "layouts": 189,
+      "rendererCpuPct": 89.5,
+      "gpuCpuPct": 17.3,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.2,
+      "nodes": 2591,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 30,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.67056856187291,
+        "p95": 17.5,
+        "p99": 17.800000000745058
+      },
+      "retainedHeapBeforeMB": 3.247631072998047,
+      "retainedHeapAfterMB": 3.7645034790039062,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 30,
+      "maxEnemies": 30,
+      "simulationStepsPerSecond": 59.8,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 1830,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 1830,
+            "ms": 1.1999999918043613
+          },
+          "playerCollision": {
+            "calls": 1830,
+            "ms": 1.3000000044703484
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0.19999999925494194
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 1830,
+            "ms": 125.80000000819564
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "scenario": "30",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.026,
+      "jsRenderMs": 1.842,
+      "jsRenderP95": 2.9,
+      "mainThreadBusyPct": 17.7,
+      "scriptPct": 10.9,
+      "layoutPct": 0.45,
+      "stylePct": 0.5,
+      "styleRecalcs": 301,
+      "layouts": 188,
+      "rendererCpuPct": 84.6,
+      "gpuCpuPct": 10,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 30,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 300,
+        "mean": 16.669333333335818,
+        "p95": 17.699999999254942,
+        "p99": 18
+      },
+      "retainedHeapBeforeMB": 3.6615829467773438,
+      "retainedHeapAfterMB": 3.7591476440429688,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 30,
+      "maxEnemies": 30,
+      "simulationStepsPerSecond": 60.2,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 60,
+        "playerCandidates": 1800,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 1800,
+            "ms": 1.3999999985098839
+          },
+          "playerCollision": {
+            "calls": 1800,
+            "ms": 0.29999999701976776
+          },
+          "particleUpdate": {
+            "calls": 60,
+            "ms": 0
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 1800,
+            "ms": 89.80000001192093
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "scenario": "30",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.124,
+      "jsRenderMs": 2.823,
+      "jsRenderP95": 4.8,
+      "mainThreadBusyPct": 28.2,
+      "scriptPct": 17,
+      "layoutPct": 0.58,
+      "stylePct": 1.3,
+      "styleRecalcs": 300,
+      "layouts": 192,
+      "rendererCpuPct": 90,
+      "gpuCpuPct": 19.7,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.1,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 30,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.668896321070235,
+        "p95": 17.700000002980232,
+        "p99": 18.099999997764826
+      },
+      "retainedHeapBeforeMB": 3.2463722229003906,
+      "retainedHeapAfterMB": 3.7523727416992188,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 30,
+      "maxEnemies": 30,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 62,
+        "playerCandidates": 1860,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 1860,
+            "ms": 2.2000000067055225
+          },
+          "playerCollision": {
+            "calls": 1860,
+            "ms": 1.0999999940395355
+          },
+          "particleUpdate": {
+            "calls": 62,
+            "ms": 0.5
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0.8000000007450581
+          },
+          "enemyRender": {
+            "calls": 1830,
+            "ms": 155.20000000298023
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "scenario": "50",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.035,
+      "jsRenderMs": 2.834,
+      "jsRenderP95": 3.9,
+      "mainThreadBusyPct": 26.3,
+      "scriptPct": 16.8,
+      "layoutPct": 0.51,
+      "stylePct": 0.61,
+      "styleRecalcs": 300,
+      "layouts": 192,
+      "rendererCpuPct": 86.7,
+      "gpuCpuPct": 12.9,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.8,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 50,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.66321070234363,
+        "p95": 17.799999997019768,
+        "p99": 18.100000001490116
+      },
+      "retainedHeapBeforeMB": 3.3000144958496094,
+      "retainedHeapAfterMB": 3.7750282287597656,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 50,
+      "maxEnemies": 50,
+      "simulationStepsPerSecond": 59.8,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 3050,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 3050,
+            "ms": 1.5000000074505806
+          },
+          "playerCollision": {
+            "calls": 3050,
+            "ms": 0.4000000022351742
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0.19999999552965164
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 3050,
+            "ms": 152.80000000074506
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "scenario": "50",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.034,
+      "jsRenderMs": 2.741,
+      "jsRenderP95": 3.7,
+      "mainThreadBusyPct": 26.3,
+      "scriptPct": 16.3,
+      "layoutPct": 0.37,
+      "stylePct": 0.5,
+      "styleRecalcs": 300,
+      "layouts": 193,
+      "rendererCpuPct": 87.3,
+      "gpuCpuPct": 12.4,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 50,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.668227424751656,
+        "p95": 17.600000001490116,
+        "p99": 18.099999997764826
+      },
+      "retainedHeapBeforeMB": 3.3018951416015625,
+      "retainedHeapAfterMB": 3.7923965454101562,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 50,
+      "maxEnemies": 50,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 3050,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 3050,
+            "ms": 1.0999999903142452
+          },
+          "playerCollision": {
+            "calls": 3050,
+            "ms": 1.0999999977648258
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0.10000000149011612
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 3050,
+            "ms": 154.80000000074506
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "scenario": "50",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.024,
+      "jsRenderMs": 2.622,
+      "jsRenderP95": 3.5,
+      "mainThreadBusyPct": 24.5,
+      "scriptPct": 15.6,
+      "layoutPct": 0.34,
+      "stylePct": 0.5,
+      "styleRecalcs": 301,
+      "layouts": 192,
+      "rendererCpuPct": 86.2,
+      "gpuCpuPct": 11.9,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.3,
+      "nodes": 2591,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 50,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.66956521740127,
+        "p95": 17.600000001490116,
+        "p99": 17.800000000745058
+      },
+      "retainedHeapBeforeMB": 3.3008689880371094,
+      "retainedHeapAfterMB": 3.7915878295898438,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 50,
+      "maxEnemies": 50,
+      "simulationStepsPerSecond": 59.8,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 3050,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 3050,
+            "ms": 1.2000000029802322
+          },
+          "playerCollision": {
+            "calls": 3050,
+            "ms": 1.0000000074505806
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 3050,
+            "ms": 142.10000000149012
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "scenario": "50",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.024,
+      "jsRenderMs": 2.594,
+      "jsRenderP95": 3.3,
+      "mainThreadBusyPct": 23.9,
+      "scriptPct": 15.5,
+      "layoutPct": 0.28,
+      "stylePct": 0.45,
+      "styleRecalcs": 301,
+      "layouts": 193,
+      "rendererCpuPct": 85.8,
+      "gpuCpuPct": 11.8,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.5,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 50,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.668227424751656,
+        "p95": 17.599999997764826,
+        "p99": 17.900000002235174
+      },
+      "retainedHeapBeforeMB": 3.2992630004882812,
+      "retainedHeapAfterMB": 3.7824134826660156,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 50,
+      "maxEnemies": 50,
+      "simulationStepsPerSecond": 59.8,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 3050,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 3050,
+            "ms": 0.4999999962747097
+          },
+          "playerCollision": {
+            "calls": 3050,
+            "ms": 0.6999999992549419
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0.10000000149011612
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 3050,
+            "ms": 139.90000000596046
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "scenario": "100",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.054,
+      "jsRenderMs": 4.748,
+      "jsRenderP95": 5.8,
+      "mainThreadBusyPct": 43.2,
+      "scriptPct": 28.4,
+      "layoutPct": 0.37,
+      "stylePct": 0.63,
+      "styleRecalcs": 300,
+      "layouts": 191,
+      "rendererCpuPct": 91.7,
+      "gpuCpuPct": 17.8,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4,
+      "nodes": 2589,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 100,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.6668896321145,
+        "p95": 17.699999999254942,
+        "p99": 18.199999999254942
+      },
+      "retainedHeapBeforeMB": 3.3766250610351562,
+      "retainedHeapAfterMB": 3.8511810302734375,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 100,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 6100,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 6100,
+            "ms": 1.6000000014901161
+          },
+          "playerCollision": {
+            "calls": 6100,
+            "ms": 1.3999999985098839
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0.09999999776482582
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 6100,
+            "ms": 266.0999999791384
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "scenario": "100",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.068,
+      "jsRenderMs": 4.72,
+      "jsRenderP95": 5.8,
+      "mainThreadBusyPct": 43.2,
+      "scriptPct": 28.2,
+      "layoutPct": 0.4,
+      "stylePct": 0.75,
+      "styleRecalcs": 300,
+      "layouts": 191,
+      "rendererCpuPct": 91.7,
+      "gpuCpuPct": 17.9,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.2,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 100,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.665551839464882,
+        "p95": 17.799999997019768,
+        "p99": 18
+      },
+      "retainedHeapBeforeMB": 3.448383331298828,
+      "retainedHeapAfterMB": 3.860137939453125,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 100,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 6100,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 6100,
+            "ms": 4.9000000059604645
+          },
+          "playerCollision": {
+            "calls": 6100,
+            "ms": 0.7999999970197678
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0.19999999925494194
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0.10000000149011612
+          },
+          "enemyRender": {
+            "calls": 6100,
+            "ms": 288.59999998658895
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "scenario": "100",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.6,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.8,
+      "jsUpdateMs": 0.064,
+      "jsRenderMs": 4.842,
+      "jsRenderP95": 6.2,
+      "mainThreadBusyPct": 44.4,
+      "scriptPct": 29,
+      "layoutPct": 0.43,
+      "stylePct": 0.78,
+      "styleRecalcs": 301,
+      "layouts": 193,
+      "rendererCpuPct": 92.2,
+      "gpuCpuPct": 18.5,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 3.9,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 100,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 300,
+        "mean": 16.66733333333085,
+        "p95": 17.5,
+        "p99": 18
+      },
+      "retainedHeapBeforeMB": 3.3776283264160156,
+      "retainedHeapAfterMB": 3.86834716796875,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 100,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 60.2,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 6100,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 6100,
+            "ms": 2.900000002235174
+          },
+          "playerCollision": {
+            "calls": 6100,
+            "ms": 1.5000000037252903
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0.10000000149011612
+          },
+          "enemyRender": {
+            "calls": 6100,
+            "ms": 269.50000001862645
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "scenario": "100",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60,
+      "jsUpdateMs": 0.039,
+      "jsRenderMs": 4.506,
+      "jsRenderP95": 5.3,
+      "mainThreadBusyPct": 41.2,
+      "scriptPct": 26.7,
+      "layoutPct": 0.39,
+      "stylePct": 0.69,
+      "styleRecalcs": 300,
+      "layouts": 191,
+      "rendererCpuPct": 91,
+      "gpuCpuPct": 17.3,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5,
+      "nodes": 2590,
+      "listeners": 169,
+      "tierAfter": "medium",
+      "particlesAfter": 0,
+      "enemiesAfter": 100,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 300,
+        "mean": 16.6643333333234,
+        "p95": 17.699999999254942,
+        "p99": 18.099999997764826
+      },
+      "retainedHeapBeforeMB": 3.3764915466308594,
+      "retainedHeapAfterMB": 3.8562049865722656,
+      "peakParticles": 0,
+      "peakProjectiles": 0,
+      "minEnemies": 100,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 50,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 61,
+        "playerCandidates": 6100,
+        "playerNarrow": 0,
+        "projectileUpdates": 0,
+        "projectileStaleUpdates": 0,
+        "projectileDistanceChecks": 0,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 6100,
+            "ms": 1.9000000022351742
+          },
+          "playerCollision": {
+            "calls": 6100,
+            "ms": 1.699999999254942
+          },
+          "particleUpdate": {
+            "calls": 61,
+            "ms": 0.10000000149011612
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 0
+          },
+          "enemyRender": {
+            "calls": 6100,
+            "ms": 261.50000002235174
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "scenario": "spells100",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 150,
+      "fps": 30,
+      "frameMs": {
+        "mean": 32.89,
+        "p50": 16.7,
+        "p95": 83.4,
+        "p99": 100,
+        "max": 100.1
+      },
+      "pctOver20ms": 29.3,
+      "pctOver33ms": 28.7,
+      "pctOver50ms": 22,
+      "renderFps": 30.2,
+      "jsUpdateMs": 0.74,
+      "jsRenderMs": 7.621,
+      "jsRenderP95": 10.4,
+      "mainThreadBusyPct": 39.2,
+      "scriptPct": 24.4,
+      "layoutPct": 1.2,
+      "stylePct": 2.39,
+      "styleRecalcs": 284,
+      "layouts": 146,
+      "rendererCpuPct": 95.9,
+      "gpuCpuPct": 34.1,
+      "browserCpuPct": 0.3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 39,
+      "slowEvents": 0,
+      "heapMB": 5.6,
+      "nodes": 2771,
+      "listeners": 535,
+      "tierAfter": "medium",
+      "particlesAfter": 380,
+      "enemiesAfter": 81,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 150,
+        "mean": 32.92333333333333,
+        "p95": 89.5,
+        "p99": 92.90000000223517
+      },
+      "retainedHeapBeforeMB": 3.3772125244140625,
+      "retainedHeapAfterMB": 4.519752502441406,
+      "peakParticles": 380,
+      "peakProjectiles": 339,
+      "minEnemies": 32,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 47.8,
+      "projectilesCreated": 350,
+      "enemiesCreated": 0,
+      "freeProjectiles": 250,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 53,
+        "playerCandidates": 5086,
+        "playerNarrow": 0,
+        "projectileUpdates": 3345,
+        "projectileStaleUpdates": 202,
+        "projectileDistanceChecks": 3345,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 5086,
+            "ms": 3.999999985098839
+          },
+          "playerCollision": {
+            "calls": 5086,
+            "ms": 1.9999999962747097
+          },
+          "projectileUpdate": {
+            "calls": 3345,
+            "ms": 6.699999999254942
+          },
+          "hitEmission": {
+            "calls": 101,
+            "ms": 1.3999999947845936
+          },
+          "deathEmission": {
+            "calls": 101,
+            "ms": 5.00000000372529
+          },
+          "particleUpdate": {
+            "calls": 53,
+            "ms": 3.5
+          },
+          "particleRender": {
+            "calls": 35,
+            "ms": 73.40000002086163
+          },
+          "enemyRender": {
+            "calls": 3354,
+            "ms": 152.59999999403954
+          },
+          "projectileRender": {
+            "calls": 1707,
+            "ms": 8.099999990314245
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "scenario": "spells100",
+      "trial": 1,
+      "seconds": 5,
+      "frames": 300,
+      "fps": 59.9,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60.1,
+      "jsUpdateMs": 0.458,
+      "jsRenderMs": 6.993,
+      "jsRenderP95": 10,
+      "mainThreadBusyPct": 68.9,
+      "scriptPct": 39.6,
+      "layoutPct": 2.15,
+      "stylePct": 4.73,
+      "styleRecalcs": 595,
+      "layouts": 301,
+      "rendererCpuPct": 105.8,
+      "gpuCpuPct": 24.6,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.1,
+      "nodes": 2652,
+      "listeners": 420,
+      "tierAfter": "medium",
+      "particlesAfter": 225,
+      "enemiesAfter": 100,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 300,
+        "mean": 16.662999999995034,
+        "p95": 18.800000000745058,
+        "p99": 21.199999999254942
+      },
+      "retainedHeapBeforeMB": 3.3854141235351562,
+      "retainedHeapAfterMB": 4.583377838134766,
+      "peakParticles": 380,
+      "peakProjectiles": 300,
+      "minEnemies": 28,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 60,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 300,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 62,
+        "playerCandidates": 5867,
+        "playerNarrow": 0,
+        "projectileUpdates": 3321,
+        "projectileStaleUpdates": 200,
+        "projectileDistanceChecks": 3121,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 5867,
+            "ms": 3.5
+          },
+          "playerCollision": {
+            "calls": 5867,
+            "ms": 0.4999999962747097
+          },
+          "particleUpdate": {
+            "calls": 62,
+            "ms": 3.100000001490116
+          },
+          "particleRender": {
+            "calls": 60,
+            "ms": 106.59999998286366
+          },
+          "enemyRender": {
+            "calls": 5586,
+            "ms": 245.8000000230968
+          },
+          "projectileUpdate": {
+            "calls": 3321,
+            "ms": 4.799999997019768
+          },
+          "projectileRender": {
+            "calls": 2778,
+            "ms": 15.599999990314245
+          },
+          "hitEmission": {
+            "calls": 100,
+            "ms": 0
+          },
+          "deathEmission": {
+            "calls": 100,
+            "ms": 0
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "scenario": "spells100",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 299,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.476,
+      "jsRenderMs": 6.954,
+      "jsRenderP95": 10.2,
+      "mainThreadBusyPct": 67.9,
+      "scriptPct": 39.5,
+      "layoutPct": 2.08,
+      "stylePct": 4.63,
+      "styleRecalcs": 595,
+      "layouts": 301,
+      "rendererCpuPct": 105.3,
+      "gpuCpuPct": 24.3,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.8,
+      "nodes": 2668,
+      "listeners": 432,
+      "tierAfter": "medium",
+      "particlesAfter": 228,
+      "enemiesAfter": 100,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 299,
+        "mean": 16.665886287630403,
+        "p95": 19.100000001490116,
+        "p99": 23.100000001490116
+      },
+      "retainedHeapBeforeMB": 3.3799095153808594,
+      "retainedHeapAfterMB": 4.583488464355469,
+      "peakParticles": 380,
+      "peakProjectiles": 300,
+      "minEnemies": 27,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 59.8,
+      "projectilesCreated": 0,
+      "enemiesCreated": 0,
+      "freeProjectiles": 300,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 62,
+        "playerCandidates": 5866,
+        "playerNarrow": 0,
+        "projectileUpdates": 3318,
+        "projectileStaleUpdates": 200,
+        "projectileDistanceChecks": 3118,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 5866,
+            "ms": 2.2999999932944775
+          },
+          "playerCollision": {
+            "calls": 5866,
+            "ms": 2.6999999918043613
+          },
+          "particleUpdate": {
+            "calls": 62,
+            "ms": 3.7000000029802322
+          },
+          "particleRender": {
+            "calls": 61,
+            "ms": 106.6000000052154
+          },
+          "enemyRender": {
+            "calls": 5666,
+            "ms": 236.600000012666
+          },
+          "projectileUpdate": {
+            "calls": 3318,
+            "ms": 3.800000000745058
+          },
+          "projectileRender": {
+            "calls": 3018,
+            "ms": 17.599999986588955
+          },
+          "hitEmission": {
+            "calls": 100,
+            "ms": 0.10000000149011612
+          },
+          "deathEmission": {
+            "calls": 100,
+            "ms": 0
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "scenario": "spells100",
+      "trial": 2,
+      "seconds": 5,
+      "frames": 146,
+      "fps": 29.2,
+      "frameMs": {
+        "mean": 33.79,
+        "p50": 16.7,
+        "p95": 99.9,
+        "p99": 100.1,
+        "max": 100.1
+      },
+      "pctOver20ms": 30.8,
+      "pctOver33ms": 28.1,
+      "pctOver50ms": 23.3,
+      "renderFps": 29.4,
+      "jsUpdateMs": 0.75,
+      "jsRenderMs": 7.945,
+      "jsRenderP95": 10.5,
+      "mainThreadBusyPct": 40,
+      "scriptPct": 24.5,
+      "layoutPct": 1.29,
+      "stylePct": 2.63,
+      "styleRecalcs": 291,
+      "layouts": 146,
+      "rendererCpuPct": 96.7,
+      "gpuCpuPct": 34.3,
+      "browserCpuPct": 0.3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 39,
+      "slowEvents": 0,
+      "heapMB": 5.2,
+      "nodes": 2762,
+      "listeners": 523,
+      "tierAfter": "medium",
+      "particlesAfter": 380,
+      "enemiesAfter": 79,
+      "canvas": "567x1074",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": [],
+      "gameFrameMs": {
+        "n": 146,
+        "mean": 33.765753424662634,
+        "p95": 91.5,
+        "p99": 96.19999999925494
+      },
+      "retainedHeapBeforeMB": 3.376728057861328,
+      "retainedHeapAfterMB": 4.511005401611328,
+      "peakParticles": 380,
+      "peakProjectiles": 342,
+      "minEnemies": 32,
+      "maxEnemies": 100,
+      "simulationStepsPerSecond": 47,
+      "projectilesCreated": 350,
+      "enemiesCreated": 0,
+      "freeProjectiles": 250,
+      "particleLimit": 380,
+      "diagnostics": {
+        "steps": 53,
+        "playerCandidates": 5098,
+        "playerNarrow": 0,
+        "projectileUpdates": 3342,
+        "projectileStaleUpdates": 202,
+        "projectileDistanceChecks": 3342,
+        "stages": {
+          "enemyUpdate": {
+            "calls": 5098,
+            "ms": 3.2000000029802322
+          },
+          "playerCollision": {
+            "calls": 5098,
+            "ms": 1.300000000745058
+          },
+          "projectileUpdate": {
+            "calls": 3342,
+            "ms": 8.599999997764826
+          },
+          "hitEmission": {
+            "calls": 101,
+            "ms": 0.09999999776482582
+          },
+          "deathEmission": {
+            "calls": 101,
+            "ms": 3.2999999970197678
+          },
+          "particleUpdate": {
+            "calls": 53,
+            "ms": 3.7999999970197678
+          },
+          "particleRender": {
+            "calls": 37,
+            "ms": 70.20000002533197
+          },
+          "enemyRender": {
+            "calls": 3555,
+            "ms": 161.09999999403954
+          },
+          "projectileRender": {
+            "calls": 1701,
+            "ms": 6.700000002980232
+          }
+        }
+      },
+      "errors": []
+    }
+  ],
+  "limitations": [
+    "Headless Chrome on one host. Mobile uses viewport/touch/DPR and 4x CPU emulation, not a physical phone.",
+    "Enemy counts use controlled moving fixtures; spells100 fires 15 casts in one task every 750ms and refills killed targets every 150ms.",
+    "Fixed quality and 60 FPS target. No recording. Production enemy movement, animation, combat, particle update and drawing remain enabled.",
+    "Frame intervals are actual game render intervals. JS timings exclude deferred GPU/raster work; heap excludes textures and audio buffers.",
+    "Collision/stage counters run in a separate one-second pass. Player narrow checks count circle-distance tests after AABB rejection; projectile distance checks count actual Math.hypot calls during homing updates.",
+    "Retained heap uses forced GC outside the timing window; short samples do not establish absence of long-term memory leaks."
+  ],
+  "meta": {
+    "date": "2026-12-13T01:50:23.247Z",
+    "chrome": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  }
+}
