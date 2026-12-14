@@ -5,6 +5,8 @@
  * Features Magic Sparks, Monster Death Explosions, Ring Shockwaves, and Floating Texts.
  */
 
+import { CanvasCache } from '../core/CanvasCache.js';
+
 class Particle {
   constructor() {
     this.active = false;
@@ -70,7 +72,7 @@ export class ParticleSystem {
     this.feedbackDensity = 1;
     // Common glowing particles reuse small raster sprites instead of running a blur for
     // every fill on every frame. The bounded cache belongs to this system, not each particle.
-    this._sprites = new Map();
+    this._sprites = new CanvasCache(256, 8 * 1024 * 1024);
     this._spriteDpr = 0;
 
     // Pre-allocated Particle Pool
@@ -797,7 +799,6 @@ export class ParticleSystem {
         sprite = { canvas, half, size };
       }
     } catch (e) { /* Keep the vector renderer on browsers without an offscreen 2D context. */ }
-    if (this._sprites.size >= 256) this._sprites.delete(this._sprites.keys().next().value);
     this._sprites.set(key, sprite);
     return sprite;
   }
@@ -833,7 +834,6 @@ export class ParticleSystem {
           sprite = { canvas, half };
         }
       } catch (e) { /* Standalone/vector fallback remains available. */ }
-      if (this._sprites.size >= 256) this._sprites.delete(this._sprites.keys().next().value);
       this._sprites.set(key, sprite);
     }
     if (!sprite) return false;

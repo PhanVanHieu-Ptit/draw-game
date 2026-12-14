@@ -25,6 +25,7 @@ export class MenuState extends State {
 
   enter() {
     this.game.inputHandler.setEnabled(false);
+    this.game.releaseRunResources?.();
     // Back at the menu: the next run is an ordinary one unless a daily challenge is started again
     this.game.challenge = null;
     this.game.bossRush = false;
@@ -362,6 +363,7 @@ export class StateMachine {
     this.game._pausedFrameDrawn = false;
     this.game._resetFrameTiming = true;
     this.currentState.enter(previousStateName, payload);
+    this.game.prepareScreenAssets?.(stateName, payload);
     this.game._resumeFrameLoop?.();
   }
 

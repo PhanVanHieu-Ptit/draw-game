@@ -5,6 +5,7 @@
  */
 
 import { StatusEffects } from '../combat/StatusEffects.js';
+import { CanvasCache } from '../core/CanvasCache.js';
 import { Entity } from './Entity.js';
 import { RUNES, ENEMY_TYPES } from '../core/Constants.js';
 import { applyBorderPattern, resetBorderPattern, drawRunePattern } from './RunePatterns.js';
@@ -53,7 +54,7 @@ const RUNE_BADGE_SIZE = 28;
 // ---------------------------------------------------------------------------------------------
 
 /** key -> { canvas, ox, oy } sprite, or null when it could not be built (remembered: never retried) */
-const glowSprites = new Map();
+const glowSprites = new CanvasCache(128, 8 * 1024 * 1024);
 /** Mirrors the render-quality tier (QualityManager.glowScale): 0 = no glow at all */
 let glowScale = 1;
 /**
@@ -3031,6 +3032,16 @@ Enemy.getCachedLinearGradient = function(ctx, key, x0, y0, x1, y1, stops) {
 Enemy.clearGradientCache = function() {
   linearGradCache.clear();
 };
+
+// Shared across all instances. Only dispose when the last owning Game is destroyed.
+const renderOwners = new WeakSet();
+let renderOwnerCount = 0;
+Enemy.retainRenderResources = owner => { if (!renderOwners.has(owner)) { renderOwners.add(owner); renderOwnerCount++; } };
+Enemy.releaseRenderResources = owner => {
+  if (renderOwners.delete(owner)) renderOwnerCount--;
+  if (!renderOwnerCount) { glowSprites.clear(); linearGradCache.clear(); }
+};
+Enemy.renderResourceStats = () => ({ sprites: glowSprites.size, bytes: glowSprites.bytes, gradients: linearGradCache.size });
 
 /**
  * Build every glow sprite up front so the first wave of ghosts does not pay for it mid-fight.

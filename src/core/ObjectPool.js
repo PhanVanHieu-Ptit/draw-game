@@ -70,4 +70,6 @@ export class ObjectPool {
   get size() {
     return this.pool.length;
   }
+
+  trim(size = 0) { this.pool.length = Math.min(this.pool.length, Math.max(0, size)); }
 }

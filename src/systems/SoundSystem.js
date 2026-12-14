@@ -68,18 +68,51 @@ export const AUDIO_SPRITES = {
  */
 const AUDIO_PATHS = ['/audio/', './audio/', 'audio/', '/', './assets/audio/', 'assets/audio/', '/assets/audio/'];
 
-/**
- * Order the music files are fetched in. They are fetched ONE AT A TIME: started together they share the bandwidth, so
- * on a slow connection the track the first fight needs ('main') arrives last. The small intro goes first, then the
- * fight music, then the two fanfares that are only needed at the end of a run or a boss fight.
- */
-const PRELOAD_ORDER = ['initial', 'main', 'victory', 'end'];
+// Decoded PCM is native memory: keep at most two sheets, up to 64 MiB.
+const MAX_AUDIO_BYTES = 64 * 1024 * 1024;
+const TRACK_NAMES = new Set(['initial', 'main', 'victory', 'end']);
 
 /**
  * A track that could not be loaded from anywhere is not asked for again for this long. Without it, every sound effect
  * that maps to a missing file (a host without the mp3s, the file:// standalone) re-ran up to seven failing requests.
  */
 const TRACK_RETRY_MS = 60000;
+
+// Spooky gothic bass: D minor -> Bb maj -> Gm -> A7(b9)
+const BGM_BASS = [
+  73.42, 0, 73.42, 0, 87.31, 0, 55.00, 0,       // Dm (D2, D2, F2, A1)
+  58.27, 0, 58.27, 0, 73.42, 0, 87.31, 0,       // Bb (Bb1, Bb1, D2, F2)
+  49.00, 0, 49.00, 0, 58.27, 0, 73.42, 0,       // Gm (G1, G1, Bb1, D2)
+  55.00, 0, 69.30, 0, 82.41, 0, 58.27, 0        // A7(b9) (A1, C#2, E2, Bb1)
+];
+
+// Eerie music-box arpeggios with mystical chromatic tensions
+const BGM_ARPEGGIOS = [
+  293.66, 349.23, 440.00, 587.33, 440.00, 349.23, 440.00, 554.37, // Dm (D4-F4-A4-D5 with C#5 ghost)
+  293.66, 349.23, 466.16, 587.33, 466.16, 349.23, 466.16, 622.25, // Bb (Bb4 with Eb5 passing)
+  293.66, 392.00, 466.16, 587.33, 466.16, 392.00, 466.16, 587.33, // Gm
+  277.18, 329.63, 440.00, 554.37, 466.16, 349.23, 440.00, 554.37  // A7(b9) haunted finish
+];
+
+// Haunting Halloween Lead Melody (Celesta & Ghostly Theremin Chime)
+const BGM_MELODY = {
+  0: 587.33,   // D5
+  2: 440.00,   // A4
+  4: 698.46,   // F5
+  6: 659.25,   // E5
+  8: 587.33,   // D5
+  10: 466.16,  // Bb4
+  12: 587.33,  // D5
+  14: 523.25,  // C5
+  16: 466.16,  // Bb4
+  18: 392.00,  // G4
+  20: 466.16,  // Bb4
+  22: 587.33,  // D5
+  24: 554.37,  // C#5 (Haunting harmonic minor leading tone)
+  26: 659.25,  // E5
+  28: 440.00,  // A4
+  30: 554.37   // C#5
+};
 
 export class SoundSystem {
   /**
@@ -144,7 +177,7 @@ export class SoundSystem {
     this._trackFailedAt = {};
     /** Folder that served the last track successfully (see AUDIO_PATHS) */
     this._audioPathHint = null;
-    /** The one-at-a-time preload in progress, so repeated unlock events do not start another */
+    /** Latest scene preload; file requests themselves are deduplicated by _loadingTracks. */
     this._preloadChain = null;
     /** True while the audio thread is stopped because the page is hidden */
     this._suspendedForHidden = false;
@@ -174,6 +207,7 @@ export class SoundSystem {
     if (this._destroyed) return this._destroyPromise;
     this._destroyed = true;
     this._loadAbort?.abort();
+    for (const controller of Object.values(this._trackControllers || {})) controller?.abort();
     if (typeof window !== 'undefined' && this._unlockHandler) {
       for (const type of ['pointerdown', 'mousedown', 'touchstart', 'keydown']) {
         window.removeEventListener?.(type, this._unlockHandler, { capture: true });
@@ -517,6 +551,7 @@ export class SoundSystem {
     this._currentOneShots.length = 0;
     for (const src of playing) {
       try { src.stop(0); } catch (e) { /* already finished */ }
+      src.onended?.();
     }
   }
 
@@ -1844,14 +1879,47 @@ export class SoundSystem {
   /**
    * Preload audio tracks for authentic Google Doodle Halloween 2016 audio
    */
-  preloadAudio() {
+  preloadAudio(names = this._sceneTracks || []) {
     this._preloadRealCatAudio();
-    if (typeof window === 'undefined') return;
-    // init() and every unlock gesture call this: one chain at a time (see PRELOAD_ORDER for why it is sequential)
-    if (this._preloadChain) return;
-    this._preloadChain = PRELOAD_ORDER
-      .reduce((chain, name) => chain.then(() => this._loadAudioTrack(name)).catch(() => null), Promise.resolve())
-      .then(() => { this._preloadChain = null; });
+    if (this._destroyed || typeof window === 'undefined') return Promise.resolve([]);
+    // Each file has a shared in-flight promise, including callers outside this chain.
+    const chain = names.reduce((pending, name) => pending.then(async results => {
+      results.push(await this._loadAudioTrack(name)); return results;
+    }), Promise.resolve([]));
+    this._preloadChain = chain;
+    const done = () => { if (this._preloadChain === chain) this._preloadChain = null; };
+    chain.then(done, done);
+    return chain;
+  }
+
+  setAssetScene(names = []) {
+    this._sceneTracks = names;
+    // Main is reused by spells, result jingles and restarts. Other sheets belong to their scene.
+    this._wantedTracks = new Set(['main', ...names]);
+    for (const [name, controller] of Object.entries(this._trackControllers || {})) {
+      if (!this._wantedTracks.has(name)) {
+        controller?.abort();
+        delete this._loadingTracks[name];
+        delete this._trackControllers[name];
+      }
+    }
+    for (const name of Object.keys(this._audioBuffers)) {
+      if (!this._wantedTracks.has(name)) delete this._audioBuffers[name];
+    }
+  }
+
+  _cacheAudioTrack(name, buffer) {
+    const bytes = b => (b.length || 0) * (b.numberOfChannels || 1) * 4;
+    if (bytes(buffer) > MAX_AUDIO_BYTES || (this._wantedTracks && !this._wantedTracks.has(name))) return false;
+    delete this._audioBuffers[name]; // evict the oldest sheet when the budget is exceeded
+    const total = () => Object.values(this._audioBuffers).reduce((n, b) => n + bytes(b), bytes(buffer));
+    while (Object.keys(this._audioBuffers).length >= 2 || total() > MAX_AUDIO_BYTES) {
+      const oldest = Object.keys(this._audioBuffers)[0];
+      if (!oldest) break;
+      delete this._audioBuffers[oldest];
+    }
+    this._audioBuffers[name] = buffer;
+    return true;
   }
 
   /**
@@ -1894,9 +1962,13 @@ export class SoundSystem {
    * @returns {Promise<AudioBuffer|null>}
    */
   async _loadAudioTrack(name) {
-    if (this._destroyed) return null;
+    if (this._destroyed || !TRACK_NAMES.has(name)) return null;
     this._loadAbort ||= typeof AbortController === 'function' ? new AbortController() : null;
-    if (this._audioBuffers[name]) return this._audioBuffers[name];
+    if (this._audioBuffers[name]) {
+      const buffer = this._audioBuffers[name];
+      delete this._audioBuffers[name]; this._audioBuffers[name] = buffer;
+      return buffer;
+    }
     // Standalone uses the procedural soundtrack. Local fetches are rejected by
     // browser file-origin rules, so avoid both the request and repeated retries.
     if (typeof location !== 'undefined' && location?.protocol === 'file:') return null;
@@ -1909,28 +1981,31 @@ export class SoundSystem {
     }
     if (!this.ctx) return null;
 
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    this._trackControllers ||= {};
+    this._trackControllers[name] = controller;
+    const timeout = this.resources.timeout(() => controller?.abort(), 10000);
     const promise = (async () => {
       // The folder that worked for the previous track goes first. If none loads, this returns null and the
       // synthesized sounds are used instead.
       const paths = this._audioPathHint ? [this._audioPathHint, ...AUDIO_PATHS.filter((p) => p !== this._audioPathHint)] : AUDIO_PATHS;
 
       for (const base of paths) {
-        if (this._destroyed) return null;
+        if (this._destroyed || controller?.signal.aborted) return null;
         const url = `${base}${name}.mp3`;
         try {
-          const resp = await fetch(url, { signal: this._loadAbort?.signal });
+          const resp = await fetch(url, { signal: controller?.signal || this._loadAbort?.signal });
           if (resp && resp.ok) {
             const arrayBuf = await resp.arrayBuffer();
             if (this.ctx) {
               const audioBuf = await this.ctx.decodeAudioData(arrayBuf);
-              if (this._destroyed) return null;
-              this._audioBuffers[name] = audioBuf;
+              if (this._destroyed || controller?.signal.aborted) return null;
+              if (!this._cacheAudioTrack(name, audioBuf)) return null;
               this._audioPathHint = base;
               delete this._trackFailedAt[name];
-              delete this._loadingTracks[name];
 
               // If BGM is playing and we just loaded 'main', switch to buffer
-              if (name === 'main' && this.isBGMPlaying && !this.isBGMPaused && !this._currentBGMSource) {
+              if (name === 'main' && this._activeBGMTrack !== 'boss' && this.isBGMPlaying && !this.isBGMPaused && !this._currentBGMSource) {
                 this._startBufferBGM('main');
               } else if (name === 'end' && this.isBGMPlaying && !this.isBGMPaused && this._activeBGMTrack === 'boss') {
                 this._startBufferBGM('boss');
@@ -1942,14 +2017,18 @@ export class SoundSystem {
           // Otherwise continue to the next candidate folder
         }
       }
-      if (this._destroyed) return null;
+      if (this._destroyed || controller?.signal.aborted) return null;
       this._trackFailedAt[name] = Date.now();
-      delete this._loadingTracks[name];
       return null;
     })();
 
     this._loadingTracks[name] = promise;
-    return promise;
+    try { return await promise; }
+    finally {
+      this.resources.clearTimeout(timeout);
+      if (this._loadingTracks[name] === promise) delete this._loadingTracks[name];
+      if (this._trackControllers[name] === controller) delete this._trackControllers[name];
+    }
   }
 
   /**
@@ -1985,6 +2064,10 @@ export class SoundSystem {
       src.onended = () => {
         const idx = this._currentOneShots.indexOf(src);
         if (idx !== -1) this._currentOneShots.splice(idx, 1);
+        src.disconnect();
+        gain.disconnect();
+        src.buffer = null;
+        src.onended = null;
       };
       return true;
     } catch (err) {
@@ -2016,6 +2099,7 @@ export class SoundSystem {
       src.onended = () => {
         const idx = this._currentOneShots.indexOf(src);
         if (idx !== -1) this._currentOneShots.splice(idx, 1);
+        src.disconnect(); src.buffer = null; src.onended = null;
       };
       return true;
     } catch (err) {
@@ -2054,7 +2138,7 @@ export class SoundSystem {
 
     // Try loading track asynchronously
     this._loadAudioTrack(neededBuffer).then(buf => {
-      if (buf && this.isBGMPlaying && !this.isBGMPaused && !this._currentBGMSource) {
+      if (buf && this._activeBGMTrack === track && this.isBGMPlaying && !this.isBGMPaused && !this._currentBGMSource) {
         this._startBufferBGM(track);
       }
     }).catch(() => {});
@@ -2086,10 +2170,7 @@ export class SoundSystem {
     const buf = this._audioBuffers[bufferKey];
     if (!buf) return;
 
-    if (this._currentBGMSource) {
-      try { this._currentBGMSource.stop(0); } catch (e) {}
-      this._currentBGMSource = null;
-    }
+    this._stopBGMSource();
 
     // Stop procedural interval since authentic music is active
     if (this._bgmInterval) {
@@ -2120,15 +2201,20 @@ export class SoundSystem {
     }
   }
 
+  _stopBGMSource() {
+    const source = this._currentBGMSource;
+    this._currentBGMSource = null;
+    if (!source) return;
+    try { source.stop(0); } catch { /* already stopped */ }
+    try { source.disconnect(); source.buffer = null; } catch { /* context closed */ }
+  }
+
   /**
    * Pause background music
    */
   pauseBGM() {
     this.isBGMPaused = true;
-    if (this._currentBGMSource) {
-      try { this._currentBGMSource.stop(0); } catch (e) {}
-      this._currentBGMSource = null;
-    }
+    this._stopBGMSource();
     if (this._bgmInterval) {
       this.resources.clearInterval(this._bgmInterval);
       this._bgmInterval = null;
@@ -2142,8 +2228,10 @@ export class SoundSystem {
     if (this._destroyed) return;
     if (this.isBGMPlaying && this.isBGMPaused) {
       this.isBGMPaused = false;
-      if (this._audioBuffers['main']) {
-        this._startBufferBGM();
+      const track = this._activeBGMTrack || 'main';
+      const name = track === 'boss' ? 'end' : 'main';
+      if (this._audioBuffers[name]) {
+        this._startBufferBGM(track);
       } else {
         if (this.ctx) {
           this._bgmNextNoteTime = this.ctx.currentTime + 0.05;
@@ -2151,7 +2239,7 @@ export class SoundSystem {
             this._scheduleBGM();
           }, 60);
         }
-        this._loadAudioTrack('main').catch(() => {});
+        this._loadAudioTrack(name).catch(() => {});
       }
     } else if (!this.isBGMPlaying) {
       this.startBGM();
@@ -2165,10 +2253,7 @@ export class SoundSystem {
     this.isBGMPlaying = false;
     this.isBGMPaused = false;
     this._bgmRate = 1; // tension speed-up never carries over into the next track
-    if (this._currentBGMSource) {
-      try { this._currentBGMSource.stop(0); } catch (e) {}
-      this._currentBGMSource = null;
-    }
+    this._stopBGMSource();
     if (this._bgmInterval) {
       this.resources.clearInterval(this._bgmInterval);
       this._bgmInterval = null;
@@ -2220,61 +2305,26 @@ export class SoundSystem {
     const stepDuration = 0.2586; // 116 BPM, 8th note duration
     const lookAhead = 0.25;
 
-    // Spooky gothic bass: D minor -> Bb maj -> Gm -> A7(b9)
-    const bassNotes = [
-      73.42, 0, 73.42, 0, 87.31, 0, 55.00, 0,       // Dm (D2, D2, F2, A1)
-      58.27, 0, 58.27, 0, 73.42, 0, 87.31, 0,       // Bb (Bb1, Bb1, D2, F2)
-      49.00, 0, 49.00, 0, 58.27, 0, 73.42, 0,       // Gm (G1, G1, Bb1, D2)
-      55.00, 0, 69.30, 0, 82.41, 0, 58.27, 0        // A7(b9) (A1, C#2, E2, Bb1)
-    ];
-
-    // Eerie music-box arpeggios with mystical chromatic tensions
-    const arpeggios = [
-      293.66, 349.23, 440.00, 587.33, 440.00, 349.23, 440.00, 554.37, // Dm (D4-F4-A4-D5 with C#5 ghost)
-      293.66, 349.23, 466.16, 587.33, 466.16, 349.23, 466.16, 622.25, // Bb (Bb4 with Eb5 passing)
-      293.66, 392.00, 466.16, 587.33, 466.16, 392.00, 466.16, 587.33, // Gm
-      277.18, 329.63, 440.00, 554.37, 466.16, 349.23, 440.00, 554.37  // A7(b9) haunted finish
-    ];
-
-    // Haunting Halloween Lead Melody (Celesta & Ghostly Theremin Chime)
-    const melodyNotes = {
-      0: 587.33,   // D5
-      2: 440.00,   // A4
-      4: 698.46,   // F5
-      6: 659.25,   // E5
-      8: 587.33,   // D5
-      10: 466.16,  // Bb4
-      12: 587.33,  // D5
-      14: 523.25,  // C5
-      16: 466.16,  // Bb4
-      18: 392.00,  // G4
-      20: 466.16,  // Bb4
-      22: 587.33,  // D5
-      24: 554.37,  // C#5 (Haunting harmonic minor leading tone)
-      26: 659.25,  // E5
-      28: 440.00,  // A4
-      30: 554.37   // C#5
-    };
 
     while (this._bgmNextNoteTime < this.ctx.currentTime + lookAhead) {
       const step = this._bgmStep;
       const t = this._bgmNextNoteTime;
 
       // 1. Plucked Cello / Organ Bass Note
-      const bassFreq = bassNotes[step];
+      const bassFreq = BGM_BASS[step];
       if (bassFreq > 0) {
         this._playBGMBass(bassFreq, t, stepDuration * 0.85);
       }
 
       // 2. Haunted Music-Box Arpeggio Tone
-      const arpFreq = arpeggios[step];
+      const arpFreq = BGM_ARPEGGIOS[step];
       if (arpFreq > 0) {
         this._playBGMArp(arpFreq, t, 0.18);
       }
 
       // 3. Eerie Celesta & Ghostly Theremin Lead Melody
-      if (melodyNotes[step] !== undefined) {
-        this._playBGMMelody(melodyNotes[step], t, stepDuration * 0.95);
+      if (BGM_MELODY[step] !== undefined) {
+        this._playBGMMelody(BGM_MELODY[step], t, stepDuration * 0.95);
       }
 
       // 4. Subtle percussive tick on off-beats

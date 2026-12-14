@@ -107,11 +107,7 @@ export class MetaUI {
     this._destroyed = true;
     this.resources.dispose();
     this.focus.destroy();
-    const video = this.$('clip-video');
-    video?.pause?.();
-    video?.removeAttribute?.('src');
-    video?.load?.();
-    this._revokeClipUrl();
+    this._releaseClipMedia();
     for (const url of this._downloadUrls || []) URL.revokeObjectURL(url);
     this._downloadUrls?.clear();
     this._clip = null;
@@ -1206,8 +1202,8 @@ export class MetaUI {
 
   /** @param {{blob: Blob, mimeType: string, ext: string, peak: number, seconds: number}|null} clip */
   setClip(clip) {
+    this._releaseClipMedia();
     this._clip = clip || null;
-    this._revokeClipUrl();
     this._hidden('btn-go-clip', !clip);
     this._hidden('btn-vic-clip', !clip);
   }
@@ -1217,6 +1213,16 @@ export class MetaUI {
       try { URL.revokeObjectURL(this._clipUrl); } catch (e) { /* ignore */ }
     }
     this._clipUrl = null;
+  }
+
+  _releaseClipMedia() {
+    const video = this.$('clip-video');
+    if (video?.getAttribute?.('src')) {
+      video.pause?.();
+      video.removeAttribute?.('src');
+      video.load?.(); // detach the decoder and media buffer, including a revoked Blob URL
+    }
+    this._revokeClipUrl();
   }
 
   openClip() {
@@ -1236,8 +1242,7 @@ export class MetaUI {
   }
 
   closeClip() {
-    const video = this.$('clip-video');
-    if (video && video.pause) video.pause();
+    this._releaseClipMedia();
     this._close('clip-modal');
     this._restoreGameAudio();
   }

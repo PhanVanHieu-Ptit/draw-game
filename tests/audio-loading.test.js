@@ -160,7 +160,7 @@ await check('on http a TypeError (network blip) still tries the other folders', 
 });
 
 // ---- 4. Preload order --------------------------------------------------------------------------------------
-await check('the preload fetches one track at a time: intro, fight music, then the fanfares', async () => {
+await check('unlock loads no unused tracks; scene preload fetches only requested sheets sequentially', async () => {
   const requested = [];
   let inFlight = 0;
   let maxInFlight = 0;
@@ -176,14 +176,19 @@ await check('the preload fetches one track at a time: intro, fight music, then t
     }
   }, async () => {
     const sound = makeSound();
+    await sound.preloadAudio();
+    assert.equal(requested.length, 0, 'unused intro and ending audio stay lazy');
+    sound.setAssetScene(['main', 'end']);
     sound.preloadAudio();
-    sound.preloadAudio(); // init() and each unlock gesture call it again: must not start a second chain
+    sound.preloadAudio(); // concurrent unlocks reuse each file's in-flight load
     sound.preloadAudio();
     await sound._preloadChain;
     assert.equal(maxInFlight, 1, 'never two downloads at once');
-    assert.deepEqual(requested.map((u) => u.replace(/^.*\//, '')), ['initial.mp3', 'main.mp3', 'victory.mp3', 'end.mp3']);
+    assert.deepEqual(requested.map((u) => u.replace(/^.*\//, '')), ['main.mp3', 'end.mp3']);
     assert.equal(sound._preloadChain, null, 'the chain is released when it ends');
-    for (const name of ['initial', 'main', 'victory', 'end']) assert.ok(sound._audioBuffers[name], `${name} decoded`);
+    for (const name of ['main', 'end']) assert.ok(sound._audioBuffers[name], `${name} decoded`);
+    assert.equal(sound._audioBuffers.initial, undefined);
+    assert.equal(sound._audioBuffers.victory, undefined);
   });
 });
 

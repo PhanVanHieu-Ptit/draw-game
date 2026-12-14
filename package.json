@@ -27,6 +27,8 @@
     "perf:combat": "node scripts/bench-combat.mjs --root dist",
     "perf:background-worker": "node scripts/bench-background-worker.mjs",
     "test:loop:browser": "node scripts/validate-game-loop.mjs --root dist",
+    "test:memory": "node tests/asset-lifecycle.test.js",
+    "test:memory:browser": "node scripts/validate-memory.mjs --root dist --cycles 10 --assert",
     "evaluate:gestures": "node scripts/evaluate-gestures.js",
     "test:story": "node test-story-lore.js && node --test admin/tests/story.test.mjs",
     "test:input:browser": "node scripts/validate-pointer-input.mjs",

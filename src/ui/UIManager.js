@@ -204,6 +204,24 @@ export class UIManager {
 
   get resources() { return this._resources ||= new ResourceScope(); }
 
+  updateAssetProgress({ completed, failed, total }) {
+    if (!document.body?.appendChild) return;
+    if (!this._assetProgress) {
+      const node = document.createElement('div');
+      if (!node?.setAttribute) return;
+      node.className = 'asset-progress';
+      node.setAttribute('role', 'status');
+      node.setAttribute('aria-live', 'polite');
+      document.body.appendChild(node);
+      this._assetProgress = node;
+      this.resources.add(() => { node.remove(); this._assetProgress = null; });
+    }
+    const node = this._assetProgress;
+    node.hidden = completed >= total;
+    node.textContent = `Đang tải tài nguyên: ${completed}/${total}${failed ? ` (${failed} không khả dụng)` : ''}`;
+    node.setAttribute('aria-busy', String(completed < total));
+  }
+
   destroy() {
     if (this._destroyed) return;
     this._destroyed = true;
