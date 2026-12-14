@@ -24,6 +24,7 @@
     "test:style": "node scripts/validate-sakuga.mjs",
     "perf:browser": "node scripts/perf-bench.mjs --root dist --file arcane-paws-standalone.html",
     "perf:loop": "node scripts/bench-game-loop.mjs --root dist",
+    "perf:combat": "node scripts/bench-combat.mjs --root dist",
     "perf:background-worker": "node scripts/bench-background-worker.mjs",
     "test:loop:browser": "node scripts/validate-game-loop.mjs --root dist",
     "evaluate:gestures": "node scripts/evaluate-gestures.js",

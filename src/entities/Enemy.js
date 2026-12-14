@@ -510,6 +510,9 @@ export class Enemy extends Entity {
    */
   reset() {
     this.isDead = true;
+    this.statusEffects?.clear();
+    this.combatElement = null;
+    this.combatSpeedScale = 1;
     this.symbolQueue.length = 0;
     this.hitTimer = 0;
     this.targetPlayerPos.x = 0;
@@ -623,6 +626,7 @@ export class Enemy extends Entity {
    * @returns {boolean}
    */
   collidesWith(other) {
+    if (this.isDead || !other) return false;
     if (this.isGolden) return false; // harmless: it only wants to get away
     if (this.isRetreating || this.isMinionRetreating) return false;
     if (this.isFinalBoss) {
@@ -888,6 +892,7 @@ export class Enemy extends Entity {
    * @param {{x: number, y: number}} playerPos 
    */
   update(dt, playerPos) {
+    if (this.isDead) return;
     this.time += dt;
 
     if (playerPos) {
@@ -1206,6 +1211,7 @@ export class Enemy extends Entity {
    * @param {CanvasRenderingContext2D} ctx 
    */
   render(ctx) {
+    if (this.isDead) return;
     ctx.save();
 
     const isHit = this.hitTimer > 0;

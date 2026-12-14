@@ -20,6 +20,7 @@ export class Projectile extends Entity {
     super(config.startX || 0, config.startY || 0);
 
     this.speed = 880; // pixels per second
+    this.maxLifetime = 5; // simulation seconds; unreachable targets must not retain casts/enemies
     this.radius = 8;
     this.historyCapacity = 6;
     
@@ -76,6 +77,7 @@ export class Projectile extends Entity {
   reset() {
     this.cast = null;
     this.targetEnemy = null;
+    this.targetGeneration = undefined;
     this.particleSystem = null;
     this.isDead = true;
     this.historyCount = 0;
@@ -88,6 +90,15 @@ export class Projectile extends Entity {
    * @returns {boolean} Whether projectile impacted or finished
    */
   update(dt) {
+    // Pool identity alone is insufficient: an old projectile must never follow a
+    // different enemy that happens to reuse the same instance. Retire before VFX.
+    const target = this.targetEnemy;
+    if (this.isDead || !target || target.isDead || target.inPool ||
+        target.combatGeneration !== this.targetGeneration || this.time + dt >= this.maxLifetime) {
+      this.targetEnemy = null;
+      this.isDead = true;
+      return true;
+    }
     this.time += dt;
 
     // Shift pre-allocated trail points in-place (ZERO heap allocation)
@@ -140,6 +151,7 @@ export class Projectile extends Entity {
    * @param {CanvasRenderingContext2D} ctx 
    */
   render(ctx) {
+    if (this.isDead) return;
     ctx.save();
 
     // 1. Render historical missile trail
@@ -158,6 +170,10 @@ export class Projectile extends Entity {
 
     // 2. Projectile Head Orb with Glow
     ctx.globalAlpha = 1.0;
+    if (this.particleSystem?.renderProjectileHead?.(ctx, this)) {
+      ctx.restore();
+      return;
+    }
     ctx.fillStyle = '#ffffff';
     ctx.shadowColor = this.glowColor;
     ctx.shadowBlur = 16;

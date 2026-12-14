@@ -134,7 +134,7 @@ export class Game {
       () => new Projectile(),
       (proj) => proj.reset(),
       50,
-      250
+      500 // Retain a 100-target, five-cast burst for reuse; never cap gameplay hits.
     );
 
     this.enemyPool = new ObjectPool(
@@ -1815,11 +1815,14 @@ export class Game {
     // 3. Update Enemies
     for (let i = this.enemies.length - 1; i >= 0; i--) {
       const enemy = this.enemies[i];
+      if (enemy.isDead) continue;
       enemy.statusEffects?.tick(dt);
       const elite = this.combat.rules.flags.eliteModifiers && this.combat.rules.elite[enemy.eliteModifier];
       enemy.combatSpeedScale = (enemy.statusEffects?.speedMultiplier ?? 1) * (elite?.speedMultiplier ?? 1);
       const wasReEntering = enemy.isReEntering;
       enemy.update(dt, this.player);
+      // Expiring hearts and escaping golden ghosts cannot collide on their last tick.
+      if (enemy.isDead) continue;
       if (enemy.isBoss && !wasReEntering && enemy.isReEntering) {
         this.particleSystem.emitFloatingText(
           enemy.phaseClearedOnRetreat ? '🔥 KÝ TỰ MỚI! 🔥' : '⚠️ TRÙM TIẾP TỤC TẤN CÔNG! ⚠️',
@@ -2551,17 +2554,14 @@ export class Game {
       cast.pending = matchingEnemies.length;
       // Fire pooled projectile to each matching enemy
       const wandTip = this.player.getWandTip();
+      // init copies values synchronously; share one config across all targets of a cast.
+      const projectileConfig = { startX: wandTip.x, startY: wandTip.y, targetEnemy: null,
+        gesture, cast, particleSystem: this.particleSystem };
       for (let i = 0; i < matchingEnemies.length; i++) {
         const enemy = matchingEnemies[i];
         const projectile = this.projectilePool.acquire();
-        projectile.init({
-          startX: wandTip.x,
-          startY: wandTip.y,
-          targetEnemy: enemy,
-          gesture: gesture,
-          cast,
-          particleSystem: this.particleSystem
-        });
+        projectileConfig.targetEnemy = enemy;
+        projectile.init(projectileConfig);
         this.projectiles.push(projectile);
       }
 

@@ -240,7 +240,8 @@ console.log('\n--- 4. ParticleSystem glow toggle & active limit ---');
   capped.setActiveLimit(10000);
   assert(capped.activeLimit === 100, 'Active limit is clamped to the pre-allocated pool size');
   capped.setActiveLimit(-5);
-  assert(capped.activeLimit >= 1, 'Active limit never drops below 1');
+  assert(capped.activeLimit === 0 && capped.activeParticleCount === 0,
+    'Negative active limit clamps to zero and immediately retires live particles');
 }
 
 // ---------------------------------------------------------------------------
