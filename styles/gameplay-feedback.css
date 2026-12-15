@@ -14,6 +14,12 @@
 .combo-container[data-urgent="true"] .combo-time { color: #ffe49c; }
 .combo-bar-wrap { width: 100%; min-width: 72px; height: 5px; }
 .combo-bar { transition: none; }
+.combo-container[data-tier="1"] { --combo-accent: #c4b5fd; }
+.combo-container[data-tier="2"] { --combo-accent: #7dd3fc; }
+.combo-container[data-tier="3"] { --combo-accent: #f9a8d4; }
+.combo-container[data-tier="4"] { --combo-accent: #fde68a; }
+.combo-container.active .combo-mult { color: var(--combo-accent); }
+.combo-container.active .combo-bar { background: var(--combo-accent); }
 .combat-readout { flex: 0 0 auto; display: none; min-width: 0; padding: 5px 8px; border: 1px solid #574868; border-radius: 10px; background: #181127; color: #e9e0f5; }
 #game-wrapper:has(#hud-playing.active) .combat-readout { display: block; }
 .combat-summary { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; min-width: 0; min-height: 25px; }

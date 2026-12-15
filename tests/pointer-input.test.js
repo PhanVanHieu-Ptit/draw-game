@@ -125,7 +125,10 @@ for (const interrupt of [input => input.setEnabled(false), input => input.clear(
   assert.equal(JSON.stringify(input.currentPoints), raw);
   assert.ok(commands.some(([name, x, y]) => name === 'lineTo' && x === 50 && y === 100), 'V corner stays sharp');
   assert.ok(commands.some(([name, x, y]) => name === 'lineTo' && x === 90 && y === 20), 'ink ends at pointer');
-  canvas.fire('pointerup', event({ x: 90, y: 20, timestamp: 2 })); assert.equal(input.fadingStrokes.length, 0);
+  canvas.fire('pointerup', event({ x: 90, y: 20, timestamp: 2 }));
+  assert.equal(input.fadingStrokes.length, 1, 'minimal mode retains essential verdict');
+  assert.equal(input.fadingStrokes[0].state, 'valid');
+  input.update(.13); assert.equal(input.fadingStrokes.length, 0, 'minimal verdict ends in 120ms');
   input.destroy();
 }
 // Execute the actual worker module in a real Node worker; fixture results must match bit for bit.
@@ -175,6 +178,27 @@ assert.equal(settings.set('trailEffect', 'minimal'), true); assert.equal(setting
 assert.equal(settings.set('reducedEffects', true), true);
 assert.equal(window.listenerCount, 0); assert.equal(document.listenerCount, 0); assert.equal(window.visualViewport.listenerCount, 0);
 console.log('Pointer interruptions, coalescing, touch ownership, visual fidelity, feedback and cleanup passed.');
+
+// Verdicts belong to their stroke, never to a newer gesture still being drawn.
+{
+  const { input, canvas } = setup(); const replies = [];
+  input.recognition = { recognize: () => new Promise(resolve => replies.push(resolve)), destroy() {} };
+  draw(canvas, shapes.horizontal);
+  const first = input.lastStroke;
+  assert.equal(input.fadingStrokes[0].state, 'pending');
+  canvas.fire('pointerdown', event({ x: 20, y: 20 }));
+  assert.equal(input.fadingStrokes.length, 0);
+  replies[0]({ gesture: 'horizontal' }); await Promise.resolve();
+  assert.equal(input.fadingStrokes.length, 0, 'late success cannot overlay current ink');
+  input.showGuide('horizontal', '#fff', first); assert.equal(input.guide, null);
+  canvas.fire('pointerup', event({ x: 140, y: 20, timestamp: 100 }));
+  replies[1]({ gesture: null }); await Promise.resolve();
+  assert.equal(input.fadingStrokes[0].state, 'invalid');
+  input.showGuide('horizontal', '#fff', first); assert.equal(input.guide, null, 'old miss cannot overlay newer release');
+  input.update(.23); assert.equal(input.fadingStrokes.length, 0);
+  assert.equal(input.isEnabled, true, 'verdict never locks drawing');
+  input.destroy();
+}
 
 // Persisted ink preferences and OS reduced-motion default are independently adjustable.
 window.matchMedia = () => ({ matches: true });

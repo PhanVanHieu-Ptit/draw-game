@@ -447,7 +447,7 @@ console.log('\n--- 9-11. Game: accessibility, smart pause, autosave, wow moments
   e.symbolQueue = ['horizontal', 'horizontal', 'horizontal', 'horizontal', 'horizontal', 'horizontal'];
   game.enemies.push(e);
   for (let i = 0; i < 5; i++) game.onGestureRecognized({ gesture: 'horizontal', score: 0.9, candidate: 'horizontal', reason: null }, []);
-  assert(game.comboCount === 5 && game.slowMo.timer > 0, 'reaching combo 5 triggers slow motion');
+  assert(game.comboCount === 5 && game.slowMo.timer === 0 && game.spellFeedback.cues.some(c => c.kind === 'combo' && c.tier === 2), 'combo 5 escalates local feedback and preserves drawing cadence');
 
   // --- recap facts
   game.onGestureRecognized({ gesture: 'horizontal', score: 0.97, candidate: 'horizontal', reason: null }, []);

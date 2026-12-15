@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { FeedbackChannel, selectThreat, enemyIdentity, bossProgress, GameplayHUD, availableSupport } from '../src/ui/GameplayFeedback.js';
+import { FeedbackChannel, selectThreat, enemyIdentity, enemyStatus, bossProgress, GameplayHUD, availableSupport } from '../src/ui/GameplayFeedback.js';
+import { SpellCastingFeedback } from '../src/ui/SpellCastingFeedback.js';
+import { AudioSystem } from '../src/systems/AudioSystem.js';
 import { SettingsStore } from '../src/core/Settings.js';
 import { UIManager } from '../src/ui/UIManager.js';
 import { Game } from '../src/core/Game.js';
@@ -8,6 +10,49 @@ import { Enemy } from '../src/entities/Enemy.js';
 
 let checks = 0;
 const check = (name, fn) => { fn(); checks++; console.log(`PASS: ${name}`); };
+check('cast cues are bounded, expire within 340ms and retain essential support shapes in reduced mode', () => {
+  const feedback = new SpellCastingFeedback();
+  for (let i = 0; i < 100; i++) feedback.add('complete', i * 20, 10, 99);
+  assert.equal(feedback.cues.length, 20);
+  assert(feedback.cues.every(c => c.tier === 4));
+  feedback.update(.35); assert.equal(feedback.cues.length, 0);
+  feedback.reduced = true;
+  for (const kind of ['heal', 'freeze', 'gale']) feedback.add(kind, 40, 40);
+  const commands = [];
+  const ctx = new Proxy({}, { get: (_, key) => (...args) => commands.push([key, ...args]), set: () => true });
+  feedback.render(ctx);
+  assert(commands.some(([k]) => k === 'bezierCurveTo'), 'heart silhouette');
+  assert(commands.some(([k]) => k === 'lineTo'), 'ice polygon');
+  assert(commands.some(([k]) => k === 'arc'), 'gale arcs');
+  feedback.update(.13); assert.equal(feedback.cues.length, 0);
+});
+check('enemy status comes from the active effect and clears when it ends', () => {
+  assert.match(enemyStatus({ isFrozen: true, hitTimer: .2 }), /ĐÓNG BĂNG/);
+  assert.match(enemyStatus({ statusEffects: { active: new Map([['stun', {}]]) } }), /CHOÁNG/);
+  assert.match(enemyStatus({ knockbackTimer: .1 }), /ĐẨY LÙI/);
+  assert.match(enemyStatus({ hitTimer: .1 }), /TRÚNG PHÉP/);
+  assert.equal(enemyStatus({ hitTimer: 0 }), '');
+});
+check('multi-target impacts coalesce audio while all combat hits remain independent', () => {
+  const audio = Object.create(AudioSystem.prototype); let hits = 0, deaths = 0;
+  audio.soundEnemyHit = () => hits++;
+  audio.soundGhostVanish = () => deaths++;
+  for (let i = 0; i < 20; i++) { audio.playHit(); audio.playEnemyDeath(); }
+  assert.equal(hits, 1); assert.equal(deaths, 1);
+});
+check('required rune overlay renders after particles, projectiles, lighting and ink', () => {
+  const order = [], ctx = { save() {}, restore() {} };
+  const game = Object.create(Game.prototype);
+  Object.assign(game, { width: 800, height: 600,
+    player: { render() {} },
+    enemies: [{ render: () => order.push('enemy'), renderRuneOverlay: () => order.push('runes') }],
+    projectiles: [{ render: () => order.push('projectile') }],
+    particleSystem: { screenShake: { timer: 0 }, renderTexts() {}, renderParticles: () => order.push('particles') },
+    _renderTutorialGuide() {}, _renderDynamicLighting: () => order.push('lighting'),
+    inputHandler: { render: () => order.push('ink') } });
+  game.renderPlaying(ctx);
+  assert.deepEqual(order, ['particles', 'enemy', 'projectile', 'lighting', 'ink', 'runes']);
+});
 check('urgent feedback survives routine events; no delayed queue or duplicate extension', () => {
   const channel = new FeedbackChannel();
   assert(channel.post('phase', { priority: 4, duration: 2 }));

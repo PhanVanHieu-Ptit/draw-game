@@ -9,7 +9,7 @@ import { CanvasCache } from '../core/CanvasCache.js';
 import { Entity } from './Entity.js';
 import { RUNES, ENEMY_TYPES } from '../core/Constants.js';
 import { applyBorderPattern, resetBorderPattern, drawRunePattern } from './RunePatterns.js';
-import { enemyIdentity } from '../ui/GameplayFeedback.js';
+import { enemyIdentity, enemyStatus } from '../ui/GameplayFeedback.js';
 
 /**
  * Each boss has one signature trick that fires while it is advancing on Momo (never during a retreat):
@@ -1211,7 +1211,7 @@ export class Enemy extends Entity {
    * Synchronized to entity's delta-time driven clock for jitter-free 60Hz/120Hz/144Hz displays
    * @param {CanvasRenderingContext2D} ctx 
    */
-  render(ctx) {
+  render(ctx, deferRunes = false) {
     if (this.isDead) return;
     ctx.save();
 
@@ -2057,8 +2057,21 @@ export class Enemy extends Entity {
     ctx.restore();
 
     // 5. Floating Symbol Queue Header
-    this._renderSymbols(ctx, this.x + shiverX, this.y + bob + shiverY);
+    this._symbolRenderX = this.x + shiverX;
+    this._symbolRenderY = this.y + bob + shiverY;
+    if (!deferRunes) this._renderSymbols(ctx, this._symbolRenderX, this._symbolRenderY);
 
+    ctx.restore();
+  }
+
+  /** Final arena pass protects the next required rune from every spell effect and ink glow. */
+  renderRuneOverlay(ctx) {
+    if (this.isDead) return;
+    const x = this._symbolRenderX ?? this.x;
+    const y = this._symbolRenderY ?? this.y;
+    ctx.save();
+    ctx.translate(x, y);
+    this._renderSymbols(ctx, x, y);
     ctx.restore();
   }
 
@@ -2897,7 +2910,7 @@ export class Enemy extends Entity {
 
     // A glyph and name identify the archetype independently of its colour.
     const fullIdentity = enemyIdentity(this);
-    const identity = this.feedbackCompact && !this.feedbackUrgent && !this.isBoss ? fullIdentity.split(' ')[0] : fullIdentity;
+    const identity = enemyStatus(this) || (this.feedbackCompact && !this.feedbackUrgent && !this.isBoss ? fullIdentity.split(' ')[0] : fullIdentity);
     ctx.font = 'bold 10px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

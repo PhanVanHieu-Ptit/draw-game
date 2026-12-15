@@ -11,6 +11,7 @@ import { trailColors } from '../core/Cosmetics.js';
 
 const DEFAULT_TRAIL_COLORS = { glow: '#a855f7', active: '#e879f9', mid: '#f472b6' };
 const GUIDE_LIFE = 1.7; // seconds the "correct shape" overlay stays on screen after a missed stroke
+const VERDICT_COLORS = { valid: '#6ee7b7', invalid: '#fb7185', pending: '#c4b5fd' };
 
 /** Total travelled length of a polyline */
 function strokeLength(points) {
@@ -76,6 +77,8 @@ export class InputHandler {
     this.trailMode = 'full';
     this.reducedEffects = false;
     this._mapping = null; // cached client->logical mapping, valid for the duration of one stroke
+    this.visualDirty = false;
+    this._strokeSequence = 0;
 
     // Fading effect for completed strokes
     this.fadingStrokes = [];
@@ -117,6 +120,7 @@ export class InputHandler {
 
   /** Discard an interrupted stroke without casting, including any held pointer capture. */
   cancelStroke() {
+    this.visualDirty = true;
     this._generation++;
     this._completedStrokes.length = 0;
     const id = this.activePointerId;
@@ -224,6 +228,7 @@ export class InputHandler {
     if (last && pt.x === last.x && pt.y === last.y && pt.timestamp === last.timestamp) return;
     if (this.currentPoints.length <= (this.engine?.maxInputPoints ?? 8192)) this.currentPoints.push(pt);
     this.lastPoint = pt;
+    this.visualDirty = true;
     // Spatial visual sampling bounds rendering cost without cutting corners by sample index.
     const visualLast = this.visualPoints[this.visualPoints.length - 1];
     if (!visualLast || Math.hypot(pt.x - visualLast.x, pt.y - visualLast.y) >= 1.5) this.visualPoints.push(pt);
@@ -277,6 +282,11 @@ export class InputHandler {
         // Fallback for browsers without pointer capture
       }
       this.isDrawing = true;
+      this._strokeSequence++;
+      this.visualDirty = true;
+      // Feedback never competes with the next gesture, including late worker replies.
+      this.fadingStrokes.length = 0;
+      this.clearGuide();
       const pt = this._getCanvasPoint(e);
       this.currentPoints = [pt];
       this.lastPoint = pt;
@@ -376,12 +386,17 @@ export class InputHandler {
       }
 
       // Store in fading strokes for smooth visual exit
-      if (rawStroke.length > 1 && !this.reducedEffects && this.trailMode !== 'minimal') {
-        this.fadingStrokes.push({
+      let feedbackStroke = null;
+      if (rawStroke.length > 1) {
+        feedbackStroke = {
           points: [...this.visualPoints, rawStroke[rawStroke.length - 1]],
-          alpha: 1.0
-        });
+          rawStroke, state: 'pending', sequence: this._strokeSequence,
+          alpha: 1.0, age: 0, life: 0.24
+        };
+        this.fadingStrokes.push(feedbackStroke);
+        if (this.fadingStrokes.length > 3) this.fadingStrokes.shift();
       }
+      this.visualDirty = true;
 
       // Clear active stroke points
       this.currentPoints = [];
@@ -391,7 +406,7 @@ export class InputHandler {
       // Recognize gesture via GestureEngine
       if (rawStroke.length >= 1 && this.engine) {
         const generation = this._generation;
-        const entry = { rawStroke, done: false, result: null };
+        const entry = { rawStroke, feedbackStroke, done: false, result: null };
         this._completedStrokes.push(entry);
         const deliver = result => {
           if (!this.isEnabled || generation !== this._generation) return;
@@ -400,6 +415,7 @@ export class InputHandler {
           // Preserve release order even if cold-start fallback and worker replies finish out of order.
           while (this._completedStrokes[0]?.done) {
             const next = this._completedStrokes.shift();
+            this.setStrokeVerdict(next.rawStroke, !!next.result?.gesture, next.feedbackStroke);
             if (next.result) this.onGestureRecognized?.(next.result, next.rawStroke);
           }
         };
@@ -421,8 +437,9 @@ export class InputHandler {
   update(dt) {
     for (let i = this.fadingStrokes.length - 1; i >= 0; i--) {
       const stroke = this.fadingStrokes[i];
-      stroke.alpha -= dt * 4.2;
-      if (stroke.alpha <= 0) {
+      stroke.age += dt;
+      stroke.alpha = Math.max(0, 1 - stroke.age / stroke.life);
+      if (stroke.age >= stroke.life) {
         this.fadingStrokes.splice(i, 1);
       }
     }
@@ -433,6 +450,18 @@ export class InputHandler {
     }
   }
 
+  /** Recognition and practice share the same short, non-blocking verdict on the captured ink. */
+  setStrokeVerdict(rawStroke, valid, stroke = this.fadingStrokes.find(s => s.rawStroke === rawStroke)) {
+    if (!stroke || this.isDrawing || stroke.sequence !== this._strokeSequence) return;
+    stroke.state = valid ? 'valid' : 'invalid';
+    stroke.life = this.reducedEffects || this.trailMode === 'minimal' ? 0.12 : 0.22;
+    stroke.age = 0;
+    stroke.alpha = 1;
+    // Recognition may finish after the neutral release trail has already expired.
+    if (!this.fadingStrokes.includes(stroke)) this.fadingStrokes.push(stroke);
+    this.visualDirty = true;
+  }
+
   /**
    * Show the shape the player was (probably) aiming for, dashed and fading, sized and centred on the
    * stroke they just drew, with a dot that travels along it to show the drawing direction.
@@ -441,6 +470,7 @@ export class InputHandler {
    * @param {Array<{x: number, y: number}>} stroke The stroke that missed
    */
   showGuide(gesture, color, stroke) {
+    if (this.isDrawing || (this.lastStroke && this.lastStroke !== stroke)) return;
     const template = getGuideStroke(gesture);
     if (template.length < 2 || !stroke || stroke.length < 2) return;
 
@@ -550,6 +580,7 @@ export class InputHandler {
    * @param {CanvasRenderingContext2D} ctx 
    */
   render(ctx) {
+    this.visualDirty = false;
     // 0. "Correct shape" overlay after a miss
     this._drawGuide(ctx);
 
@@ -560,7 +591,24 @@ export class InputHandler {
     for (let i = 0; i < this.fadingStrokes.length; i++) {
       const stroke = this.fadingStrokes[i];
       stroke.ink ||= this._prepareInk(stroke.points);
-      this._drawStrokeLine(ctx, stroke.points, colors.glow, stroke.alpha * 0.75, colors.mid, stroke.ink);
+      const color = VERDICT_COLORS[stroke.state] || colors.mid;
+      ctx.save();
+      // Dashed rejection and ✓/× markers communicate the result without relying on hue.
+      if (stroke.state === 'invalid') ctx.setLineDash?.([6, 5]);
+      this._drawStrokeLine(ctx, stroke.points, color, stroke.alpha * 0.85, color, stroke.ink);
+      ctx.setLineDash?.([]);
+      if (stroke.state === 'valid' || stroke.state === 'invalid') {
+        const end = stroke.points[stroke.points.length - 1];
+        ctx.globalAlpha = stroke.alpha;
+        ctx.font = 'bold 18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = color;
+        const dims = this.getLogicalDimensions?.();
+        const x = Math.max(12, Math.min((dims?.width || Infinity) - 12, end.x + 14));
+        const y = Math.max(22, Math.min((dims?.height || Infinity) - 8, end.y - 12));
+        ctx.fillText(stroke.state === 'valid' ? '✓' : '×', x, y);
+      }
+      ctx.restore();
     }
 
     // 2. Render current active stroke with vibrant neon glow

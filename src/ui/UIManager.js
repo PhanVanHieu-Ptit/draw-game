@@ -995,13 +995,13 @@ export class UIManager {
   }
 
   /** Show the latest gameplay announcement in the HUD, outside the monster arena. */
-  showGameplayNotice(text, color = '#fef08a', priority = 1) {
+  showGameplayNotice(text, color = '#fef08a', priority = 1, duration = priority >= 3 ? 2.4 : 1.8) {
     const notice = this.gameplayNotice;
     if (!notice?.classList) return false;
 
     const message = String(text);
     this._noticeChannel ||= new FeedbackChannel();
-    if (!this._noticeChannel.post(message, { color, priority, duration: priority >= 3 ? 2.4 : 1.8 })) return true;
+    if (!this._noticeChannel.post(message, { color, priority, duration })) return true;
     if (notice.textContent !== message) notice.textContent = message;
     notice.style?.setProperty?.('--notice-color', color);
     notice.classList.add('show');
@@ -1643,6 +1643,11 @@ export class UIManager {
 
   updateCombo(count, multiplier, decayProgress) {
     if (!this.comboBadge) return;
+    const tier = count >= 10 ? 4 : count >= 6 ? 3 : count >= 3 ? 2 : count > 0 ? 1 : 0;
+    if (tier !== this._comboTier) {
+      this._comboTier = tier;
+      this.comboBadge.setAttribute?.('data-tier', String(tier));
+    }
     const seconds = Math.max(0, this.game.comboTimer || 0);
     const urgent = count > 0 && decayProgress <= (this.game.combat?.rules.combo.warningFraction ?? 0.25);
     const status = count > 0 ? `${urgent ? '! ' : ''}${seconds.toFixed(1)}s${urgent ? ' · SẮP HẾT' : ''}`

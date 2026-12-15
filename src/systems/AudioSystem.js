@@ -24,6 +24,9 @@ export class AudioSystem extends SoundSystem {
    * @param {string} [gesture='default']
    */
   playHit(gesture = 'default') {
+    const now = performance.now();
+    if (now - (this._lastHitCue ?? -Infinity) < 45) return;
+    this._lastHitCue = now;
     this.soundEnemyHit(gesture);
   }
 
@@ -31,6 +34,9 @@ export class AudioSystem extends SoundSystem {
    * Sound when a regular enemy is completely eliminated (Google Doodle ghost_vanish wc)
    */
   playEnemyDeath() {
+    const now = performance.now();
+    if (now - (this._lastDeathCue ?? -Infinity) < 80) return;
+    this._lastDeathCue = now;
     this.soundGhostVanish();
   }
 

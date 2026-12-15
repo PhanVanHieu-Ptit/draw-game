@@ -1594,15 +1594,15 @@ export class SoundSystem {
    */
   soundCombo(comboCount) {
     if (!this._ensureReady()) return;
-    const comboTier = ((Math.max(1, comboCount) - 1) % 4) + 1;
-    if (this.playAudioSprite(`combo_${comboTier}`, 0.95)) {
+    const comboTier = comboCount >= 10 ? 4 : comboCount >= 6 ? 3 : comboCount >= 3 ? 2 : 1;
+    if (this.playAudioSprite(`combo_${comboTier}`, 0.45 + comboTier * 0.08)) {
       return;
     }
 
     const baseFreq = 440;
     const semitones = Math.min(22, comboCount);
     const freq = baseFreq * Math.pow(2, semitones / 12);
-    this._playTone(freq, 0.2, 'sine', 0.2);
+    this._playTone(freq, 0.14, 'sine', 0.1 + comboTier * 0.015);
   }
 
   /**

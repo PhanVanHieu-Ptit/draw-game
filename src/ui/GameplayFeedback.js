@@ -44,6 +44,16 @@ export function enemyIdentity(enemy) {
   return '◇ U LINH';
 }
 
+/** Status text stays beside the body; required rune badges remain dedicated to the next input. */
+export function enemyStatus(enemy) {
+  if (enemy.isFrozen) return '❄ ĐÓNG BĂNG';
+  if (enemy.statusEffects?.active?.has('stun')) return 'ϟ CHOÁNG';
+  if (enemy.knockbackTimer > 0) return '» ĐẨY LÙI';
+  if (enemy.hitTimer > 0) return '✓ TRÚNG PHÉP';
+  if (enemy.slowTimer > 0) return '◷ CHẬM';
+  return '';
+}
+
 /** Time to collision, rather than spawn order or hue, selects the one urgent target. */
 export function selectThreat(enemies, player, width, height, result = {}) {
   let best = null;

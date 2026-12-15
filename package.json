@@ -11,6 +11,7 @@
     "test:combat": "node tests/combat.test.js",
     "test:feedback": "node tests/gameplay-feedback.test.js",
     "test:feedback:browser": "node scripts/validate-gameplay-feedback.mjs",
+    "test:casting:browser": "node scripts/validate-spell-casting.mjs",
     "test:gameplay-first:browser": "node scripts/validate-gameplay-first.mjs",
     "test": "node scripts/run-tests.mjs",
     "test:admin": "npm --prefix admin test && npm --prefix admin run test:ui",

@@ -30,6 +30,20 @@ function frame(g, timestamp) {
   assert.ok(requests.size <= 1, 'never two frame chains');
 }
 try {
+  check('fresh ink bypasses 30 FPS pacing without advancing the simulation or adding a frame chain', () => {
+    const g = arena(30);
+    g.inputHandler = { visualDirty: false };
+    const render = g.render;
+    g.render = function() { render.call(this); this.inputHandler.visualDirty = false; };
+    frame(g, 1000);
+    frame(g, 1008); assert.equal(g.renders.length, 1);
+    g.inputHandler.visualDirty = true;
+    frame(g, 1016); assert.equal(g.renders.length, 2, 'next available refresh shows input');
+    assert.equal(g.steps.length, 0, 'no fabricated simulation time');
+    frame(g, 1024); assert.equal(g.renders.length, 2, 'idle pacing resumes');
+    frame(g, 1034); assert.equal(g.renders.length, 3);
+    assert.equal(g.steps.length, 2);
+  });
   for (const rate of [60, 30]) for (const hz of [30, 60, 120, 144, 240]) {
     check(`${rate} FPS rendering on ${hz} Hz preserves one second of fixed-step projectile motion`, () => {
       const g = arena(rate);

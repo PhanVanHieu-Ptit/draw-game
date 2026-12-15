@@ -10,6 +10,7 @@ import { freezeConfig, defaults, SCHEMA_VERSION } from '../../shared/game-config
 
 import { GAME_STATES, RUNES, COMBO_CONFIG, STORAGE_KEYS, PLAYER_CONFIG, ACADEMY_CHARACTERS, INTRO_TIMING } from './Constants.js';
 import { CombatSystem, comboMultiplier, tickCombo } from '../combat/CombatSystem.js';
+import { SpellCastingFeedback } from '../ui/SpellCastingFeedback.js';
 import { StateMachine } from './StateMachine.js';
 import { SettingsStore, AUDIO_SCALE } from './Settings.js';
 import { ResourceScope } from './ResourceScope.js';
@@ -50,8 +51,6 @@ import { GameplayLayout } from '../ui/GameplayLayout.js';
 /** 3-2-1 shown after resuming from pause: seconds per number, and how many numbers */
 const COUNTDOWN_STEP = 1;
 const COUNTDOWN_STEPS = 3;
-/** Combo counts that trigger a short slow-motion "wow" moment */
-const SLOWMO_COMBOS = [5, 10, 20, 35];
 const FIXED_STEP = 1 / 60;
 const MAX_FRAME_DELTA = 0.05;
 const MAX_UPDATE_STEPS = 3;
@@ -197,6 +196,7 @@ export class Game {
     // Scoring & Combo runtime state
     this.combat = new CombatSystem(combatOptions);
     this._localCombatRules = structuredClone(this.combat.rules);
+    this.spellFeedback = new SpellCastingFeedback();
     this.combat.onEvent(event => this._onCombatEvent(event));
     this.score = 0;
     this.displayedScore = 0;
@@ -465,8 +465,13 @@ export class Game {
       case 'reducedEffects':
         this._bgLastRender = -Infinity;
         this.inputHandler.setTrailOptions(this.settings.get('trailEffect'), this.settings.get('reducedEffects'));
+        this.particleSystem.feedbackDensity = this.settings.get('reducedEffects') ? 0.25 : this.enemies?.length >= 8 ? 0.5 : 1;
         this.particleSystem.setShakeEnabled(this.settings.get('screenShake') && this.quality?.screenShake !== false && !this.settings.get('reducedEffects'));
         Enemy.reducedMotion = !!this.settings.get('reducedEffects');
+        if (this.spellFeedback) {
+          this.spellFeedback.reduced = Enemy.reducedMotion;
+          this.spellFeedback.clear();
+        }
         if (this.liveEffects) this.liveEffects.reducedMotion = Enemy.reducedMotion;
         if (this.player) this.player.reducedMotion = Enemy.reducedMotion;
         document.getElementById('game-wrapper')?.setAttribute?.('data-reduced-motion', String(Enemy.reducedMotion));
@@ -1223,6 +1228,7 @@ export class Game {
     this.projectilePool.releaseAll(this.projectiles);
 
     this.particleSystem.clear();
+    this.spellFeedback?.clear();
     this.inputHandler.clear();
     // Seed / daily twist / difficulty must be in place BEFORE the first wave is generated
     this._applyRunConfig();
@@ -1368,11 +1374,13 @@ export class Game {
       this._updateAccumulator = (this._updateAccumulator || 0) + (reset ? 0 : Math.min(MAX_FRAME_DELTA, rawDt));
       const targetFps = this.settings?.get('frameRate') === 30 ? 30 : 60;
       const interval = 1000 / targetFps;
-      if (timestamp + FRAME_TOLERANCE_MS < (this._nextRenderTime || 0)) return;
+      const inkFrame = !!this.inputHandler?.visualDirty;
+      const pacedFrame = timestamp + FRAME_TOLERANCE_MS >= (this._nextRenderTime || 0);
+      if (!pacedFrame && !inkFrame) return;
 
       // Normalize the intentional 30 FPS interval to the quality controller's 60 FPS thresholds.
       if (!reset && timestamp > this._lastRenderTime) {
-        this.quality?.sampleFrame((timestamp - this._lastRenderTime) * targetFps / 60);
+        this.quality?.sampleFrame((timestamp - this._lastRenderTime) * (inkFrame ? 60 : targetFps) / 60);
       }
       this._lastRenderTime = timestamp;
       let steps = 0;
@@ -1389,8 +1397,10 @@ export class Game {
       if (steps === MAX_UPDATE_STEPS) this._updateAccumulator = Math.max(0, this._updateAccumulator) % FIXED_STEP;
       if (!this.isRunning || this._destroyed || (typeof document !== 'undefined' && document.hidden)) return;
       this.render();
-      const next = (this._nextRenderTime || timestamp) + interval;
-      this._nextRenderTime = next > timestamp - FRAME_TOLERANCE_MS ? next : timestamp + interval;
+      if (pacedFrame) {
+        const next = (this._nextRenderTime || timestamp) + interval;
+        this._nextRenderTime = next > timestamp - FRAME_TOLERANCE_MS ? next : timestamp + interval;
+      }
       this._pausedFrameDrawn = false;
     } finally {
       this._inFrame = false;
@@ -1402,6 +1412,8 @@ export class Game {
   }
 
   update(dt) {
+    // Presentation uses real time, independent of combat slow motion.
+    this.spellFeedback?.update(dt);
     if (this.stateMachine.getCurrentStateName() === GAME_STATES.PLAYING && !(this.resumeCountdown > 0)) this._configurationTime = (this._configurationTime || 0) + dt;
     if (this.backgroundRenderer && this.quality?.backgroundAnimations !== false && !this.settings?.get('reducedEffects')) {
       this.backgroundRenderer.update(dt);
@@ -1497,6 +1509,7 @@ export class Game {
     this.projectilePool?.trim(50);
     if (this.waveSystem) this.waveSystem.spawnQueue.length = 0;
     this.particleSystem?.clear();
+    this.spellFeedback?.clear();
     this.inputHandler?.clear();
   }
 
@@ -1506,6 +1519,7 @@ export class Game {
     this.gameplayLayout?.destroy();
     this.sceneAssets?.dispose();
     this.releaseRunResources();
+    this.spellFeedback?.clear();
     this.player?.destroy?.();
     this.danger?.destroy?.();
     this.enemyPool?.trim();
@@ -2156,13 +2170,13 @@ export class Game {
     this.particleSystem.renderTexts(ctx);
     // Bursts stay behind enemy silhouettes and rune badges, even during a multi-target hit.
     this.particleSystem.renderParticles(ctx);
+    this.spellFeedback?.render(ctx, this.inputHandler.isDrawing);
 
     // The learning trace stays behind ghosts and their rune badges.
     this._renderTutorialGuide(ctx);
 
-    // 4. Render Enemies
     for (let i = 0; i < this.enemies.length; i++) {
-      this.enemies[i].render(ctx);
+      this.enemies[i].render(ctx, true);
     }
 
     // 5. Render Projectiles
@@ -2175,9 +2189,6 @@ export class Game {
 
     ctx.restore();
 
-    // Input ink stays in logical screen space, independent of combat camera shake.
-    this.inputHandler.render(ctx);
-
     // 10. Pressure cues in screen space (not shaken): edge arrows, last-heart glow, slow-motion tint
     if (this.danger) this.danger.render(ctx, this);
 
@@ -2189,6 +2200,19 @@ export class Game {
       ctx.fillRect(0, 0, this.width, this.height);
       ctx.restore();
     }
+
+    // Input ink stays in logical screen space, above ambient tints and camera shake.
+    this.inputHandler.render(ctx);
+
+    // Only rune badges and status labels occupy this final protected pass.
+    ctx.save();
+    if (shake.timer > 0) {
+      ctx.translate(this.width / 2, this.height / 2);
+      ctx.rotate(shake.rotation);
+      ctx.translate(-this.width / 2 + shake.x, -this.height / 2 + shake.y);
+    }
+    for (const enemy of this.enemies) enemy.renderRuneOverlay?.(ctx);
+    ctx.restore();
   }
 
   /**
@@ -2439,16 +2463,16 @@ export class Game {
     // 6. Lightning Electric Sky Flash Overlay
     if (this.lightningFlashTimer > 0 && !this.settings.get('reducedEffects')) {
       ctx.save();
-      const flashAlpha = Math.min(0.65, this.lightningFlashTimer * 3.2);
+      const flashAlpha = Math.min(0.12, this.lightningFlashTimer * 0.6);
       ctx.fillStyle = `rgba(224, 242, 254, ${flashAlpha})`;
       ctx.fillRect(0, 0, this.width, this.height);
       ctx.restore();
     }
 
     // 7. Frost Nova Ice Vignette Overlay
-    if (this.freezeOverlayTimer > 0) {
+    if (this.freezeOverlayTimer > 0 && !this.settings.get('reducedEffects')) {
       ctx.save();
-      const frostAlpha = Math.min(0.55, this.freezeOverlayTimer * 0.22 + 0.12);
+      const frostAlpha = Math.min(0.16, this.freezeOverlayTimer * 0.22);
       if (!this._frostGrad || this._frostGradKey !== `${this.width}x${this.height}`) {
         const frostGrad = ctx.createRadialGradient(
           this.width / 2, this.height / 2, Math.min(this.width, this.height) * 0.22,
@@ -2570,7 +2594,6 @@ export class Game {
       }
 
       if (gesture === 'lightning') {
-        this.audioSystem.soundLightning();
         if (this.hapticSystem) {
           this.hapticSystem.lightning();
         }
@@ -2632,10 +2655,7 @@ export class Game {
       this.comboMultiplier = this._calculateComboMultiplier(this.comboCount);
       this.audioSystem.playCombo(this.comboCount);
 
-      // Combo milestone: a beat of slow motion, and "combo 5 without being hit" is tracked for an achievement
-      if (SLOWMO_COMBOS.includes(this.comboCount)) {
-        this.triggerSlowMo(0.75, 0.4);
-      }
+      // Combo grows through local cues and pitch; drawing cadence stays continuous.
       if (this.comboCount === 5 && this.metrics.damageTaken === this._levelStartDamage && !this.isAssisted()) {
         this.progress.addStat('cleanCombos');
       }
@@ -2711,7 +2731,7 @@ export class Game {
     duration += this.upgrades.freezeBonus;
     this.combat.emit('support:freeze', { duration });
     this.progress.addStat('freezes');
-    this.freezeOverlayTimer = duration;
+    this.freezeOverlayTimer = 0.28;
     let frozenCount = 0;
     for (let i = 0; i < this.enemies.length; i++) {
       const e = this.enemies[i];
@@ -2732,6 +2752,7 @@ export class Game {
    * @param {number} [force=320] 
    */
   triggerPushbackAll(force = 320) {
+    this.combat.emit('support:gale');
     force *= this.upgrades.galeMultiplier;
     this.progress.addStat('gales');
     let pushedCount = 0;
@@ -3188,6 +3209,7 @@ export class Game {
     this.enemyPool.releaseAll(this.enemies);
     this.projectilePool.releaseAll(this.projectiles);
     this.particleSystem.clear();
+    this.spellFeedback?.clear();
     this.inputHandler.clear();
     this.audioSystem.stopBGM();
     this.player.reset();
@@ -3746,6 +3768,17 @@ export class Game {
   }
 
   _onCombatEvent(event) {
+    if (event.type === 'combo:advanced') {
+      const tier = event.count >= 10 ? 4 : event.count >= 6 ? 3 : event.count >= 3 ? 2 : 1;
+      this.spellFeedback?.add('combo', this.player.x, this.player.y, tier);
+    }
+    if (event.type === 'player:healed' && event.amount > 0) this.spellFeedback?.add('heal', this.player.x, this.player.y);
+    if (event.type === 'support:freeze') this.spellFeedback?.add('freeze', this.player.x, this.player.y);
+    if (event.type === 'support:gale') this.spellFeedback?.add('gale', this.player.x, this.player.y);
+    if (event.type === 'hit:resolved' && (event.result.destroyed || event.result.isPhaseComplete)) {
+      this.spellFeedback?.add('complete', event.enemy.x, event.enemy.y, 2);
+      this.uiManager.showGameplayNotice?.('✓ HOÀN THÀNH CHUỖI ẤN KÝ', '#fde68a', 1, 0.7);
+    }
     const labels = { 'hit:blocked': '⬟ GIÁP CHẶN · VẼ LẠI ẤN KÝ', 'element:reaction': '⚡ PHẢN ỨNG!', 'chain:reaction': '⚡ CHAIN!' };
     if (event.type === 'chain:reaction') this._addScore(event.bonus);
     if (event.type === 'combo:expired') this.uiManager.showComboBreak?.('HẾT GIỜ');
