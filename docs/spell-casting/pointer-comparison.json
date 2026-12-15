@@ -1,0 +1,217 @@
+{
+  "environment": "Headless Chrome, CDP emulated input; timings end at canvas draw submission, not physical display",
+  "beforeChrome": {
+    "date": "2026-12-15T14:33:15.108Z",
+    "chrome": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "afterChrome": {
+    "date": "2026-12-15T14:36:33.239Z",
+    "chrome": "Chrome/158.0.8127.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "profiles": [
+    {
+      "profile": "desktop",
+      "strokes": 24,
+      "beforeEventToInkMs": {
+        "samples": 1014,
+        "p50": 15.900000005960464,
+        "p95": 17.200000002980232,
+        "max": 33.900000005960464
+      },
+      "afterEventToInkMs": {
+        "samples": 1014,
+        "p50": 16.100000008940697,
+        "p95": 17.700000002980232,
+        "max": 25.30000001192093
+      },
+      "beforeRecognitionMs": {
+        "samples": 24,
+        "p50": 16,
+        "p95": 16.799999997019768,
+        "max": 17.700000002980232
+      },
+      "afterRecognitionMs": {
+        "samples": 24,
+        "p50": 16.400000005960464,
+        "p95": 17.5,
+        "max": 18.299999997019768
+      },
+      "alignmentErrorLogicalPixels": 0,
+      "error": null
+    },
+    {
+      "profile": "laptop",
+      "strokes": 8,
+      "beforeEventToInkMs": {
+        "samples": 338,
+        "p50": 16.69999998807907,
+        "p95": 17.599999994039536,
+        "max": 18.5
+      },
+      "afterEventToInkMs": {
+        "samples": 338,
+        "p50": 16.200000002980232,
+        "p95": 17.100000008940697,
+        "max": 23.19999998807907
+      },
+      "beforeRecognitionMs": {
+        "samples": 8,
+        "p50": 16.799999997019768,
+        "p95": 17.399999991059303,
+        "max": 17.399999991059303
+      },
+      "afterRecognitionMs": {
+        "samples": 8,
+        "p50": 15.899999991059303,
+        "p95": 16.600000008940697,
+        "max": 16.600000008940697
+      },
+      "alignmentErrorLogicalPixels": 0,
+      "error": null
+    },
+    {
+      "profile": "tablet",
+      "strokes": 32,
+      "beforeEventToInkMs": {
+        "samples": 1006,
+        "p50": 16.400000005960464,
+        "p95": 66.70000000298023,
+        "max": 68.20000000298023
+      },
+      "afterEventToInkMs": {
+        "samples": 1006,
+        "p50": 16.200000002980232,
+        "p95": 66.59999999403954,
+        "max": 67.5
+      },
+      "beforeRecognitionMs": {
+        "samples": 24,
+        "p50": 16,
+        "p95": 17.299999997019768,
+        "max": 17.400000005960464
+      },
+      "afterRecognitionMs": {
+        "samples": 24,
+        "p50": 16.30000001192093,
+        "p95": 17.19999998807907,
+        "max": 17.700000002980232
+      },
+      "alignmentErrorLogicalPixels": 0,
+      "error": null
+    },
+    {
+      "profile": "mobile",
+      "strokes": 24,
+      "beforeEventToInkMs": {
+        "samples": 330,
+        "p50": 65.70000000298023,
+        "p95": 67.20000000298023,
+        "max": 83.40000000596046
+      },
+      "afterEventToInkMs": {
+        "samples": 330,
+        "p50": 66.20000000298023,
+        "p95": 67.6000000089407,
+        "max": 69.20000000298023
+      },
+      "beforeRecognitionMs": {
+        "samples": 8,
+        "p50": 16.80000001192093,
+        "p95": 17.299999997019768,
+        "max": 17.299999997019768
+      },
+      "afterRecognitionMs": {
+        "samples": 8,
+        "p50": 16.799999997019768,
+        "p95": 18.299999997019768,
+        "max": 18.299999997019768
+      },
+      "alignmentErrorLogicalPixels": 8.038873388460929e-14,
+      "error": null
+    },
+    {
+      "profile": "mobile-landscape",
+      "strokes": 16,
+      "beforeEventToInkMs": {
+        "samples": 330,
+        "p50": 49.29999999701977,
+        "p95": 50.20000000298023,
+        "max": 65.1000000089407
+      },
+      "afterEventToInkMs": {
+        "samples": 330,
+        "p50": 49.400000005960464,
+        "p95": 50.400000005960464,
+        "max": 52.29999999701977
+      },
+      "beforeRecognitionMs": {
+        "samples": 8,
+        "p50": 16.19999998807907,
+        "p95": 17.200000002980232,
+        "max": 17.200000002980232
+      },
+      "afterRecognitionMs": {
+        "samples": 8,
+        "p50": 16.099999994039536,
+        "p95": 19.200000002980232,
+        "max": 19.200000002980232
+      },
+      "alignmentErrorLogicalPixels": 6.355287432313019e-14,
+      "error": null
+    }
+  ]
+}

@@ -58,6 +58,9 @@ export class HapticSystem {
    */
   setEnabled(state) {
     this.enabled = !!state;
+    if (!this.enabled && this.isSupported()) {
+      try { navigator.vibrate(0); } catch (e) { /* unsupported context */ }
+    }
     try {
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem('arcane_paws_haptic', String(this.enabled));

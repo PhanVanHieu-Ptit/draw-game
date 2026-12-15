@@ -173,6 +173,7 @@ export class PracticeSession {
       });
     }
     const r = scored || game.gestureEngine.scoreFor(rawStroke, this.target, game.inputHandler?.strokeViewport);
+    game.inputHandler?.setStrokeVerdict?.(rawStroke, r.passed);
     const verdict = describeAttempt(r, this.target);
     const rune = RUNES[this.target];
 

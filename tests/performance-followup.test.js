@@ -56,7 +56,7 @@ try {
       quadraticCurveTo(...args) { this.commands.push(['quadraticCurveTo', ...args]); }
     };
     const drawn = [], ctx = { save() {}, restore() {}, stroke(path) { drawn.push(path); },
-      beginPath() {}, moveTo() {}, lineTo() {}, quadraticCurveTo() {} };
+      beginPath() {}, moveTo() {}, lineTo() {}, quadraticCurveTo() {}, fillText() {} };
     const { input, canvas, event, received } = ink();
     const raw = structuredClone(input.currentPoints);
     input.render(ctx); const first = drawn.at(-1);
