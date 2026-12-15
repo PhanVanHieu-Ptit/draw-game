@@ -1,6 +1,20 @@
 import { RUNES } from '../core/Constants.js';
 const NO_ENEMIES = [];
 const ALL_RUNES = Object.keys(RUNES);
+const SUPPORT = [
+  { id: 'heart', flag: 'isHeartGhost', symbol: '♡', label: '+1 máu' },
+  { id: 'circle', flag: 'isFreezeGhost', symbol: '○', label: 'Đóng băng' },
+  { id: 'spiral', flag: 'isBlastGhost', symbol: '🌀', label: 'Đẩy lùi' },
+];
+
+/** Offer only support runes that can actually affect a visible target right now. */
+export function availableSupport(enemies, player, width, height, loadout = ALL_RUNES) {
+  return SUPPORT.filter(spell => loadout.includes(spell.id) &&
+    (spell.id !== 'heart' || player.hp < player.maxHp) && enemies.some(enemy =>
+      !enemy.isDead && !enemy.isRetreating && !enemy.symbolsHidden && enemy[spell.flag] &&
+      enemy.symbolQueue?.[0] === spell.id &&
+      enemy.x >= 0 && enemy.y >= 0 && enemy.x <= width && enemy.y <= height));
+}
 
 /** One message per surface. Lower-priority events are consumed, never queued into stale advice. */
 export class FeedbackChannel {
@@ -126,11 +140,12 @@ export class GameplayHUD {
       const total = Math.max(0, ws.totalEnemiesInWave || 0);
       const unspawned = Math.max(0, total - (ws.enemiesSpawnedInWave || 0));
       this.text('wave-progress', boss ? '♛ TRẬN ĐẤU TRÙM' : `ĐỢT ${ws.currentWave || 1} · CÒN ${unspawned + hostile}`);
+      this.attr('wave-progress', 'aria-label', boss ? 'Mục tiêu: hạ trùm' : `Mục tiêu: hạ ${unspawned + hostile} u linh còn lại`);
     }
     this.attr('boss-status', 'data-visible', !!boss);
     if (boss) {
       const b = bossProgress(boss, this._bossProgress);
-      this.text('boss-label', `♛ ${b.transition ? 'CHUYỂN PHA' : `PHA ${b.phase}/${b.max}`} · ${b.lives}/${b.max} ♥ · ${b.queue} ấn ký`);
+      this.text('boss-label', `♛ ${b.transition ? 'CHUYỂN PHA' : `PHA ${b.phase}/${b.max}`} · ${b.queue} ấn ký`);
       this.attr('boss-meter', 'aria-valuenow', Math.round(b.fraction * 100));
       this.attr('boss-meter', 'aria-valuetext', `${b.lives} mạng, ${b.queue} ấn ký còn lại${b.transition ? ', đang lùi lại' : ''}`);
       const pct = Math.round(b.fraction * 100);
@@ -151,16 +166,36 @@ export class GameplayHUD {
     this.attr('combat-readout', 'data-urgent', urgent);
     this.attr('game-notices', 'data-urgent', urgent);
     this.attr('threat-cue', 'data-urgent', urgent);
-    const cue = threat ? `${urgent ? '! SẮP ĐÁNH' : 'VẼ TIẾP'} ${threat.direction} ${threat.rune?.symbol || '?'} · ${threat.enemy.symbolsHidden ? 'ẤN KÝ BỊ CHE' : enemyIdentity(threat.enemy)}` : '◇ SẴN SÀNG VẼ';
+    const cue = urgent ? `! SẮP ĐÁNH ${threat.direction} ${threat.rune?.symbol || '?'}${threat.enemy.symbolsHidden ? ' · Bị che' : ''}` : '';
     this.text('threat-cue', cue);
+    this.attr('drawing-coach', 'data-visible', !!g.isTutorialActive);
     // Announce threat identity changes only; never a per-frame timer in a live region.
     this.text('combat-alert', urgent ? `Sắp bị tấn công ${threat.direction}. ${threat.rune ? `Vẽ ${threat.rune.symbol}, ${threat.rune.name}` : 'Ấn ký đang bị che'}.` : '');
 
     const cooldown = g.runConfiguration?.values.spells.cooldownSeconds || 0;
+    const loadout = g.combat?.rules.flags.spellLoadout ? g.combat.rules.loadout : ALL_RUNES;
+    const support = availableSupport(enemies, player, g.width, g.height, loadout)
+      .filter(spell => !cooldown || (g._spellReadyAt?.[spell.id] || 0) <= (g._configurationTime || 0));
+    this.attr('support-spells', 'data-visible', support.length > 0);
+    const supportKey = support.map(s => s.id).join(',');
+    if (this.cache.get('support') !== supportKey) {
+      this.cache.set('support', supportKey);
+      const row = this.node('support-spells');
+      if (row) {
+        row.textContent = '';
+        for (const spell of support) {
+          const chip = document.createElement('span');
+          chip.className = 'support-chip';
+          chip.setAttribute('data-spell', spell.id);
+          chip.textContent = `${spell.symbol} ${spell.label}`;
+          chip.setAttribute('aria-label', `Vẽ ${spell.symbol}: ${spell.label}`);
+          row.appendChild(chip);
+        }
+      }
+    }
     const enabled = cooldown > 0;
-    this.attr('spell-cooldowns', 'data-visible', enabled);
+    this.attr('spell-cooldowns', 'data-visible', enabled && loadout.some(id => (g._spellReadyAt?.[id] || 0) > (g._configurationTime || 0)));
     if (enabled) {
-      const loadout = g.combat?.rules.flags.spellLoadout ? g.combat.rules.loadout : ALL_RUNES;
       const key = loadout.join(',');
       if (this.cache.get('loadout') !== key) {
         this.cache.set('loadout', key);

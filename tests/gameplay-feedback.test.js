@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { FeedbackChannel, selectThreat, enemyIdentity, bossProgress, GameplayHUD } from '../src/ui/GameplayFeedback.js';
+import { FeedbackChannel, selectThreat, enemyIdentity, bossProgress, GameplayHUD, availableSupport } from '../src/ui/GameplayFeedback.js';
 import { SettingsStore } from '../src/core/Settings.js';
 import { UIManager } from '../src/ui/UIManager.js';
 import { Game } from '../src/core/Game.js';
@@ -97,6 +97,51 @@ function element() {
 }
 const nodes = new Map();
 globalThis.document = { getElementById: id => nodes.get(id) || null, createElement: element };
+check('support hints require a visible, matching target, missing HP and an equipped rune', () => {
+  const injured = { ...player, hp: 2, maxHp: 5 };
+  const heart = ghost({ isHeartGhost: true, symbolQueue: ['heart'] });
+  const frost = ghost({ isFreezeGhost: true, symbolQueue: ['circle'] });
+  const gale = ghost({ isBlastGhost: true, symbolQueue: ['spiral'] });
+  assert.deepEqual(availableSupport([heart, frost, gale], injured, 400, 300).map(s => s.id), ['heart', 'circle', 'spiral']);
+  assert.deepEqual(availableSupport([heart], { ...injured, hp: 5 }, 400, 300), []);
+  for (const override of [{ isDead: true }, { isRetreating: true }, { symbolsHidden: true }, { x: -10 }, { x: 410 }, { symbolQueue: ['horizontal', 'heart'] }]) {
+    assert.deepEqual(availableSupport([{ ...heart, ...override }], injured, 400, 300), []);
+  }
+  assert.deepEqual(availableSupport([heart, frost], injured, 400, 300, ['horizontal']), []);
+});
+check('starting a selected stage enters play directly and restores Story after Endless', () => {
+  const calls = [];
+  const ui = Object.create(UIManager.prototype);
+  ui.selectedStage = 4;
+  ui.game = { waveSystem: { setMode: mode => calls.push(mode) }, stateMachine: { changeState: (...args) => calls.push(args) } };
+  ui.startSelectedStage();
+  assert.deepEqual(calls, ['STORY', ['PLAYING', { resetData: true, startLevel: 4 }]]);
+});
+check('resetting a run never marks the first-play tutorial complete; only learning or skipping does', () => {
+  const original = globalThis.localStorage;
+  const writes = [];
+  globalThis.localStorage = { setItem: (...args) => writes.push(args) };
+  try {
+    const ui = Object.create(UIManager.prototype);
+    ui.game = { isTutorialActive: false, tutorialStep: 0 };
+    ui.tutorialOverlay = element();
+    nodes.set('drawing-coach', element()); nodes.set('drawing-coach-text', element());
+    ui.hideTutorial({ complete: false });
+    assert.equal(writes.length, 0);
+    ui.showTutorial(1);
+    assert.equal(ui.tutorialOverlay.classList.contains('show'), false);
+    assert.equal(nodes.get('drawing-coach').attrs['data-visible'], 'true');
+    assert.equal(ui.game.tutorialStep, 1);
+    ui.advanceTutorial(2);
+    assert.match(nodes.get('drawing-coach-text').textContent, /nét dọc/);
+    ui.closeTutorialReference();
+    assert.equal(ui.game.tutorialStep, 2, 'closing a reference must preserve learning progress');
+    ui.advanceTutorial(3);
+    assert.equal(ui.game.isTutorialActive, false);
+    assert.equal(nodes.get('drawing-coach').attrs['data-visible'], 'false');
+    assert.equal(writes.length, 1);
+  } finally { globalThis.localStorage = original; }
+});
 check('Perfect Cast and multiple targets share one feedback message; latest failure replaces it', () => {
   const ui = Object.create(UIManager.prototype);
   ui.game = { settings: { get: () => false } }; ui.gestureFeedback = element();

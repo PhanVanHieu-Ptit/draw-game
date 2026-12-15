@@ -1231,7 +1231,7 @@ export class Game {
     this.isTutorialActive = false;
     this.tutorialStep = 0;
     if (this.uiManager) {
-      this.uiManager.hideTutorial();
+      this.uiManager.hideTutorial({ complete: false });
     }
 
     this.uiManager.updateHearts(this.player.hp, this.player.maxHp);
@@ -2157,6 +2157,9 @@ export class Game {
     // Bursts stay behind enemy silhouettes and rune badges, even during a multi-target hit.
     this.particleSystem.renderParticles(ctx);
 
+    // The learning trace stays behind ghosts and their rune badges.
+    this._renderTutorialGuide(ctx);
+
     // 4. Render Enemies
     for (let i = 0; i < this.enemies.length; i++) {
       this.enemies[i].render(ctx);
@@ -2166,9 +2169,6 @@ export class Game {
     for (let i = 0; i < this.projectiles.length; i++) {
       this.projectiles[i].render(ctx);
     }
-
-    // 7. Render On-Canvas Interactive Tutorial Guide if active
-    this._renderTutorialGuide(ctx);
 
     // 8. Render Dynamic Lighting (Darkness Vignette & Radial Light Cutouts)
     this._renderDynamicLighting(ctx);

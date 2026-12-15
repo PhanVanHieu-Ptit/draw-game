@@ -111,7 +111,7 @@
 
 /* Compact is the mobile-first baseline. It also serves a short desktop window. */
 #game-wrapper[data-play-layout='compact'] #hud-playing :is(.heart-icon:not(:first-child), .hud-timer,
-  .hud-diff-pill, .score-label, .combo-time, .combo-bar-wrap, .combo-container:not(.active), #btn-mute) { display: none; }
+  .hud-diff-pill, .score-label, .combo-time, .combo-container:not(.active)) { display: none; }
 #game-wrapper[data-play-layout='compact'] #hud-playing .hud-top-bar { gap: 6px; }
 #game-wrapper[data-play-layout='compact'] #hud-playing .health-value { margin-left: 3px; font-size: 0.65rem; }
 #game-wrapper[data-play-layout='compact'] #hud-playing .player-protection { font-size: 0.6rem; }
@@ -123,8 +123,8 @@
 #game-wrapper[data-play-layout='compact'] .threat-cue { font-size: 0.63rem; }
 #game-wrapper[data-play-layout='compact'] .cooldown-chip { font-size: 0.57rem; }
 
-/* Extra information earns space only when both dimensions can afford it. */
-#game-wrapper[data-play-layout]:not([data-play-layout='compact']) #hud-playing :is(.hud-timer, .hud-diff-pill, .score-label, #btn-mute) { display: inline-flex; }
+/* Larger layouts retain a score caption; secondary run details belong in pause. */
+#game-wrapper[data-play-layout]:not([data-play-layout='compact']) #hud-playing .score-label { display: inline-flex; }
 #game-wrapper[data-play-layout]:not([data-play-layout='compact']) #hud-playing .heart-icon { display: inline; }
 #game-wrapper[data-play-layout]:not([data-play-layout='compact']) #hud-playing #rune-pad { grid-template-columns: repeat(8, minmax(44px, 56px)); }
 #game-wrapper[data-play-layout='roomy'] #hud-playing .hud-dock {

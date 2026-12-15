@@ -24,7 +24,7 @@ export class GameplayLayout {
     this.mutations = new MutationObserver(this.schedule);
     // Observe state and feature switches only; animated meters and ink never trigger layout reads.
     for (const node of [root, this.hud, root.querySelector('#pause-screen'),
-      root.querySelector('#practice-screen'), this.pad, root.querySelector('#spell-cooldowns')]) {
+      root.querySelector('#practice-screen'), this.pad, root.querySelector('#spell-cooldowns'), root.querySelector('#support-spells')]) {
       this.mutations.observe(node, { attributes: true, attributeFilter: ['class', 'data-visible', 'data-compact-hud'] });
     }
     this.update();
@@ -54,7 +54,7 @@ export class GameplayLayout {
     // Keep a stable cast slot, even between spells. Announcements use the same bounded rail.
     const readoutHeight = this.readout.getBoundingClientRect().height;
     if (readoutHeight) this.lastReadoutHeight = readoutHeight;
-    set('--play-notice', Math.max(choice.layout === 'roomy' ? 60 : 28, this.lastReadoutHeight || 28) + 4);
+    set('--play-notice', Math.max(28, this.lastReadoutHeight || 28) + 4);
     set('--play-feedback', Math.max(28, this.footer.getBoundingClientRect().height) + 8);
   }
 

@@ -1,0 +1,187 @@
+/* Gameplay First: quiet plum HUD, clear ink, and a protected drawing arena. */
+.disclosure {
+  min-width: 0;
+  width: 100%;
+  border-top: 1px solid var(--sk-line);
+  text-align: left;
+}
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 2px;
+  color: var(--sk-ink);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary > span { flex: 0 0 auto; font-size: 1.2rem; }
+.disclosure[open] > summary > span { transform: rotate(45deg); }
+.disclosure[open] > summary { margin-bottom: 12px; }
+
+/* The selected run is ready. Customization and the academy remain one tap away. */
+#menu-screen .menu-card { max-width: 840px; }
+#menu-screen .menu-columns { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#menu-screen .menu-explore-panel { padding: 0; }
+#menu-screen .menu-play-panel { padding: clamp(16px, 3vw, 24px); }
+#menu-screen .menu-primary-actions { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; }
+#menu-screen .menu-primary-actions .screen-mode-control { display: none; }
+#menu-screen .menu-draw-hint { margin-bottom: 16px; }
+#menu-screen .menu-rune-reference { margin-top: 0; }
+#menu-screen .menu-run-options[open] { padding-bottom: 16px; }
+#menu-screen .high-score-tag { margin-top: 8px; padding-top: 12px; }
+
+/* One slim top dock at every size, with no duplicate level or difficulty labels. */
+#game-wrapper[data-play-layout] #hud-playing .hud-dock { display: block; }
+#game-wrapper[data-play-layout] #hud-playing .hud-top-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 44px;
+  gap: 10px;
+}
+#game-wrapper[data-play-layout] #hud-playing .hud-center-panel { flex-direction: row; align-items: center; }
+#game-wrapper[data-play-layout] #hud-playing .hud-score-row { justify-content: center; gap: 10px; }
+#game-wrapper[data-play-layout] #hud-playing :is(.wave-badge-row, .level-sub-badge, .hud-timer, .hud-diff-pill) { display: none; }
+#game-wrapper[data-play-layout] #hud-playing .hud-score-row .hud-timer { display: none; }
+#game-wrapper[data-play-layout] #hud-playing .hud-hearts-panel {
+  border: 1px solid #51334b;
+  background: #231929;
+  box-shadow: none;
+  padding: 7px 8px;
+}
+#game-wrapper[data-play-layout] #hud-playing .heart-icon:not(:first-child) { display: none; }
+#game-wrapper[data-play-layout] #hud-playing .heart-icon:first-child { display: inline; font-size: 1rem; }
+#game-wrapper[data-play-layout] #hud-playing .health-group { position: relative; }
+#game-wrapper[data-play-layout] #hud-playing .player-protection {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  overflow: hidden;
+  font-size: .85rem;
+}
+#game-wrapper[data-play-layout] #hud-playing .health-group:has(.player-protection:not(:empty)) .heart-icon:first-child { visibility: hidden; }
+#game-wrapper[data-play-layout] #hud-playing .health-value { font-size: .75rem; margin-left: 4px; }
+#game-wrapper[data-play-layout] #hud-playing .hud-hearts-panel[data-critical='true'] {
+  border: 2px solid #fda4af;
+  background: #401d33;
+}
+#game-wrapper[data-play-layout] #hud-playing .score-label { display: inline; font-size: .625rem; color: #b4aacb; }
+#game-wrapper[data-play-layout] #hud-playing .combo-container:not(.active) { display: none; }
+#game-wrapper[data-play-layout] #hud-playing .combo-container.active { display: flex; }
+#game-wrapper[data-play-layout] #hud-playing .combo-mult { font-size: .75rem; color: #efd38c; }
+#game-wrapper[data-play-layout] #hud-playing .combo-time { display: none; }
+#game-wrapper[data-play-layout] #hud-playing .combo-bar-wrap { display: block; min-width: 48px; height: 3px; }
+#game-wrapper[data-play-layout] #hud-playing .icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #665579;
+  border-radius: 12px;
+  background: #211a30;
+  color: #eee5fa;
+  box-shadow: none;
+  font-size: 1.2rem;
+}
+
+/* Objective and situational support live above the canvas, never over enemies. */
+#game-wrapper[data-play-layout]:has(#hud-playing.active) .game-notices { display: flex; gap: 0; }
+#game-wrapper[data-play-layout] .game-notices .combat-readout {
+  width: 100%;
+  max-height: none;
+  padding: 3px 8px;
+  border: 1px solid #40364f;
+  border-radius: 8px;
+  background: #181320;
+}
+#game-wrapper[data-play-layout] .combat-summary { min-height: 22px; gap: 8px; }
+#game-wrapper[data-play-layout] .combat-readout .wave-progress { display: block; font-size: .75rem; color: #d3c6e5; }
+#game-wrapper[data-play-layout] .combat-readout:has(.boss-status[data-visible='true']) .wave-progress { display: none; }
+#game-wrapper[data-play-layout] .combat-readout .boss-status[data-visible='true'] { flex: 1 1 40%; font-size: .7rem; }
+#game-wrapper[data-play-layout] .threat-cue { flex: 0 1 auto; font-size: .75rem; }
+#game-wrapper[data-play-layout] .threat-cue:empty { display: none; }
+#game-wrapper[data-play-layout] .game-notices .notice-messages { display: none; }
+#game-wrapper[data-play-layout] .game-notices .gameplay-notice { display: none; }
+#game-wrapper[data-play-layout] .game-notices .gameplay-notice.show {
+  display: block;
+  flex: 0 1 60%;
+  max-width: 60%;
+  min-width: 0;
+  margin-left: auto;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: right;
+  font-size: .75rem;
+}
+#game-wrapper[data-play-layout] .combat-readout[data-urgent='true'] .gameplay-notice { display: none; }
+.support-spells { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding-top: 3px; }
+.support-spells[data-visible='false'] { display: none; }
+.support-chip { font-size: .75rem; padding: 2px 8px; border: 1px solid #566b75; border-radius: 6px; color: #b8edff; background: #1b2633; }
+.support-chip[data-spell='heart'] { color: #ffc1cf; border-color: #85526a; background: #301e30; }
+.support-chip[data-spell='spiral'] { color: #a7f3d0; border-color: #417363; background: #172d2b; }
+#game-wrapper[data-play-layout] .cooldown-chip { flex: 0 0 auto; padding-inline: 8px; }
+#game-wrapper[data-play-layout] .cooldown-chip[data-ready='true'] { display: none; }
+
+/* Stable feedback slot. Hints replace the result, and never expand into the arena. */
+#game-wrapper[data-play-layout] #hud-playing .hud-bottom-bar { grid-template-rows: 28px; min-height: 28px; }
+#game-wrapper[data-side-runes='false'] #hud-playing .hud-bottom-bar:has(#rune-pad:not(.hidden)) { grid-template-rows: 28px auto; }
+#game-wrapper[data-play-layout] #hud-playing .hud-bottom-bar:has(.drawing-coach[data-visible='true']) { grid-template-rows: 44px; min-height: 44px; }
+#game-wrapper[data-side-runes='false'] #hud-playing .hud-bottom-bar:has(.drawing-coach[data-visible='true']):has(#rune-pad:not(.hidden)) { grid-template-rows: 44px auto; }
+#game-wrapper[data-play-layout] #hud-playing #gesture-feedback { font-size: .75rem; }
+#game-wrapper[data-play-layout] #hud-playing .gesture-hint.show {
+  display: block;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  width: 100%;
+  max-height: 28px;
+  margin: 0;
+  padding: 3px 8px;
+  overflow: hidden;
+  font-size: .75rem;
+  line-height: 1.35;
+  color: #ffe49c;
+}
+#game-wrapper[data-play-layout] #hud-playing .hud-bottom-bar:has(.gesture-hint.show) #gesture-feedback { visibility: hidden; }
+.drawing-coach { display: none; min-width: 0; grid-column: 1; grid-row: 1; align-items: center; justify-content: center; gap: 8px; }
+.drawing-coach[data-visible='true'] { display: flex; }
+#drawing-coach-text { color: #e6d9ff; font-size: .8rem; line-height: 1.3; }
+#btn-skip-coach { flex: 0 0 44px; height: 44px; pointer-events: auto; border: 1px solid #51425f; border-radius: 10px; background: #211a30; color: #d4c8e3; cursor: pointer; }
+#game-wrapper[data-play-layout] #hud-playing .hud-bottom-bar:has(#gesture-feedback.show, .gesture-hint.show) .drawing-coach { visibility: hidden; }
+.tutorial-overlay { display: none; }
+#game-wrapper:has(#pause-screen.active) .tutorial-overlay.show { display: flex; z-index: 1600; inset: 0; width: 100%; padding: max(12px, var(--sat)) max(12px, var(--sar)) max(12px, var(--sab)) max(12px, var(--sal)); transform: none; background: #100e19f5; }
+#game-wrapper:has(#pause-screen.active) .tutorial-overlay .tutorial-card { width: min(720px, 100%); max-height: 100%; overflow: auto; }
+
+/* Paused time is the place for loadout details, reference material and preferences. */
+#pause-screen > .glass-card, #gameover-screen > .glass-card { max-width: 480px; gap: 0; }
+#pause-screen .game-subtitle, #gameover-screen .game-subtitle { font-size: .9rem; margin-bottom: 22px; }
+.pause-main-actions { width: 100%; }
+.pause-options, .result-details { margin-top: 20px; }
+.pause-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+#pause-screen .pause-tools > button { min-height: 44px; padding: 8px 12px; font-size: .875rem; }
+#pause-screen .hud-status-bar { display: flex; height: auto; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+#pause-screen .hud-companion-badge { display: flex; max-width: 100%; }
+.pause-companion-quote { color: #cfc1df; font-size: .8rem; line-height: 1.5; }
+.pause-companion-quote:empty { display: none; }
+#pause-screen .buff-row:empty { display: none; }
+#pause-screen .pause-diff-buttons { flex-wrap: wrap; }
+#pause-screen .pause-diff-panel { margin-top: 12px; }
+#gameover-screen .stat-box { box-shadow: none; border: 1px solid #40364f; }
+#gameover-screen .stat-box:first-child { border-color: #b6a2f5; background: #2a223b; }
+#gameover-screen #go-score { color: #efd38c; }
+
+@media (max-width: 480px) {
+  #menu-screen .menu-primary-actions { grid-template-columns: minmax(0, 1fr); }
+  #menu-screen .menu-brand-row { padding-bottom: 16px; }
+  #game-wrapper[data-play-layout] #hud-playing .hud-top-bar { gap: 6px; }
+  #game-wrapper[data-play-layout] #hud-playing .hud-score-row { gap: 6px; }
+  #game-wrapper[data-play-layout] #hud-playing .score-label { display: none; }
+  #game-wrapper[data-play-layout] #hud-playing .combo-mult { font-size: .7rem; }
+  #game-wrapper[data-play-layout] #hud-playing .health-value { font-size: .7rem; }
+  #drawing-coach-text { font-size: .75rem; }
+}
