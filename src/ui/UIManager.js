@@ -293,8 +293,7 @@ export class UIManager {
         if (typeof this.game.audioSystem.playCatMeow === 'function') {
           this.resources.timeout(() => this.game.audioSystem.playCatMeow('cheerful'), 180);
         }
-        // Start from Story Cutscene, then into Selected Level
-        this.game.stateMachine.changeState(GAME_STATES.STORY, { startLevel: this.selectedStage });
+        this.startSelectedStage();
       });
     }
 
@@ -636,9 +635,11 @@ export class UIManager {
     // Tutorial Controls
     if (this.btnSkipTutorial) {
       this.resources.listen(this.btnSkipTutorial, 'click', () => {
-        this.hideTutorial();
+        this.closeTutorialReference();
       });
     }
+    const skipCoach = document.getElementById('btn-skip-coach');
+    if (skipCoach) this.resources.listen(skipCoach, 'click', () => this.hideTutorial());
 
     if (this.tabTutStep && this.tabTutSpells) {
       this.resources.listen(this.tabTutStep, 'click', () => {
@@ -651,8 +652,7 @@ export class UIManager {
 
     if (this.btnTutorialHUD) {
       this.resources.listen(this.btnTutorialHUD, 'click', () => {
-        const isAdvancedLevel = this.game && this.game.waveSystem && this.game.waveSystem.currentLevelIndex > 1;
-        this.showTutorial(1, isAdvancedLevel);
+        this.showTutorial(1, true);
       });
     }
 
@@ -784,6 +784,10 @@ export class UIManager {
       }
 
       // Settings / records / daily / companions / codex: Esc closes the top one, other keys are not for the game
+      if (this.tutorialOverlay?.classList.contains('show')) {
+        if (e.key === 'Escape') this.closeTutorialReference();
+        return;
+      }
       if (e.key === 'Escape' && this.meta.closeTopOverlay()) return;
       if (this.meta.hasOpenOverlay()) return;
 
@@ -824,10 +828,10 @@ export class UIManager {
           this.game.audioSystem.playStart();
           // Enter on the main menu starts the primary mode (Story); after a game over it retries the same mode.
           if (currentState === GAME_STATES.MENU) {
-            this.game.waveSystem.setMode('STORY');
+            this.startSelectedStage();
+          } else {
+            this.game.stateMachine.changeState(GAME_STATES.PLAYING, { resetData: true });
           }
-          this.game.resetGameData();
-          this.game.stateMachine.changeState(GAME_STATES.PLAYING);
         } else if (currentState === GAME_STATES.STORY) {
           if (this.btnStoryNext) this.btnStoryNext.click();
         }
@@ -835,7 +839,18 @@ export class UIManager {
     });
   }
 
+  startSelectedStage() {
+    this.game.waveSystem.setMode('STORY');
+    this.game.stateMachine.changeState(GAME_STATES.PLAYING, { resetData: true, startLevel: this.selectedStage || 1 });
+  }
+
   showScreen(stateName, payload = {}) {
+    if (stateName !== GAME_STATES.PAUSE && this.tutorialOverlay?.classList.contains('show')) {
+      this.closeTutorialReference();
+    }
+    // Every visit starts with the primary actions in view.
+    const screenDetails = stateName === GAME_STATES.PAUSE ? '.pause-options' : stateName === GAME_STATES.GAMEOVER ? '.result-details' : null;
+    if (screenDetails) document.querySelector?.(screenDetails)?.removeAttribute('open');
     if (stateName !== GAME_STATES.PLAYING) this.clearGameplayNotice();
     if (stateName !== GAME_STATES.PLAYING) {
       this._castChannel?.clear();
@@ -955,6 +970,9 @@ export class UIManager {
       // Endless runs are saved automatically at every wave: tell the player they can leave safely
       const ws = this.game.waveSystem;
       this.meta._hidden('pause-save-note', !(ws.gameMode === 'ENDLESS' && !this.game.challenge));
+      const context = document.getElementById('pause-run-context');
+      const seconds = Math.floor(this.game.metrics.activeSeconds || 0);
+      if (context) context.textContent = `${ws.levelData?.name || `Đợt ${ws.currentWave}`} · ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} · ${Math.round(this.game.score).toLocaleString()} điểm`;
     } else if (stateName === GAME_STATES.PRACTICE) {
       this._stopStoryAnim();
       this._stopVictoryAnim();
@@ -1458,25 +1476,20 @@ export class UIManager {
 
   showTutorial(step = 1, forceSpellsTab = false) {
     if (!this.tutorialOverlay) return;
+    // Learning happens in the reserved footer. The full reference is opened explicitly from pause.
+    if (!forceSpellsTab) {
+      this.game.isTutorialActive = true;
+      this.game.tutorialStep = step;
+      const coach = document.getElementById('drawing-coach');
+      const label = document.getElementById('drawing-coach-text');
+      coach?.setAttribute?.('data-visible', 'true');
+      if (label) label.textContent = step === 1 ? '① Vẽ nét ngang — để đánh u linh' : '② Tiếp theo: vẽ nét dọc |';
+      return;
+    }
     this.tutorialOverlay.classList.add('show');
+    this.meta?.focus?.opened(this.tutorialOverlay);
 
-    if (forceSpellsTab) {
-      this.switchTutorialTab('spells');
-    } else {
-      this.switchTutorialTab('step');
-      if (step === 1) {
-        if (this.tutorialStep1) this.tutorialStep1.classList.remove('hidden');
-        if (this.tutorialStep2) this.tutorialStep2.classList.add('hidden');
-      } else if (step === 2) {
-        if (this.tutorialStep1) this.tutorialStep1.classList.add('hidden');
-        if (this.tutorialStep2) this.tutorialStep2.classList.remove('hidden');
-      }
-    }
-
-    if (this.game) {
-      this.game.isTutorialActive = !forceSpellsTab;
-      this.game.tutorialStep = forceSpellsTab ? 0 : step;
-    }
+    this.switchTutorialTab('spells');
   }
 
   advanceTutorial(nextStep) {
@@ -1487,17 +1500,25 @@ export class UIManager {
     }
   }
 
-  hideTutorial() {
+  closeTutorialReference() {
     if (this.tutorialOverlay) {
       this.tutorialOverlay.classList.remove('show');
+      this.meta?.focus?.closed(this.tutorialOverlay);
     }
+  }
+
+  hideTutorial({ complete = true } = {}) {
+    this.closeTutorialReference();
+    document.getElementById('drawing-coach')?.setAttribute?.('data-visible', 'false');
     if (this.game) {
       this.game.isTutorialActive = false;
       this.game.tutorialStep = 0;
     }
-    try {
-      localStorage.setItem(STORAGE_KEYS.TUTORIAL_COMPLETED, 'true');
-    } catch (e) {}
+    if (complete) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.TUTORIAL_COMPLETED, 'true');
+      } catch (e) {}
+    }
   }
 
   // =========================================================================
@@ -1544,6 +1565,11 @@ export class UIManager {
       4: 'Xem ai nhanh hơn nào Momo! Lũ ma siêu tốc lượn lách ghê lắm, vung đũa thật dứt khoát vào nhé!',
       5: 'Oliver, Luna, Nyx và Viện Trưởng Barnaby cùng truyền sức mạnh! Đỉnh tháp trăng máu - trận chiến định mệnh!'
     };
+    if (this.game.stateMachine.getCurrentStateName() === GAME_STATES.PAUSE) {
+      const quote = document.getElementById('pause-companion-quote');
+      if (quote) quote.textContent = quotes[this.currentLevelNum] || comp.actionHint;
+      return;
+    }
     this.showDialogue({
       name: comp.name,
       role: comp.role,

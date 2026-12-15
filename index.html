@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="./styles/menu.css">
   <link rel="stylesheet" href="./styles/sakuga.css">
   <link rel="stylesheet" href="./styles/gameplay-layout.css">
+  <link rel="stylesheet" href="./styles/gameplay-first.css">
 </head>
 <body>
   <div id="game-wrapper">
@@ -33,7 +34,7 @@
     </div>
 
     <!-- Level 1 Interactive Tutorial Overlay -->
-    <div id="tutorial-overlay" class="tutorial-overlay">
+    <div id="tutorial-overlay" class="tutorial-overlay" role="dialog" aria-modal="true" aria-label="Cách vẽ phép" tabindex="-1">
       <div class="glass-card tutorial-card">
         <div class="tutorial-header">
           <span class="tutorial-badge">✨ HƯỚNG DẪN & CẨM NANG PHÉP THUẬT ✨</span>
@@ -184,29 +185,11 @@
 
         <!-- Right Controls & Combo -->
         <div class="hud-right-panel">
-          <button class="icon-btn" id="btn-tutorial" title="Xem hướng dẫn cách chơi">❓</button>
-          <button class="icon-btn" id="btn-mute" title="Bật/Tắt âm thanh">🔊</button>
-          <button class="icon-btn" id="btn-pause" title="Tạm dừng trận đấu (ESC)">⏸️</button>
+          <button class="icon-btn" id="btn-pause" title="Tạm dừng trận đấu (ESC)" aria-label="Tạm dừng">Ⅱ</button>
         </div>
       </div>
 
-      <div class="hud-status-bar">
-      <!-- Run upgrades + equipped companion passive -->
-      <div id="buff-row" class="buff-row" aria-label="Nâng cấp đang có"></div>
-      <div id="boost-pill" class="boost-pill hidden" aria-live="polite"></div>
 
-      <!-- Stage Companion & Mentor Banner -->
-      <button type="button" id="hud-companion-badge" class="hud-companion-badge" title="Đồng minh hỗ trợ màn này • Bấm để nghe lời thoại">
-        <div class="companion-avatar-wrap" id="companion-avatar-wrap"></div>
-        <div class="companion-meta">
-          <div class="companion-title-row">
-            <span class="companion-tag">ĐỒNG HÀNH:</span>
-            <span class="companion-name" id="companion-name">Viện Trưởng Barnaby</span>
-          </div>
-          <span class="companion-desc" id="companion-desc">Chỉ dẫn Cổ Ngữ [—] và [|]</span>
-        </div>
-      </button>
-      </div>
       </div>
 
       <!-- Bottom Gesture Feedback Pill + miss hint -->
@@ -215,7 +198,11 @@
         <!-- Strokes of a Spell Phrase in progress (hidden when the chain is empty) -->
         <div class="phrase-chain hidden" id="phrase-chain" aria-live="polite"></div>
         <div class="gesture-pill" id="gesture-feedback" role="status" aria-live="polite" aria-atomic="true">ARCANE SLASH</div>
-        <div class="gesture-hint" id="gesture-hint"></div>
+        <div class="gesture-hint" id="gesture-hint" role="status" aria-live="polite"></div>
+        <div id="drawing-coach" class="drawing-coach" data-visible="false">
+          <span id="drawing-coach-text" role="status" aria-live="polite"></span>
+          <button id="btn-skip-coach" type="button" aria-label="Bỏ qua hướng dẫn vẽ" title="Bỏ qua hướng dẫn">✕</button>
+        </div>
         <!-- Alternative input for players who cannot draw: tap a rune (or press keys 1-8) -->
         <div class="rune-pad hidden" id="rune-pad" aria-label="Bảng ấn ký thay thế"></div>
       </div>
@@ -230,9 +217,11 @@
             <span id="boss-label">♛ TRÙM</span>
             <div id="boss-meter" class="boss-meter" role="progressbar" aria-label="Máu trùm" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="boss-fill"></div></div>
           </div>
-          <span id="threat-cue" class="threat-cue">◇ SẴN SÀNG VẼ</span>
+          <span id="threat-cue" class="threat-cue"></span>
+          <div id="gameplay-notice" class="gameplay-notice" role="status" aria-live="polite"></div>
         </div>
         <div id="spell-cooldowns" class="spell-cooldowns" data-visible="false" aria-label="Hồi chiêu phép"></div>
+        <div id="support-spells" class="support-spells" data-visible="false" aria-label="Phép hỗ trợ có thể vẽ"></div>
       </div>
       <span id="combat-alert" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
       <div class="notice-messages">
@@ -259,7 +248,6 @@
 
         <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
       </div>
-      <div id="gameplay-notice" class="gameplay-notice" role="status" aria-live="polite"></div>
     </div>
 
     <!-- UI Overlay: MENU SCREEN -->
@@ -292,8 +280,8 @@
           <!-- Start immediately with the current selection, or customize the run below. -->
           <div class="menu-primary-actions">
             <button class="btn-primary" id="btn-start-story">
-              <span>Chơi cốt truyện</span>
-              <span>📖</span>
+              <span>Chơi ngay</span>
+              <span aria-hidden="true">▶</span>
             </button>
             <button class="btn-secondary" id="btn-start-endless">
               <span>Thử sức vô tận</span>
@@ -311,6 +299,8 @@
           <p class="menu-draw-hint">Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.</p>
 
           <!-- 5 Levels Stage Selector -->
+          <details class="disclosure menu-run-options">
+            <summary>Chọn màn & độ khó <span aria-hidden="true">＋</span></summary>
           <div class="stage-selector-container">
             <div class="stage-selector-title" id="stage-selector-label">Chọn khu vực</div>
             <div class="stage-grid" role="group" aria-labelledby="stage-selector-label">
@@ -365,6 +355,7 @@
             </div>
             <div class="diff-desc-box" id="diff-desc-box" role="status" aria-live="polite">Thử thách cân bằng: U linh tấn công theo bầy, nhịp độ dồn dập và kịch tính.</div>
           </div>
+          </details>
 
           <details class="menu-rune-reference">
             <summary>Xem nhanh 8 ấn ký <span aria-hidden="true">＋</span></summary>
@@ -407,11 +398,8 @@
           </details>
         </section>
 
-        <section class="menu-explore-panel" aria-labelledby="menu-explore-title">
-          <div class="menu-section-heading">
-            <h2 id="menu-explore-title">Góc học viện</h2>
-            <span>Luyện tập & khám phá</span>
-          </div>
+        <details class="disclosure menu-explore-panel">
+          <summary id="menu-explore-title">Khám phá học viện <span aria-hidden="true">＋</span></summary>
         <!-- Live operations: one announcement from the server (text only, see MetaUI.renderLiveOpsBanner) -->
         <div class="liveops-banner hidden" id="liveops-banner" role="status" aria-live="polite">
           <span class="liveops-banner-icon" id="liveops-banner-icon">📣</span>
@@ -494,7 +482,7 @@
           </button>
         </div>
 
-        </section>
+        </details>
         </div>
 
         <div class="high-score-tag">
@@ -665,7 +653,41 @@
     <div id="pause-screen" class="ui-screen modal-overlay">
       <div class="glass-card">
         <h2 class="game-title" style="font-size: 2rem;">TẠM DỪNG</h2>
-        <p class="game-subtitle">Trận đấu đang tạm dừng. Hãy sẵn sàng đũa phép!</p>
+        <p class="game-subtitle" id="pause-run-context">Sẵn sàng khi bạn muốn tiếp tục.</p>
+
+        <div class="button-group pause-main-actions">
+          <button class="btn-primary" id="btn-resume">▶ Tiếp tục</button>
+          <button class="btn-secondary" id="btn-restart">↻ Chơi lại</button>
+          <button class="btn-subtle" id="btn-pause-menu">⌂ Về menu</button>
+        </div>
+
+        <details class="disclosure pause-options">
+          <summary>Hướng dẫn & tùy chọn <span aria-hidden="true">＋</span></summary>
+          <div class="pause-tools">
+            <button class="btn-secondary" id="btn-tutorial">? Cách vẽ phép</button>
+            <button class="btn-subtle" id="btn-mute" aria-label="Bật hoặc tắt âm thanh">🔊</button>
+            <button class="btn-subtle" id="btn-pause-settings">⚙ Cài đặt</button>
+          </div>
+          <div id="pause-run-details" class="pause-run-details">
+      <div class="hud-status-bar">
+      <!-- Run upgrades + equipped companion passive -->
+      <div id="buff-row" class="buff-row" aria-label="Nâng cấp đang có"></div>
+      <div id="boost-pill" class="boost-pill hidden" aria-live="polite"></div>
+
+      <!-- Stage Companion & Mentor Banner -->
+      <button type="button" id="hud-companion-badge" class="hud-companion-badge" title="Đồng minh hỗ trợ màn này • Bấm để nghe lời thoại">
+        <div class="companion-avatar-wrap" id="companion-avatar-wrap"></div>
+        <div class="companion-meta">
+          <div class="companion-title-row">
+            <span class="companion-tag">ĐỒNG HÀNH:</span>
+            <span class="companion-name" id="companion-name">Viện Trưởng Barnaby</span>
+          </div>
+          <span class="companion-desc" id="companion-desc">Chỉ dẫn Cổ Ngữ [—] và [|]</span>
+        </div>
+      </button>
+      </div>
+          <p id="pause-companion-quote" class="pause-companion-quote" role="status"></p>
+          </div>
 
         <!-- Pause screen quick difficulty selector -->
         <div class="pause-diff-panel">
@@ -677,18 +699,11 @@
           </div>
         </div>
 
-        <div class="button-group">
-          <button class="btn-primary" id="btn-resume">TIẾP TỤC</button>
-          <button class="btn-secondary" id="btn-restart">CHƠI LẠI</button>
-        </div>
-        <div class="button-group pause-extra-group">
-          <button class="btn-subtle" id="btn-pause-settings">⚙️ Cài Đặt</button>
-          <button class="btn-subtle" id="btn-pause-menu">🏠 Về Menu</button>
-        </div>
         <div class="screen-mode-control">
           <button type="button" class="btn-subtle" data-screen-mode>↻ Chơi ngang</button>
           <p class="screen-mode-hint" data-screen-mode-hint role="status" aria-live="polite"></p>
         </div>
+        </details>
         <p class="pause-save-note hidden" id="pause-save-note">💾 Vô Tận được lưu tự động — vào Menu để tiếp tục sau.</p>
       </div>
     </div>
@@ -697,8 +712,8 @@
     <div id="gameover-screen" class="ui-screen modal-overlay">
       <div class="glass-card">
         <div class="new-record-badge" id="go-new-record">🎉 KỶ LỤC MỚI! 🎉</div>
-        <h2 class="game-title" style="color: #f43f5e; font-size: 2.2rem;">GAME OVER</h2>
-        <p class="game-subtitle">Chú mèo phù thủy đã kiệt sức trước đợt tấn công.</p>
+        <h2 class="game-title" style="color: #f43f5e; font-size: 2.2rem;">HẾT LƯỢT</h2>
+        <p class="game-subtitle">Momo cần nghỉ một chút. Thử lại nhé!</p>
 
         <div class="stats-grid">
           <div class="stat-box">
@@ -719,16 +734,19 @@
           </div>
         </div>
 
-        <div class="run-summary" id="go-summary"></div>
-
         <div class="button-group">
           <button class="btn-primary" id="btn-play-again">
             <span>CHƠI LẠI</span>
             <span>✨</span>
           </button>
           <button class="btn-secondary" id="btn-go-menu">
-            <span>QUAY LẠI MENU</span>
+            <span>VỀ MENU</span>
           </button>
+        </div>
+        <details class="disclosure result-details">
+          <summary>Chi tiết lượt chơi & chia sẻ <span aria-hidden="true">＋</span></summary>
+          <div class="run-summary" id="go-summary"></div>
+          <div class="button-group">
           <button class="btn-gold" id="btn-go-wizard-card">
             <span>🪪 XUẤT THẺ PHÁP SƯ</span>
           </button>
@@ -736,6 +754,7 @@
             <span>🎬 KHOẢNH KHẮC ĐỈNH CAO</span>
           </button>
         </div>
+        </details>
       </div>
     </div>
 
