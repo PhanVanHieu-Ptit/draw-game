@@ -389,6 +389,7 @@ console.log('\n--- 9-11. Game: accessibility, smart pause, autosave, wow moments
   const game = new Game(mockCanvas);
   // Fresh, isolated storage for the stores this test mutates
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   game.runSave = new RunSaveStore(new MemoryStorage());
   game.settings = new SettingsStore(new MemoryStorage());
   game.settings.onChange((k, v) => game._applySetting(k, v));
@@ -517,6 +518,7 @@ console.log('\n--- 9-11. Game: accessibility, smart pause, autosave, wow moments
 
   // --- Companion equip & Oliver's soup, story unlock
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   assert(game.setCompanion('oliver') === false, 'a locked companion cannot be equipped');
   game.waveSystem.setMode('STORY');
   game.stateMachine.changeState(GAME_STATES.PLAYING, { resetData: true, startLevel: 1 });

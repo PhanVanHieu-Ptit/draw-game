@@ -329,6 +329,7 @@ console.log('\n--- 6. Game integration (resize, tiers, background layer, auto-pa
 
   const { Game } = await import('./src/core/Game.js');
   const game = new Game(mockCanvas);
+  game.progress.data.tutorial.status = 'skipped'; // Exercise combat after onboarding.
 
   assert(game.quality instanceof QualityManager, 'Game owns a QualityManager');
   assert(mainCtx.__shadowScalerInstalled === true, 'Main context has the shadowBlur scaler installed');

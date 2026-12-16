@@ -20,6 +20,8 @@ flowchart LR
 
 The game works fully offline. It only talks to the admin API if you build it with the `VITE_*` variables below. For a deeper walkthrough, see [docs/ai-planning/ARCHITECTURE.md](docs/ai-planning/ARCHITECTURE.md).
 
+New players learn by playing nine protected challenges, with per-rune adaptive hints, saved checkpoints, skip and replay. See [the onboarding design and validation guide](docs/learn-by-playing.md).
+
 ## Requirements
 
 - Node.js **22.12 or newer** (`.nvmrc` pins major 22; both `package.json` files declare `engines.node >=22.12.0`)

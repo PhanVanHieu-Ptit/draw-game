@@ -1,4 +1,5 @@
 import { sanitizeStoryState } from '../../shared/story/engine.js';
+import { sanitizeTutorial } from './TutorialProgress.js';
 /**
  * @file ProgressStore.js
  * @description Long-term player progress persisted in localStorage:
@@ -125,6 +126,7 @@ function freshData() {
     seen: {},
     kills: {},
     practice: {},
+    tutorial: sanitizeTutorial(),
     cleared: {},
     companion: DEFAULT_COMPANION,
     daily: {},
@@ -154,6 +156,13 @@ export class ProgressStore {
     this._storage = storage !== undefined ? storage : ProgressStore._defaultStorage();
     this.data = freshData();
     this._load();
+    // The old two-stroke guide is not completion of the new course. Returning players may resume it.
+    try {
+      if (this.data.tutorial.status === 'new' && this._storage?.getItem(STORAGE_KEYS.TUTORIAL_COMPLETED) === 'true') {
+        this.data.tutorial.status = 'skipped';
+        this.data.tutorial.step = 2;
+      }
+    } catch { /* storage is optional */ }
   }
 
   static _defaultStorage() {
@@ -179,6 +188,7 @@ export class ProgressStore {
   /** Copy only well-formed values from untrusted parsed JSON into this.data */
   _merge(parsed) {
     const d = this.data;
+    d.tutorial = sanitizeTutorial(parsed.tutorial);
 
     if (parsed.records && typeof parsed.records === 'object') {
       for (const mode of MODES) {

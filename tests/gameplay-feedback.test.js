@@ -162,30 +162,21 @@ check('starting a selected stage enters play directly and restores Story after E
   ui.startSelectedStage();
   assert.deepEqual(calls, ['STORY', ['PLAYING', { resetData: true, startLevel: 4 }]]);
 });
-check('resetting a run never marks the first-play tutorial complete; only learning or skipping does', () => {
-  const original = globalThis.localStorage;
-  const writes = [];
-  globalThis.localStorage = { setItem: (...args) => writes.push(args) };
-  try {
-    const ui = Object.create(UIManager.prototype);
-    ui.game = { isTutorialActive: false, tutorialStep: 0 };
-    ui.tutorialOverlay = element();
-    nodes.set('drawing-coach', element()); nodes.set('drawing-coach-text', element());
-    ui.hideTutorial({ complete: false });
-    assert.equal(writes.length, 0);
-    ui.showTutorial(1);
-    assert.equal(ui.tutorialOverlay.classList.contains('show'), false);
-    assert.equal(nodes.get('drawing-coach').attrs['data-visible'], 'true');
-    assert.equal(ui.game.tutorialStep, 1);
-    ui.advanceTutorial(2);
-    assert.match(nodes.get('drawing-coach-text').textContent, /nét dọc/);
-    ui.closeTutorialReference();
-    assert.equal(ui.game.tutorialStep, 2, 'closing a reference must preserve learning progress');
-    ui.advanceTutorial(3);
-    assert.equal(ui.game.isTutorialActive, false);
-    assert.equal(nodes.get('drawing-coach').attrs['data-visible'], 'false');
-    assert.equal(writes.length, 1);
-  } finally { globalThis.localStorage = original; }
+check('tutorial reference preserves the session and resetting does not complete it', () => {
+  const ui = Object.create(UIManager.prototype);
+  let starts = 0, stops = 0;
+  ui.game = { tutorialStep: 4, tutorial: { start: () => starts++, stop: () => stops++ } };
+  ui.tutorialOverlay = element();
+  nodes.set('drawing-coach', element()); nodes.set('drawing-coach-text', element());
+  ui.showTutorial(1);
+  assert.equal(starts, 1);
+  assert.equal(ui.tutorialOverlay.classList.contains('show'), false);
+  ui.closeTutorialReference();
+  assert.equal(ui.game.tutorialStep, 4);
+  assert.equal(stops, 0);
+  ui.hideTutorial();
+  assert.equal(stops, 1);
+  assert.equal(nodes.get('drawing-coach').attrs['data-visible'], 'false');
 });
 check('Perfect Cast and multiple targets share one feedback message; latest failure replaces it', () => {
   const ui = Object.create(UIManager.prototype);

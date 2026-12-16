@@ -43,6 +43,7 @@ import { BackgroundRenderer } from '../systems/BackgroundRenderer.js';
 import { QualityManager, installShadowBlurScaler, uninstallShadowBlurScaler } from '../systems/QualityManager.js';
 import { DangerIndicator } from '../systems/DangerIndicator.js';
 import { PracticeSession } from '../systems/PracticeSession.js';
+import { TutorialSession } from '../systems/TutorialSession.js';
 import { EventSystem } from '../systems/EventSystem.js';
 import { HighlightRecorder } from '../systems/HighlightRecorder.js';
 import { UIManager } from '../ui/UIManager.js';
@@ -247,6 +248,7 @@ export class Game {
 
     // Practice Mode (drawing trainer)
     this.practice = new PracticeSession(this);
+    this.tutorial = new TutorialSession(this);
 
     // UI Manager
     this.uiManager = new UIManager(this);
@@ -1237,7 +1239,7 @@ export class Game {
     this.isTutorialActive = false;
     this.tutorialStep = 0;
     if (this.uiManager) {
-      this.uiManager.hideTutorial({ complete: false });
+      this.uiManager.hideTutorial();
     }
 
     this.uiManager.updateHearts(this.player.hp, this.player.maxHp);
@@ -1492,6 +1494,7 @@ export class Game {
   }
 
   releaseRunResources() {
+    this.tutorial?.stop();
     this._highlightGeneration = (this._highlightGeneration || 0) + 1;
     this._resources?.clearTimeout(this._upgradeTimer);
     this._upgradeTimer = null;
@@ -1617,6 +1620,10 @@ export class Game {
    * @param {number} dt 
    */
   updatePlaying(dt) {
+    if (this.tutorial?.active) {
+      this.tutorial.update(dt);
+      return;
+    }
     // Presentation budget only: keep hit silhouettes readable when many targets react together.
     this.particleSystem.feedbackDensity = this.settings?.get('reducedEffects') ? 0.25 : this.enemies.length >= 8 ? 0.5 : 1;
     this.metrics.activeSeconds = (this.metrics.activeSeconds || 0) + dt;
@@ -1988,17 +1995,6 @@ export class Game {
             this.particleSystem.emitHitBurst(proj.x, proj.y, rune.color, 16);
             this.audioSystem.playHit(proj.gesture);
 
-            // Tutorial progression
-            if (this.isTutorialActive) {
-              if (proj.gesture === 'horizontal' && this.tutorialStep === 1) {
-                this.uiManager.advanceTutorial(2);
-                this.particleSystem.emitFloatingText('XUẤT SẮC! TIẾP TỤC NÉT DỌC [ | ]', this.width / 2, this.height * 0.38, '#38bdf8', 22);
-              } else if (proj.gesture === 'vertical' && this.tutorialStep === 2) {
-                this.uiManager.advanceTutorial(3);
-                this.particleSystem.emitFloatingText('HOÀN THÀNH HƯỚNG DẪN! HÃY CHIẾN ĐẤU! ⚡', this.width / 2, this.height * 0.38, '#34d399', 24);
-              }
-            }
-
             if (hitResult.isPhaseComplete) {
               // Multi-phase Boss lost 1 life and is retreating!
               const isTargetBoss = proj.targetEnemy.isBoss || proj.targetEnemy.type === 'BOSS' || (typeof proj.targetEnemy.type === 'string' && proj.targetEnemy.type.startsWith('BOSS_'));
@@ -2220,91 +2216,7 @@ export class Game {
    * @param {CanvasRenderingContext2D} ctx 
    */
   _renderTutorialGuide(ctx) {
-    if (!this.isTutorialActive || this.tutorialStep <= 0) return;
-
-    ctx.save();
-    const time = performance.now() / 1000;
-    const progress = (time % 1.6) / 1.6;
-
-    if (this.tutorialStep === 1) {
-      // Step 1: Horizontal swipe [ — ]
-      const cx = this.width / 2;
-      const cy = this.height * 0.40;
-      const len = 150;
-      const startX = cx - len / 2;
-      const endX = cx + len / 2;
-
-      // Glow backdrop
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
-      ctx.lineWidth = 10;
-      ctx.beginPath();
-      ctx.moveTo(startX, cy);
-      ctx.lineTo(endX, cy);
-      ctx.stroke();
-
-      // Dashed guide line
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 3.5;
-      ctx.setLineDash([8, 8]);
-      ctx.beginPath();
-      ctx.moveTo(startX, cy);
-      ctx.lineTo(endX, cy);
-      ctx.stroke();
-
-      // Moving wand icon
-      const curX = startX + progress * len;
-      ctx.shadowColor = '#f59e0b';
-      ctx.shadowBlur = 12;
-      ctx.font = '26px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('🪄', curX, cy - 14);
-
-      // Label text
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('VUỐT NGANG (—)', cx, cy + 22);
-    } else if (this.tutorialStep === 2) {
-      // Step 2: Vertical swipe [ | ]
-      const cx = this.width / 2;
-      const cy = this.height * 0.40;
-      const len = 130;
-      const startY = cy - len / 2;
-      const endY = cy + len / 2;
-
-      // Glow backdrop
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
-      ctx.lineWidth = 10;
-      ctx.beginPath();
-      ctx.moveTo(cx, startY);
-      ctx.lineTo(cx, endY);
-      ctx.stroke();
-
-      // Dashed guide line
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 3.5;
-      ctx.setLineDash([8, 8]);
-      ctx.beginPath();
-      ctx.moveTo(cx, startY);
-      ctx.lineTo(cx, endY);
-      ctx.stroke();
-
-      // Moving wand icon
-      const curY = startY + progress * len;
-      ctx.shadowColor = '#0284c7';
-      ctx.shadowBlur = 12;
-      ctx.font = '26px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('🪄', cx + 16, curY);
-
-      // Label text
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('VUỐT DỌC (|)', cx, endY + 20);
-    }
-
-    ctx.restore();
+    if (this.tutorial?.active) this.tutorial.render(ctx);
   }
 
   /**
@@ -2542,6 +2454,10 @@ export class Game {
   executeSpell(result, rawStroke = []) {
     if (this.stateMachine.getCurrentStateName() !== GAME_STATES.PLAYING) return;
     if (this.resumeCountdown > 0 || this.uiManager.meta.isUpgradeOpen()) return;
+    if (this.tutorial?.active) {
+      this.tutorial.handleStroke(result);
+      return;
+    }
     this.metrics.spellsCast++;
 
     const gesture = result.gesture;
@@ -2831,6 +2747,7 @@ export class Game {
 
   /** Seconds a combo survives without a hit (base value + upgrades) */
   get comboDecayTime() {
+    if (this.tutorial?.active && this.tutorial.lesson?.id === 'combo') return this.tutorial.comboDuration;
     return (this.runConfiguration?.id !== "local" && this.runConfiguration?.values.combo.decaySeconds || COMBO_CONFIG.DECAY_TIME) + this.upgrades.comboTimeBonus;
   }
 
@@ -3041,6 +2958,7 @@ export class Game {
    * @returns {number} game seconds
    */
   advanceEffects(dt) {
+    if (this.tutorial?.active) return dt;
     let scaled = dt;
     const sm = this.slowMo;
     if (sm.timer > 0) {
@@ -3225,6 +3143,15 @@ export class Game {
     if (this.highlight) this.highlight.discard();
     if (this.audioSystem && typeof this.audioSystem.stopBGM === 'function') this.audioSystem.stopBGM();
     this.stateMachine.changeState(GAME_STATES.MENU);
+  }
+
+  startTutorial(replay = false) {
+    this.challenge = null;
+    this.bossRush = false;
+    this.waveSystem.setMode('STORY');
+    this.stateMachine.changeState(GAME_STATES.PLAYING, {
+      resetData: true, startLevel: 1, tutorial: replay ? 'replay' : 'resume'
+    });
   }
 
   /** Make the saved companion's passive active */
