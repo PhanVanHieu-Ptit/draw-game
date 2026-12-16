@@ -6,7 +6,7 @@ import { storyContent } from '../../shared/story/runtime.js';
  * level transition banners (Ready... Set... Draw!), Story Cutscenes, and Victory screens.
  */
 
-import { GAME_STATES, RUNES, LEVEL_CONFIGS, STORAGE_KEYS, ACADEMY_CHARACTERS, DIFFICULTY_LEVELS, INTRO_TIMING } from '../core/Constants.js';
+import { GAME_STATES, RUNES, LEVEL_CONFIGS, ACADEMY_CHARACTERS, DIFFICULTY_LEVELS, INTRO_TIMING } from '../core/Constants.js';
 import { loreSummary } from '../core/Lore.js';
 import { StoryCanvasRenderer } from './StoryCanvasRenderer.js';
 import { getCharacterPortraitSvg, CHARACTER_LORE_DATA, getCompanionForLevel } from './CharacterPortraits.js';
@@ -639,7 +639,13 @@ export class UIManager {
       });
     }
     const skipCoach = document.getElementById('btn-skip-coach');
-    if (skipCoach) this.resources.listen(skipCoach, 'click', () => this.hideTutorial());
+    if (skipCoach) this.resources.listen(skipCoach, 'click', () => this.game.tutorial?.finish());
+    const hintCoach = document.getElementById('btn-hint-coach');
+    if (hintCoach) this.resources.listen(hintCoach, 'click', () => this.game.tutorial?.requestHint());
+    const learnPlaying = document.getElementById('btn-learn-playing');
+    if (learnPlaying) this.resources.listen(learnPlaying, 'click', () => this.game.startTutorial());
+    const replayTutorial = document.getElementById('btn-replay-tutorial');
+    if (replayTutorial) this.resources.listen(replayTutorial, 'click', () => this.game.startTutorial(true));
 
     if (this.tabTutStep && this.tabTutSpells) {
       this.resources.listen(this.tabTutStep, 'click', () => {
@@ -845,6 +851,7 @@ export class UIManager {
   }
 
   showScreen(stateName, payload = {}) {
+    if (stateName === GAME_STATES.MENU) this.updateTutorialMenu();
     if (stateName !== GAME_STATES.PAUSE && this.tutorialOverlay?.classList.contains('show')) {
       this.closeTutorialReference();
     }
@@ -1389,10 +1396,6 @@ export class UIManager {
       if (this.levelTransitionBanner) {
         this.levelTransitionBanner.className = 'level-transition-banner';
       }
-      // If Level 1 and tutorial has not been completed, automatically prompt tutorial
-      if (levelNum === 1 && !this._hasCompletedTutorial() && !this.game.bossRush) {
-        this.showTutorial(1);
-      }
     }, INTRO_TIMING.READY_MS + INTRO_TIMING.DRAW_MS);
   }
 
@@ -1451,14 +1454,6 @@ export class UIManager {
   // =========================================================================
   // LEVEL 1 TUTORIAL GUIDE MANAGEMENT
   // =========================================================================
-  _hasCompletedTutorial() {
-    try {
-      return localStorage.getItem(STORAGE_KEYS.TUTORIAL_COMPLETED) === 'true';
-    } catch (e) {
-      return false;
-    }
-  }
-
   switchTutorialTab(tab = 'step') {
     this.tutorialOverlay?.setAttribute?.('data-view', tab === 'step' ? 'step' : 'spells');
     if (tab === 'step') {
@@ -1476,28 +1471,14 @@ export class UIManager {
 
   showTutorial(step = 1, forceSpellsTab = false) {
     if (!this.tutorialOverlay) return;
-    // Learning happens in the reserved footer. The full reference is opened explicitly from pause.
     if (!forceSpellsTab) {
-      this.game.isTutorialActive = true;
-      this.game.tutorialStep = step;
-      const coach = document.getElementById('drawing-coach');
-      const label = document.getElementById('drawing-coach-text');
-      coach?.setAttribute?.('data-visible', 'true');
-      if (label) label.textContent = step === 1 ? '① Vẽ nét ngang — để đánh u linh' : '② Tiếp theo: vẽ nét dọc |';
+      this.game.tutorial?.start();
       return;
     }
     this.tutorialOverlay.classList.add('show');
     this.meta?.focus?.opened(this.tutorialOverlay);
 
     this.switchTutorialTab('spells');
-  }
-
-  advanceTutorial(nextStep) {
-    if (nextStep >= 3) {
-      this.hideTutorial();
-    } else {
-      this.showTutorial(nextStep, false);
-    }
   }
 
   closeTutorialReference() {
@@ -1507,18 +1488,43 @@ export class UIManager {
     }
   }
 
-  hideTutorial({ complete = true } = {}) {
+  hideTutorial() {
     this.closeTutorialReference();
+    this.game.tutorial?.stop();
+    this.hideTutorialCoach();
+  }
+
+  hideTutorialCoach() {
     document.getElementById('drawing-coach')?.setAttribute?.('data-visible', 'false');
-    if (this.game) {
-      this.game.isTutorialActive = false;
-      this.game.tutorialStep = 0;
-    }
-    if (complete) {
-      try {
-        localStorage.setItem(STORAGE_KEYS.TUTORIAL_COMPLETED, 'true');
-      } catch (e) {}
-    }
+  }
+
+  renderTutorialCoach({ step, total, text, hintLevel, completed, detail }) {
+    const coach = document.getElementById('drawing-coach');
+    coach?.setAttribute?.('data-visible', 'true');
+    coach?.setAttribute?.('data-hint-level', String(hintLevel));
+    const label = document.getElementById('drawing-coach-text');
+    if (label) label.textContent = text;
+    const counter = document.getElementById('drawing-coach-progress');
+    if (counter) counter.textContent = completed ? '✓ Đã học xong' : `HỌC QUA CHƠI · ${step}/${total}`;
+    const safety = document.getElementById('drawing-coach-safety');
+    if (safety) safety.textContent = detail;
+    const progress = document.getElementById('tutorial-progress');
+    if (progress) { progress.max = total; progress.value = completed ? total : step - 1; }
+    const skip = document.getElementById('btn-skip-coach');
+    if (skip) skip.textContent = completed ? 'Vào trận' : 'Bỏ qua';
+    const hint = document.getElementById('btn-hint-coach');
+    if (hint) hint.hidden = completed;
+  }
+
+  updateTutorialMenu() {
+    const t = this.game.progress?.data.tutorial;
+    if (!t) return;
+    const status = document.getElementById('tutorial-menu-progress');
+    if (status) status.textContent = t.status === 'completed' ? '✓ Đã hoàn thành 9/9 thử thách' : `${t.step}/9 thử thách · Tiến trình tự lưu`;
+    const learn = document.getElementById('btn-learn-playing');
+    if (learn) learn.textContent = t.status === 'completed' ? 'Chơi lại bài học' : t.step > 0 ? 'Tiếp tục học' : 'Học qua chơi';
+    const replay = document.getElementById('btn-replay-tutorial');
+    if (replay) replay.hidden = t.step === 0 || t.status === 'completed';
   }
 
   // =========================================================================

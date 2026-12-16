@@ -96,6 +96,7 @@ const mockCanvas = {
 console.log('🧪 Starting Tactical Rune Presence Requirement Verification Tests...\n');
 
 const game = new Game(mockCanvas);
+game.progress.data.tutorial.status = 'skipped'; // Exercise combat after onboarding.
 // Transition directly to PLAYING state
 game.stateMachine.changeState(GAME_STATES.PLAYING);
 

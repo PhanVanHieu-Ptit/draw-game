@@ -132,10 +132,11 @@ export class GameplayHUD {
     const g = this.game;
     const player = g.player;
     if (!player) return;
+    const learning = !!g.tutorial?.active;
     this.text('health-value', `HP ${player.hp}/${player.maxHp}`);
     this.attr('hearts-container', 'data-critical', player.hp === 1);
-    this.text('player-protection', player.isInvulnerable ? `🛡 ${Math.max(0, player.invulnerableTimer).toFixed(1)}s` : '');
-    this.attr('player-protection', 'aria-label', player.isInvulnerable ? `Bảo vệ tạm thời: ${Math.ceil(player.invulnerableTimer)} giây` : 'Có thể nhận sát thương');
+    this.text('player-protection', learning ? '🛡' : player.isInvulnerable ? `🛡 ${Math.max(0, player.invulnerableTimer).toFixed(1)}s` : '');
+    this.attr('player-protection', 'aria-label', learning ? 'Được bảo vệ trong khi học: không mất tim' : player.isInvulnerable ? `Bảo vệ tạm thời: ${Math.ceil(player.invulnerableTimer)} giây` : 'Có thể nhận sát thương');
 
     const enemies = g.enemies || NO_ENEMIES;
     const ws = g.waveSystem;
@@ -149,8 +150,8 @@ export class GameplayHUD {
     if (ws) {
       const total = Math.max(0, ws.totalEnemiesInWave || 0);
       const unspawned = Math.max(0, total - (ws.enemiesSpawnedInWave || 0));
-      this.text('wave-progress', boss ? '♛ TRẬN ĐẤU TRÙM' : `ĐỢT ${ws.currentWave || 1} · CÒN ${unspawned + hostile}`);
-      this.attr('wave-progress', 'aria-label', boss ? 'Mục tiêu: hạ trùm' : `Mục tiêu: hạ ${unspawned + hostile} u linh còn lại`);
+      this.text('wave-progress', learning ? '✦ SÂN TẬP PHÉP' : boss ? '♛ TRẬN ĐẤU TRÙM' : `ĐỢT ${ws.currentWave || 1} · CÒN ${unspawned + hostile}`);
+      this.attr('wave-progress', 'aria-label', learning ? 'Sân tập được bảo vệ' : boss ? 'Mục tiêu: hạ trùm' : `Mục tiêu: hạ ${unspawned + hostile} u linh còn lại`);
     }
     this.attr('boss-status', 'data-visible', !!boss);
     if (boss) {
@@ -166,7 +167,7 @@ export class GameplayHUD {
       }
     }
 
-    const threat = selectThreat(enemies, player, g.width, g.height, this._threat);
+    const threat = learning ? null : selectThreat(enemies, player, g.width, g.height, this._threat);
     // Only the selected threat gets an additional warning marker in the arena.
     for (const enemy of enemies) {
       enemy.feedbackUrgent = enemy === threat?.enemy && threat.urgent;
@@ -182,9 +183,10 @@ export class GameplayHUD {
     // Announce threat identity changes only; never a per-frame timer in a live region.
     this.text('combat-alert', urgent ? `Sắp bị tấn công ${threat.direction}. ${threat.rune ? `Vẽ ${threat.rune.symbol}, ${threat.rune.name}` : 'Ấn ký đang bị che'}.` : '');
 
-    const cooldown = g.runConfiguration?.values.spells.cooldownSeconds || 0;
-    const loadout = g.combat?.rules.flags.spellLoadout ? g.combat.rules.loadout : ALL_RUNES;
-    const support = availableSupport(enemies, player, g.width, g.height, loadout)
+    const cooldown = learning ? 0 : g.runConfiguration?.values.spells.cooldownSeconds || 0;
+    const loadout = !learning && g.combat?.rules.flags.spellLoadout ? g.combat.rules.loadout : ALL_RUNES;
+    // The coach already teaches the current support rune; avoid shifting the arena at a lesson change.
+    const support = learning ? [] : availableSupport(enemies, player, g.width, g.height, loadout)
       .filter(spell => !cooldown || (g._spellReadyAt?.[spell.id] || 0) <= (g._configurationTime || 0));
     this.attr('support-spells', 'data-visible', support.length > 0);
     const supportKey = support.map(s => s.id).join(',');

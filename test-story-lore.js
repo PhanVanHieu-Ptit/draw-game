@@ -321,6 +321,7 @@ console.log('\n--- 6. Game integration ---');
   const { Game } = await import('./src/core/Game.js');
   const game = new Game(mockCanvas);
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   game.settings = new SettingsStore(new MemoryStorage());
   game.settings.onChange((k, v) => game._applySetting(k, v));
   const toasts = [];
@@ -395,6 +396,7 @@ console.log('\n--- 6. Game integration ---');
 
   startStory(1);
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   game.metrics.damageTaken = game._levelStartDamage + 1;
   lore = game._awardLore(1);
   assert(lore.newShard && !lore.newPledge && !game.progress.hasPledge(1), 'a hit costs the pledge but not the shard');
@@ -402,6 +404,7 @@ console.log('\n--- 6. Game integration ---');
   game.metrics.damageTaken = game._levelStartDamage;
   game.runAssisted = true;
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   lore = game._awardLore(1);
   assert(lore.newShard && !lore.newPledge, 'an assisted run reads the story but does not keep the challenge');
   game.runAssisted = false;
@@ -409,6 +412,7 @@ console.log('\n--- 6. Game integration ---');
   // per-level counters for the other pledges
   startStory(2);
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   game.comboCount = 12;
   tick(0.2);
   lore = game._awardLore(2);
@@ -423,6 +427,7 @@ console.log('\n--- 6. Game integration ---');
   assert(lore.newPledge && game.progress.hasPledge(4), '80% accuracy inside level 4 keeps its pledge');
   startStory(4);
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   game.metrics.spellsCast += 20; game.metrics.spellsHit += 10;
   assert(!game._awardLore(4).newPledge, 'sloppy strokes do not');
   startStory(5);
@@ -430,12 +435,14 @@ console.log('\n--- 6. Game integration ---');
   assert(game._awardLore(5).newPledge && game.progress.hasPledge(5), 'defeating Umbra with 3 hearts keeps the last pledge');
   startStory(5);
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   game.player.hp = 2;
   assert(!game._awardLore(5).newPledge, 'with 2 hearts it does not');
 
   // levels do not leak into each other
   startStory(1);
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   game.metrics.damageTaken += 3;
   game.waveSystem.initLevel(2);
   game.comboCount = 0;
@@ -443,6 +450,7 @@ console.log('\n--- 6. Game integration ---');
 
   // modes that must not touch the mystery
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   game.bossRush = true;
   assert(game._awardLore(1) === null && game.progress.shardCount() === 0, 'Boss Rush never writes to the journal');
   game.bossRush = false;
@@ -461,6 +469,7 @@ console.log('\n--- 6. Game integration ---');
   // --- the defeat scene and what the upgrade screen receives
   startStory(1);
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   game.metrics.damageTaken = game._levelStartDamage;
   game.waveSystem.notifyBossDefeated();
   assert(game._pendingLore !== null || game.upgradePending, 'the shard is prepared for the upgrade screen');
@@ -504,6 +513,7 @@ console.log('\n--- 6. Game integration ---');
 
   // --- endings
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   game.waveSystem.setMode('STORY');
   game.bossRush = false;
   assert(game.pickEndings().join() === 'normal', 'the first win shows the ordinary ending');
@@ -512,6 +522,7 @@ console.log('\n--- 6. Game integration ---');
   for (let l = 1; l <= 5; l++) { game.progress.unlockShard(l); game.progress.keepPledge(l); }
   assert(game.pickEndings().join() === 'true', 'with every pledge kept the next win shows the true ending');
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   for (let l = 1; l <= 5; l++) { game.progress.unlockShard(l); game.progress.keepPledge(l); }
   assert(game.pickEndings().join() === 'normal,true', 'a first win that completes the name shows both, in order');
   game.bossRush = true;
@@ -551,6 +562,7 @@ console.log('\n--- 7. Ending overlay and illustrations ---');
   };
   const game = new Game({ getContext: () => noopCtx, parentElement: { clientWidth: 1280, clientHeight: 720 }, width: 1280, height: 720, style: {}, addEventListener() {} });
   game.progress = new ProgressStore(new MemoryStorage());
+  game.progress.data.tutorial.status = 'skipped'; // This suite exercises the real run after onboarding.
   const ui = game.uiManager;
   ui.storyCanvas = proxyCanvas();
   const classes = new Set();

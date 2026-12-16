@@ -39,7 +39,7 @@ try {
   page = await b.newPage('desktop');
   await b.load(page, url);
   // The shared performance harness skips onboarding; this workflow explicitly exercises a new player.
-  await page.eval(`localStorage.removeItem('arcane_paws_tutorial_completed_v1')`);
+  await page.eval(`localStorage.removeItem('arcane_paws_tutorial_completed_v1');__ARCANE_GAME__.progress.data.tutorial={version:1,status:'new',step:0,profiles:{}}`);
   await page.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
   await settle(page);
   check('menu starts with optional content collapsed', await page.eval(`['.menu-run-options','.menu-explore-panel','.menu-rune-reference'].every(s=>!document.querySelector(s).open)`));
@@ -65,7 +65,7 @@ try {
   check('resume gives the player time to prepare', await page.eval(`__ARCANE_GAME__.resumeCountdown>0&&!__ARCANE_GAME__.inputHandler.isEnabled`));
   await page.eval(`__ARCANE_GAME__.cancelResumeCountdown();__ARCANE_GAME__.inputHandler.setEnabled(true)`);
   await click(page, '#btn-skip-coach');
-  check('skip dismisses and remembers the tutorial', await page.eval(`!__ARCANE_GAME__.isTutorialActive&&localStorage.getItem('arcane_paws_tutorial_completed_v1')==='true'`));
+  check('skip is saved separately from completion', await page.eval(`!__ARCANE_GAME__.isTutorialActive&&__ARCANE_GAME__.progress.data.tutorial.status==='skipped'&&localStorage.getItem('arcane_paws_tutorial_completed_v1')!=='true'`));
 
   // Stop the simulation and arrange a reproducible combat presentation without changing its rules.
   await page.eval(`(() => {const g=__ARCANE_GAME__;g.isRunning=false;cancelAnimationFrame(g._rafId);g.settings.set('storyLines',false);g.uiManager.clearGameplayNotice();g.uiManager.levelTransitionBanner.classList.remove('show');__bench.park(4);g.render();})()`);

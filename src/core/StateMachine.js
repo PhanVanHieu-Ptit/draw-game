@@ -93,6 +93,9 @@ export class PlayingState extends State {
       if (this.game.audioSystem && typeof this.game.audioSystem.resumeBGM === 'function') {
         this.game.audioSystem.resumeBGM();
       }
+      if (payload.tutorial || this.game.tutorial?.shouldStart()) {
+        this.game.tutorial?.start({ replay: payload.tutorial === 'replay' });
+      }
     } else {
       // Coming back from pause: give the player a 3-2-1 to get their hand ready. The music resumes with it.
       this.game.beginResumeCountdown();

@@ -13,6 +13,8 @@
     "test:feedback:browser": "node scripts/validate-gameplay-feedback.mjs",
     "test:casting:browser": "node scripts/validate-spell-casting.mjs",
     "test:gameplay-first:browser": "node scripts/validate-gameplay-first.mjs",
+    "test:tutorial": "node tests/tutorial.test.js",
+    "test:tutorial:browser": "node scripts/validate-tutorial.mjs",
     "test": "node scripts/run-tests.mjs",
     "test:admin": "npm --prefix admin test && npm --prefix admin run test:ui",
     "test:all": "npm test && npm run test:admin",

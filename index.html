@@ -200,8 +200,15 @@
         <div class="gesture-pill" id="gesture-feedback" role="status" aria-live="polite" aria-atomic="true">ARCANE SLASH</div>
         <div class="gesture-hint" id="gesture-hint" role="status" aria-live="polite"></div>
         <div id="drawing-coach" class="drawing-coach" data-visible="false">
-          <span id="drawing-coach-text" role="status" aria-live="polite"></span>
-          <button id="btn-skip-coach" type="button" aria-label="Bỏ qua hướng dẫn vẽ" title="Bỏ qua hướng dẫn">✕</button>
+          <div class="drawing-coach-copy">
+            <div class="drawing-coach-meta"><span id="drawing-coach-progress"></span><span id="drawing-coach-safety"></span></div>
+            <progress id="tutorial-progress" max="9" value="0" aria-label="Tiến trình học phép"></progress>
+            <span id="drawing-coach-text" role="status" aria-live="polite" aria-atomic="true"></span>
+          </div>
+          <div class="drawing-coach-actions">
+            <button id="btn-hint-coach" type="button" title="Xem gợi ý và nét mẫu">Gợi ý</button>
+            <button id="btn-skip-coach" type="button">Bỏ qua</button>
+          </div>
         </div>
         <!-- Alternative input for players who cannot draw: tap a rune (or press keys 1-8) -->
         <div class="rune-pad hidden" id="rune-pad" aria-label="Bảng ấn ký thay thế"></div>
@@ -297,6 +304,11 @@
           </div>
 
           <p class="menu-draw-hint">Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.</p>
+          <div class="tutorial-menu-actions">
+            <button type="button" class="btn-subtle" id="btn-learn-playing">Học qua chơi</button>
+            <span id="tutorial-menu-progress" role="status"></span>
+            <button type="button" class="btn-subtle" id="btn-replay-tutorial">Học lại từ đầu</button>
+          </div>
 
           <!-- 5 Levels Stage Selector -->
           <details class="disclosure menu-run-options">
