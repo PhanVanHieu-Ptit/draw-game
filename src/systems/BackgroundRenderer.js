@@ -31,6 +31,7 @@ export class BackgroundRenderer {
     this.wisps = [];
     this.lightningFlash = 0;
     this.reducedMotion = false;
+    this.detail = 1;
 
     this._initParticles(45);
     this._initMist(18);
@@ -90,7 +91,7 @@ export class BackgroundRenderer {
     }
 
     // 1. Update ambient motes
-    for (let i = 0; i < this.particles.length; i++) {
+    for (let i = 0; i < Math.ceil(this.particles.length * this.detail); i++) {
       const p = this.particles[i];
       p.x += p.vx * dt;
       p.y += p.vy * dt;
@@ -104,7 +105,7 @@ export class BackgroundRenderer {
     }
 
     // 2. Update rolling ground mist
-    for (let i = 0; i < this.mistParticles.length; i++) {
+    for (let i = 0; i < Math.ceil(this.mistParticles.length * this.detail); i++) {
       const m = this.mistParticles[i];
       m.x += m.vx * dt;
       if (m.x > 2200) {
@@ -152,13 +153,13 @@ export class BackgroundRenderer {
     this._renderAncientFloorSeal(ctx, width, height, levelIndex, time);
 
     // 3. Render low-lying eerie ground mist (sương mù ma mị)
-    this._renderEerieMist(ctx, width, height, levelIndex, time);
+    if (this.detail > 0) this._renderEerieMist(ctx, width, height, levelIndex, time);
 
     // 4. Render hovering Will-o'-the-Wisps (Linh hỏa ma trơi)
-    this._renderSpectralWisps(ctx, width, height, levelIndex, time);
+    if (this.detail > 0) this._renderSpectralWisps(ctx, width, height, levelIndex, time);
 
     // 5. Render floating ancient mana dust & embers
-    this._renderAmbientMotes(ctx, width, height, levelIndex, time);
+    if (this.detail > 0) this._renderAmbientMotes(ctx, width, height, levelIndex, time);
 
     // 6. Render Antique Grimoire Weathered Frame & Corner Filigree
     this._renderAncientGrimoireFrame(ctx, width, height, levelIndex, time);
@@ -1183,7 +1184,7 @@ export class BackgroundRenderer {
     const colPrefix = colors[levelIndex] || 'rgba(167, 139, 250, ';
 
     ctx.save();
-    for (let i = 0; i < this.mistParticles.length; i++) {
+    for (let i = 0; i < Math.ceil(this.mistParticles.length * this.detail); i++) {
       const m = this.mistParticles[i];
       const pulse = Math.sin(t * m.pulseSpeed + m.phase) * 0.08 + m.baseAlpha;
       const x = m.x % (w + 300) - 150;
@@ -1217,7 +1218,7 @@ export class BackgroundRenderer {
     const col = wispColors[levelIndex] || wispColors[1];
 
     ctx.save();
-    for (let i = 0; i < this.wisps.length; i++) {
+    for (let i = 0; i < Math.ceil(this.wisps.length * this.detail); i++) {
       const wisp = this.wisps[i];
       const wx = (wisp.baseX + Math.sin(t * wisp.driftSpeedX + wisp.phase) * wisp.rangeX) % w;
       const wy = (wisp.baseY + Math.cos(t * wisp.driftSpeedY + wisp.phase) * wisp.rangeY) % (h * 0.85);
@@ -1268,7 +1269,7 @@ export class BackgroundRenderer {
     const col = palette[levelIndex] || '#e0e7ff';
 
     ctx.save();
-    for (let i = 0; i < this.particles.length; i++) {
+    for (let i = 0; i < Math.ceil(this.particles.length * this.detail); i++) {
       const p = this.particles[i];
       const pulse = Math.sin(t * 3 + p.phase) * 0.35 + 0.65;
       ctx.fillStyle = col;

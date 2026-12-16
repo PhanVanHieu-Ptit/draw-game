@@ -72,6 +72,26 @@ try {
     for (let i = 1; i <= 600; i++) frame(g, 1000 + i * 1000 / 60);
     assert.equal(g.quality.tier, 'high'); assert.equal(g.steps.length, 600);
   });
+  check('menu/story and countdown never contribute benchmark windows; gameplay does', () => {
+    const g = arena(); g.state = 'MENU'; frame(g, 1000);
+    let time = 1000;
+    for (const state of ['MENU', 'STORY', 'PLAYING']) {
+      g.state = state; g.resumeCountdown = state === 'PLAYING' ? 1 : 0;
+      for (let i = 0; i < 600; i++) frame(g, time += 1000 / 60);
+      assert.equal(g.quality.lastBenchmark, null);
+    }
+    g.resumeCountdown = 0;
+    for (let i = 0; i < 360; i++) frame(g, time += 1000 / 60);
+    assert.ok(g.quality.lastBenchmark.samples >= 119);
+  });
+  check('continuous ink at the 30 FPS cap cannot cause quality oscillation', () => {
+    const g = arena(30); g.quality.setPreference('medium');
+    g.inputHandler = { visualDirty: true }; frame(g, 1000);
+    for (let i = 1; i <= 1800; i++) frame(g, 1000 + i * 1000 / 60);
+    assert.equal(g.quality.tier, 'medium');
+    assert.equal(g.quality.lastBenchmark.targetFps, 30);
+    assert.equal(g.steps.length, 1800);
+  });
   check('transition during catch-up prevents subsequent steps from advancing the new state', () => {
     const g = arena(); frame(g, 1000);
     g.update = dt => { g.steps.push(dt); g.state = 'GAMEOVER'; g._resetFrameTiming = true; };

@@ -335,7 +335,7 @@ export class ParticleSystem {
     }
 
     // 2. Gravity-bound explosion sparks
-    const particleCount = Math.max(4, Math.round((isFinalBoss ? 55 : Math.max(20, Math.min(30, count))) * this.feedbackDensity));
+    const particleCount = Math.max(4, Math.round((isFinalBoss ? 55 : Math.max(20, Math.min(30, count))) * this.feedbackDensity * this.particleDensity));
     for (let i = 0; i < particleCount; i++) {
       const p = this._acquireParticle();
       if (!p) break;
@@ -362,7 +362,7 @@ export class ParticleSystem {
     }
 
     // 3. Ascending ethereal spirit embers
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < Math.round(6 * this.particleDensity); i++) {
       const p = this._acquireParticle();
       if (!p) break;
 
@@ -394,7 +394,7 @@ export class ParticleSystem {
   }
 
   emitHitBurst(x, y, color = '#38bdf8', count = 16) {
-    count = Math.max(2, Math.round(count * this.feedbackDensity));
+    count = Math.max(2, Math.round(count * this.feedbackDensity * this.particleDensity));
     for (let i = 0; i < count; i++) {
       const p = this._acquireParticle();
       if (!p) break;

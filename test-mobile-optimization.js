@@ -100,12 +100,14 @@ console.log('--- 1. QualityManager tier selection ---');
   const weakPhone = new QualityManager({ isMobile: true, lowEndDevice: true });
   const forced = new QualityManager({ isMobile: false, lowEndDevice: false, initialTier: 'medium' });
 
-  assert(desktop.tier === 'high', 'Desktop starts on the high tier');
+  assert(desktop.tier === 'medium', 'Desktop starts neutrally on medium before benchmarking');
   assert(phone.tier === 'medium', 'Phone starts on the medium tier');
-  assert(weakPhone.tier === 'low', 'Low-end phone starts on the low tier');
+  assert(weakPhone.tier === 'medium', 'Hardware hints do not bypass the real benchmark');
   assert(forced.tier === 'medium', 'initialTier option is honoured');
-  assert(new QualityManager({ initialTier: 'bogus', lowEndDevice: false }).tier === 'high', 'Unknown initialTier falls back to high');
+  assert(new QualityManager({ initialTier: 'bogus', lowEndDevice: false }).tier === 'medium', 'Unknown initialTier falls back to medium');
 
+  desktop.setTier('high');
+  weakPhone.setTier('low');
   assert(desktop.glowScale === 1 && phone.glowScale < 1 && phone.glowScale > 0 && weakPhone.glowScale === 0,
     'Glow scale decreases high -> medium -> low and is exactly 0 on low');
   assert(phone.particleGlow === false && desktop.particleGlow === true, 'Per-particle glow is only enabled on the high tier');
@@ -132,22 +134,22 @@ console.log('\n--- 2. QualityManager adaptive step-down ---');
   const warm = new QualityManager({ isMobile: true, lowEndDevice: false });
   feed(warm, 30, 90); // 2.7 s of slow frames (more than one 60-frame window) but still inside the 3 s warm-up
   assert(warm.tier === 'medium', 'Slow frames during warm-up do not trigger a downgrade');
-  feed(warm, 30, 80); // warm-up now over: the very same slowness is judged
+  feed(warm, 30, 150); // warm-up now over: the very same slowness is judged
   assert(warm.tier === 'low', 'The same slowness after warm-up does trigger a downgrade');
 
   // Sustained slowness steps down exactly one tier
   const slow = new QualityManager({ isMobile: true, lowEndDevice: false });
   let changes = 0;
   slow.onChange(() => changes++);
-  feed(slow, 30, 100 + 60); // clear warm-up (3000 ms) then one full sample window
+  feed(slow, 30, 100 + 140); // clear warm-up (3000 ms) then two full time windows
   assert(slow.tier === 'low' && changes === 1, 'Sustained ~33 ms frames step medium -> low (one change event)');
   assert(slow.stepDown() === false, 'Cannot step below the lowest tier');
 
-  // Very slow device skips a tier
+  // Sustained very slow performance lowers the neutral medium tier
   const awful = new QualityManager({ isMobile: false, lowEndDevice: false });
   feed(awful, 60, 60); // 3.6 s of 60 ms frames: past warm-up
   feed(awful, 60, 60);
-  assert(awful.tier === 'low', 'A ~16 FPS device jumps high -> low instead of settling for medium');
+  assert(awful.tier === 'low', 'A ~16 FPS device lowers quality after two sustained windows');
 
   // Spikes (tab switch, GC pause) must not count
   const spiky = new QualityManager({ isMobile: true, lowEndDevice: false });
@@ -155,12 +157,12 @@ console.log('\n--- 2. QualityManager adaptive step-down ---');
   for (let i = 0; i < 200; i++) spiky.sampleFrame(i % 20 === 0 ? 900 : 16.7);
   assert(spiky.tier === 'medium', 'Frames longer than 250 ms (backgrounded tab / hitch) are ignored');
 
-  // Never steps back up
-  const recovered = new QualityManager({ isMobile: true, lowEndDevice: false });
-  feed(recovered, 30, 160);
+  // Explicitly disabling upgrades preserves a reduced tier
+  const recovered = new QualityManager({ isMobile: true, lowEndDevice: false, allowStepUp: false });
+  feed(recovered, 30, 240);
   const downTier = recovered.tier;
   feed(recovered, 8, 2000);
-  assert(recovered.tier === downTier, 'Tier never climbs back automatically (no oscillation)');
+  assert(recovered.tier === downTier, 'A controller with upgrades disabled stays at the reduced tier');
 
   // resetSampling keeps a returning tab from being judged on its first frames
   const resumed = new QualityManager({ isMobile: true, lowEndDevice: false });

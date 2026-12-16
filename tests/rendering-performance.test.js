@@ -47,7 +47,7 @@ check('Manual quality modes (high, medium, low) properly set profile parameters'
 
   qm.setMode('medium');
   assert.equal(qm.tier, 'medium');
-  assert.equal(qm.particleDensity, 1.0);
+  assert.equal(qm.particleDensity, 0.7);
   assert.equal(qm.resolutionScale, 1.0);
   assert.equal(qm.dynamicLighting, true);
   assert.equal(qm.glowEffects, true);
@@ -89,9 +89,9 @@ check('Anti-oscillation hysteresis prevents rapid tier bouncing', () => {
   qm.forceTier('high');
   qm._warmupLeft = 0;
 
-  // Trigger stepDown by simulating heavy frame times (65 frames > 60 SAMPLE_FRAMES, 30ms = ~33 FPS)
-  for (let i = 0; i < 65; i++) {
-    qm.recordFrame(30); // 30ms > 22ms SLOW_FRAME_MS, <= 40ms VERY_SLOW_FRAME_MS
+  // Two complete two-second slow windows are required.
+  for (let i = 0; i < 140; i++) {
+    qm.recordFrame(30); // Sustained cadence above the 22ms downgrade threshold.
   }
   assert.equal(qm.tier, 'medium', 'Steps down to medium under sustained frame drops');
 
@@ -103,9 +103,10 @@ check('Anti-oscillation hysteresis prevents rapid tier bouncing', () => {
 
   // Once cooldown expires and enough fast frames accumulate, stepUp can happen
   qm._cooldownLeft = 0;
+  qm._upgradeBackoffLeft = 0;
   qm._warmupLeft = 0;
-  for (let i = 0; i < 200; i++) {
-    qm.recordFrame(12.0);
+  for (let i = 0; i < 850; i++) {
+    qm.recordFrame(12.0, { workMs: 3 });
   }
   assert.equal(qm.tier, 'high', 'Steps back up to high once stability is proven and cooldown passed');
 });

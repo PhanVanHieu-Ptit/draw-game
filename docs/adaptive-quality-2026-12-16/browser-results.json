@@ -1,0 +1,208 @@
+{
+  "profiles": [
+    {
+      "profile": "desktop",
+      "tiers": [
+        {
+          "tier": "high",
+          "mode": "high",
+          "density": 1,
+          "canvas": [
+            2808,
+            1176
+          ],
+          "arena": [
+            1404,
+            588
+          ],
+          "note": "Cố định mức Cao. Đầy đủ hạt, ánh sáng và chuyển động. Đang chờ đo trong lúc chơi; bỏ qua menu và tạm dừng.",
+          "pressed": "true"
+        },
+        {
+          "tier": "medium",
+          "mode": "medium",
+          "density": 0.7,
+          "canvas": [
+            2106,
+            882
+          ],
+          "arena": [
+            1404,
+            588
+          ],
+          "note": "Cố định mức Vừa. Hạt 70%, nền và ánh sáng cân bằng. Đang chờ đo trong lúc chơi; bỏ qua menu và tạm dừng.",
+          "pressed": "true"
+        },
+        {
+          "tier": "low",
+          "mode": "low",
+          "density": 0.55,
+          "canvas": [
+            1193,
+            500
+          ],
+          "arena": [
+            1404,
+            588
+          ],
+          "note": "Cố định mức Thấp. Hạt 55%, nền tĩnh, tắt glow và ánh sáng động, giảm độ phân giải. Đang chờ đo trong lúc chơi; bỏ qua menu và tạm dừng.",
+          "pressed": "true"
+        }
+      ],
+      "passed": true,
+      "adaptive": {
+        "tier": "low",
+        "benchmark": {
+          "tier": "low",
+          "targetFps": 60,
+          "samples": 56,
+          "durationMs": 2016.6000000000004,
+          "meanMs": 36.01071428571429,
+          "p95Ms": 50.099999999998545,
+          "slowRatio": 1,
+          "workP95Ms": 35.5
+        },
+        "changes": [
+          {
+            "tier": "low",
+            "at": 7222.899999991059
+          }
+        ]
+      },
+      "manual": {
+        "tier": "high",
+        "recommended": "medium",
+        "benchmark": {
+          "tier": "high",
+          "targetFps": 60,
+          "samples": 56,
+          "durationMs": 2033.2000000000007,
+          "meanMs": 36.30714285714287,
+          "p95Ms": 50,
+          "slowRatio": 1,
+          "workP95Ms": 36.20000000298023
+        }
+      },
+      "errors": []
+    },
+    {
+      "profile": "mobile",
+      "tiers": [
+        {
+          "tier": "high",
+          "mode": "high",
+          "density": 1,
+          "canvas": [
+            549,
+            708
+          ],
+          "arena": [
+            508.33333333333337,
+            655.5555555555555
+          ],
+          "note": "Cố định mức Cao. Đầy đủ hạt, ánh sáng và chuyển động. Đang chờ đo trong lúc chơi; bỏ qua menu và tạm dừng.",
+          "pressed": "true"
+        },
+        {
+          "tier": "medium",
+          "mode": "medium",
+          "density": 0.7,
+          "canvas": [
+            549,
+            708
+          ],
+          "arena": [
+            508.33333333333337,
+            655.5555555555555
+          ],
+          "note": "Cố định mức Vừa. Hạt 70%, nền và ánh sáng cân bằng. Đang chờ đo trong lúc chơi; bỏ qua menu và tạm dừng.",
+          "pressed": "true"
+        },
+        {
+          "tier": "low",
+          "mode": "low",
+          "density": 0.55,
+          "canvas": [
+            311,
+            401
+          ],
+          "arena": [
+            508.33333333333337,
+            655.5555555555555
+          ],
+          "note": "Cố định mức Thấp. Hạt 55%, nền tĩnh, tắt glow và ánh sáng động, giảm độ phân giải. Đang chờ đo trong lúc chơi; bỏ qua menu và tạm dừng.",
+          "pressed": "true"
+        }
+      ],
+      "passed": true,
+      "adaptive": {
+        "tier": "low",
+        "benchmark": {
+          "tier": "low",
+          "targetFps": 60,
+          "samples": 56,
+          "durationMs": 2016.6000000000004,
+          "meanMs": 36.01071428571429,
+          "p95Ms": 50,
+          "slowRatio": 1,
+          "workP95Ms": 35.69999998807907
+        },
+        "changes": [
+          {
+            "tier": "low",
+            "at": 7119.20000000298
+          }
+        ]
+      },
+      "manual": {
+        "tier": "high",
+        "recommended": "medium",
+        "benchmark": {
+          "tier": "high",
+          "targetFps": 60,
+          "samples": 56,
+          "durationMs": 2033.2999999999993,
+          "meanMs": 36.30892857142856,
+          "p95Ms": 50.099999999998545,
+          "slowRatio": 1,
+          "workP95Ms": 35.900000005960464
+        }
+      },
+      "errors": []
+    }
+  ],
+  "limitations": [
+    "Synthetic CPU workload, actual rendered cadence; mobile is emulated."
+  ],
+  "meta": {
+    "date": "2026-12-16T12:50:19.543Z",
+    "chrome": "Chrome/159.0.8154.107",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  }
+}

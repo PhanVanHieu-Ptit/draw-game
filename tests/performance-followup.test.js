@@ -148,7 +148,7 @@ try {
     Object.assign(g, { _bgLastRender: 100, _bgLevel: 1, lastTime: 101,
       quality: { glowScale: 0, lightScale: 0.3, backgroundAnimations: false },
       settings: { get: key => key === 'reducedEffects' }, inputHandler: { setTrailOptions() {}, setGlow() {} },
-      particleSystem: { setShakeEnabled() {}, setGlow() {} },
+      particleSystem: { setShakeEnabled() {}, setGlow() {}, setQuality() {} },
       _ensureBackgroundLayer: () => ({}), _bgCtx: { setTransform() {}, clearRect() {} },
       ctx: { drawImage() {} }, backgroundRenderer: { render() { rendered++; }, update() { updated++; } },
       stateMachine: { getCurrentStateName: () => 'MENU', update() {} }, width: 800, height: 600, dpr: 1,
