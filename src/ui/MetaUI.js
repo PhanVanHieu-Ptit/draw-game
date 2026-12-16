@@ -453,9 +453,16 @@ export class MetaUI {
     this._text('sensitivity-note', `${SENSITIVITY_TEXT[s.get('sensitivity')] || ''} (ngưỡng cơ bản ${Math.round((SENSITIVITY_LEVELS[s.get('sensitivity')] || 0.65) * 100)}%)`);
     const q = this.game.quality;
     const tierName = q && QUALITY_NAMES[q.tier] ? QUALITY_NAMES[q.tier] : '';
-    this._text('quality-note', s.get('quality') === 'auto'
-      ? `Tự động theo thiết bị — hiện đang dùng mức ${tierName}. Game sẽ hạ mức nếu máy bị giật.`
-      : `Cố định mức ${QUALITY_NAMES[s.get('quality')] || ''}, game sẽ không tự hạ chất lượng.`);
+    const measured = q?.lastBenchmark;
+    const recommendation = q?.recommendedTier;
+    const benchmarkNote = measured
+      ? ` Đo mức ${QUALITY_NAMES[measured.tier]}: trung bình ${measured.meanMs.toFixed(1)} ms, P95 ${measured.p95Ms.toFixed(1)} ms (ngân sách 60 FPS tương đương).${recommendation ? ` Đề xuất: ${QUALITY_NAMES[recommendation]}.` : ' Đang thu thập thêm mẫu.'}`
+      : ' Đang chờ đo trong lúc chơi; bỏ qua menu và tạm dừng.';
+    const details = { high: 'Đầy đủ hạt, ánh sáng và chuyển động.', medium: 'Hạt 70%, nền và ánh sáng cân bằng.', low: 'Hạt 55%, nền tĩnh, tắt glow và ánh sáng động, giảm độ phân giải.' };
+    this._text('quality-note', (s.get('quality') === 'auto'
+      ? `Tự động · đang dùng mức ${tierName}. Đo liên tục, chỉ đổi mức sau hiệu năng kéo dài và thời gian chờ.`
+      : `Cố định mức ${QUALITY_NAMES[s.get('quality')] || ''}.`) + ` ${details[q?.tier] || ''}` + benchmarkNote);
+
   }
 
   _setOutput(root, key, value) {

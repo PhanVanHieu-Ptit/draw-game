@@ -71,7 +71,7 @@ export class Game {
     );
     this.isMobile = isMobile;
 
-    // Adaptive quality: picks a starting tier from the device, then steps down if frames run slow.
+    // Adaptive quality: neutral starting tier, then benchmark visible gameplay over time.
     this.quality = new QualityManager({ isMobile });
     this.quality.onChange(() => this._applyQuality());
 
@@ -728,6 +728,7 @@ export class Game {
     this._bgLastRender = -Infinity;
 
     this.lightScale = q.lightScale;
+    if (this.backgroundRenderer) this.backgroundRenderer.detail = q.backgroundDetail;
 
     if (Enemy.setGlowScale(q.glowScale)) Enemy.prewarmGlow();
 
@@ -735,6 +736,7 @@ export class Game {
       this.particleSystem.setGlow(q.particleGlow && q.glowEffects);
       this.particleSystem.setShakeEnabled(q.screenShake && this.settings.get('screenShake') && !this.settings.get('reducedEffects'));
       const factor = q.particleDensity !== undefined ? q.particleDensity : q.particleFactor;
+      this.particleSystem.setQuality({ particleDensity: factor });
       if (this.particleBudget) {
         this.particleSystem.setActiveLimit(this.particleBudget * factor);
       }
@@ -1367,7 +1369,10 @@ export class Game {
         this._lastRenderTime = timestamp;
       }
       this.lastTime = timestamp;
-      const paused = this.stateMachine.getCurrentStateName() === GAME_STATES.PAUSE;
+      const state = this.stateMachine.getCurrentStateName();
+      if (reset || state !== this._qualitySampleState) this.quality?.resetSampling(1500);
+      this._qualitySampleState = state;
+      const paused = state === GAME_STATES.PAUSE;
       if (paused) {
         this._updateAccumulator = 0;
         if (!this._pausedFrameDrawn) { this.render(); this._pausedFrameDrawn = true; }
@@ -1380,11 +1385,17 @@ export class Game {
       const pacedFrame = timestamp + FRAME_TOLERANCE_MS >= (this._nextRenderTime || 0);
       if (!pacedFrame && !inkFrame) return;
 
-      // Normalize the intentional 30 FPS interval to the quality controller's 60 FPS thresholds.
-      if (!reset && timestamp > this._lastRenderTime) {
-        this.quality?.sampleFrame((timestamp - this._lastRenderTime) * (inkFrame ? 60 : targetFps) / 60);
+      // Benchmark actual gameplay only. Intentional 30 FPS pacing uses the same relative
+      // budget, but window duration/cooldown use wall time. Extra ink frames cannot trigger upgrades.
+      if (!reset && timestamp > this._lastRenderTime
+        && (state === GAME_STATES.PLAYING || state === GAME_STATES.PRACTICE) && !(this.resumeCountdown > 0)) {
+        const elapsedMs = timestamp - this._lastRenderTime;
+        this.quality?.sampleFrame(elapsedMs * targetFps / 60, {
+          elapsedMs, workMs: this._qualityWorkMs, targetFps
+        });
       }
       this._lastRenderTime = timestamp;
+      const workStarted = performance.now();
       let steps = 0;
       while (this._updateAccumulator + 1e-9 >= FIXED_STEP && steps < MAX_UPDATE_STEPS) {
         this._updateAccumulator -= FIXED_STEP;
@@ -1399,6 +1410,7 @@ export class Game {
       if (steps === MAX_UPDATE_STEPS) this._updateAccumulator = Math.max(0, this._updateAccumulator) % FIXED_STEP;
       if (!this.isRunning || this._destroyed || (typeof document !== 'undefined' && document.hidden)) return;
       this.render();
+      this._qualityWorkMs = performance.now() - workStarted;
       if (pacedFrame) {
         const next = (this._nextRenderTime || timestamp) + interval;
         this._nextRenderTime = next > timestamp - FRAME_TOLERANCE_MS ? next : timestamp + interval;

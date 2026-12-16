@@ -1,19 +1,7 @@
 /**
- * @file QualityManager.js
- * @description Adaptive render-quality controller.
- *
- * Canvas `shadowBlur` is by far the most expensive thing this game draws: every call that
- * has a non-zero blur forces the browser to rasterise the shape to a temporary layer and blur it.
- * On phones that is the difference between 60 FPS and a slideshow.
- *
- * Tiers (best -> cheapest):
- *   high   - desktop default. Full glow everywhere.
- *   medium - phones. Entities keep a softer glow, per-particle glow is off.
- *   low    - weak / throttled devices. No shadow blur at all, 1x DPR, cheaper lightmap.
- *
- * The manager starts at a tier picked from the device, then watches the real frame time and
- * steps DOWN one tier when the device clearly cannot keep up. It never steps back up on its own,
- * so quality cannot oscillate (which would itself cause visible hitches).
+ * Graphics-only profiles and a live gameplay benchmark. Start at MEDIUM on every device;
+ * hardware hints never decide the tier. Bounded, time-based windows measure delivered frame
+ * cadence (including deferred raster work) and CPU submission cost for upgrade headroom.
  */
 
 export const QUALITY_TIERS = {
@@ -29,6 +17,7 @@ export const QUALITY_TIERS = {
     dynamicLighting: true,
     shadowEffects: true,
     glowEffects: true,
+    backgroundDetail: 1,
     backgroundAnimations: true,
     screenShake: true,
     resolutionScale: 1.0
@@ -40,11 +29,12 @@ export const QUALITY_TIERS = {
     dprCapMobile: 1.5,
     dprCapDesktop: 1.5,
     lightScale: 0.4,
-    particleFactor: 1,
+    particleFactor: 0.7,
     bgIntervalMs: 33,    // background repainted at ~30 FPS into a cached layer
     dynamicLighting: true,
     shadowEffects: true,
     glowEffects: true,
+    backgroundDetail: 0.6,
     backgroundAnimations: true,
     screenShake: true,
     resolutionScale: 1.0
@@ -61,6 +51,7 @@ export const QUALITY_TIERS = {
     dynamicLighting: false,
     shadowEffects: false,
     glowEffects: false,
+    backgroundDetail: 0,
     backgroundAnimations: false,
     screenShake: false,
     resolutionScale: 0.85
@@ -69,50 +60,47 @@ export const QUALITY_TIERS = {
 
 const ORDER = ['high', 'medium', 'low'];
 
-// Frame-time sampling. 1000/45 ~ 22 ms: below ~45 FPS we consider the device to be struggling.
-const SAMPLE_FRAMES = 60;
-const SLOW_FRAME_MS = 22;
-// A device this slow (<25 FPS) will not recover by shedding one tier: skip straight past the next one.
-const VERY_SLOW_FRAME_MS = 40;
-// Ignore the first moments of a session / state change, they are dominated by JIT warm-up.
-const WARMUP_MS = 3000;
+export const QUALITY_POLICY = Object.freeze({
+  warmupMs: 3000,
+  windowMs: 2000,
+  minFrames: 30,
+  slowMeanMs: 22,
+  slowP95Ms: 34,
+  slowRatio: 0.2,
+  fastMeanMs: 18,
+  fastP95Ms: 20,
+  upgradeWorkP95Ms: 8,
+  downgradeWindows: 2,
+  upgradeWindows: 5,
+  cooldownMs: 12000,
+  upgradeBackoffMs: 60000
+});
 
 export class QualityManager {
-  /**
-   * @param {{ isMobile?: boolean, lowEndDevice?: boolean, initialTier?: 'high'|'medium'|'low', allowStepUp?: boolean }} [opts]
-   */
   constructor(opts = {}) {
-    const isMobile = !!opts.isMobile;
-    const lowEnd = opts.lowEndDevice !== undefined ? !!opts.lowEndDevice : QualityManager.detectLowEnd();
-
-    let tier = opts.initialTier;
-    if (!tier) {
-      if (lowEnd) tier = 'low';
-      else tier = isMobile ? 'medium' : 'high';
-    }
-
-    this.isMobile = isMobile;
-    this.tier = QUALITY_TIERS[tier] ? tier : 'high';
+    this.isMobile = !!opts.isMobile; // only affects buffer caps, never benchmark results
+    this.tier = QUALITY_TIERS[opts.initialTier] ? opts.initialTier : 'medium';
     this.settings = QUALITY_TIERS[this.tier];
     this.listeners = [];
-
-    // When the player picks a fixed graphics tier, the adaptive step-down must leave it alone
     this.locked = false;
-
-    // Optional bidirectional adaptation (default: false to preserve strict step-down stability)
-    this.allowStepUp = !!opts.allowStepUp;
-
-    // Fine-grained option overrides
+    this.allowStepUp = opts.allowStepUp !== false;
     this._customOverrides = {};
-
-    this._frameCount = 0;
-    this._accumMs = 0;
-    this._warmupLeft = WARMUP_MS;
+    this._warmupLeft = QUALITY_POLICY.warmupMs;
     this._cooldownLeft = 0;
-    this._fastFrames = 0;
+    this._upgradeBackoffLeft = 0;
+    this._slowWindows = 0;
+    this._fastWindows = 0;
+    this._stableWindows = 0;
+    this._samples = [];
+    this._workSamples = [];
+    this._elapsedMs = 0;
+    this.recommendedTier = null;
+    this.lastBenchmark = null;
+    // One last window per tier, rather than unbounded telemetry during long sessions.
+    this.benchmarks = {};
   }
 
-  /** Heuristic for weak phones: few cores or little RAM, or the user asked the OS to save data. */
+  /** Legacy informational helper. Deliberately not used to choose graphics quality. */
   static detectLowEnd() {
     if (typeof navigator === 'undefined') return false;
     const cores = navigator.hardwareConcurrency || 8;
@@ -129,6 +117,7 @@ export class QualityManager {
     if (this._customOverrides.glowEffects === false) return false;
     return this.settings.particleGlow;
   }
+  get backgroundDetail() { return this.settings.backgroundDetail; }
   get lightScale() { return this.settings.lightScale; }
   get particleFactor() {
     if (this._customOverrides.particleDensity !== undefined) return this._customOverrides.particleDensity;
@@ -192,6 +181,7 @@ export class QualityManager {
   /** Subscribe to tier changes. Callback receives (settings, previousSettings). */
   onChange(fn) {
     this.listeners.push(fn);
+    return () => { this.listeners = this.listeners.filter(listener => listener !== fn); };
   }
 
   _notifyChange(current, prev) {
@@ -205,117 +195,107 @@ export class QualityManager {
     const prev = this.settings;
     this.tier = name;
     this.settings = QUALITY_TIERS[name];
+    this.resetSampling(1500);
     this._notifyChange(this.settings, prev);
     return true;
   }
 
   forceTier(name) {
-    if (QUALITY_TIERS[name]) {
-      const prev = this.settings;
-      this.tier = name;
-      this.settings = QUALITY_TIERS[name];
-      this._notifyChange(this.settings, prev);
-    }
+    return this.setTier(name);
   }
 
-  recordFrame(frameMs) {
-    this.sampleFrame(frameMs);
-  }
+  recordFrame(frameMs, options) { this.sampleFrame(frameMs, options); }
+  get mode() { return this.locked ? this.tier : 'auto'; }
+  setMode(mode) { this.setPreference(mode); }
 
-  get mode() {
-    return this.locked ? this.tier : 'auto';
-  }
-
-  setMode(mode) {
-    this.setPreference(mode);
-  }
-
-  /**
-   * Player preference: 'auto' (adapt to the device, the default) or a fixed tier name.
-   * A fixed tier is applied immediately and is never lowered automatically.
-   * @param {'auto'|'high'|'medium'|'low'} pref
-   */
+  /** SettingsStore persists only the player's choice; measured Auto tiers stay session-local. */
   setPreference(pref) {
-    if (pref === 'auto') {
-      this.locked = false;
-      this.resetSampling(1500);
-      return;
-    }
-    if (!QUALITY_TIERS[pref]) return;
-    this.locked = true;
-    this.setTier(pref);
+    if (pref !== 'auto' && !QUALITY_TIERS[pref]) return;
+    this.locked = pref !== 'auto';
+    this.resetSampling(1500);
+    if (this.locked) this.setTier(pref);
   }
 
-  /** Drop one tier. Returns false if already at the lowest. */
   stepDown() {
     const idx = ORDER.indexOf(this.tier);
     if (idx < 0 || idx >= ORDER.length - 1) return false;
-    this._fastFrames = 0;
-    this._cooldownLeft = 5000;
+    this._cooldownLeft = QUALITY_POLICY.cooldownMs;
+    this._upgradeBackoffLeft = QUALITY_POLICY.upgradeBackoffMs;
     return this.setTier(ORDER[idx + 1]);
   }
 
-  /** Step up one tier. Returns false if already at the highest. */
   stepUp() {
     const idx = ORDER.indexOf(this.tier);
     if (idx <= 0) return false;
-    this._fastFrames = 0;
-    this._cooldownLeft = 6000;
+    this._cooldownLeft = QUALITY_POLICY.cooldownMs;
     return this.setTier(ORDER[idx - 1]);
   }
 
   /**
-   * Feed one frame's duration (ms). Call once per rendered frame while the game is actually running.
-   * Large gaps (tab was hidden, state change) are ignored so they cannot trigger a downgrade.
+   * Called only during visible gameplay. frameMs is cadence normalized to the selected FPS
+   * budget; elapsedMs is actual time, so 30 FPS still uses two-second windows/cooldowns.
+   * workMs covers update + render submission, not deferred GPU work; it only gates upgrades.
+   * Manual modes still benchmark and recommend, but cannot change the selected tier.
    */
-  sampleFrame(frameMs) {
-    if (this.locked) return;
-    if (!(frameMs > 0) || frameMs > 250) return;
+  sampleFrame(frameMs, { elapsedMs = frameMs, workMs, targetFps = 60 } = {}) {
+    if (!Number.isFinite(frameMs) || !Number.isFinite(elapsedMs) || frameMs <= 0 || elapsedMs <= 0) return;
+    if (elapsedMs > 250) { this.resetSampling(1500); return; }
+    this._cooldownLeft = Math.max(0, this._cooldownLeft - elapsedMs);
+    this._upgradeBackoffLeft = Math.max(0, this._upgradeBackoffLeft - elapsedMs);
+    if (this._warmupLeft > 0) { this._warmupLeft -= elapsedMs; return; }
 
-    if (this._cooldownLeft > 0) {
-      this._cooldownLeft -= frameMs;
-    }
+    this._samples.push(frameMs);
+    if (Number.isFinite(workMs) && workMs >= 0) this._workSamples.push(workMs);
+    this._elapsedMs += elapsedMs;
+    if (this._elapsedMs < QUALITY_POLICY.windowMs || this._samples.length < QUALITY_POLICY.minFrames) return;
 
-    if (this._warmupLeft > 0) {
-      this._warmupLeft -= frameMs;
-      return;
-    }
+    const sorted = this._samples.sort((a, b) => a - b);
+    const work = this._workSamples.sort((a, b) => a - b);
+    const p95 = values => values[Math.ceil(values.length * 0.95) - 1] ?? null;
+    const meanMs = sorted.reduce((sum, ms) => sum + ms, 0) / sorted.length;
+    const p95Ms = p95(sorted);
+    const slowRatio = sorted.filter(ms => ms > QUALITY_POLICY.slowMeanMs).length / sorted.length;
+    const workP95Ms = p95(work);
+    const benchmark = { tier: this.tier, targetFps, samples: sorted.length, durationMs: this._elapsedMs,
+      meanMs, p95Ms, slowRatio, workP95Ms };
+    this.lastBenchmark = benchmark;
+    this.benchmarks[this.tier] = benchmark;
+    this._clearWindow();
 
-    this._accumMs += frameMs;
-    this._frameCount++;
-
-    // Track fast frame performance for step-up when allowed
-    if (this.allowStepUp && frameMs < 14.0) {
-      this._fastFrames++;
-    } else if (frameMs > 20.0) {
-      this._fastFrames = Math.max(0, this._fastFrames - 10);
-    }
-
-    if (this._frameCount >= SAMPLE_FRAMES) {
-      const avg = this._accumMs / this._frameCount;
-      this._frameCount = 0;
-      this._accumMs = 0;
-
-      if (avg > SLOW_FRAME_MS && this._cooldownLeft <= 0) {
-        // After a downgrade give the new tier a moment to settle before judging it.
-        let changed = this.stepDown();
-        if (changed && avg > VERY_SLOW_FRAME_MS) this.stepDown();
-        if (changed) this._warmupLeft = 1500;
-      } else if (this.allowStepUp && this._fastFrames >= 180 && this._cooldownLeft <= 0 && this.tier !== 'high') {
-        // Consistently capable device with solid 60+ FPS headroom over extended duration
-        this.stepUp();
-        this._warmupLeft = 1500;
-      }
+    const slow = meanMs > QUALITY_POLICY.slowMeanMs
+      || (p95Ms > QUALITY_POLICY.slowP95Ms && slowRatio >= QUALITY_POLICY.slowRatio);
+    const fast = targetFps === 60 && meanMs < QUALITY_POLICY.fastMeanMs && p95Ms < QUALITY_POLICY.fastP95Ms
+      && work.length >= sorted.length * 0.9 && workP95Ms < QUALITY_POLICY.upgradeWorkP95Ms;
+    this._slowWindows = slow ? this._slowWindows + 1 : 0;
+    this._fastWindows = fast ? this._fastWindows + 1 : 0;
+    this._stableWindows++;
+    const idx = ORDER.indexOf(this.tier);
+    if (this._slowWindows >= QUALITY_POLICY.downgradeWindows) {
+      this.recommendedTier = ORDER[Math.min(ORDER.length - 1, idx + 1)];
+      if (!this.locked && this._cooldownLeft <= 0) this.stepDown();
+    } else if (this._fastWindows >= QUALITY_POLICY.upgradeWindows && this._upgradeBackoffLeft <= 0) {
+      this.recommendedTier = ORDER[Math.max(0, idx - 1)];
+      if (!this.locked && this.allowStepUp && this._cooldownLeft <= 0) this.stepUp();
+    } else if (this._stableWindows >= 3) {
+      this.recommendedTier = this.tier;
     }
   }
 
-  /** Restart the warm-up window, e.g. after returning from a hidden tab. */
+  _clearWindow() {
+    this._samples = [];
+    this._workSamples = [];
+    this._elapsedMs = 0;
+  }
+
+  /** Discard partial windows and streaks across pauses, state changes and tier reallocations. */
   resetSampling(extraWarmupMs = 1000) {
-    this._frameCount = 0;
-    this._accumMs = 0;
-    this._fastFrames = 0;
+    this._clearWindow();
+    this._slowWindows = 0;
+    this._fastWindows = 0;
+    this._stableWindows = 0;
     this._warmupLeft = Math.max(this._warmupLeft, extraWarmupMs);
   }
+
 }
 
 /**
