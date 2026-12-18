@@ -1,0 +1,2468 @@
+{
+  "generatedAt": "2026-12-18T00:48:22.269Z",
+  "viewports": [
+    {
+      "id": "320x568",
+      "width": 320,
+      "height": 568,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "touch": true,
+      "dpr": 1
+    },
+    {
+      "id": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "dpr": 1
+    }
+  ],
+  "gates": {
+    "frameP95Ms": 50,
+    "framesOver50Pct": 10,
+    "loadReadyMs": 5000,
+    "heapGrowthBytes": 5242880,
+    "nodeGrowth": 30,
+    "listenerGrowth": 5,
+    "baselineRegressionRatio": 1.25
+  },
+  "scope": {
+    "journeysOnly": true,
+    "selectedViewportSubset": true
+  },
+  "sampling": {
+    "seconds": 5,
+    "cycles": 12,
+    "soakSeconds": 60,
+    "cpuThrottle": 1,
+    "seed": 94721,
+    "performanceQuality": "high",
+    "performanceHighlightRecorder": false,
+    "fonts": "system fallback; remote font requests stubbed by existing harness"
+  },
+  "tests": [
+    {
+      "name": "320x568/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/320x568-menu.png",
+          "screenshots/320x568-settings.png"
+        ]
+      },
+      "durationMs": 2285
+    },
+    {
+      "name": "320x568/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/320x568-playing.png",
+          "screenshots/320x568-alternative-input.png",
+          "screenshots/320x568-practice.png"
+        ]
+      },
+      "durationMs": 784
+    },
+    {
+      "name": "320x568/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 424
+    },
+    {
+      "name": "320x568/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 86,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "320x568/real spawn and eight gestures",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 8\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:41:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:240:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:53:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:222:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:449:62",
+      "diagnostics": {
+        "state": "PLAYING",
+        "enabled": true,
+        "drawing": false,
+        "points": 0,
+        "resizeQueued": false,
+        "qualityTier": "high",
+        "qualityPreference": "auto",
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle"
+        ],
+        "inputTrace": [
+          {
+            "type": "pointerdown",
+            "time": 2518.2999999970198,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 3336.2999999970198,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 3435.2000000029802,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 4249.600000008941,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 4332.9000000059605,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 5883.20000000298,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 5967.100000008941,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 7518.9000000059605,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 7600.5,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 8849.70000000298,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 8933.90000000596,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 11500.60000000894,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 11583.5,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 13517.70000000298,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 13587.40000000596,
+            "points": 1
+          },
+          {
+            "type": "cancelStroke",
+            "time": 13649.70000000298,
+            "points": 3,
+            "pending": 0,
+            "stack": "Error\n    at g.inputHandler.cancelStroke (<anonymous>:4:332)\n    at ps.resize (http://127.0.0.1:61280/:633:19551)\n    at http://127.0.0.1:61280/:633:15341"
+          },
+          {
+            "type": "pointerup",
+            "time": 14449.40000000596,
+            "points": 0
+          }
+        ],
+        "errors": []
+      },
+      "screenshot": "screenshots/failure-5.png",
+      "durationMs": 18640
+    },
+    {
+      "name": "320x568/shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 437
+    },
+    {
+      "name": "320x568/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 88
+    },
+    {
+      "name": "320x568/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "passed",
+      "details": {
+        "multiplier": {
+          "count": 5,
+          "mult": 2,
+          "score": 200
+        },
+        "baseScore": 100,
+        "support": {
+          "healed": true,
+          "frozen": true,
+          "pushed": true
+        },
+        "collision": {
+          "before": 5,
+          "after": 4
+        },
+        "transition": {
+          "level": 2,
+          "state": "PLAYING"
+        }
+      },
+      "durationMs": 2869
+    },
+    {
+      "name": "320x568/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PAUSE",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 28,
+          "left": 20,
+          "right": 298,
+          "bottom": 400
+        },
+        "screenshot": "screenshots/320x568-rotated-pause.png"
+      },
+      "durationMs": 1148
+    },
+    {
+      "name": "320x568/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 1
+    },
+    {
+      "name": "768x1024/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/768x1024-menu.png",
+          "screenshots/768x1024-settings.png"
+        ]
+      },
+      "durationMs": 2371
+    },
+    {
+      "name": "768x1024/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/768x1024-playing.png",
+          "screenshots/768x1024-alternative-input.png",
+          "screenshots/768x1024-practice.png"
+        ]
+      },
+      "durationMs": 724
+    },
+    {
+      "name": "768x1024/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 424
+    },
+    {
+      "name": "768x1024/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 88,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "768x1024/real spawn and eight gestures",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 8\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:41:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:240:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:53:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:222:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:449:62",
+      "diagnostics": {
+        "state": "PLAYING",
+        "enabled": true,
+        "drawing": false,
+        "points": 0,
+        "resizeQueued": false,
+        "qualityTier": "high",
+        "qualityPreference": "auto",
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle"
+        ],
+        "inputTrace": [
+          {
+            "type": "pointerdown",
+            "time": 2524.4000000059605,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 4409.5,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 4491.300000011921,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 6374.5,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 6456.9000000059605,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 10207.10000000894,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 10290.300000011921,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 12925.10000000894,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 12992.10000000894,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 14491.5,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 14558.70000000298,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 17491.20000000298,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 17557.30000001192,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 20026.40000000596,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 20109,
+            "points": 1
+          },
+          {
+            "type": "cancelStroke",
+            "time": 20289.90000000596,
+            "points": 8,
+            "pending": 0,
+            "stack": "Error\n    at g.inputHandler.cancelStroke (<anonymous>:4:332)\n    at ps.resize (http://127.0.0.1:61280/:633:19551)\n    at http://127.0.0.1:61280/:633:15341"
+          },
+          {
+            "type": "pointerup",
+            "time": 22191.5,
+            "points": 0
+          }
+        ],
+        "errors": []
+      },
+      "screenshot": "screenshots/failure-15.png",
+      "durationMs": 26360
+    },
+    {
+      "name": "768x1024/shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 434
+    },
+    {
+      "name": "768x1024/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 79
+    },
+    {
+      "name": "768x1024/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "passed",
+      "details": {
+        "multiplier": {
+          "count": 5,
+          "mult": 2,
+          "score": 200
+        },
+        "baseScore": 100,
+        "support": {
+          "healed": true,
+          "frozen": true,
+          "pushed": true
+        },
+        "collision": {
+          "before": 5,
+          "after": 4
+        },
+        "transition": {
+          "level": 2,
+          "state": "PLAYING"
+        }
+      },
+      "durationMs": 2896
+    },
+    {
+      "name": "768x1024/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PAUSE",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 28,
+          "left": 20,
+          "right": 746,
+          "bottom": 904
+        },
+        "screenshot": "screenshots/768x1024-rotated-pause.png"
+      },
+      "durationMs": 1124
+    },
+    {
+      "name": "768x1024/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 1
+    },
+    {
+      "name": "1440x900/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1440x900-menu.png",
+          "screenshots/1440x900-settings.png"
+        ]
+      },
+      "durationMs": 2042
+    },
+    {
+      "name": "1440x900/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1440x900-playing.png",
+          "screenshots/1440x900-alternative-input.png",
+          "screenshots/1440x900-practice.png"
+        ]
+      },
+      "durationMs": 822
+    },
+    {
+      "name": "1440x900/keyboard focus, names and motion",
+      "status": "passed",
+      "details": {
+        "role": "dialog",
+        "modal": "true",
+        "label": "CÀI ĐẶT"
+      },
+      "durationMs": 400
+    },
+    {
+      "name": "1440x900/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 88,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "1440x900/real spawn and eight gestures",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 8\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:41:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:240:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:53:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:222:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:449:62",
+      "diagnostics": {
+        "state": "PLAYING",
+        "enabled": true,
+        "drawing": false,
+        "points": 0,
+        "resizeQueued": false,
+        "qualityTier": "high",
+        "qualityPreference": "auto",
+        "recognized": [
+          "horizontal",
+          "vertical",
+          "v_shape",
+          "caret",
+          "lightning",
+          "heart",
+          "circle"
+        ],
+        "inputTrace": [
+          {
+            "type": "pointerdown",
+            "time": 2438.7000000029802,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 3336.4000000059605,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 3402.1000000089407,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 4304.4000000059605,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 4371.300000011921,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 6169.20000000298,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 6235.9000000059605,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 8036.20000000298,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 8102.70000000298,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 9519.40000000596,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 9585.5,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 12419.10000000894,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 12485,
+            "points": 1
+          },
+          {
+            "type": "pointerup",
+            "time": 14886.10000000894,
+            "points": 0
+          },
+          {
+            "type": "pointerdown",
+            "time": 14954,
+            "points": 1
+          },
+          {
+            "type": "cancelStroke",
+            "time": 15169,
+            "points": 14,
+            "pending": 0,
+            "stack": "Error\n    at g.inputHandler.cancelStroke (<anonymous>:4:332)\n    at ps.resize (http://127.0.0.1:61280/:633:19551)\n    at http://127.0.0.1:61280/:633:15341"
+          },
+          {
+            "type": "pointerup",
+            "time": 16952,
+            "points": 0
+          }
+        ],
+        "errors": []
+      },
+      "screenshot": "screenshots/failure-25.png",
+      "durationMs": 21169
+    },
+    {
+      "name": "1440x900/shortcuts, pause and combo",
+      "status": "passed",
+      "details": {
+        "combo": {
+          "count": 1,
+          "mult": 1,
+          "score": 100,
+          "before": 0
+        }
+      },
+      "durationMs": 370
+    },
+    {
+      "name": "1440x900/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 77
+    },
+    {
+      "name": "1440x900/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "passed",
+      "details": {
+        "multiplier": {
+          "count": 5,
+          "mult": 2,
+          "score": 200
+        },
+        "baseScore": 100,
+        "support": {
+          "healed": true,
+          "frozen": true,
+          "pushed": true
+        },
+        "collision": {
+          "before": 5,
+          "after": 4
+        },
+        "transition": {
+          "level": 2,
+          "state": "PLAYING"
+        }
+      },
+      "durationMs": 2980
+    },
+    {
+      "name": "1440x900/rotation, interrupted input and safe area",
+      "status": "passed",
+      "details": {
+        "rotated": {
+          "state": "PLAYING",
+          "score": 678,
+          "drawing": false,
+          "points": 0
+        },
+        "safe": {
+          "top": 28,
+          "left": 20,
+          "right": 1418,
+          "bottom": 780
+        },
+        "screenshot": "screenshots/1440x900-rotated-pause.png"
+      },
+      "durationMs": 1142
+    },
+    {
+      "name": "1440x900/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 1
+    },
+    {
+      "name": "568x320/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/568x320-menu.png",
+          "screenshots/568x320-settings.png"
+        ]
+      },
+      "durationMs": 2229
+    },
+    {
+      "name": "568x320/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/568x320-playing.png",
+          "screenshots/568x320-alternative-input.png",
+          "screenshots/568x320-practice.png"
+        ]
+      },
+      "durationMs": 783
+    },
+    {
+      "name": "1024x768/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1024x768-menu.png",
+          "screenshots/1024x768-settings.png"
+        ]
+      },
+      "durationMs": 2363
+    },
+    {
+      "name": "1024x768/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1024x768-playing.png",
+          "screenshots/1024x768-alternative-input.png",
+          "screenshots/1024x768-practice.png"
+        ]
+      },
+      "durationMs": 701
+    },
+    {
+      "name": "900x1440/menu and dialogs",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/900x1440-menu.png",
+          "screenshots/900x1440-settings.png"
+        ]
+      },
+      "durationMs": 2158
+    },
+    {
+      "name": "900x1440/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/900x1440-playing.png",
+          "screenshots/900x1440-alternative-input.png",
+          "screenshots/900x1440-practice.png"
+        ]
+      },
+      "durationMs": 879
+    }
+  ],
+  "performance": [],
+  "memory": [],
+  "loading": [],
+  "accessibility": [
+    {
+      "viewport": "320x568",
+      "contrast": {
+        "measured": [
+          {
+            "id": "✳",
+            "ratio": 9.394166752536545,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+            "ratio": 9.394166752536545,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Academy.",
+            "ratio": 8.622984402556277,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+            "ratio": 8.693279222490922,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "✦",
+            "ratio": 8.82473610347242,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "✧",
+            "ratio": 16.68339566745035,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "menu-run-summary",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Chơi ngay",
+            "ratio": 8.013711282058333,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "▶",
+            "ratio": 8.013711282058333,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Thử sức vô tận",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚡",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "resume-endless-label",
+            "ratio": 12.14999994446956,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "btn-learn-playing",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "tutorial-menu-progress",
+            "ratio": 9.09100322385493,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "btn-replay-tutorial",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "＋",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📚",
+            "ratio": 11.834522937251256,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "1. Thư Viện",
+            "ratio": 11.834522937251256,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🍲",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "2. Nhà Bếp",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🔭",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "3. Lớp Học",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏀",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "4. Thể Dục",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏰",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "5. Sân Thượng",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🔥",
+            "ratio": 12.7373748109538,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "TIÊU CHUẨN",
+            "ratio": 12.7373748109538,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Nên thử đầu tiên",
+            "ratio": 6.637111413066799,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "💀",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ÁC MỘNG",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Bão Ma",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚡",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ĐỊA NGỤC",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Cực Hạn",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "＋",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "—",
+            "ratio": 11.447647451627185,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Ngang",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "|",
+            "ratio": 8.920547872817151,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Dọc",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "∧",
+            "ratio": 6.817665406634276,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Mũ nhọn",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "∨",
+            "ratio": 7.23229297273658,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Chữ V",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚡",
+            "ratio": 9.94071833988831,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Sét",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "❤️",
+            "ratio": 5.204598667142514,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Hồi Máu",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "❄️",
+            "ratio": 8.920547872817151,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Đóng Băng",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🌀",
+            "ratio": 9.94071833988831,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Đẩy Lùi",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "＋",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📔",
+            "ratio": 13.73417535843636,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Nhật Ký Ký Ức",
+            "ratio": 13.73417535843636,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "lore-strip-name",
+            "ratio": 13.73417535843636,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "lore-strip-hint",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📅",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Thử Thách Ngày",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "daily-menu-badge",
+            "ratio": 7.950134023726965,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎉",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Sự Kiện",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎯",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Luyện Vẽ",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🐾",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Đồng Hành",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏆",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Kỷ Lục",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏅",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Thành Tựu",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Sổ Phép",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "spellbook-menu-badge",
+            "ratio": 7.950134023726965,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎨",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Tủ Đồ",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "💀",
+            "ratio": 14.078001750814856,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Boss Rush",
+            "ratio": 14.078001750814856,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚙️",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Cài Đặt",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎬 Xem Hoạt Cảnh Cốt Truyện",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🐾 Hồ Sơ Nhân Vật & U Linh",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🪪 Thẻ Căn Cước Pháp Sư",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏆 Kỷ lục:",
+            "ratio": 8.693279222490922,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "menu-high-score",
+            "ratio": 16.68339566745035,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "menu-high-score-sub",
+            "ratio": 8.693279222490922,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": []
+      }
+    },
+    {
+      "viewport": "768x1024",
+      "contrast": {
+        "measured": [
+          {
+            "id": "✳",
+            "ratio": 9.394166752536545,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "✦",
+            "ratio": 8.693279222490922,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+            "ratio": 9.394166752536545,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Academy.",
+            "ratio": 8.622984402556277,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+            "ratio": 8.693279222490922,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "✦",
+            "ratio": 8.82473610347242,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "✧",
+            "ratio": 16.68339566745035,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "✦",
+            "ratio": 8.082477691151508,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "menu-run-summary",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Chơi ngay",
+            "ratio": 8.013711282058333,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "▶",
+            "ratio": 8.013711282058333,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Thử sức vô tận",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚡",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "resume-endless-label",
+            "ratio": 12.14999994446956,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "btn-learn-playing",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "tutorial-menu-progress",
+            "ratio": 9.09100322385493,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "btn-replay-tutorial",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "＋",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📚",
+            "ratio": 11.834522937251256,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "1. Thư Viện",
+            "ratio": 11.834522937251256,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🍲",
+            "ratio": 15.280136619809191,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "2. Nhà Bếp",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🔭",
+            "ratio": 15.280136619809191,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "3. Lớp Học",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏀",
+            "ratio": 15.280136619809191,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "4. Thể Dục",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏰",
+            "ratio": 15.280136619809191,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "5. Sân Thượng",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🔥",
+            "ratio": 12.7373748109538,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "TIÊU CHUẨN",
+            "ratio": 12.7373748109538,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Nên thử đầu tiên",
+            "ratio": 6.637111413066799,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "💀",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ÁC MỘNG",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Bão Ma",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚡",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ĐỊA NGỤC",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Cực Hạn",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "＋",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "—",
+            "ratio": 11.447647451627185,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Ngang",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "|",
+            "ratio": 8.920547872817151,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Dọc",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "∧",
+            "ratio": 6.817665406634276,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Mũ nhọn",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "∨",
+            "ratio": 7.23229297273658,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Chữ V",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚡",
+            "ratio": 9.94071833988831,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Sét",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "❤️",
+            "ratio": 5.204598667142514,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Hồi Máu",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "❄️",
+            "ratio": 8.920547872817151,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Đóng Băng",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🌀",
+            "ratio": 9.94071833988831,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Đẩy Lùi",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "＋",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📔",
+            "ratio": 13.73417535843636,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Nhật Ký Ký Ức",
+            "ratio": 13.73417535843636,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "lore-strip-name",
+            "ratio": 13.73417535843636,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "lore-strip-hint",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📅",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Thử Thách Ngày",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "daily-menu-badge",
+            "ratio": 7.950134023726965,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎉",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Sự Kiện",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎯",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Luyện Vẽ",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🐾",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Đồng Hành",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏆",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Kỷ Lục",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏅",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Thành Tựu",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Sổ Phép",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "spellbook-menu-badge",
+            "ratio": 7.950134023726965,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎨",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Tủ Đồ",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "💀",
+            "ratio": 14.078001750814856,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Boss Rush",
+            "ratio": 14.078001750814856,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚙️",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Cài Đặt",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎬 Xem Hoạt Cảnh Cốt Truyện",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🐾 Hồ Sơ Nhân Vật & U Linh",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🪪 Thẻ Căn Cước Pháp Sư",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏆 Kỷ lục:",
+            "ratio": 8.693279222490922,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "menu-high-score",
+            "ratio": 16.68339566745035,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "menu-high-score-sub",
+            "ratio": 8.693279222490922,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": []
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "contrast": {
+        "measured": [
+          {
+            "id": "✳",
+            "ratio": 9.394166752536545,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "✦",
+            "ratio": 8.693279222490922,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "MỘT NÉT VẼ, MỘT PHÉP MÀU",
+            "ratio": 9.394166752536545,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Academy.",
+            "ratio": 8.622984402556277,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Cầm đũa phép. Vẽ ấn ký. Cùng Momo giải cứu học viện!",
+            "ratio": 8.693279222490922,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "✦",
+            "ratio": 8.82473610347242,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "✧",
+            "ratio": 16.68339566745035,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "✦",
+            "ratio": 8.082477691151508,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "menu-run-summary",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Chơi ngay",
+            "ratio": 8.013711282058333,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "▶",
+            "ratio": 8.013711282058333,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Thử sức vô tận",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚡",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "resume-endless-label",
+            "ratio": 12.14999994446956,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Dùng chuột hoặc ngón tay vẽ ký hiệu trên đầu u linh.",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "btn-learn-playing",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "tutorial-menu-progress",
+            "ratio": 9.09100322385493,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "btn-replay-tutorial",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "＋",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📚",
+            "ratio": 11.834522937251256,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "1. Thư Viện",
+            "ratio": 11.834522937251256,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🍲",
+            "ratio": 15.280136619809191,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "2. Nhà Bếp",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🔭",
+            "ratio": 15.280136619809191,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "3. Lớp Học",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏀",
+            "ratio": 15.280136619809191,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "4. Thể Dục",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏰",
+            "ratio": 15.280136619809191,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "5. Sân Thượng",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🔥",
+            "ratio": 12.7373748109538,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "TIÊU CHUẨN",
+            "ratio": 12.7373748109538,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Nên thử đầu tiên",
+            "ratio": 6.637111413066799,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "💀",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ÁC MỘNG",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Bão Ma",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚡",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "ĐỊA NGỤC",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Cực Hạn",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "＋",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "—",
+            "ratio": 11.447647451627185,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Ngang",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "|",
+            "ratio": 8.920547872817151,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Dọc",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "∧",
+            "ratio": 6.817665406634276,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Mũ nhọn",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "∨",
+            "ratio": 7.23229297273658,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Chữ V",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚡",
+            "ratio": 9.94071833988831,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Sét",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "❤️",
+            "ratio": 5.204598667142514,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Hồi Máu",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "❄️",
+            "ratio": 8.920547872817151,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Đóng Băng",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🌀",
+            "ratio": 9.94071833988831,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Đẩy Lùi",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "＋",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📔",
+            "ratio": 13.73417535843636,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "id": "Nhật Ký Ký Ức",
+            "ratio": 13.73417535843636,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "lore-strip-name",
+            "ratio": 13.73417535843636,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "lore-strip-hint",
+            "ratio": 7.156517993185512,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📅",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Thử Thách Ngày",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "daily-menu-badge",
+            "ratio": 7.950134023726965,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎉",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Sự Kiện",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎯",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Luyện Vẽ",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🐾",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Đồng Hành",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏆",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Kỷ Lục",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏅",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Thành Tựu",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "📖",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Sổ Phép",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "spellbook-menu-badge",
+            "ratio": 7.950134023726965,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎨",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Tủ Đồ",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "💀",
+            "ratio": 14.078001750814856,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Boss Rush",
+            "ratio": 14.078001750814856,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "⚙️",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "Cài Đặt",
+            "ratio": 15.280136619809191,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🎬 Xem Hoạt Cảnh Cốt Truyện",
+            "ratio": 13.73417535843636,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🐾 Hồ Sơ Nhân Vật & U Linh",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🪪 Thẻ Căn Cước Pháp Sư",
+            "ratio": 7.962077795287969,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "🏆 Kỷ lục:",
+            "ratio": 8.693279222490922,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "menu-high-score",
+            "ratio": 16.68339566745035,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "id": "menu-high-score-sub",
+            "ratio": 8.693279222490922,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "manual": []
+      }
+    }
+  ],
+  "limitations": [
+    "Headless Chromium emulation, not physical devices or Safari/Firefox.",
+    "Safe areas are CSS inset simulations. Composited/glass/canvas contrast needs manual review.",
+    "Memory checks compare post-GC retained heap, DOM and listeners in bounded repeat scenarios; they cannot prove absence of all leaks.",
+    "Screenshots are review artifacts; no approved pixel-diff baseline exists.",
+    "Journey-only run: performance, memory and offline standalone were not executed."
+  ],
+  "environment": {
+    "date": "2026-12-18T00:48:22.748Z",
+    "chrome": "Chrome/159.0.8154.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "bundleSha256": "1df56145405e9488bbf5a47dd24f86972da828ea08100b3945545de249f6c19f",
+  "summary": {
+    "passed": 33,
+    "failed": 3,
+    "manualReviewRequired": true
+  },
+  "ok": false
+}

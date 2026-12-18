@@ -11,6 +11,7 @@
     { "id": "startup-loading", "file": "tests/startup-loading.test.js", "area": "performance" },
     { "id": "highlight-lifecycle", "file": "tests/highlight-lifecycle.test.js", "area": "performance" },
     { "id": "qa-workflow", "file": "tests/qa-workflow.test.js", "area": "tooling" },
+    { "id": "qa-metrics", "file": "tests/qa-metrics.test.js", "area": "tooling" },
     { "id": "screen-mode", "file": "tests/screen-mode.test.js", "area": "mobile" },
     { "id": "gameplay-feedback", "file": "tests/gameplay-feedback.test.js", "area": "gameplay" },
     { "id": "combat", "file": "tests/combat.test.js", "area": "combat" },

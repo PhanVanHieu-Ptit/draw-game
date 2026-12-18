@@ -262,7 +262,7 @@ const PROBE_SRC = `(() => {
   Object.defineProperty(window, '__ARCANE_GAME__', {
     configurable: true, enumerable: true,
     get() { return game; },
-    set(v) { game = v; P.gameReadyAt = performance.now(); requestAnimationFrame((t) => { P.firstFrameAt = t; }); }
+    set(v) { game = v; P.gameReadyAt = performance.now(); requestAnimationFrame(() => { P.firstFrameAt = performance.now(); }); }
   });
 })();`;
 
@@ -284,10 +284,10 @@ const BENCH_SRC = `(() => {
   const rec = { ms: [], results: [] };
   const recognizer = g.inputHandler.recognition || g.gestureEngine;
   const origRecognize = recognizer.recognize.bind(recognizer);
-  recognizer.recognize = function (pts) {
+  recognizer.recognize = function (pts, ...args) {
     const t = performance.now();
     const record = r => { if (r) { rec.ms.push(performance.now() - t); rec.results.push({ gesture: r.gesture, score: r.score, reason: r.reason, n: pts.length }); } return r; };
-    const result = origRecognize(pts);
+    const result = origRecognize(pts, ...args);
     return result?.then ? result.then(record) : record(result);
   };
   const GHOST_TYPES = ['REGULAR', 'SPEEDSTER', 'ARMORED', 'REGULAR', 'REGULAR'];

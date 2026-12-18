@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-18",
+  "nodeSuitesPassed": 50,
+  "quarantinedNotRun": 3,
+  "benchmarkTrials": 36,
+  "benchmarkFailures": 0,
+  "templateStrokes": 288,
+  "currentJourney": {
+    "passed": 33,
+    "failed": 3,
+    "manualReviewRequired": true
+  },
+  "baselineJourney": {
+    "passed": 11,
+    "failed": 1,
+    "manualReviewRequired": true
+  },
+  "releaseReady": false,
+  "manualUxParticipants": 0,
+  "confirmedNewPerformanceRegression": false,
+  "regressionCandidates": [
+    {
+      "scenario": "desktop/10",
+      "key": "heapMiB",
+      "changePct": 23.03456055207421
+    },
+    {
+      "scenario": "desktop/10",
+      "key": "readyMs",
+      "changePct": 13.58267716122577
+    },
+    {
+      "scenario": "desktop/10",
+      "key": "firstFrameMs",
+      "changePct": 12.96641791564742
+    },
+    {
+      "scenario": "tablet/30",
+      "key": "fps1PercentLow",
+      "changePct": -12.151067321331599
+    }
+  ],
+  "inputFinding": "Resize cancels spiral after seven earlier runes; reproduced on both revisions at 320x568.",
+  "memoryFinding": "Retained DOM +54 exceeds +30 budget in two short current-build soaks; leak/new-regression attribution unproven."
+}

@@ -24,6 +24,7 @@
     "test:responsive:game": "node scripts/validate-responsive.mjs --game-only",
     "test:qa": "node scripts/qa/run.mjs",
     "test:qa:browser": "node scripts/qa/browser.mjs",
+    "perf:post": "node scripts/qa/post-optimization.mjs",
     "test:menu-text": "node scripts/validate-menu-text.mjs",
     "test:ui-text": "node scripts/validate-ui-text.mjs",
     "test:style": "node scripts/validate-sakuga.mjs",

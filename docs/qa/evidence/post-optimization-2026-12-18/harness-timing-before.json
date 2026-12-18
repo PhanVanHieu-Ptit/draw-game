@@ -1,0 +1,102 @@
+{
+  "status": "aborted after discovering invalid first-frame marker; excluded from final benchmark",
+  "source": "test-results/post-benchmark-verified/results.json",
+  "environment": {
+    "date": "2026-12-18T00:25:11.285Z",
+    "chrome": "Chrome/159.0.8154.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "examples": [
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "trial": 1,
+      "readyMs": 182.70000000298023,
+      "legacyFirstFrameTimestamp": 62.6,
+      "predatesReady": true
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "trial": 1,
+      "readyMs": 123,
+      "legacyFirstFrameTimestamp": 33.7,
+      "predatesReady": true
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "trial": 2,
+      "readyMs": 110.29999999701977,
+      "legacyFirstFrameTimestamp": 24.8,
+      "predatesReady": true
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "trial": 2,
+      "readyMs": 95.1000000089407,
+      "legacyFirstFrameTimestamp": 21.9,
+      "predatesReady": true
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "trial": 3,
+      "readyMs": 102.5,
+      "legacyFirstFrameTimestamp": 23,
+      "predatesReady": true
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "trial": 3,
+      "readyMs": 110.30000001192093,
+      "legacyFirstFrameTimestamp": 20.2,
+      "predatesReady": true
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "trial": 1,
+      "readyMs": 112.5,
+      "legacyFirstFrameTimestamp": 24.2,
+      "predatesReady": true
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "trial": 1,
+      "readyMs": 100.40000000596046,
+      "legacyFirstFrameTimestamp": 8.8,
+      "predatesReady": true
+    }
+  ],
+  "fix": "Record performance.now() inside rAF callback, not the callback supplied timestamp. Current regression test uses a timestamp predating subscription."
+}

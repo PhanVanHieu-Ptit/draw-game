@@ -1,0 +1,3666 @@
+{
+  "generatedAt": "2026-12-18T00:16:10.179Z",
+  "viewports": [
+    {
+      "id": "320x568",
+      "width": 320,
+      "height": 568,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "360x800",
+      "width": 360,
+      "height": 800,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "375x812",
+      "width": 375,
+      "height": 812,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "390x844",
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "430x932",
+      "width": 430,
+      "height": 932,
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "touch": true,
+      "dpr": 1
+    },
+    {
+      "id": "1024x768",
+      "width": 1024,
+      "height": 768,
+      "touch": true,
+      "dpr": 1
+    },
+    {
+      "id": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "touch": false,
+      "dpr": 1
+    },
+    {
+      "id": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "dpr": 1
+    },
+    {
+      "id": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "touch": false,
+      "dpr": 1
+    }
+  ],
+  "gates": {
+    "frameP95Ms": 50,
+    "framesOver50Pct": 10,
+    "loadReadyMs": 5000,
+    "heapGrowthBytes": 5242880,
+    "nodeGrowth": 30,
+    "listenerGrowth": 5,
+    "baselineRegressionRatio": 1.25
+  },
+  "sampling": {
+    "seconds": 2,
+    "cycles": 6,
+    "soakSeconds": 10,
+    "cpuThrottle": 1,
+    "seed": 94721,
+    "performanceQuality": "high",
+    "performanceHighlightRecorder": false,
+    "fonts": "system fallback; remote font requests stubbed by existing harness"
+  },
+  "tests": [
+    {
+      "name": "320x568/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"card outside viewport\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:9",
+      "screenshot": "screenshots/failure-1.png",
+      "durationMs": 205
+    },
+    {
+      "name": "320x568/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/320x568-playing.png",
+          "screenshots/320x568-alternative-input.png",
+          "screenshots/320x568-practice.png"
+        ]
+      },
+      "durationMs": 982
+    },
+    {
+      "name": "320x568/keyboard focus, names and motion",
+      "status": "failed",
+      "error": "Error: Enter opens settings without starting game\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:164:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async accessibility (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:161:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:34",
+      "screenshot": "screenshots/failure-3.png",
+      "durationMs": 576
+    },
+    {
+      "name": "320x568/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 0,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "320x568/real spawn, gestures, shortcuts, pause and combo",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 8\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:34:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:220:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:207:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-5.png",
+      "durationMs": 19790
+    },
+    {
+      "name": "320x568/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 55
+    },
+    {
+      "name": "320x568/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "failed",
+      "error": "Error: Boss completion advances story level: {\"complete\":true,\"level\":1,\"state\":\"PLAYING\"}\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:299:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:255:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-7.png",
+      "durationMs": 754
+    },
+    {
+      "name": "320x568/rotation, interrupted input and safe area",
+      "status": "failed",
+      "error": "Error: Rotated pause dialog fits: [\"btn-tutorial: unreachable\",\"btn-mute: unreachable\",\"btn-mute: obscured\",\"btn-pause-settings: unreachable\",\"btn-pause-settings: obscured\",\"hud-companion-badge: unreachable\",\"hud-companion-badge: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:322:76\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:305:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:95",
+      "screenshot": "screenshots/failure-8.png",
+      "durationMs": 625
+    },
+    {
+      "name": "320x568/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "360x800/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:9",
+      "screenshot": "screenshots/failure-10.png",
+      "durationMs": 186
+    },
+    {
+      "name": "360x800/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/360x800-playing.png",
+          "screenshots/360x800-alternative-input.png",
+          "screenshots/360x800-practice.png"
+        ]
+      },
+      "durationMs": 1029
+    },
+    {
+      "name": "360x800/keyboard focus, names and motion",
+      "status": "failed",
+      "error": "Error: Enter opens settings without starting game\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:164:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async accessibility (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:161:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:34",
+      "screenshot": "screenshots/failure-12.png",
+      "durationMs": 601
+    },
+    {
+      "name": "360x800/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 0,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "360x800/real spawn, gestures, shortcuts, pause and combo",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 1\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:34:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:220:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:207:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-14.png",
+      "durationMs": 7150
+    },
+    {
+      "name": "360x800/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 59
+    },
+    {
+      "name": "360x800/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "failed",
+      "error": "Error: Boss completion advances story level: {\"complete\":true,\"level\":1,\"state\":\"PLAYING\"}\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:299:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:255:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-16.png",
+      "durationMs": 740
+    },
+    {
+      "name": "360x800/rotation, interrupted input and safe area",
+      "status": "failed",
+      "error": "Error: Rotated pause dialog fits: [\"btn-tutorial: unreachable\",\"btn-mute: unreachable\",\"btn-pause-settings: unreachable\",\"hud-companion-badge: unreachable\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:322:76\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:305:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:95",
+      "screenshot": "screenshots/failure-17.png",
+      "durationMs": 626
+    },
+    {
+      "name": "360x800/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 1
+    },
+    {
+      "name": "375x812/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:9",
+      "screenshot": "screenshots/failure-19.png",
+      "durationMs": 204
+    },
+    {
+      "name": "375x812/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/375x812-playing.png",
+          "screenshots/375x812-alternative-input.png",
+          "screenshots/375x812-practice.png"
+        ]
+      },
+      "durationMs": 940
+    },
+    {
+      "name": "375x812/keyboard focus, names and motion",
+      "status": "failed",
+      "error": "Error: Enter opens settings without starting game\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:164:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async accessibility (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:161:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:34",
+      "screenshot": "screenshots/failure-21.png",
+      "durationMs": 614
+    },
+    {
+      "name": "375x812/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 0,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "375x812/real spawn, gestures, shortcuts, pause and combo",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 8\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:34:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:220:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:207:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-23.png",
+      "durationMs": 17484
+    },
+    {
+      "name": "375x812/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 64
+    },
+    {
+      "name": "375x812/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "failed",
+      "error": "Error: Boss completion advances story level: {\"complete\":true,\"level\":1,\"state\":\"PLAYING\"}\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:299:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:255:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-25.png",
+      "durationMs": 756
+    },
+    {
+      "name": "375x812/rotation, interrupted input and safe area",
+      "status": "failed",
+      "error": "Error: Rotated pause dialog fits: [\"btn-tutorial: unreachable\",\"btn-mute: unreachable\",\"btn-pause-settings: unreachable\",\"hud-companion-badge: unreachable\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:322:76\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:305:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:95",
+      "screenshot": "screenshots/failure-26.png",
+      "durationMs": 637
+    },
+    {
+      "name": "375x812/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 1
+    },
+    {
+      "name": "390x844/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:9",
+      "screenshot": "screenshots/failure-28.png",
+      "durationMs": 193
+    },
+    {
+      "name": "390x844/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/390x844-playing.png",
+          "screenshots/390x844-alternative-input.png",
+          "screenshots/390x844-practice.png"
+        ]
+      },
+      "durationMs": 945
+    },
+    {
+      "name": "390x844/keyboard focus, names and motion",
+      "status": "failed",
+      "error": "Error: Enter opens settings without starting game\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:164:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async accessibility (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:161:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:34",
+      "screenshot": "screenshots/failure-30.png",
+      "durationMs": 592
+    },
+    {
+      "name": "390x844/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 0,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "390x844/real spawn, gestures, shortcuts, pause and combo",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 8\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:34:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:220:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:207:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-32.png",
+      "durationMs": 21988
+    },
+    {
+      "name": "390x844/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 68
+    },
+    {
+      "name": "390x844/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "failed",
+      "error": "Error: Boss completion advances story level: {\"complete\":true,\"level\":1,\"state\":\"PLAYING\"}\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:299:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:255:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-34.png",
+      "durationMs": 780
+    },
+    {
+      "name": "390x844/rotation, interrupted input and safe area",
+      "status": "failed",
+      "error": "Error: Rotated pause dialog fits: [\"btn-tutorial: unreachable\",\"btn-mute: unreachable\",\"btn-pause-settings: unreachable\",\"hud-companion-badge: unreachable\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:322:76\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:305:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:95",
+      "screenshot": "screenshots/failure-35.png",
+      "durationMs": 643
+    },
+    {
+      "name": "390x844/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "430x932/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:9",
+      "screenshot": "screenshots/failure-37.png",
+      "durationMs": 197
+    },
+    {
+      "name": "430x932/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/430x932-playing.png",
+          "screenshots/430x932-alternative-input.png",
+          "screenshots/430x932-practice.png"
+        ]
+      },
+      "durationMs": 1045
+    },
+    {
+      "name": "430x932/keyboard focus, names and motion",
+      "status": "failed",
+      "error": "Error: Enter opens settings without starting game\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:164:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async accessibility (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:161:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:34",
+      "screenshot": "screenshots/failure-39.png",
+      "durationMs": 626
+    },
+    {
+      "name": "430x932/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 0,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "430x932/real spawn, gestures, shortcuts, pause and combo",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 8\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:34:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:220:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:207:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-41.png",
+      "durationMs": 24670
+    },
+    {
+      "name": "430x932/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 89
+    },
+    {
+      "name": "430x932/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "failed",
+      "error": "Error: Boss completion advances story level: {\"complete\":true,\"level\":1,\"state\":\"PLAYING\"}\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:299:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:255:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-43.png",
+      "durationMs": 865
+    },
+    {
+      "name": "430x932/rotation, interrupted input and safe area",
+      "status": "failed",
+      "error": "Error: Rotated pause dialog fits: [\"btn-tutorial: unreachable\",\"btn-mute: unreachable\",\"btn-pause-settings: unreachable\",\"hud-companion-badge: unreachable\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:322:76\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:305:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:95",
+      "screenshot": "screenshots/failure-44.png",
+      "durationMs": 654
+    },
+    {
+      "name": "430x932/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "768x1024/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-events: unreachable\",\"btn-open-practice: unreachable\",\"btn-open-companions: unreachable\",\"btn-open-records: unreachable\",\"btn-open-achievements: unreachable\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:9",
+      "screenshot": "screenshots/failure-46.png",
+      "durationMs": 174
+    },
+    {
+      "name": "768x1024/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/768x1024-playing.png",
+          "screenshots/768x1024-alternative-input.png",
+          "screenshots/768x1024-practice.png"
+        ]
+      },
+      "durationMs": 784
+    },
+    {
+      "name": "768x1024/keyboard focus, names and motion",
+      "status": "failed",
+      "error": "Error: Enter opens settings without starting game\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:164:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async accessibility (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:161:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:34",
+      "screenshot": "screenshots/failure-48.png",
+      "durationMs": 581
+    },
+    {
+      "name": "768x1024/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 0,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "768x1024/real spawn, gestures, shortcuts, pause and combo",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 8\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:34:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:220:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:207:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-50.png",
+      "durationMs": 36153
+    },
+    {
+      "name": "768x1024/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 78
+    },
+    {
+      "name": "768x1024/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "failed",
+      "error": "Error: Boss completion advances story level: {\"complete\":true,\"level\":1,\"state\":\"PLAYING\"}\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:299:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:255:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-52.png",
+      "durationMs": 762
+    },
+    {
+      "name": "768x1024/rotation, interrupted input and safe area",
+      "status": "failed",
+      "error": "Error: Rotated pause dialog fits: [\"btn-tutorial: unreachable\",\"btn-mute: unreachable\",\"btn-pause-settings: unreachable\",\"hud-companion-badge: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:322:76\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:305:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:95",
+      "screenshot": "screenshots/failure-53.png",
+      "durationMs": 591
+    },
+    {
+      "name": "768x1024/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 1
+    },
+    {
+      "name": "1024x768/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:9",
+      "screenshot": "screenshots/failure-55.png",
+      "durationMs": 165
+    },
+    {
+      "name": "1024x768/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1024x768-playing.png",
+          "screenshots/1024x768-alternative-input.png",
+          "screenshots/1024x768-practice.png"
+        ]
+      },
+      "durationMs": 731
+    },
+    {
+      "name": "1024x768/keyboard focus, names and motion",
+      "status": "failed",
+      "error": "Error: Enter opens settings without starting game\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:164:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async accessibility (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:161:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:34",
+      "screenshot": "screenshots/failure-57.png",
+      "durationMs": 559
+    },
+    {
+      "name": "1024x768/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 0,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "1024x768/real spawn, gestures, shortcuts, pause and combo",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 8\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:34:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:220:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:207:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-59.png",
+      "durationMs": 21983
+    },
+    {
+      "name": "1024x768/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 52
+    },
+    {
+      "name": "1024x768/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "failed",
+      "error": "Error: Boss completion advances story level: {\"complete\":true,\"level\":1,\"state\":\"PLAYING\"}\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:299:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:255:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-61.png",
+      "durationMs": 848
+    },
+    {
+      "name": "1024x768/rotation, interrupted input and safe area",
+      "status": "failed",
+      "error": "Error: Rotated pause dialog fits: [\"btn-tutorial: unreachable\",\"btn-mute: unreachable\",\"btn-pause-settings: unreachable\",\"hud-companion-badge: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:322:76\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:305:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:95",
+      "screenshot": "screenshots/failure-62.png",
+      "durationMs": 588
+    },
+    {
+      "name": "1024x768/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 0
+    },
+    {
+      "name": "1280x720/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:9",
+      "screenshot": "screenshots/failure-64.png",
+      "durationMs": 165
+    },
+    {
+      "name": "1280x720/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1280x720-playing.png",
+          "screenshots/1280x720-alternative-input.png",
+          "screenshots/1280x720-practice.png"
+        ]
+      },
+      "durationMs": 801
+    },
+    {
+      "name": "1280x720/keyboard focus, names and motion",
+      "status": "failed",
+      "error": "Error: Enter opens settings without starting game\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:164:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async accessibility (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:161:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:34",
+      "screenshot": "screenshots/failure-66.png",
+      "durationMs": 589
+    },
+    {
+      "name": "1280x720/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 0,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "1280x720/real spawn, gestures, shortcuts, pause and combo",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 1\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:34:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:220:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:207:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-68.png",
+      "durationMs": 7324
+    },
+    {
+      "name": "1280x720/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 78
+    },
+    {
+      "name": "1280x720/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "failed",
+      "error": "Error: Boss completion advances story level: {\"complete\":true,\"level\":1,\"state\":\"PLAYING\"}\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:299:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:255:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-70.png",
+      "durationMs": 834
+    },
+    {
+      "name": "1280x720/rotation, interrupted input and safe area",
+      "status": "failed",
+      "error": "Error: Rotated pause dialog fits: [\"btn-tutorial: unreachable\",\"btn-mute: unreachable\",\"btn-pause-settings: unreachable\",\"hud-companion-badge: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:322:76\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:305:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:95",
+      "screenshot": "screenshots/failure-71.png",
+      "durationMs": 591
+    },
+    {
+      "name": "1280x720/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 1
+    },
+    {
+      "name": "1440x900/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:9",
+      "screenshot": "screenshots/failure-73.png",
+      "durationMs": 166
+    },
+    {
+      "name": "1440x900/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1440x900-playing.png",
+          "screenshots/1440x900-alternative-input.png",
+          "screenshots/1440x900-practice.png"
+        ]
+      },
+      "durationMs": 937
+    },
+    {
+      "name": "1440x900/keyboard focus, names and motion",
+      "status": "failed",
+      "error": "Error: Enter opens settings without starting game\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:164:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async accessibility (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:161:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:34",
+      "screenshot": "screenshots/failure-75.png",
+      "durationMs": 603
+    },
+    {
+      "name": "1440x900/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 0,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "1440x900/real spawn, gestures, shortcuts, pause and combo",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 8\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:34:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:220:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:207:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-77.png",
+      "durationMs": 20961
+    },
+    {
+      "name": "1440x900/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 55
+    },
+    {
+      "name": "1440x900/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "failed",
+      "error": "Error: Boss completion advances story level: {\"complete\":true,\"level\":1,\"state\":\"PLAYING\"}\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:299:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:255:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-79.png",
+      "durationMs": 915
+    },
+    {
+      "name": "1440x900/rotation, interrupted input and safe area",
+      "status": "failed",
+      "error": "Error: Rotated pause dialog fits: [\"btn-tutorial: unreachable\",\"btn-mute: unreachable\",\"btn-pause-settings: unreachable\",\"hud-companion-badge: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:322:76\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:305:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:95",
+      "screenshot": "screenshots/failure-80.png",
+      "durationMs": 618
+    },
+    {
+      "name": "1440x900/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 1
+    },
+    {
+      "name": "1920x1080/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-events: unreachable\",\"btn-open-practice: unreachable\",\"btn-open-companions: unreachable\",\"btn-open-records: unreachable\",\"btn-open-achievements: unreachable\",\"btn-open-spellbook: unreachable\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:9",
+      "screenshot": "screenshots/failure-82.png",
+      "durationMs": 228
+    },
+    {
+      "name": "1920x1080/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1920x1080-playing.png",
+          "screenshots/1920x1080-alternative-input.png",
+          "screenshots/1920x1080-practice.png"
+        ]
+      },
+      "durationMs": 1190
+    },
+    {
+      "name": "1920x1080/keyboard focus, names and motion",
+      "status": "failed",
+      "error": "Error: Enter opens settings without starting game\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:164:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async accessibility (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:161:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:34",
+      "screenshot": "screenshots/failure-84.png",
+      "durationMs": 680
+    },
+    {
+      "name": "1920x1080/measurable text contrast",
+      "status": "passed",
+      "details": {
+        "measured": 0,
+        "manual": 0,
+        "fullContrastAudit": "manual-required"
+      },
+      "durationMs": 0
+    },
+    {
+      "name": "1920x1080/real spawn, gestures, shortcuts, pause and combo",
+      "status": "failed",
+      "error": "Error: Timed out: __qaRecognized.length >= 1\n    at waitFor (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:34:9)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:220:7\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:207:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-86.png",
+      "durationMs": 7829
+    },
+    {
+      "name": "1920x1080/save and restore after reload",
+      "status": "passed",
+      "details": {
+        "score": 4321,
+        "hp": 3,
+        "wave": 3,
+        "maxCombo": 7
+      },
+      "durationMs": 55
+    },
+    {
+      "name": "1920x1080/multi-hit, multiplier, support, collision, restart and level transition",
+      "status": "failed",
+      "error": "Error: Boss completion advances story level: {\"complete\":true,\"level\":1,\"state\":\"PLAYING\"}\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:299:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async gameplay (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:255:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:62",
+      "screenshot": "screenshots/failure-88.png",
+      "durationMs": 1078
+    },
+    {
+      "name": "1920x1080/rotation, interrupted input and safe area",
+      "status": "failed",
+      "error": "Error: Rotated pause dialog fits: [\"btn-tutorial: unreachable\",\"btn-mute: unreachable\",\"btn-pause-settings: unreachable\",\"hud-companion-badge: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:322:76\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async rotationAndSafeArea (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:305:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:417:95",
+      "screenshot": "screenshots/failure-89.png",
+      "durationMs": 633
+    },
+    {
+      "name": "1920x1080/all journey errors",
+      "status": "passed",
+      "details": [],
+      "durationMs": 1
+    },
+    {
+      "name": "568x320/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:424:9",
+      "screenshot": "screenshots/failure-91.png",
+      "durationMs": 155
+    },
+    {
+      "name": "568x320/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/568x320-playing.png",
+          "screenshots/568x320-alternative-input.png",
+          "screenshots/568x320-practice.png"
+        ]
+      },
+      "durationMs": 812
+    },
+    {
+      "name": "800x360/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:424:9",
+      "screenshot": "screenshots/failure-93.png",
+      "durationMs": 171
+    },
+    {
+      "name": "800x360/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/800x360-playing.png",
+          "screenshots/800x360-alternative-input.png",
+          "screenshots/800x360-practice.png"
+        ]
+      },
+      "durationMs": 913
+    },
+    {
+      "name": "812x375/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:424:9",
+      "screenshot": "screenshots/failure-95.png",
+      "durationMs": 179
+    },
+    {
+      "name": "812x375/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/812x375-playing.png",
+          "screenshots/812x375-alternative-input.png",
+          "screenshots/812x375-practice.png"
+        ]
+      },
+      "durationMs": 945
+    },
+    {
+      "name": "844x390/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:424:9",
+      "screenshot": "screenshots/failure-97.png",
+      "durationMs": 180
+    },
+    {
+      "name": "844x390/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/844x390-playing.png",
+          "screenshots/844x390-alternative-input.png",
+          "screenshots/844x390-practice.png"
+        ]
+      },
+      "durationMs": 976
+    },
+    {
+      "name": "932x430/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"BUTTON: unreachable\",\"BUTTON: obscured\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-daily: obscured\",\"btn-open-events: unreachable\",\"btn-open-events: obscured\",\"btn-open-practice: unreachable\",\"btn-open-practice: obscured\",\"btn-open-companions: unreachable\",\"btn-open-companions: obscured\",\"btn-open-records: unreachable\",\"btn-open-records: obscured\",\"btn-open-achievements: unreachable\",\"btn-open-achievements: obscured\",\"btn-open-spellbook: unreachable\",\"btn-open-spellbook: obscured\",\"btn-open-wardrobe: unreachable\",\"btn-open-wardrobe: obscured\",\"btn-start-rush: unreachable\",\"btn-start-rush: obscured\",\"btn-open-settings: unreachable\",\"btn-open-settings: obscured\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:424:9",
+      "screenshot": "screenshots/failure-99.png",
+      "durationMs": 178
+    },
+    {
+      "name": "932x430/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/932x430-playing.png",
+          "screenshots/932x430-alternative-input.png",
+          "screenshots/932x430-practice.png"
+        ]
+      },
+      "durationMs": 1049
+    },
+    {
+      "name": "720x1280/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-events: unreachable\",\"btn-open-practice: unreachable\",\"btn-open-companions: unreachable\",\"btn-open-records: unreachable\",\"btn-open-achievements: unreachable\",\"btn-open-spellbook: unreachable\",\"btn-open-wardrobe: unreachable\",\"btn-start-rush: unreachable\",\"btn-open-settings: unreachable\",\"btn-view-story: unreachable\",\"btn-view-story: obscured\",\"btn-open-codex: unreachable\",\"btn-open-codex: obscured\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:424:9",
+      "screenshot": "screenshots/failure-101.png",
+      "durationMs": 161
+    },
+    {
+      "name": "720x1280/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/720x1280-playing.png",
+          "screenshots/720x1280-alternative-input.png",
+          "screenshots/720x1280-practice.png"
+        ]
+      },
+      "durationMs": 798
+    },
+    {
+      "name": "900x1440/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-events: unreachable\",\"btn-open-practice: unreachable\",\"btn-open-companions: unreachable\",\"btn-open-records: unreachable\",\"btn-open-achievements: unreachable\",\"btn-open-spellbook: unreachable\",\"btn-open-wardrobe: unreachable\",\"btn-start-rush: unreachable\",\"btn-open-settings: unreachable\",\"btn-view-story: unreachable\",\"btn-open-codex: unreachable\",\"btn-menu-wizard-card: unreachable\",\"btn-menu-wizard-card: obscured\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:424:9",
+      "screenshot": "screenshots/failure-103.png",
+      "durationMs": 169
+    },
+    {
+      "name": "900x1440/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/900x1440-playing.png",
+          "screenshots/900x1440-alternative-input.png",
+          "screenshots/900x1440-practice.png"
+        ]
+      },
+      "durationMs": 869
+    },
+    {
+      "name": "1080x1920/menu and dialogs",
+      "status": "failed",
+      "error": "Error: Menu clipping: [\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"BUTTON: unreachable\",\"btn-open-lore: unreachable\",\"btn-open-lore: obscured\",\"btn-open-daily: unreachable\",\"btn-open-events: unreachable\",\"btn-open-practice: unreachable\",\"btn-open-companions: unreachable\",\"btn-open-records: unreachable\",\"btn-open-achievements: unreachable\",\"btn-open-spellbook: unreachable\",\"btn-open-wardrobe: unreachable\",\"btn-start-rush: unreachable\",\"btn-open-settings: unreachable\",\"btn-view-story: unreachable\",\"btn-open-codex: unreachable\",\"btn-menu-wizard-card: unreachable\"]\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:119:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async responsive (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:115:3)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:424:9",
+      "screenshot": "screenshots/failure-105.png",
+      "durationMs": 192
+    },
+    {
+      "name": "1080x1920/HUD, alternate controls and practice",
+      "status": "passed",
+      "details": {
+        "screenshots": [
+          "screenshots/1080x1920-playing.png",
+          "screenshots/1080x1920-alternative-input.png",
+          "screenshots/1080x1920-practice.png"
+        ]
+      },
+      "durationMs": 977
+    },
+    {
+      "name": "320x568/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 108.20000000298023
+      },
+      "durationMs": 1
+    },
+    {
+      "name": "320x568/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.4,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.076,
+        "jsRenderMs": 1.46,
+        "jsRenderP95": 2.1,
+        "mainThreadBusyPct": 15.3,
+        "scriptPct": 9,
+        "layoutPct": 0,
+        "stylePct": 0.63,
+        "styleRecalcs": 122,
+        "layouts": 1,
+        "rendererCpuPct": 21.3,
+        "gpuCpuPct": 31.6,
+        "browserCpuPct": 0.4,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.4,
+        "nodes": 2821,
+        "listeners": 186,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "462x665",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3024
+    },
+    {
+      "name": "320x568/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.3,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.8,
+        "jsUpdateMs": 0.098,
+        "jsRenderMs": 1.588,
+        "jsRenderP95": 2.2,
+        "mainThreadBusyPct": 16.8,
+        "scriptPct": 10,
+        "layoutPct": 0,
+        "stylePct": 0.46,
+        "styleRecalcs": 121,
+        "layouts": 1,
+        "rendererCpuPct": 23.2,
+        "gpuCpuPct": 27.8,
+        "browserCpuPct": 0.3,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.2,
+        "nodes": 2703,
+        "listeners": 169,
+        "tierAfter": "high",
+        "particlesAfter": 313,
+        "enemiesAfter": 30,
+        "canvas": "462x665",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3052
+    },
+    {
+      "name": "360x800/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 216.79999999701977
+      },
+      "durationMs": 9
+    },
+    {
+      "name": "360x800/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.4,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.071,
+        "jsRenderMs": 1.14,
+        "jsRenderP95": 1.7,
+        "mainThreadBusyPct": 13.2,
+        "scriptPct": 7.3,
+        "layoutPct": 0,
+        "stylePct": 0.53,
+        "styleRecalcs": 126,
+        "layouts": 1,
+        "rendererCpuPct": 17.4,
+        "gpuCpuPct": 27.8,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.4,
+        "nodes": 2822,
+        "listeners": 186,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "522x1013",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3217
+    },
+    {
+      "name": "360x800/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.4,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.088,
+        "jsRenderMs": 1.507,
+        "jsRenderP95": 2,
+        "mainThreadBusyPct": 15.5,
+        "scriptPct": 9.4,
+        "layoutPct": 0,
+        "stylePct": 0.49,
+        "styleRecalcs": 122,
+        "layouts": 1,
+        "rendererCpuPct": 20.9,
+        "gpuCpuPct": 24.7,
+        "browserCpuPct": 0.3,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.5,
+        "nodes": 2703,
+        "listeners": 165,
+        "tierAfter": "high",
+        "particlesAfter": 322,
+        "enemiesAfter": 30,
+        "canvas": "522x1013",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3169
+    },
+    {
+      "name": "375x812/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 178.09999999403954
+      },
+      "durationMs": 1
+    },
+    {
+      "name": "375x812/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 120,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60.3,
+        "jsUpdateMs": 0.068,
+        "jsRenderMs": 1.568,
+        "jsRenderP95": 2.3,
+        "mainThreadBusyPct": 16.1,
+        "scriptPct": 9.7,
+        "layoutPct": 0,
+        "stylePct": 0.62,
+        "styleRecalcs": 122,
+        "layouts": 1,
+        "rendererCpuPct": 22.1,
+        "gpuCpuPct": 33.7,
+        "browserCpuPct": 0.5,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.2,
+        "nodes": 2821,
+        "listeners": 186,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "545x1031",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3032
+    },
+    {
+      "name": "375x812/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 120,
+        "fps": 59.7,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60.2,
+        "jsUpdateMs": 0.087,
+        "jsRenderMs": 1.272,
+        "jsRenderP95": 2,
+        "mainThreadBusyPct": 13.8,
+        "scriptPct": 8,
+        "layoutPct": 0,
+        "stylePct": 0.55,
+        "styleRecalcs": 123,
+        "layouts": 1,
+        "rendererCpuPct": 19.3,
+        "gpuCpuPct": 24.1,
+        "browserCpuPct": 22.6,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 4.1,
+        "nodes": 2704,
+        "listeners": 171,
+        "tierAfter": "high",
+        "particlesAfter": 303,
+        "enemiesAfter": 30,
+        "canvas": "545x1031",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3033
+    },
+    {
+      "name": "390x844/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 121
+      },
+      "durationMs": 1
+    },
+    {
+      "name": "390x844/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.2,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.7,
+        "jsUpdateMs": 0.107,
+        "jsRenderMs": 1.61,
+        "jsRenderP95": 2.3,
+        "mainThreadBusyPct": 18.3,
+        "scriptPct": 10.3,
+        "layoutPct": 0.01,
+        "stylePct": 0.79,
+        "styleRecalcs": 123,
+        "layouts": 1,
+        "rendererCpuPct": 25.6,
+        "gpuCpuPct": 40,
+        "browserCpuPct": 0.4,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.4,
+        "nodes": 2821,
+        "listeners": 186,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "567x1079",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3034
+    },
+    {
+      "name": "390x844/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.4,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.093,
+        "jsRenderMs": 1.462,
+        "jsRenderP95": 1.9,
+        "mainThreadBusyPct": 15.6,
+        "scriptPct": 9.3,
+        "layoutPct": 0,
+        "stylePct": 0.39,
+        "styleRecalcs": 121,
+        "layouts": 1,
+        "rendererCpuPct": 21.3,
+        "gpuCpuPct": 25.9,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 7,
+        "nodes": 2703,
+        "listeners": 171,
+        "tierAfter": "high",
+        "particlesAfter": 313,
+        "enemiesAfter": 30,
+        "canvas": "567x1079",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3030
+    },
+    {
+      "name": "430x932/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 120.09999999403954
+      },
+      "durationMs": 2
+    },
+    {
+      "name": "430x932/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.4,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.084,
+        "jsRenderMs": 1.542,
+        "jsRenderP95": 2.2,
+        "mainThreadBusyPct": 16.3,
+        "scriptPct": 9.7,
+        "layoutPct": 0.01,
+        "stylePct": 0.62,
+        "styleRecalcs": 121,
+        "layouts": 1,
+        "rendererCpuPct": 22.8,
+        "gpuCpuPct": 37,
+        "browserCpuPct": 0.5,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.4,
+        "nodes": 2821,
+        "listeners": 186,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "627x1211",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3024
+    },
+    {
+      "name": "430x932/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 120,
+        "fps": 59.9,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60.4,
+        "jsUpdateMs": 0.094,
+        "jsRenderMs": 1.549,
+        "jsRenderP95": 2.2,
+        "mainThreadBusyPct": 16.2,
+        "scriptPct": 9.8,
+        "layoutPct": 0,
+        "stylePct": 0.57,
+        "styleRecalcs": 123,
+        "layouts": 1,
+        "rendererCpuPct": 22.4,
+        "gpuCpuPct": 27.2,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5,
+        "nodes": 2703,
+        "listeners": 165,
+        "tierAfter": "high",
+        "particlesAfter": 298,
+        "enemiesAfter": 30,
+        "canvas": "627x1211",
+        "dpr": 1.5,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3026
+    },
+    {
+      "name": "768x1024/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 127.79999999701977
+      },
+      "durationMs": 3
+    },
+    {
+      "name": "768x1024/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 120,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60.3,
+        "jsUpdateMs": 0.097,
+        "jsRenderMs": 1.2,
+        "jsRenderP95": 1.7,
+        "mainThreadBusyPct": 13.8,
+        "scriptPct": 7.6,
+        "layoutPct": 0,
+        "stylePct": 0.65,
+        "styleRecalcs": 123,
+        "layouts": 1,
+        "rendererCpuPct": 19.2,
+        "gpuCpuPct": 28.3,
+        "browserCpuPct": 0.3,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.5,
+        "nodes": 2821,
+        "listeners": 186,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "756x899",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3037
+    },
+    {
+      "name": "768x1024/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.4,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.122,
+        "jsRenderMs": 1.564,
+        "jsRenderP95": 2.2,
+        "mainThreadBusyPct": 16.4,
+        "scriptPct": 9.9,
+        "layoutPct": 0,
+        "stylePct": 0.59,
+        "styleRecalcs": 121,
+        "layouts": 1,
+        "rendererCpuPct": 22.8,
+        "gpuCpuPct": 27.7,
+        "browserCpuPct": 0.3,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.4,
+        "nodes": 2702,
+        "listeners": 165,
+        "tierAfter": "high",
+        "particlesAfter": 313,
+        "enemiesAfter": 30,
+        "canvas": "756x899",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3031
+    },
+    {
+      "name": "1024x768/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 132.5
+      },
+      "durationMs": 1
+    },
+    {
+      "name": "1024x768/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.3,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.7,
+        "jsUpdateMs": 0.103,
+        "jsRenderMs": 1.452,
+        "jsRenderP95": 1.8,
+        "mainThreadBusyPct": 16.2,
+        "scriptPct": 9.2,
+        "layoutPct": 0.01,
+        "stylePct": 0.79,
+        "styleRecalcs": 123,
+        "layouts": 1,
+        "rendererCpuPct": 22.3,
+        "gpuCpuPct": 33.1,
+        "browserCpuPct": 0.6,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.8,
+        "nodes": 2821,
+        "listeners": 186,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "1012x643",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3036
+    },
+    {
+      "name": "1024x768/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.4,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.114,
+        "jsRenderMs": 1.559,
+        "jsRenderP95": 2.2,
+        "mainThreadBusyPct": 16.4,
+        "scriptPct": 9.9,
+        "layoutPct": 0,
+        "stylePct": 0.5,
+        "styleRecalcs": 121,
+        "layouts": 1,
+        "rendererCpuPct": 22.4,
+        "gpuCpuPct": 26.5,
+        "browserCpuPct": 0.1,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5,
+        "nodes": 2702,
+        "listeners": 165,
+        "tierAfter": "high",
+        "particlesAfter": 310,
+        "enemiesAfter": 30,
+        "canvas": "1012x643",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3026
+    },
+    {
+      "name": "1280x720/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 110.59999999403954
+      },
+      "durationMs": 2
+    },
+    {
+      "name": "1280x720/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.4,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.111,
+        "jsRenderMs": 1.583,
+        "jsRenderP95": 2.1,
+        "mainThreadBusyPct": 17.2,
+        "scriptPct": 10.1,
+        "layoutPct": 0.01,
+        "stylePct": 0.66,
+        "styleRecalcs": 121,
+        "layouts": 1,
+        "rendererCpuPct": 23.5,
+        "gpuCpuPct": 36.1,
+        "browserCpuPct": 0.3,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.1,
+        "nodes": 2821,
+        "listeners": 186,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "1268x595",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3033
+    },
+    {
+      "name": "1280x720/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.4,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.101,
+        "jsRenderMs": 1.327,
+        "jsRenderP95": 2,
+        "mainThreadBusyPct": 14.2,
+        "scriptPct": 8.4,
+        "layoutPct": 0,
+        "stylePct": 0.47,
+        "styleRecalcs": 121,
+        "layouts": 1,
+        "rendererCpuPct": 19.6,
+        "gpuCpuPct": 23.5,
+        "browserCpuPct": 0.1,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.4,
+        "nodes": 2702,
+        "listeners": 165,
+        "tierAfter": "high",
+        "particlesAfter": 314,
+        "enemiesAfter": 30,
+        "canvas": "1268x595",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3031
+    },
+    {
+      "name": "1440x900/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 135.19999998807907
+      },
+      "durationMs": 1
+    },
+    {
+      "name": "1440x900/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.3,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.8,
+        "jsUpdateMs": 0.106,
+        "jsRenderMs": 1.791,
+        "jsRenderP95": 2.3,
+        "mainThreadBusyPct": 18.5,
+        "scriptPct": 11.4,
+        "layoutPct": 0.01,
+        "stylePct": 0.74,
+        "styleRecalcs": 123,
+        "layouts": 1,
+        "rendererCpuPct": 24.9,
+        "gpuCpuPct": 38.1,
+        "browserCpuPct": 0.6,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.4,
+        "nodes": 2821,
+        "listeners": 186,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "1428x775",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3031
+    },
+    {
+      "name": "1440x900/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 120,
+        "fps": 59.8,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 60.3,
+        "jsUpdateMs": 0.114,
+        "jsRenderMs": 1.65,
+        "jsRenderP95": 2.1,
+        "mainThreadBusyPct": 17.6,
+        "scriptPct": 10.6,
+        "layoutPct": 0,
+        "stylePct": 0.59,
+        "styleRecalcs": 122,
+        "layouts": 1,
+        "rendererCpuPct": 24.4,
+        "gpuCpuPct": 30.4,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 6.7,
+        "nodes": 2702,
+        "listeners": 165,
+        "tierAfter": "high",
+        "particlesAfter": 308,
+        "enemiesAfter": 30,
+        "canvas": "1428x775",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3029
+    },
+    {
+      "name": "1920x1080/load and assets",
+      "status": "passed",
+      "details": {
+        "readyMs": 122.6000000089407
+      },
+      "durationMs": 2
+    },
+    {
+      "name": "1920x1080/performance 10 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.4,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.091,
+        "jsRenderMs": 1.687,
+        "jsRenderP95": 2.3,
+        "mainThreadBusyPct": 16.8,
+        "scriptPct": 10.6,
+        "layoutPct": 0.01,
+        "stylePct": 0.59,
+        "styleRecalcs": 121,
+        "layouts": 1,
+        "rendererCpuPct": 23.2,
+        "gpuCpuPct": 33.5,
+        "browserCpuPct": 0.3,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 6.3,
+        "nodes": 2821,
+        "listeners": 186,
+        "tierAfter": "high",
+        "particlesAfter": 0,
+        "enemiesAfter": 10,
+        "canvas": "1588x955",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3034
+    },
+    {
+      "name": "1920x1080/performance 30 enemies",
+      "status": "passed",
+      "details": {
+        "seconds": 2,
+        "frames": 119,
+        "fps": 59.4,
+        "frameMs": {
+          "mean": 16.67,
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "pctOver20ms": 0,
+        "pctOver33ms": 0,
+        "pctOver50ms": 0,
+        "renderFps": 59.9,
+        "jsUpdateMs": 0.118,
+        "jsRenderMs": 1.585,
+        "jsRenderP95": 2.1,
+        "mainThreadBusyPct": 16.7,
+        "scriptPct": 10.3,
+        "layoutPct": 0,
+        "stylePct": 0.51,
+        "styleRecalcs": 121,
+        "layouts": 1,
+        "rendererCpuPct": 23,
+        "gpuCpuPct": 25.6,
+        "browserCpuPct": 0.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "loafCount": 0,
+        "slowEvents": 0,
+        "heapMB": 5.3,
+        "nodes": 2702,
+        "listeners": 165,
+        "tierAfter": "high",
+        "particlesAfter": 313,
+        "enemiesAfter": 30,
+        "canvas": "1588x955",
+        "dpr": 1,
+        "in2js": null,
+        "recognizeMs": null,
+        "recognized": []
+      },
+      "durationMs": 3028
+    },
+    {
+      "name": "320x568/retained memory over 6 gameplay cycles",
+      "status": "passed",
+      "details": {
+        "viewport": "320x568",
+        "warmupCycles": 3,
+        "samples": [
+          {
+            "cycle": 1,
+            "heapBytes": 4165664,
+            "nodes": 2760,
+            "listeners": 165
+          },
+          {
+            "cycle": 2,
+            "heapBytes": 4207688,
+            "nodes": 2760,
+            "listeners": 165
+          },
+          {
+            "cycle": 3,
+            "heapBytes": 4229432,
+            "nodes": 2760,
+            "listeners": 165
+          },
+          {
+            "cycle": 4,
+            "heapBytes": 4232748,
+            "nodes": 2760,
+            "listeners": 165
+          },
+          {
+            "cycle": 5,
+            "heapBytes": 4277784,
+            "nodes": 2760,
+            "listeners": 167
+          },
+          {
+            "cycle": 6,
+            "heapBytes": 4385384,
+            "nodes": 2760,
+            "listeners": 165
+          }
+        ],
+        "growth": {
+          "heapBytes": 219720,
+          "nodes": 0,
+          "listeners": 0
+        }
+      },
+      "durationMs": 3172
+    },
+    {
+      "name": "1440x900/retained memory over 6 gameplay cycles",
+      "status": "passed",
+      "details": {
+        "viewport": "1440x900",
+        "warmupCycles": 3,
+        "samples": [
+          {
+            "cycle": 1,
+            "heapBytes": 4187032,
+            "nodes": 2760,
+            "listeners": 165
+          },
+          {
+            "cycle": 2,
+            "heapBytes": 4229772,
+            "nodes": 2760,
+            "listeners": 165
+          },
+          {
+            "cycle": 3,
+            "heapBytes": 4251972,
+            "nodes": 2760,
+            "listeners": 165
+          },
+          {
+            "cycle": 4,
+            "heapBytes": 4254044,
+            "nodes": 2760,
+            "listeners": 165
+          },
+          {
+            "cycle": 5,
+            "heapBytes": 4300212,
+            "nodes": 2760,
+            "listeners": 167
+          },
+          {
+            "cycle": 6,
+            "heapBytes": 4407680,
+            "nodes": 2760,
+            "listeners": 165
+          }
+        ],
+        "growth": {
+          "heapBytes": 220648,
+          "nodes": 0,
+          "listeners": 0
+        }
+      },
+      "durationMs": 3183
+    },
+    {
+      "name": "desktop/sustained 10s casting with recorder enabled",
+      "status": "failed",
+      "error": "Error: Sustained retention budget: {\"heapBytes\":202652,\"nodes\":54,\"listeners\":0}\n    at check (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:36:69)\n    at file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:405:5\n    at async test (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:46:23)\n    at async sustainedMemory (file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:389:8)\n    at async file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/scripts/qa/browser.mjs:429:3",
+      "screenshot": "screenshots/failure-139.png",
+      "durationMs": 16274
+    },
+    {
+      "name": "standalone/offline gameplay and worker",
+      "status": "passed",
+      "details": {
+        "running": true,
+        "worker": true,
+        "casts": 1,
+        "errors": [],
+        "requests": [
+          "file:///Users/phanvanhieu/Documents/CaNhan/MyProject/draw-game/test-results/post-export/arcane-paws-standalone.html",
+          "blob:null/5caaf53f-362f-42eb-b16f-10a4ed53dc74"
+        ],
+        "screenshot": "screenshots/standalone-offline.png"
+      },
+      "durationMs": 466
+    }
+  ],
+  "performance": [
+    {
+      "viewport": "320x568",
+      "enemies": 10,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.4,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.076,
+      "jsRenderMs": 1.46,
+      "jsRenderP95": 2.1,
+      "mainThreadBusyPct": 15.3,
+      "scriptPct": 9,
+      "layoutPct": 0,
+      "stylePct": 0.63,
+      "styleRecalcs": 122,
+      "layouts": 1,
+      "rendererCpuPct": 21.3,
+      "gpuCpuPct": 31.6,
+      "browserCpuPct": 0.4,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.4,
+      "nodes": 2821,
+      "listeners": 186,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "462x665",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "320x568",
+      "enemies": 30,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.3,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.8,
+      "jsUpdateMs": 0.098,
+      "jsRenderMs": 1.588,
+      "jsRenderP95": 2.2,
+      "mainThreadBusyPct": 16.8,
+      "scriptPct": 10,
+      "layoutPct": 0,
+      "stylePct": 0.46,
+      "styleRecalcs": 121,
+      "layouts": 1,
+      "rendererCpuPct": 23.2,
+      "gpuCpuPct": 27.8,
+      "browserCpuPct": 0.3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.2,
+      "nodes": 2703,
+      "listeners": 169,
+      "tierAfter": "high",
+      "particlesAfter": 313,
+      "enemiesAfter": 30,
+      "canvas": "462x665",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "360x800",
+      "enemies": 10,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.4,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.071,
+      "jsRenderMs": 1.14,
+      "jsRenderP95": 1.7,
+      "mainThreadBusyPct": 13.2,
+      "scriptPct": 7.3,
+      "layoutPct": 0,
+      "stylePct": 0.53,
+      "styleRecalcs": 126,
+      "layouts": 1,
+      "rendererCpuPct": 17.4,
+      "gpuCpuPct": 27.8,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.4,
+      "nodes": 2822,
+      "listeners": 186,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "522x1013",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "360x800",
+      "enemies": 30,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.4,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.088,
+      "jsRenderMs": 1.507,
+      "jsRenderP95": 2,
+      "mainThreadBusyPct": 15.5,
+      "scriptPct": 9.4,
+      "layoutPct": 0,
+      "stylePct": 0.49,
+      "styleRecalcs": 122,
+      "layouts": 1,
+      "rendererCpuPct": 20.9,
+      "gpuCpuPct": 24.7,
+      "browserCpuPct": 0.3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.5,
+      "nodes": 2703,
+      "listeners": 165,
+      "tierAfter": "high",
+      "particlesAfter": 322,
+      "enemiesAfter": 30,
+      "canvas": "522x1013",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "375x812",
+      "enemies": 10,
+      "seconds": 2,
+      "frames": 120,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60.3,
+      "jsUpdateMs": 0.068,
+      "jsRenderMs": 1.568,
+      "jsRenderP95": 2.3,
+      "mainThreadBusyPct": 16.1,
+      "scriptPct": 9.7,
+      "layoutPct": 0,
+      "stylePct": 0.62,
+      "styleRecalcs": 122,
+      "layouts": 1,
+      "rendererCpuPct": 22.1,
+      "gpuCpuPct": 33.7,
+      "browserCpuPct": 0.5,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.2,
+      "nodes": 2821,
+      "listeners": 186,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "545x1031",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "375x812",
+      "enemies": 30,
+      "seconds": 2,
+      "frames": 120,
+      "fps": 59.7,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60.2,
+      "jsUpdateMs": 0.087,
+      "jsRenderMs": 1.272,
+      "jsRenderP95": 2,
+      "mainThreadBusyPct": 13.8,
+      "scriptPct": 8,
+      "layoutPct": 0,
+      "stylePct": 0.55,
+      "styleRecalcs": 123,
+      "layouts": 1,
+      "rendererCpuPct": 19.3,
+      "gpuCpuPct": 24.1,
+      "browserCpuPct": 22.6,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 4.1,
+      "nodes": 2704,
+      "listeners": 171,
+      "tierAfter": "high",
+      "particlesAfter": 303,
+      "enemiesAfter": 30,
+      "canvas": "545x1031",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "390x844",
+      "enemies": 10,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.2,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.7,
+      "jsUpdateMs": 0.107,
+      "jsRenderMs": 1.61,
+      "jsRenderP95": 2.3,
+      "mainThreadBusyPct": 18.3,
+      "scriptPct": 10.3,
+      "layoutPct": 0.01,
+      "stylePct": 0.79,
+      "styleRecalcs": 123,
+      "layouts": 1,
+      "rendererCpuPct": 25.6,
+      "gpuCpuPct": 40,
+      "browserCpuPct": 0.4,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.4,
+      "nodes": 2821,
+      "listeners": 186,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "567x1079",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "390x844",
+      "enemies": 30,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.4,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.093,
+      "jsRenderMs": 1.462,
+      "jsRenderP95": 1.9,
+      "mainThreadBusyPct": 15.6,
+      "scriptPct": 9.3,
+      "layoutPct": 0,
+      "stylePct": 0.39,
+      "styleRecalcs": 121,
+      "layouts": 1,
+      "rendererCpuPct": 21.3,
+      "gpuCpuPct": 25.9,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 7,
+      "nodes": 2703,
+      "listeners": 171,
+      "tierAfter": "high",
+      "particlesAfter": 313,
+      "enemiesAfter": 30,
+      "canvas": "567x1079",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "430x932",
+      "enemies": 10,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.4,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.084,
+      "jsRenderMs": 1.542,
+      "jsRenderP95": 2.2,
+      "mainThreadBusyPct": 16.3,
+      "scriptPct": 9.7,
+      "layoutPct": 0.01,
+      "stylePct": 0.62,
+      "styleRecalcs": 121,
+      "layouts": 1,
+      "rendererCpuPct": 22.8,
+      "gpuCpuPct": 37,
+      "browserCpuPct": 0.5,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.4,
+      "nodes": 2821,
+      "listeners": 186,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "627x1211",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "430x932",
+      "enemies": 30,
+      "seconds": 2,
+      "frames": 120,
+      "fps": 59.9,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60.4,
+      "jsUpdateMs": 0.094,
+      "jsRenderMs": 1.549,
+      "jsRenderP95": 2.2,
+      "mainThreadBusyPct": 16.2,
+      "scriptPct": 9.8,
+      "layoutPct": 0,
+      "stylePct": 0.57,
+      "styleRecalcs": 123,
+      "layouts": 1,
+      "rendererCpuPct": 22.4,
+      "gpuCpuPct": 27.2,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5,
+      "nodes": 2703,
+      "listeners": 165,
+      "tierAfter": "high",
+      "particlesAfter": 298,
+      "enemiesAfter": 30,
+      "canvas": "627x1211",
+      "dpr": 1.5,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "768x1024",
+      "enemies": 10,
+      "seconds": 2,
+      "frames": 120,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60.3,
+      "jsUpdateMs": 0.097,
+      "jsRenderMs": 1.2,
+      "jsRenderP95": 1.7,
+      "mainThreadBusyPct": 13.8,
+      "scriptPct": 7.6,
+      "layoutPct": 0,
+      "stylePct": 0.65,
+      "styleRecalcs": 123,
+      "layouts": 1,
+      "rendererCpuPct": 19.2,
+      "gpuCpuPct": 28.3,
+      "browserCpuPct": 0.3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.5,
+      "nodes": 2821,
+      "listeners": 186,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "756x899",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "768x1024",
+      "enemies": 30,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.4,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.122,
+      "jsRenderMs": 1.564,
+      "jsRenderP95": 2.2,
+      "mainThreadBusyPct": 16.4,
+      "scriptPct": 9.9,
+      "layoutPct": 0,
+      "stylePct": 0.59,
+      "styleRecalcs": 121,
+      "layouts": 1,
+      "rendererCpuPct": 22.8,
+      "gpuCpuPct": 27.7,
+      "browserCpuPct": 0.3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.4,
+      "nodes": 2702,
+      "listeners": 165,
+      "tierAfter": "high",
+      "particlesAfter": 313,
+      "enemiesAfter": 30,
+      "canvas": "756x899",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1024x768",
+      "enemies": 10,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.3,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.7,
+      "jsUpdateMs": 0.103,
+      "jsRenderMs": 1.452,
+      "jsRenderP95": 1.8,
+      "mainThreadBusyPct": 16.2,
+      "scriptPct": 9.2,
+      "layoutPct": 0.01,
+      "stylePct": 0.79,
+      "styleRecalcs": 123,
+      "layouts": 1,
+      "rendererCpuPct": 22.3,
+      "gpuCpuPct": 33.1,
+      "browserCpuPct": 0.6,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.8,
+      "nodes": 2821,
+      "listeners": 186,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "1012x643",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1024x768",
+      "enemies": 30,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.4,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.114,
+      "jsRenderMs": 1.559,
+      "jsRenderP95": 2.2,
+      "mainThreadBusyPct": 16.4,
+      "scriptPct": 9.9,
+      "layoutPct": 0,
+      "stylePct": 0.5,
+      "styleRecalcs": 121,
+      "layouts": 1,
+      "rendererCpuPct": 22.4,
+      "gpuCpuPct": 26.5,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5,
+      "nodes": 2702,
+      "listeners": 165,
+      "tierAfter": "high",
+      "particlesAfter": 310,
+      "enemiesAfter": 30,
+      "canvas": "1012x643",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1280x720",
+      "enemies": 10,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.4,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.111,
+      "jsRenderMs": 1.583,
+      "jsRenderP95": 2.1,
+      "mainThreadBusyPct": 17.2,
+      "scriptPct": 10.1,
+      "layoutPct": 0.01,
+      "stylePct": 0.66,
+      "styleRecalcs": 121,
+      "layouts": 1,
+      "rendererCpuPct": 23.5,
+      "gpuCpuPct": 36.1,
+      "browserCpuPct": 0.3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.1,
+      "nodes": 2821,
+      "listeners": 186,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "1268x595",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1280x720",
+      "enemies": 30,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.4,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.101,
+      "jsRenderMs": 1.327,
+      "jsRenderP95": 2,
+      "mainThreadBusyPct": 14.2,
+      "scriptPct": 8.4,
+      "layoutPct": 0,
+      "stylePct": 0.47,
+      "styleRecalcs": 121,
+      "layouts": 1,
+      "rendererCpuPct": 19.6,
+      "gpuCpuPct": 23.5,
+      "browserCpuPct": 0.1,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.4,
+      "nodes": 2702,
+      "listeners": 165,
+      "tierAfter": "high",
+      "particlesAfter": 314,
+      "enemiesAfter": 30,
+      "canvas": "1268x595",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1440x900",
+      "enemies": 10,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.3,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.8,
+      "jsUpdateMs": 0.106,
+      "jsRenderMs": 1.791,
+      "jsRenderP95": 2.3,
+      "mainThreadBusyPct": 18.5,
+      "scriptPct": 11.4,
+      "layoutPct": 0.01,
+      "stylePct": 0.74,
+      "styleRecalcs": 123,
+      "layouts": 1,
+      "rendererCpuPct": 24.9,
+      "gpuCpuPct": 38.1,
+      "browserCpuPct": 0.6,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.4,
+      "nodes": 2821,
+      "listeners": 186,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "1428x775",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1440x900",
+      "enemies": 30,
+      "seconds": 2,
+      "frames": 120,
+      "fps": 59.8,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 60.3,
+      "jsUpdateMs": 0.114,
+      "jsRenderMs": 1.65,
+      "jsRenderP95": 2.1,
+      "mainThreadBusyPct": 17.6,
+      "scriptPct": 10.6,
+      "layoutPct": 0,
+      "stylePct": 0.59,
+      "styleRecalcs": 122,
+      "layouts": 1,
+      "rendererCpuPct": 24.4,
+      "gpuCpuPct": 30.4,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 6.7,
+      "nodes": 2702,
+      "listeners": 165,
+      "tierAfter": "high",
+      "particlesAfter": 308,
+      "enemiesAfter": 30,
+      "canvas": "1428x775",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1920x1080",
+      "enemies": 10,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.4,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.091,
+      "jsRenderMs": 1.687,
+      "jsRenderP95": 2.3,
+      "mainThreadBusyPct": 16.8,
+      "scriptPct": 10.6,
+      "layoutPct": 0.01,
+      "stylePct": 0.59,
+      "styleRecalcs": 121,
+      "layouts": 1,
+      "rendererCpuPct": 23.2,
+      "gpuCpuPct": 33.5,
+      "browserCpuPct": 0.3,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 6.3,
+      "nodes": 2821,
+      "listeners": 186,
+      "tierAfter": "high",
+      "particlesAfter": 0,
+      "enemiesAfter": 10,
+      "canvas": "1588x955",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    },
+    {
+      "viewport": "1920x1080",
+      "enemies": 30,
+      "seconds": 2,
+      "frames": 119,
+      "fps": 59.4,
+      "frameMs": {
+        "mean": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8
+      },
+      "pctOver20ms": 0,
+      "pctOver33ms": 0,
+      "pctOver50ms": 0,
+      "renderFps": 59.9,
+      "jsUpdateMs": 0.118,
+      "jsRenderMs": 1.585,
+      "jsRenderP95": 2.1,
+      "mainThreadBusyPct": 16.7,
+      "scriptPct": 10.3,
+      "layoutPct": 0,
+      "stylePct": 0.51,
+      "styleRecalcs": 121,
+      "layouts": 1,
+      "rendererCpuPct": 23,
+      "gpuCpuPct": 25.6,
+      "browserCpuPct": 0.2,
+      "longTasks": {
+        "count": 0,
+        "totalMs": 0,
+        "maxMs": 0
+      },
+      "loafCount": 0,
+      "slowEvents": 0,
+      "heapMB": 5.3,
+      "nodes": 2702,
+      "listeners": 165,
+      "tierAfter": "high",
+      "particlesAfter": 313,
+      "enemiesAfter": 30,
+      "canvas": "1588x955",
+      "dpr": 1,
+      "in2js": null,
+      "recognizeMs": null,
+      "recognized": []
+    }
+  ],
+  "memory": [
+    {
+      "viewport": "320x568",
+      "warmupCycles": 3,
+      "samples": [
+        {
+          "cycle": 1,
+          "heapBytes": 4165664,
+          "nodes": 2760,
+          "listeners": 165
+        },
+        {
+          "cycle": 2,
+          "heapBytes": 4207688,
+          "nodes": 2760,
+          "listeners": 165
+        },
+        {
+          "cycle": 3,
+          "heapBytes": 4229432,
+          "nodes": 2760,
+          "listeners": 165
+        },
+        {
+          "cycle": 4,
+          "heapBytes": 4232748,
+          "nodes": 2760,
+          "listeners": 165
+        },
+        {
+          "cycle": 5,
+          "heapBytes": 4277784,
+          "nodes": 2760,
+          "listeners": 167
+        },
+        {
+          "cycle": 6,
+          "heapBytes": 4385384,
+          "nodes": 2760,
+          "listeners": 165
+        }
+      ],
+      "growth": {
+        "heapBytes": 219720,
+        "nodes": 0,
+        "listeners": 0
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "warmupCycles": 3,
+      "samples": [
+        {
+          "cycle": 1,
+          "heapBytes": 4187032,
+          "nodes": 2760,
+          "listeners": 165
+        },
+        {
+          "cycle": 2,
+          "heapBytes": 4229772,
+          "nodes": 2760,
+          "listeners": 165
+        },
+        {
+          "cycle": 3,
+          "heapBytes": 4251972,
+          "nodes": 2760,
+          "listeners": 165
+        },
+        {
+          "cycle": 4,
+          "heapBytes": 4254044,
+          "nodes": 2760,
+          "listeners": 165
+        },
+        {
+          "cycle": 5,
+          "heapBytes": 4300212,
+          "nodes": 2760,
+          "listeners": 167
+        },
+        {
+          "cycle": 6,
+          "heapBytes": 4407680,
+          "nodes": 2760,
+          "listeners": 165
+        }
+      ],
+      "growth": {
+        "heapBytes": 220648,
+        "nodes": 0,
+        "listeners": 0
+      }
+    },
+    {
+      "scenario": "sustained-casting-recorder-on",
+      "viewport": "1440x900",
+      "seconds": 10,
+      "samples": [
+        {
+          "seconds": 0.012,
+          "heapBytes": 4490172,
+          "nodes": 2747,
+          "listeners": 195
+        },
+        {
+          "seconds": 5.027,
+          "heapBytes": 4672832,
+          "nodes": 2755,
+          "listeners": 203
+        },
+        {
+          "seconds": 10.014,
+          "heapBytes": 4692824,
+          "nodes": 2801,
+          "listeners": 195
+        }
+      ],
+      "growth": {
+        "heapBytes": 202652,
+        "nodes": 54,
+        "listeners": 0
+      },
+      "activity": {
+        "casts": 64,
+        "kills": 124,
+        "recorderEnabled": true
+      }
+    }
+  ],
+  "loading": [
+    {
+      "viewport": "320x568",
+      "readyMs": 108.20000000298023,
+      "firstFrameMs": 12.4,
+      "paints": {
+        "first-paint": 136,
+        "first-contentful-paint": 136
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 3.5999999940395355,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60730/assets/level1-png1-sprite.png",
+          "duration": 2.9000000059604645,
+          "transferSize": 37973
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "360x800",
+      "readyMs": 216.79999999701977,
+      "firstFrameMs": 57.7,
+      "paints": {
+        "first-paint": 328,
+        "first-contentful-paint": 328
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 41.70000000298023,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60730/assets/level1-png1-sprite.png",
+          "duration": 199.29999999701977,
+          "transferSize": 37973
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "375x812",
+      "readyMs": 178.09999999403954,
+      "firstFrameMs": 42.6,
+      "paints": {
+        "first-paint": 228,
+        "first-contentful-paint": 228
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 30,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60730/assets/level1-png1-sprite.png",
+          "duration": 2.8999999910593033,
+          "transferSize": 37973
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "390x844",
+      "readyMs": 121,
+      "firstFrameMs": 29,
+      "paints": {
+        "first-paint": 160,
+        "first-contentful-paint": 160
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 6,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60730/assets/level1-png1-sprite.png",
+          "duration": 2.4000000059604645,
+          "transferSize": 37973
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "430x932",
+      "readyMs": 120.09999999403954,
+      "firstFrameMs": 13,
+      "paints": {
+        "first-paint": 168,
+        "first-contentful-paint": 168
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 2.0999999940395355,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60730/assets/level1-png1-sprite.png",
+          "duration": 2.199999988079071,
+          "transferSize": 37973
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "768x1024",
+      "readyMs": 127.79999999701977,
+      "firstFrameMs": 28.4,
+      "paints": {
+        "first-paint": 168,
+        "first-contentful-paint": 168
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 4.799999997019768,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60730/assets/level1-png1-sprite.png",
+          "duration": 3,
+          "transferSize": 37973
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "1024x768",
+      "readyMs": 132.5,
+      "firstFrameMs": 27.7,
+      "paints": {
+        "first-paint": 172,
+        "first-contentful-paint": 172
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 4.199999988079071,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60730/assets/level1-png1-sprite.png",
+          "duration": 2.7000000029802322,
+          "transferSize": 37973
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "1280x720",
+      "readyMs": 110.59999999403954,
+      "firstFrameMs": 28.4,
+      "paints": {
+        "first-paint": 140,
+        "first-contentful-paint": 140
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 3.7000000029802322,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60730/assets/level1-png1-sprite.png",
+          "duration": 2.0999999940395355,
+          "transferSize": 37973
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "1440x900",
+      "readyMs": 135.19999998807907,
+      "firstFrameMs": 28.8,
+      "paints": {
+        "first-paint": 184,
+        "first-contentful-paint": 184
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 5.5,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60730/assets/level1-png1-sprite.png",
+          "duration": 2.2000000029802322,
+          "transferSize": 37973
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    },
+    {
+      "viewport": "1920x1080",
+      "readyMs": 122.6000000089407,
+      "firstFrameMs": 29.1,
+      "paints": {
+        "first-paint": 168,
+        "first-contentful-paint": 168
+      },
+      "resources": [
+        {
+          "name": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap",
+          "duration": 5.5999999940395355,
+          "transferSize": 0
+        },
+        {
+          "name": "http://127.0.0.1:60730/assets/level1-png1-sprite.png",
+          "duration": 2.2000000029802322,
+          "transferSize": 37973
+        }
+      ],
+      "fetches": [],
+      "brokenImages": [],
+      "spriteLoaded": true
+    }
+  ],
+  "accessibility": [
+    {
+      "viewport": "320x568",
+      "contrast": {
+        "measured": [],
+        "manual": []
+      }
+    },
+    {
+      "viewport": "360x800",
+      "contrast": {
+        "measured": [],
+        "manual": []
+      }
+    },
+    {
+      "viewport": "375x812",
+      "contrast": {
+        "measured": [],
+        "manual": []
+      }
+    },
+    {
+      "viewport": "390x844",
+      "contrast": {
+        "measured": [],
+        "manual": []
+      }
+    },
+    {
+      "viewport": "430x932",
+      "contrast": {
+        "measured": [],
+        "manual": []
+      }
+    },
+    {
+      "viewport": "768x1024",
+      "contrast": {
+        "measured": [],
+        "manual": []
+      }
+    },
+    {
+      "viewport": "1024x768",
+      "contrast": {
+        "measured": [],
+        "manual": []
+      }
+    },
+    {
+      "viewport": "1280x720",
+      "contrast": {
+        "measured": [],
+        "manual": []
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "contrast": {
+        "measured": [],
+        "manual": []
+      }
+    },
+    {
+      "viewport": "1920x1080",
+      "contrast": {
+        "measured": [],
+        "manual": []
+      }
+    }
+  ],
+  "limitations": [
+    "Headless Chromium emulation, not physical devices or Safari/Firefox.",
+    "Safe areas are CSS inset simulations. Composited/glass/canvas contrast needs manual review.",
+    "Memory checks compare post-GC retained heap, DOM and listeners in bounded repeat scenarios; they cannot prove absence of all leaks.",
+    "Screenshots are review artifacts; no approved pixel-diff baseline exists."
+  ],
+  "environment": {
+    "date": "2026-12-18T00:16:10.628Z",
+    "chrome": "Chrome/159.0.8154.108",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  },
+  "bundleSha256": "1df56145405e9488bbf5a47dd24f86972da828ea08100b3945545de249f6c19f",
+  "summary": {
+    "passed": 81,
+    "failed": 59,
+    "manualReviewRequired": true
+  },
+  "ok": false
+}
