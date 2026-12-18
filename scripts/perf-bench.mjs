@@ -183,11 +183,11 @@ class Page {
   }
 }
 
-async function launchChrome(chromePath, port, userDataDir) {
+async function launchChrome(chromePath, port, userDataDir, options = {}) {
   const args = [
     `--remote-debugging-port=${port}`, `--user-data-dir=${userDataDir}`, '--headless=new',
     '--no-first-run', '--no-default-browser-check', '--mute-audio',
-    '--autoplay-policy=no-user-gesture-required',
+    `--autoplay-policy=${options.autoplayPolicy || 'no-user-gesture-required'}`,
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
     '--enable-precise-memory-info', '--hide-scrollbars', '--disable-features=Translate,MediaRouter',
     '--window-size=1600,1000', 'about:blank'
@@ -430,7 +430,7 @@ class Bench {
     if (!fs.existsSync(chromePath)) throw new Error(`Chrome not found at ${chromePath} (use --chrome or $CHROME)`);
     this.userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arcane-bench-'));
     const port = 9300 + Math.floor(Math.random() * 400);
-    this.chrome = await launchChrome(chromePath, port, this.userDataDir);
+    this.chrome = await launchChrome(chromePath, port, this.userDataDir, this.opts);
     const ws = new WebSocket(this.chrome.info.webSocketDebuggerUrl);
     await new Promise((res, rej) => { ws.addEventListener('open', res); ws.addEventListener('error', rej); });
     this.cdp = new CDP(ws);

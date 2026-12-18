@@ -60,6 +60,7 @@ const FRAME_TOLERANCE_MS = 0.5;
 export class Game {
   constructor(canvas, combatOptions = {}) {
     this._resources = new ResourceScope();
+    this._enemyGlowNeedsWarmup = true;
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
 
@@ -242,6 +243,11 @@ export class Game {
     this._applyQuality();
 
     // Apply saved preferences (volume, sensitivity, haptics, shake, graphics) and keep them live
+    this._motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    this._resources.listen(this._motionQuery, 'change', () => {
+      this._applySetting('reducedEffects', this.settings.get('reducedEffects'));
+      this.uiManager?._syncSceneMotion();
+    });
     this._applyAllSettings();
     this._resources.add(this.settings.onChange((key, value) => this._applySetting(key, value)));
     this.refreshHighScore();
@@ -419,6 +425,8 @@ export class Game {
   // SETTINGS
   // =========================================================================
 
+  get motionReduced() { return !!(this._motionQuery?.matches || this.settings?.get('reducedEffects')); }
+
   /** Push every saved preference into the subsystems it controls */
   _applyAllSettings() {
     const all = this.settings.all();
@@ -461,15 +469,15 @@ export class Game {
         this.hapticSystem.setEnabled(value);
         break;
       case 'screenShake':
-        this.particleSystem.setShakeEnabled(value && this.quality?.screenShake !== false && !this.settings.get('reducedEffects'));
+        this.particleSystem.setShakeEnabled(value && this.quality?.screenShake !== false && !this.motionReduced);
         break;
       case 'trailEffect':
       case 'reducedEffects':
         this._bgLastRender = -Infinity;
-        this.inputHandler.setTrailOptions(this.settings.get('trailEffect'), this.settings.get('reducedEffects'));
-        this.particleSystem.feedbackDensity = this.settings.get('reducedEffects') ? 0.25 : this.enemies?.length >= 8 ? 0.5 : 1;
-        this.particleSystem.setShakeEnabled(this.settings.get('screenShake') && this.quality?.screenShake !== false && !this.settings.get('reducedEffects'));
-        Enemy.reducedMotion = !!this.settings.get('reducedEffects');
+        this.inputHandler.setTrailOptions(this.settings.get('trailEffect'), this.motionReduced);
+        this.particleSystem.feedbackDensity = this.motionReduced ? 0.25 : this.enemies?.length >= 8 ? 0.5 : 1;
+        this.particleSystem.setShakeEnabled(this.settings.get('screenShake') && this.quality?.screenShake !== false && !this.motionReduced);
+        Enemy.reducedMotion = !!this.motionReduced;
         if (this.spellFeedback) {
           this.spellFeedback.reduced = Enemy.reducedMotion;
           this.spellFeedback.clear();
@@ -730,11 +738,14 @@ export class Game {
     this.lightScale = q.lightScale;
     if (this.backgroundRenderer) this.backgroundRenderer.detail = q.backgroundDetail;
 
-    if (Enemy.setGlowScale(q.glowScale)) Enemy.prewarmGlow();
+    if (Enemy.setGlowScale(q.glowScale)) {
+      this._enemyGlowNeedsWarmup = true;
+      this._warmEnemyGlow();
+    }
 
     if (this.particleSystem) {
       this.particleSystem.setGlow(q.particleGlow && q.glowEffects);
-      this.particleSystem.setShakeEnabled(q.screenShake && this.settings.get('screenShake') && !this.settings.get('reducedEffects'));
+      this.particleSystem.setShakeEnabled(q.screenShake && this.settings.get('screenShake') && !this.motionReduced);
       const factor = q.particleDensity !== undefined ? q.particleDensity : q.particleFactor;
       this.particleSystem.setQuality({ particleDensity: factor });
       if (this.particleBudget) {
@@ -813,7 +824,10 @@ export class Game {
     // Drawing ink keeps its physical thickness while input maps into the wider world.
     if (this.inputHandler) this.inputHandler.strokeScale = (isMobile ? 1.25 : 1) / arenaZoom;
     // Glow sprites are DPR-aware: rebuild them (once) if the canvas density changed
-    if (Enemy.setPixelRatio(dpr)) Enemy.prewarmGlow();
+    if (Enemy.setPixelRatio(dpr)) {
+      this._enemyGlowNeedsWarmup = true;
+      this._warmEnemyGlow();
+    }
 
     // Internal pixel buffer scaled by DPR and resolution scale
     this.canvas.width = Math.round(displayWidth * effectiveDpr);
@@ -1429,7 +1443,7 @@ export class Game {
     // Presentation uses real time, independent of combat slow motion.
     this.spellFeedback?.update(dt);
     if (this.stateMachine.getCurrentStateName() === GAME_STATES.PLAYING && !(this.resumeCountdown > 0)) this._configurationTime = (this._configurationTime || 0) + dt;
-    if (this.backgroundRenderer && this.quality?.backgroundAnimations !== false && !this.settings?.get('reducedEffects')) {
+    if (this.backgroundRenderer && this.quality?.backgroundAnimations !== false && !this.motionReduced) {
       this.backgroundRenderer.update(dt);
     }
     if (this.liveEffects && this.liveEffects.active) this.liveEffects.update(dt, this.width, this.height, this.quality ? this.quality.tier : 'high');
@@ -1462,7 +1476,7 @@ export class Game {
    * @param {number} level 1-based level index
    */
   _renderLevelBackground(level) {
-    const animated = (this.quality ? this.quality.backgroundAnimations : true) && !this.settings?.get('reducedEffects');
+    const animated = (this.quality ? this.quality.backgroundAnimations : true) && !this.motionReduced;
     this.backgroundRenderer.reducedMotion = !animated;
     const interval = !animated ? 999999999 : (this.quality ? this.quality.bgIntervalMs : 0);
     const bg = (interval > 0 || !animated) ? this._ensureBackgroundLayer() : null;
@@ -1484,14 +1498,27 @@ export class Game {
     this.ctx.drawImage(bg, 0, 0, this.width, this.height);
   }
 
+  _warmEnemyGlow(force = false) {
+    const state = this.stateMachine?.getCurrentStateName();
+    if (!this._enemyGlowNeedsWarmup || (!force && state !== GAME_STATES.PLAYING && state !== GAME_STATES.PRACTICE)) return;
+    Enemy.prewarmGlow();
+    this._enemyGlowNeedsWarmup = false;
+  }
+
   prepareScreenAssets(screen, payload = {}) {
     if (this._destroyed || !this.sceneAssets) return;
+    // Menu/story need no enemy textures. Prepare them before the first combat frame.
+    if (screen === GAME_STATES.PLAYING || screen === GAME_STATES.PRACTICE) this._warmEnemyGlow(true);
     if (screen !== GAME_STATES.PLAYING && screen !== GAME_STATES.PAUSE) {
       this._resources.clearTimeout(this._upgradeTimer);
       this._upgradeTimer = null;
       this.upgradePending = false;
     }
     this._assetLoad = this.sceneAssets.preload(screen, payload.startLevel || this.waveSystem.currentLevelIndex);
+    const generation = this.sceneAssets.generation;
+    this._assetLoad.then(() => {
+      if (!this._destroyed && generation === this.sceneAssets.generation) this.sceneAssets.scheduleNext(screen);
+    });
   }
 
   /** On-demand diagnostics; kept outside the render/update hot path. */
@@ -1637,7 +1664,7 @@ export class Game {
       return;
     }
     // Presentation budget only: keep hit silhouettes readable when many targets react together.
-    this.particleSystem.feedbackDensity = this.settings?.get('reducedEffects') ? 0.25 : this.enemies.length >= 8 ? 0.5 : 1;
+    this.particleSystem.feedbackDensity = this.motionReduced ? 0.25 : this.enemies.length >= 8 ? 0.5 : 1;
     this.metrics.activeSeconds = (this.metrics.activeSeconds || 0) + dt;
     // 1. Update Player with dynamic drawing stroke coordinates
     this.player.setDrawing(this.inputHandler.isDrawing, this.inputHandler.lastPoint);
@@ -2184,7 +2211,7 @@ export class Game {
     this._renderTutorialGuide(ctx);
 
     for (let i = 0; i < this.enemies.length; i++) {
-      this.enemies[i].render(ctx, true);
+      this.enemies[i].render(ctx, true, this.enemies.length >= 12);
     }
 
     // 5. Render Projectiles
@@ -2385,7 +2412,7 @@ export class Game {
     }
 
     // 6. Lightning Electric Sky Flash Overlay
-    if (this.lightningFlashTimer > 0 && !this.settings.get('reducedEffects')) {
+    if (this.lightningFlashTimer > 0 && !this.motionReduced) {
       ctx.save();
       const flashAlpha = Math.min(0.12, this.lightningFlashTimer * 0.6);
       ctx.fillStyle = `rgba(224, 242, 254, ${flashAlpha})`;
@@ -2394,7 +2421,7 @@ export class Game {
     }
 
     // 7. Frost Nova Ice Vignette Overlay
-    if (this.freezeOverlayTimer > 0 && !this.settings.get('reducedEffects')) {
+    if (this.freezeOverlayTimer > 0 && !this.motionReduced) {
       ctx.save();
       const frostAlpha = Math.min(0.16, this.freezeOverlayTimer * 0.22);
       if (!this._frostGrad || this._frostGradKey !== `${this.width}x${this.height}`) {
@@ -2526,7 +2553,7 @@ export class Game {
           this.hapticSystem.lightning();
         }
         this.lightningFlashTimer = 0.22;
-        if (this.backgroundRenderer && !this.settings.get('reducedEffects')) {
+        if (this.backgroundRenderer && !this.motionReduced) {
           this.backgroundRenderer.triggerLightning(0.25);
         }
         this.triggerShake(14, 0.45);

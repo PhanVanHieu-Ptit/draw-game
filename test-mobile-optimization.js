@@ -417,7 +417,7 @@ console.log('\n--- 6. Game integration (resize, tiers, background layer, auto-pa
   assert(scoreWrites === 2, 'updateScore writes when the visible number changes');
 
   let barWrites = 0;
-  const barStyle = { set width(v) { barWrites++; this._w = v; }, get width() { return this._w; } };
+  const barStyle = { set transform(v) { barWrites++; this._t = v; }, get transform() { return this._t; } };
   let classOps = 0;
   ui.comboBadge = { setAttribute: () => {}, classList: { add: () => { classOps++; }, remove: () => { classOps++; } } };
   ui.comboMult = { textContent: '' };
@@ -436,7 +436,7 @@ console.log('\n--- 6. Game integration (resize, tiers, background layer, auto-pa
   ui.updateCombo(3, 2, 0.4);
   assert(barWrites === 2, 'Combo bar updates when the visible percentage changes');
   ui.updateCombo(0, 1, 0);
-  assert(barStyle.width === '0%', 'Combo bar resets to 0% when the combo ends');
+  assert(barStyle.transform === 'scaleX(0)', 'Combo bar resets to zero when the combo ends');
 
   // --- mobile camera: wider world, fixed pixel budget and accurate touch input
   window.innerWidth = 390;

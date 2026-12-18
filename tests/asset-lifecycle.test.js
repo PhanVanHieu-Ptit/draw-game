@@ -159,4 +159,65 @@ await check('closing the clip releases its media decoder and revokes the Blob UR
   try{ui._releaseClipMedia();ui._releaseClipMedia();assert.equal(paused,1);assert.equal(unloaded,1);assert.equal(revoked,1);}
   finally{URL.revokeObjectURL=revoke;}
 });
+await check('explicit retry bypasses failed image/audio caches and never repeats successful downloads', async () => {
+  const progress = [], downloaded = [], cached = new Map(); let offline = true;
+  const player = { _spriteFailures: new Map(), releaseUnusedSprites() {},
+    async loadSpriteSheet(name) {
+      if (cached.has(name)) return cached.get(name);
+      if (this._spriteFailures.has(name)) return null;
+      downloaded.push(name);
+      if (offline && name.includes('png1')) { this._spriteFailures.set(name, Date.now()); return null; }
+      cached.set(name, {}); return cached.get(name);
+    } };
+  const audio = { _trackFailedAt: {}, setAssetScene() {}, async _loadAudioTrack(name) {
+    if (this._trackFailedAt[name]) return null;
+    downloaded.push(name);
+    if (offline) { this._trackFailedAt[name] = Date.now(); return null; }
+    return {};
+  } };
+  const assets = new SceneAssets(player, audio, p => progress.push(p));
+  await assets.preload('PRACTICE', 1);
+  assert.equal(progress.at(-1).failed, 2);
+  offline = false; await assets.retry();
+  assert.equal(progress.at(-1).failed, 0);
+  assert.equal(progress.at(-1).completed, 3);
+  assert.equal(downloaded.filter(n => n === 'level1-png-sprite.png').length, 1);
+  assert.equal(downloaded.filter(n => n === 'main').length, 2);
+  assets.dispose();
+});
+
+await check('speculative loading is idle, silent, and cancelled when its scene is left', async () => {
+  const saved = Object.fromEntries(['setTimeout', 'clearTimeout', 'requestIdleCallback', 'cancelIdleCallback', 'document', 'navigator']
+    .map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  const timers = new Map(), idle = new Map(), images = [], audioLoads = []; let id = 0;
+  try {
+    globalThis.setTimeout = fn => { timers.set(++id, fn); return id; };
+    globalThis.clearTimeout = key => timers.delete(key);
+    globalThis.requestIdleCallback = fn => { idle.set(++id, fn); return id; };
+    globalThis.cancelIdleCallback = key => idle.delete(key);
+    globalThis.document = { hidden: false };
+    Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { connection: { saveData: false } } });
+    const player = { releaseUnusedSprites() {}, loadSpriteSheet: async name => { images.push(name); return {}; } };
+    const audio = { ctx: { state: 'running' }, setAssetScene() {}, preloadAudio: names => audioLoads.push(...names) };
+    const assets = new SceneAssets(player, audio);
+    await assets.preload('MENU'); images.length = 0;
+    assets.scheduleNext('MENU');
+    assert.equal(images.length, 0); assert.equal(audioLoads.length, 0);
+    const timer = [...timers.values()][0]; timers.clear(); timer();
+    const stale = [...idle.values()][0];
+    await assets.preload('MENU'); images.length = 0;
+    assert.equal(idle.size, 0); stale();
+    assert.equal(images.length, 0); assert.equal(audioLoads.length, 0);
+    assets.scheduleNext('MENU'); [...timers.values()][0](); [...idle.values()][0]();
+    assert.deepEqual(images, ['level1-png-sprite.png']); assert.deepEqual(audioLoads, ['main']);
+    assets.cancelPrefetch();
+    navigator.connection.saveData = true;
+    const count = timers.size; assets.scheduleNext('MENU'); assert.equal(timers.size, count);
+    assets.dispose();
+  } finally {
+    for (const [key, descriptor] of Object.entries(saved)) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key];
+    }
+  }
+});
 console.log(`Asset Lifecycle Tests: ${checks} Passed, 0 Failed`);

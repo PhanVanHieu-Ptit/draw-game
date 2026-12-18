@@ -351,6 +351,27 @@ console.log('\n--- 6. Game feeds quality tier and DPR into the glow sprites ---'
   assert(Enemy.setPixelRatio(game.dpr) === false, 'Game already told the glow sprites about its DPR');
 }
 
+{
+  const enemy = makeEnemy('REGULAR');
+  const full = makeRecordingCtx(), crowd = makeRecordingCtx();
+  enemy._renderFace(full, enemy.radius, false, false);
+  enemy._renderFace(crowd, enemy.radius, false, false, true);
+  assert(crowd.stats.ops < full.stats.ops, 'Crowds use fewer face draw calls while retaining visible eyes and fangs');
+  const hit = makeRecordingCtx(), crowdedHit = makeRecordingCtx();
+  enemy._renderFace(hit, enemy.radius, true, true);
+  enemy._renderFace(crowdedHit, enemy.radius, true, true, true);
+  assert(hit.stats.ops === crowdedHit.stats.ops, 'Crowd budget preserves full hit expressions');
+  const boss = makeEnemy('BOSS_LIBRARIAN');
+  const bossFull = makeRecordingCtx(), bossCrowd = makeRecordingCtx();
+  boss._renderFace(bossFull, boss.radius, false, false);
+  boss._renderFace(bossCrowd, boss.radius, false, false, true);
+  assert(bossFull.stats.ops === bossCrowd.stats.ops, 'Boss face detail survives a crowded arena');
+  let runes = 0;
+  enemy._renderSymbols = () => { runes++; };
+  enemy.render(makeRecordingCtx(), false, true);
+  assert(runes === 1, 'Crowd detail never removes the required rune overlay');
+}
+
 console.log('\n========================================');
 console.log(`Enemy Render Performance Tests: ${passed} Passed, ${failed} Failed`);
 console.log('========================================\n');

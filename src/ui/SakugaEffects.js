@@ -65,8 +65,8 @@ export class SakugaEffects {
     if (this.reduced || !(event.target instanceof HTMLInputElement)) return;
     const input = event.target;
     if (!input.matches('input[type="checkbox"], input[type="range"]')) return;
-    this.spring(input, .4);
     const rect = input.getBoundingClientRect();
+    this.spring(input, .4);
     if (input.type === 'range') {
       const fraction = Math.max(0, Math.min(1, (Number(input.value) - Number(input.min || 0)) / (Number(input.max || 100) - Number(input.min || 0) || 1)));
       this.burst({ x: rect.x + 12 + fraction * Math.max(0, rect.width - 24), y: rect.y, width: 0, height: rect.height }, 'spark');

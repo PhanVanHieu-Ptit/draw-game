@@ -1,0 +1,980 @@
+{
+  "ok": true,
+  "samples": [
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "trial": 1,
+      "startup": {
+        "readyMs": 387.40000000596046,
+        "assetReadyMs": 481.29999999701977,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.70000000298023,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": false,
+          "action": false
+        },
+        "assetReadyMs": 1704.0999999940395,
+        "coldCast": {
+          "scheduleMs": 3,
+          "kinds": [
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0.09999999403953552,
+          "p95": 0.20000000298023224
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "active": 100
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.70000000298023,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 1105.2999999970198,
+            "bytes": 728802
+          },
+          {
+            "name": "/audio/initial.mp3",
+            "durationMs": 40.599999994039536,
+            "bytes": 0
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 699.9000000059605,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 461,
+            "bytes": 415960
+          }
+        ]
+      }
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "trial": 1,
+      "startup": {
+        "readyMs": 358.59999999403954,
+        "assetReadyMs": 447.20000000298023,
+        "firstPaint": 296,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.1000000089407,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": true,
+          "action": true
+        },
+        "assetReadyMs": 531,
+        "coldCast": {
+          "scheduleMs": 0.09999999403953552,
+          "kinds": [
+            "buffer"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0.10000000894069672,
+          "p95": 0.20000000298023224
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "created": 124,
+          "stolen": 52,
+          "peak": 48,
+          "active": 48,
+          "maxVoices": 48,
+          "contextState": "running",
+          "baseLatencyMs": 5.333333333333333,
+          "outputLatencyMs": 24
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.1000000089407,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 771.7999999970198,
+            "bytes": 728802
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 372,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 460.70000000298023,
+            "bytes": 415960
+          }
+        ]
+      }
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "trial": 2,
+      "startup": {
+        "readyMs": 375.90000000596046,
+        "assetReadyMs": 464,
+        "firstPaint": 312,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 84,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": true,
+          "action": true
+        },
+        "assetReadyMs": 528.7999999970198,
+        "coldCast": {
+          "scheduleMs": 0.09999999403953552,
+          "kinds": [
+            "buffer"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0.19999998807907104,
+          "p95": 0.20000000298023224
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "created": 124,
+          "stolen": 52,
+          "peak": 48,
+          "active": 48,
+          "maxVoices": 48,
+          "contextState": "running",
+          "baseLatencyMs": 5.333333333333333,
+          "outputLatencyMs": 24
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 84,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 772.8999999910593,
+            "bytes": 728802
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 373.59999999403954,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 459.1000000089407,
+            "bytes": 415960
+          }
+        ]
+      }
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "trial": 2,
+      "startup": {
+        "readyMs": 374.09999999403954,
+        "assetReadyMs": 458.90000000596046,
+        "firstPaint": 404,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 81.90000000596046,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": false,
+          "action": false
+        },
+        "assetReadyMs": 1703.2999999970198,
+        "coldCast": {
+          "scheduleMs": 1.5,
+          "kinds": [
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0.10000000894069672,
+          "p95": 0.20000000298023224
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "active": 100
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 81.90000000596046,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 1100.2000000029802,
+            "bytes": 728802
+          },
+          {
+            "name": "/audio/initial.mp3",
+            "durationMs": 35.5,
+            "bytes": 0
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 700.5999999940395,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 461.70000000298023,
+            "bytes": 415960
+          }
+        ]
+      }
+    },
+    {
+      "variant": "before",
+      "profile": "desktop",
+      "trial": 3,
+      "startup": {
+        "readyMs": 372,
+        "assetReadyMs": 456.30000001192093,
+        "firstPaint": 404,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 81,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": false,
+          "action": false
+        },
+        "assetReadyMs": 1704.2999999970198,
+        "coldCast": {
+          "scheduleMs": 1.5,
+          "kinds": [
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0.09999999403953552,
+          "p95": 0.10000000894069672
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "active": 100
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 81,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 1100.7000000029802,
+            "bytes": 728802
+          },
+          {
+            "name": "/audio/initial.mp3",
+            "durationMs": 34,
+            "bytes": 0
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 698.6000000089407,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 461.3999999910593,
+            "bytes": 415960
+          }
+        ]
+      }
+    },
+    {
+      "variant": "after",
+      "profile": "desktop",
+      "trial": 3,
+      "startup": {
+        "readyMs": 359.30000001192093,
+        "assetReadyMs": 441.30000001192093,
+        "firstPaint": 296,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 79.69999998807907,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": true,
+          "action": true
+        },
+        "assetReadyMs": 527.4000000059605,
+        "coldCast": {
+          "scheduleMs": 0.10000000894069672,
+          "kinds": [
+            "buffer"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0.10000000894069672,
+          "p95": 0.20000000298023224
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "created": 124,
+          "stolen": 52,
+          "peak": 48,
+          "active": 48,
+          "maxVoices": 48,
+          "contextState": "running",
+          "baseLatencyMs": 5.333333333333333,
+          "outputLatencyMs": 24
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 79.69999998807907,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 771.7000000029802,
+            "bytes": 728802
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 373.09999999403954,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 460.6000000089407,
+            "bytes": 415960
+          }
+        ]
+      }
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "trial": 1,
+      "startup": {
+        "readyMs": 547.6999999880791,
+        "assetReadyMs": 638.1999999880791,
+        "firstPaint": 580,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 82.90000000596046,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": false,
+          "action": false
+        },
+        "assetReadyMs": 1714.5,
+        "coldCast": {
+          "scheduleMs": 4.200000002980232,
+          "kinds": [
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0,
+          "p95": 0.20000000298023224
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "active": 100
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 82.90000000596046,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 1117.2999999970198,
+            "bytes": 728802
+          },
+          {
+            "name": "/audio/initial.mp3",
+            "durationMs": 86.1000000089407,
+            "bytes": 0
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 709.2999999970198,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 462.20000000298023,
+            "bytes": 415960
+          }
+        ]
+      }
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "trial": 1,
+      "startup": {
+        "readyMs": 559.0999999940395,
+        "assetReadyMs": 649.5999999940395,
+        "firstPaint": 312,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.20000000298023,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": true,
+          "action": true
+        },
+        "assetReadyMs": 523.8000000119209,
+        "coldCast": {
+          "scheduleMs": 0.4000000059604645,
+          "kinds": [
+            "buffer"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0.10000000894069672,
+          "p95": 0.29999999701976776
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "created": 124,
+          "stolen": 52,
+          "peak": 48,
+          "active": 48,
+          "maxVoices": 48,
+          "contextState": "running",
+          "baseLatencyMs": 5.333333333333333,
+          "outputLatencyMs": 24
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.20000000298023,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 772.2999999970198,
+            "bytes": 728802
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 372,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 462.29999999701977,
+            "bytes": 415960
+          }
+        ]
+      }
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "trial": 2,
+      "startup": {
+        "readyMs": 550.1000000089407,
+        "assetReadyMs": 643.7000000029802,
+        "firstPaint": 324,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.3999999910593,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": true,
+          "action": true
+        },
+        "assetReadyMs": 524,
+        "coldCast": {
+          "scheduleMs": 0.09999999403953552,
+          "kinds": [
+            "buffer"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0.09999999403953552,
+          "p95": 0.4000000059604645
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "created": 124,
+          "stolen": 52,
+          "peak": 48,
+          "active": 48,
+          "maxVoices": 48,
+          "contextState": "running",
+          "baseLatencyMs": 5.333333333333333,
+          "outputLatencyMs": 24
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.3999999910593,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 772,
+            "bytes": 728802
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 369.79999999701977,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 463.70000000298023,
+            "bytes": 415960
+          }
+        ]
+      }
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "trial": 2,
+      "startup": {
+        "readyMs": 536.2999999970198,
+        "assetReadyMs": 629.0999999940395,
+        "firstPaint": 584,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 82.09999999403954,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": false,
+          "action": false
+        },
+        "assetReadyMs": 1712.5,
+        "coldCast": {
+          "scheduleMs": 4.0999999940395355,
+          "kinds": [
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0,
+          "p95": 0.20000000298023224
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "active": 100
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 82.09999999403954,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 1117.5,
+            "bytes": 728802
+          },
+          {
+            "name": "/audio/initial.mp3",
+            "durationMs": 84.1000000089407,
+            "bytes": 0
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 710.2000000029802,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 462,
+            "bytes": 415960
+          }
+        ]
+      }
+    },
+    {
+      "variant": "before",
+      "profile": "mobile",
+      "trial": 3,
+      "startup": {
+        "readyMs": 550.9000000059605,
+        "assetReadyMs": 644.9000000059605,
+        "firstPaint": 588,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.5,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": false,
+          "action": false
+        },
+        "assetReadyMs": 1712.3999999910593,
+        "coldCast": {
+          "scheduleMs": 3.7999999970197678,
+          "kinds": [
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator",
+            "oscillator"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0.10000000894069672,
+          "p95": 0.5
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "active": 100
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.5,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 1119.7000000029802,
+            "bytes": 728802
+          },
+          {
+            "name": "/audio/initial.mp3",
+            "durationMs": 89.59999999403954,
+            "bytes": 0
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 710.7999999970198,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 462.29999999701977,
+            "bytes": 415960
+          }
+        ]
+      }
+    },
+    {
+      "variant": "after",
+      "profile": "mobile",
+      "trial": 3,
+      "startup": {
+        "readyMs": 557.7000000029802,
+        "assetReadyMs": 648.7000000029802,
+        "firstPaint": 312,
+        "assets": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.90000000596046,
+            "bytes": 37973
+          }
+        ]
+      },
+      "transition": {
+        "prefetched": {
+          "main": true,
+          "action": true
+        },
+        "assetReadyMs": 525.2999999970198,
+        "coldCast": {
+          "scheduleMs": 0.20000000298023224,
+          "kinds": [
+            "buffer"
+          ]
+        },
+        "unlocked": "running",
+        "warmCast": {
+          "n": 20,
+          "p50": 0.09999999403953552,
+          "p95": 0.7000000029802322
+        },
+        "baseLatencyMs": 5.333333333333333,
+        "outputLatencyMs": 24,
+        "burst": {
+          "created": 124,
+          "stolen": 52,
+          "peak": 48,
+          "active": 48,
+          "maxVoices": 48,
+          "contextState": "running",
+          "baseLatencyMs": 5.333333333333333,
+          "outputLatencyMs": 24
+        },
+        "errors": [],
+        "resources": [
+          {
+            "name": "/assets/level1-png1-sprite.png",
+            "durationMs": 83.90000000596046,
+            "bytes": 37973
+          },
+          {
+            "name": "/audio/main.mp3",
+            "durationMs": 772.8999999910593,
+            "bytes": 728802
+          },
+          {
+            "name": "/assets/level1-png-sprite.png",
+            "durationMs": 373.70000000298023,
+            "bytes": 328599
+          },
+          {
+            "name": "/audio/end.mp3",
+            "durationMs": 463.3999999910593,
+            "bytes": 415960
+          }
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "blocked autoplay never queues combat SFX",
+      "autoplay": [
+        {
+          "variant": "before",
+          "state": "suspended",
+          "queuedStarts": 5
+        },
+        {
+          "variant": "after",
+          "state": "suspended",
+          "queuedStarts": 0
+        }
+      ]
+    },
+    {
+      "name": "broken image can be retried without waiting for the negative cache",
+      "failure": {
+        "visible": true,
+        "retry": true,
+        "failed": 1
+      },
+      "recovered": {
+        "failed": 0,
+        "hidden": true,
+        "sprite": true
+      }
+    },
+    {
+      "name": "mute and master volume survive reload",
+      "settings": {
+        "muted": true,
+        "volume": 0.18400000000000002
+      }
+    },
+    {
+      "name": "OS reduced motion reaches canvas and CSS",
+      "motion": {
+        "reduced": true,
+        "css": "true"
+      }
+    },
+    {
+      "name": "live OS changes update canvas without overwriting saved preferences",
+      "liveMotion": {
+        "reduced": false,
+        "css": "false",
+        "errors": []
+      }
+    },
+    {
+      "name": "failed audio sheets can be retried immediately",
+      "failure": {
+        "failed": 2,
+        "retry": true
+      },
+      "recovered": {
+        "failed": 0,
+        "main": true,
+        "end": true
+      }
+    },
+    {
+      "name": "file standalone renders and plays procedural audio without local asset fetches",
+      "offline": {
+        "failed": 0,
+        "voices": 5,
+        "state": "running",
+        "localFetches": 0,
+        "errors": []
+      }
+    }
+  ],
+  "limitations": [
+    "Headless Chrome on one host. Mobile uses touch/viewport/DPR and 4x CPU throttling, not a physical phone.",
+    "Cold cache; 40ms network latency, 1,000,000 bytes/s download; Google Fonts is stubbed by the harness.",
+    "Audio latency is JS call to first source.start(), plus separately reported browser base/output latency. No microphone or physical speaker measurement.",
+    "Startup is navigation to game exposed and running. Asset-ready includes transfer and decode; warm transition excludes earlier speculative downloads.",
+    "This Chrome CDP media override changes matches without emitting a change event. Live OS-change handling is checked by dispatching change on the actual MediaQueryList after the override."
+  ],
+  "meta": {
+    "date": "2026-12-17T00:20:53.516Z",
+    "chrome": "Chrome/159.0.8154.107",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "node": "v22.22.3",
+    "os": "Darwin 24.6.0 arm64",
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memGB": 32,
+    "gpu": {
+      "devices": [
+        "Google Inc. (Apple) ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 15.7.4 (Build 24G517))"
+      ],
+      "featureStatus": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "skia_graphite": "enabled_on",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      }
+    },
+    "headless": true
+  }
+}
