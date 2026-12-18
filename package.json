@@ -30,6 +30,7 @@
     "perf:browser": "node scripts/perf-bench.mjs --root dist --file arcane-paws-standalone.html",
     "perf:quality": "node scripts/bench-game-loop.mjs --root dist --tiers high,medium,low --scenarios particles",
     "perf:loop": "node scripts/bench-game-loop.mjs --root dist",
+    "perf:media": "node scripts/bench-media-loading.mjs --root dist",
     "perf:combat": "node scripts/bench-combat.mjs --root dist",
     "perf:background-worker": "node scripts/bench-background-worker.mjs",
     "test:quality:browser": "node scripts/validate-adaptive-quality.mjs --root dist",

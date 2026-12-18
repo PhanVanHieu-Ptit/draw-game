@@ -163,7 +163,7 @@ export class GameplayHUD {
       if (this.cache.get('boss-width') !== pct) {
         this.cache.set('boss-width', pct);
         const fill = this.node('boss-fill');
-        if (fill) fill.style.width = `${pct}%`;
+        if (fill) fill.style.transform = `scaleX(${pct / 100})`;
       }
     }
 

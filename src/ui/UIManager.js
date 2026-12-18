@@ -212,13 +212,25 @@ export class UIManager {
       node.className = 'asset-progress';
       node.setAttribute('role', 'status');
       node.setAttribute('aria-live', 'polite');
+      const label = document.createElement('span');
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = 'Thử lại';
+      retry.hidden = true;
+      node.append(label, retry);
+      this.resources.listen(retry, 'click', () => this.game.sceneAssets.retry());
+      this._assetLabel = label;
+      this._assetRetry = retry;
       document.body.appendChild(node);
       this._assetProgress = node;
       this.resources.add(() => { node.remove(); this._assetProgress = null; });
     }
     const node = this._assetProgress;
-    node.hidden = completed >= total;
-    node.textContent = `Đang tải tài nguyên: ${completed}/${total}${failed ? ` (${failed} không khả dụng)` : ''}`;
+    const busy = completed < total;
+    node.hidden = !busy && !failed;
+    this._assetLabel.textContent = busy ? `Đang tải tài nguyên: ${completed}/${total}`
+      : 'Một số hình ảnh hoặc âm thanh chưa tải được. Bạn vẫn có thể chơi.';
+    this._assetRetry.hidden = busy || !failed;
     node.setAttribute('aria-busy', String(completed < total));
   }
 
@@ -1099,7 +1111,7 @@ export class UIManager {
       });
     }
 
-    StoryCanvasRenderer.renderSlide(this.storyCanvas, index, this.game.settings.get('reducedEffects') ? 0 : performance.now() / 1000);
+    StoryCanvasRenderer.renderSlide(this.storyCanvas, index, (this.game.motionReduced ?? this.game.settings.get('reducedEffects')) ? 0 : performance.now() / 1000);
   }
 
   showStoryChapter(chapNum) {
@@ -1139,7 +1151,7 @@ export class UIManager {
 
     this._updateStoryPills('chapter', chapNum);
 
-    StoryCanvasRenderer.renderSlide(this.storyCanvas, chapter.slideIndex, this.game.settings.get('reducedEffects') ? 0 : performance.now() / 1000);
+    StoryCanvasRenderer.renderSlide(this.storyCanvas, chapter.slideIndex, (this.game.motionReduced ?? this.game.settings.get('reducedEffects')) ? 0 : performance.now() / 1000);
   }
 
   showStoryVictorySlide(index) {
@@ -1169,7 +1181,7 @@ export class UIManager {
 
     this._updateStoryPills('victory');
 
-    StoryCanvasRenderer.renderVictory(this.storyCanvas, this.game.settings.get('reducedEffects') ? 0 : performance.now() / 1000);
+    StoryCanvasRenderer.renderVictory(this.storyCanvas, (this.game.motionReduced ?? this.game.settings.get('reducedEffects')) ? 0 : performance.now() / 1000);
   }
 
   /** The true ending: three slides, unlocked by keeping every pledge */
@@ -1201,7 +1213,7 @@ export class UIManager {
 
     this._updateStoryPills('trueEnding');
 
-    StoryCanvasRenderer.renderEnding(this.storyCanvas, index, this.game.settings.get('reducedEffects') ? 0 : performance.now() / 1000);
+    StoryCanvasRenderer.renderEnding(this.storyCanvas, index, (this.game.motionReduced ?? this.game.settings.get('reducedEffects')) ? 0 : performance.now() / 1000);
   }
 
   _setStoryDots(index) {
@@ -1288,7 +1300,7 @@ export class UIManager {
     const tick = () => {
       this._storyAnimHandle = null;
       if (this._destroyed || !this._storySceneActive || document.hidden) return;
-      const reduced = this.game.settings.get('reducedEffects');
+      const reduced = (this.game.motionReduced ?? this.game.settings.get('reducedEffects'));
       const time = reduced ? 0 : performance.now() / 1000;
       if (this.currentRenderSlideIndex === 'victory') {
         StoryCanvasRenderer.renderVictory(this.storyCanvas, time);
@@ -1320,7 +1332,7 @@ export class UIManager {
     const tick = () => {
       this._victoryAnimHandle = null;
       if (this._destroyed || !this._victorySceneActive || document.hidden) return;
-      const reduced = this.game.settings.get('reducedEffects');
+      const reduced = (this.game.motionReduced ?? this.game.settings.get('reducedEffects'));
       const time = reduced ? 0 : performance.now() / 1000;
       StoryCanvasRenderer.renderVictory(this.victoryCanvas, time);
       if (!reduced) this._victoryAnimHandle = requestAnimationFrame(tick);
@@ -1677,10 +1689,10 @@ export class UIManager {
         this._comboLabel = label;
       }
       if (this.comboBar) {
-        // Quantise to whole percent: sub-pixel width changes are invisible but still cost a style recalc
+        // Fixed box + scale keeps this per-frame meter out of layout.
         const pct = Math.max(0, Math.round(decayProgress * 100));
         if (pct !== this._comboPct) {
-          this.comboBar.style.width = `${pct}%`;
+          this.comboBar.style.transform = `scaleX(${pct / 100})`;
           this.comboBar.style.backgroundColor = pct <= 25 ? '#f59e0b' : '';
           this.comboBadge.setAttribute('aria-label', `${count} combo, ${pct}% thời gian còn lại`);
           this._comboPct = pct;
@@ -1691,7 +1703,7 @@ export class UIManager {
       this._comboActive = false;
       this._comboLabel = '';
       if (this.comboBar) {
-        this.comboBar.style.width = '0%';
+        this.comboBar.style.transform = 'scaleX(0)';
       }
       this._comboPct = 0;
       if (this.comboMult) this.comboMult.textContent = '×1 · 0 COMBO';

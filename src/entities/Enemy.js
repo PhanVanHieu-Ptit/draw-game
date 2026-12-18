@@ -1211,7 +1211,7 @@ export class Enemy extends Entity {
    * Synchronized to entity's delta-time driven clock for jitter-free 60Hz/120Hz/144Hz displays
    * @param {CanvasRenderingContext2D} ctx 
    */
-  render(ctx, deferRunes = false) {
+  render(ctx, deferRunes = false, crowded = false) {
     if (this.isDead) return;
     ctx.save();
 
@@ -1221,7 +1221,7 @@ export class Enemy extends Entity {
 
     // Heart ghost blinking fade when expiring
     if (isHeart && this.heartLifetime < 3.5) {
-      const blink = Math.sin(this.time * 12) * 0.35 + 0.65;
+      const blink = Enemy.reducedMotion ? 1 : Math.sin(this.time * 12) * 0.35 + 0.65;
       ctx.globalAlpha = Math.max(0.2, Math.min(1.0, blink * (this.heartLifetime / 3.5)));
     }
 
@@ -1982,7 +1982,7 @@ export class Enemy extends Entity {
       }
 
       // 4. Thematic Minion details matching the 5 Stages
-      if (!isAnyBoss && !isHeart && !this.isFreezeGhost && !this.isBlastGhost) {
+      if (!crowded && !isAnyBoss && !isHeart && !this.isFreezeGhost && !this.isBlastGhost) {
         if (this.type === 'SPEEDSTER') {
           // Speedster phantom dart: aerodynamic wind stream lines
           ctx.strokeStyle = '#f472b6';
@@ -2052,7 +2052,7 @@ export class Enemy extends Entity {
     }
 
     // 4. Ghost Face & Expressions (Normal eyes/mouth vs Hit scared scream & sweat drop)
-    this._renderFace(ctx, r, isHit, isScared);
+    this._renderFace(ctx, r, isHit, isScared, crowded);
 
     ctx.restore();
 
@@ -2078,7 +2078,7 @@ export class Enemy extends Entity {
   /**
    * Render dynamic facial expressions: menacing spooky gaze with sharp fangs vs hit shocked screaming face
    */
-  _renderFace(ctx, r, isHit, isScared) {
+  _renderFace(ctx, r, isHit, isScared, crowded = false) {
     ctx.save();
 
     const isHeart = this.isHeartGhost || (this.symbolQueue && this.symbolQueue.includes('heart'));
@@ -2199,6 +2199,36 @@ export class Enemy extends Entity {
       glowBlur = 9;
     }
 
+    // Crowd detail budget: keep archetype colours, gaze, slanted eyes and fangs.
+    // Bosses, power-ups and hit reactions retain their full face; rune overlays are unchanged.
+    if (crowded && !isAnyBoss && !isScared) {
+      ctx.fillStyle = scleraColor;
+      ctx.beginPath();
+      ctx.ellipse(-eyeOffsetX, eyeOffsetY, eyeRadiusX, eyeRadiusY, eyeSlant, 0, Math.PI * 2);
+      ctx.ellipse(eyeOffsetX, eyeOffsetY, eyeRadiusX, eyeRadiusY, -eyeSlant, 0, Math.PI * 2);
+      ctx.fill();
+      const px = Math.cos(angleToPlayer) * eyeRadiusX * .32;
+      const py = Math.sin(angleToPlayer) * eyeRadiusY * .28;
+      ctx.fillStyle = pupilColor;
+      ctx.beginPath();
+      ctx.ellipse(-eyeOffsetX + px, eyeOffsetY + py, eyeRadiusX * .32, eyeRadiusY * .82, 0, 0, Math.PI * 2);
+      ctx.ellipse(eyeOffsetX + px, eyeOffsetY + py, eyeRadiusX * .32, eyeRadiusY * .82, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#05020a';
+      ctx.beginPath();
+      ctx.ellipse(0, r * .3, r * .3, r * .13, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      for (const sign of [-1, 1]) {
+        const x = sign * r * .16;
+        ctx.moveTo(x - 2, r * .24); ctx.lineTo(x + 2, r * .24); ctx.lineTo(x, r * .36); ctx.closePath();
+      }
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
     // --- Left Eye ---
     ctx.save();
     ctx.translate(-eyeOffsetX, eyeOffsetY);
@@ -2220,8 +2250,8 @@ export class Enemy extends Entity {
 
     // Pupil
     if (isScared) {
-      const tremX = Math.sin(this.time * 26) * 1.5;
-      const tremY = Math.cos(this.time * 22) * 1.5;
+      const tremX = Enemy.reducedMotion ? 0 : Math.sin(this.time * 26) * 1.5;
+      const tremY = Enemy.reducedMotion ? 0 : Math.cos(this.time * 22) * 1.5;
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
       ctx.arc(tremX, tremY, Math.max(1.5, r * 0.07), 0, Math.PI * 2);
@@ -2291,8 +2321,8 @@ export class Enemy extends Entity {
 
     // Pupil
     if (isScared) {
-      const tremX = Math.sin(this.time * 26 + 1) * 1.5;
-      const tremY = Math.cos(this.time * 22 + 1) * 1.5;
+      const tremX = Enemy.reducedMotion ? 0 : Math.sin(this.time * 26 + 1) * 1.5;
+      const tremY = Enemy.reducedMotion ? 0 : Math.cos(this.time * 22 + 1) * 1.5;
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
       ctx.arc(tremX, tremY, Math.max(1.5, r * 0.07), 0, Math.PI * 2);
@@ -2453,7 +2483,7 @@ export class Enemy extends Entity {
       }
     } else {
       // Horrified screaming gaping mouth cavity
-      const screamWobble = Math.sin(this.time * 20) * 1.5;
+      const screamWobble = Enemy.reducedMotion ? 0 : Math.sin(this.time * 20) * 1.5;
       ctx.fillStyle = '#05020a';
       ctx.beginPath();
       ctx.ellipse(0, my + 4, mw * 0.65 + screamWobble, mh * 1.35 - screamWobble, 0, 0, Math.PI * 2);
@@ -2489,7 +2519,7 @@ export class Enemy extends Entity {
       ctx.fill();
 
       // Distress cartoon ectoplasm/sweat drop beside temple
-      const dropY = -r * 0.38 + Math.sin(this.time * 12) * 2.5;
+      const dropY = -r * 0.38 + (Enemy.reducedMotion ? 0 : Math.sin(this.time * 12) * 2.5);
       ctx.fillStyle = '#38bdf8';
       if (!lite) {
         ctx.shadowColor = '#0284c7';

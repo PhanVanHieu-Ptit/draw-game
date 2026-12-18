@@ -182,6 +182,11 @@ export class SoundSystem {
     /** True while the audio thread is stopped because the page is hidden */
     this._suspendedForHidden = false;
     this._currentOneShots = [];
+    // AudioScheduledSourceNodes are single-use; share decoded buffers and buses, bound live sources.
+    this._voices = new Set();
+    this.maxVoices = 48;
+    this._voiceStats = { created: 0, stolen: 0, peak: 0 };
+    this._cueGeneration = 0;
 
     // Real domestic cat recording buffer
     this._realCatBuffer = null;
@@ -242,7 +247,7 @@ export class SoundSystem {
   init() {
     if (this._destroyed) return null;
     if (this.ctx) {
-      if (this.ctx.state === 'suspended' && !this._suspendedForHidden) {
+      if ((this.ctx.state === 'suspended' || this.ctx.state === 'interrupted') && !this._suspendedForHidden) {
         this.ctx.resume().catch(() => {});
       }
       return this.ctx;
@@ -255,7 +260,7 @@ export class SoundSystem {
     }
 
     try {
-      this.ctx = new AudioContextClass();
+      this.ctx = new AudioContextClass({ latencyHint: 'interactive' });
 
       // Master Dynamics Compressor: prevents digital clipping/distortion when multiple SFX overlap
       this.compressor = this.ctx.createDynamicsCompressor();
@@ -291,16 +296,16 @@ export class SoundSystem {
       // Preload audio immediately without waiting for user gesture
       this.preloadAudio();
 
-      if (this.ctx.state === 'suspended') {
+      if (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted') {
         this.ctx.resume().then(() => {
-          this._unlocked = true;
+          this._didUnlock();
           this.preloadAudio();
           if (this.isBGMPlaying && !this.isBGMPaused) {
             this.resumeBGM();
           }
         }).catch(() => {});
       } else {
-        this._unlocked = true;
+        this._didUnlock();
         this.preloadAudio();
       }
     } catch (err) {
@@ -326,15 +331,55 @@ export class SoundSystem {
 
     if (!this.ctx) return false;
 
-    if (this.ctx.state === 'suspended') {
+    if (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted') {
       this.ctx.resume().then(() => {
-        this._unlocked = true;
+        this._didUnlock();
       }).catch(() => {});
-      // In Web Audio API, nodes scheduled on a suspended context are buffered
-      // and begin playing automatically as soon as the context transitions to 'running'.
+      // Never queue stale combat cues behind an autoplay prompt.
+      return this.ctx.state === 'running';
     }
 
-    return true;
+    return this.ctx.state === 'running';
+  }
+
+  _didUnlock() {
+    if (this._destroyed || this._suspendedForHidden || this.ctx?.state !== 'running') return;
+    this._unlocked = true;
+    if (this._unlockHandler && typeof window !== 'undefined') {
+      for (const type of ['pointerdown', 'mousedown', 'touchstart', 'keydown']) {
+        window.removeEventListener?.(type, this._unlockHandler, { capture: true });
+      }
+      this._unlockHandler = null;
+    }
+  }
+
+  /** Bound both sprite and procedural SFX, including scheduled voices. Music/drawing have fixed budgets. */
+  _createVoice(kind = 'oscillator') {
+    while (this._voices.size >= this.maxVoices) {
+      const oldest = this._voices.values().next().value;
+      try { oldest.stop(0); } catch { /* already ended */ }
+      oldest.onended?.();
+      this._releaseVoice(oldest);
+      this._voiceStats.stolen++;
+    }
+    const source = kind === 'buffer' ? this.ctx.createBufferSource() : this.ctx.createOscillator();
+    this._voices.add(source);
+    this._voiceStats.created++;
+    this._voiceStats.peak = Math.max(this._voiceStats.peak, this._voices.size);
+    source.addEventListener?.('ended', () => this._releaseVoice(source), { once: true });
+    return source;
+  }
+
+  _releaseVoice(source) {
+    this._voices.delete(source);
+    try { source.disconnect(); } catch { /* closed context */ }
+  }
+
+  getAudioStats() {
+    return { ...this._voiceStats, active: this._voices.size, maxVoices: this.maxVoices,
+      contextState: this.ctx?.state || 'uninitialized',
+      baseLatencyMs: this.ctx?.baseLatency != null ? this.ctx.baseLatency * 1000 : null,
+      outputLatencyMs: this.ctx?.outputLatency != null ? this.ctx.outputLatency * 1000 : null };
   }
 
   /**
@@ -350,24 +395,17 @@ export class SoundSystem {
       if (this._destroyed) return;
       if (!this.ctx) {
         this.init();
-      } else if (this.ctx.state === 'suspended') {
+      } else if (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted') {
         this.ctx.resume().then(() => {
-          this._unlocked = true;
+          this._didUnlock();
           this.preloadAudio();
           if (this.isBGMPlaying && !this.isBGMPaused) {
             this.resumeBGM();
           }
         }).catch(() => {});
       } else {
-        this._unlocked = true;
+        this._didUnlock();
         this.preloadAudio();
-      }
-
-      if (this._unlocked && this.ctx && this.ctx.state === 'running') {
-        // Clean up listeners once unlocked
-        unlockEvents.forEach(evt => {
-          window.removeEventListener(evt, this._unlockHandler, { capture: true });
-        });
       }
     };
 
@@ -410,7 +448,7 @@ export class SoundSystem {
     const ctx = this.init();
     if (ctx && ctx.state === 'suspended') {
       await ctx.resume();
-      this._unlocked = true;
+      this._didUnlock();
     }
     return ctx ? ctx.state : 'unsupported';
   }
@@ -547,12 +585,25 @@ export class SoundSystem {
    * Cut off the one-shot sounds that are still playing (fanfares, jingles). Music is left to pauseBGM/stopBGM.
    */
   stopOneShots() {
+    this._cueGeneration++;
     const playing = this._currentOneShots.slice();
     this._currentOneShots.length = 0;
     for (const src of playing) {
       try { src.stop(0); } catch (e) { /* already finished */ }
       src.onended?.();
     }
+    for (const source of this._voices) {
+      try { source.stop(0); } catch { /* already finished */ }
+      source.onended?.();
+      this._releaseVoice(source);
+    }
+  }
+
+  _scheduleCue(callback, delay) {
+    const generation = this._cueGeneration;
+    return this.resources.timeout(() => {
+      if (generation === this._cueGeneration) callback();
+    }, delay);
   }
 
   /* -------------------------------------------------------------------------
@@ -737,7 +788,7 @@ export class SoundSystem {
     const now = ctx.currentTime;
 
     // --- Layer A: Crisp Arcane Snap Transient ("Tiếng nổ phép thuật giòn") ---
-    const snapOsc = ctx.createOscillator();
+    const snapOsc = this._createVoice();
     const snapGain = ctx.createGain();
     const snapFilter = ctx.createBiquadFilter();
 
@@ -780,7 +831,7 @@ export class SoundSystem {
     }
 
     chimePitches.forEach((freq, idx) => {
-      const chimeOsc = ctx.createOscillator();
+      const chimeOsc = this._createVoice();
       const chimeGain = ctx.createGain();
       const chimeFilter = ctx.createBiquadFilter();
 
@@ -834,8 +885,8 @@ export class SoundSystem {
     const duration = 0.45;
 
     // Rich harmonic oscillator (Sawtooth + Triangle) to provide rich material for Low-Pass filter
-    const osc1 = ctx.createOscillator();
-    const osc2 = ctx.createOscillator();
+    const osc1 = this._createVoice();
+    const osc2 = this._createVoice();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
 
@@ -893,8 +944,8 @@ export class SoundSystem {
     const now = ctx.currentTime;
     const dur = 0.36;
 
-    const osc1 = ctx.createOscillator();
-    const osc2 = ctx.createOscillator();
+    const osc1 = this._createVoice();
+    const osc2 = this._createVoice();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
 
@@ -976,7 +1027,7 @@ export class SoundSystem {
     const dur = 1.1;
 
     // Sub-bass quake
-    const subOsc = ctx.createOscillator();
+    const subOsc = this._createVoice();
     const subGain = ctx.createGain();
     subOsc.type = 'sawtooth';
     subOsc.frequency.setValueAtTime(115, now);
@@ -992,7 +1043,7 @@ export class SoundSystem {
     subOsc.stop(now + dur);
 
     // Resonant monster death howl
-    const roarOsc = ctx.createOscillator();
+    const roarOsc = this._createVoice();
     const roarFilter = ctx.createBiquadFilter();
     const roarGain = ctx.createGain();
 
@@ -1027,7 +1078,7 @@ export class SoundSystem {
     const ctx = this.ctx;
     const now = ctx.currentTime;
 
-    const osc = ctx.createOscillator();
+    const osc = this._createVoice();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
 
@@ -1056,11 +1107,14 @@ export class SoundSystem {
    */
   soundGhostSpawn() {
     if (!this._ensureReady()) return;
+    const time = performance.now();
+    if (time - (this._lastSpawnCue ?? -Infinity) < 65) return;
+    this._lastSpawnCue = time;
     const ctx = this.ctx;
     const now = ctx.currentTime;
     const dur = 0.26;
 
-    const osc = ctx.createOscillator();
+    const osc = this._createVoice();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
 
@@ -1104,7 +1158,7 @@ export class SoundSystem {
     const duration = 0.42;
 
     // --- Layer A: Sub-bass Punch (Body Impact) ---
-    const subOsc = ctx.createOscillator();
+    const subOsc = this._createVoice();
     const subGain = ctx.createGain();
 
     subOsc.type = 'triangle';
@@ -1122,7 +1176,7 @@ export class SoundSystem {
     subOsc.stop(now + duration);
 
     // --- Layer B: Saturated Low Sawtooth (Visceral Crunch) ---
-    const sawOsc = ctx.createOscillator();
+    const sawOsc = this._createVoice();
     const sawFilter = ctx.createBiquadFilter();
     const sawGain = ctx.createGain();
 
@@ -1145,7 +1199,7 @@ export class SoundSystem {
     sawOsc.stop(now + 0.3);
 
     // --- Layer C: Sharp Slap Transient ---
-    const slapOsc = ctx.createOscillator();
+    const slapOsc = this._createVoice();
     const slapGain = ctx.createGain();
 
     slapOsc.type = 'square';
@@ -1185,8 +1239,8 @@ export class SoundSystem {
     if (variant === 'hurt') {
       // Startled hurt cat cry ("Yowww!")
       const duration = 0.38;
-      const osc = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
+      const osc = this._createVoice();
+      const osc2 = this._createVoice();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
 
@@ -1222,8 +1276,8 @@ export class SoundSystem {
     if (variant === 'cute') {
       // Short playful kitten chirp ("Mew! / Nya!")
       const duration = 0.26;
-      const osc = ctx.createOscillator();
-      const subOsc = ctx.createOscillator();
+      const osc = this._createVoice();
+      const subOsc = this._createVoice();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
 
@@ -1264,8 +1318,8 @@ export class SoundSystem {
     if (variant === 'triumphant') {
       // Joyous melodic double-meow ("Mew-meoww!") for Victory/Wave clear
       const duration = 0.52;
-      const osc = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
+      const osc = this._createVoice();
+      const osc2 = this._createVoice();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
 
@@ -1311,12 +1365,13 @@ export class SoundSystem {
     if (variant === 'cheerful') {
       if (this._realCatBuffer && this.ctx && !this.isMuted) {
         try {
-          const src = this.ctx.createBufferSource();
+          const src = this._createVoice('buffer');
           src.buffer = this._realCatBuffer;
           const gain = this.ctx.createGain();
           gain.gain.setValueAtTime(this.isMuted ? 0.0001 : 0.48, now);
           src.connect(gain);
           gain.connect(this.catGain || this.masterGain);
+          src.onended = () => { this._releaseVoice(src); gain.disconnect(); src.buffer = null; src.onended = null; };
           src.start(now);
           return;
         } catch (err) {}
@@ -1328,9 +1383,9 @@ export class SoundSystem {
 
     // Procedural fallback for 'cheerful' / 'nyan' ("M-E-O-W")
     const duration = 0.44;
-    const osc = ctx.createOscillator();
-    const oscSub = ctx.createOscillator();
-    const lfo = ctx.createOscillator();
+    const osc = this._createVoice();
+    const oscSub = this._createVoice();
+    const lfo = this._createVoice();
     const lfoGain = ctx.createGain();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
@@ -1395,8 +1450,8 @@ export class SoundSystem {
     const ctx = this.ctx;
     const now = ctx.currentTime;
 
-    const baseOsc = ctx.createOscillator();
-    const purrLfo = ctx.createOscillator();
+    const baseOsc = this._createVoice();
+    const purrLfo = this._createVoice();
     const lfoGain = ctx.createGain();
     const filter = ctx.createBiquadFilter();
     const masterPurrGain = ctx.createGain();
@@ -1443,7 +1498,7 @@ export class SoundSystem {
     const now = ctx.currentTime;
     const duration = 0.32;
 
-    const noiseOsc = ctx.createOscillator();
+    const noiseOsc = this._createVoice();
     const noiseFilter = ctx.createBiquadFilter();
     const hissGain = ctx.createGain();
 
@@ -1485,7 +1540,7 @@ export class SoundSystem {
     const level = 0.5 * Math.max(0.2, Math.min(1, intensity));
 
     const thump = (time, freq, vol, dur) => {
-      const osc = ctx.createOscillator();
+      const osc = this._createVoice();
       const gain = ctx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, time);
@@ -1516,7 +1571,7 @@ export class SoundSystem {
     const now = ctx.currentTime;
 
     // --- 1. Apocalyptic Sub-bass Drone Swell (55Hz / A1) ---
-    const droneOsc = ctx.createOscillator();
+    const droneOsc = this._createVoice();
     const droneFilter = ctx.createBiquadFilter();
     const droneGain = ctx.createGain();
 
@@ -1548,8 +1603,8 @@ export class SoundSystem {
     ];
 
     pulses.forEach((p) => {
-      const pOsc = ctx.createOscillator();
-      const pSub = ctx.createOscillator(); // Triton dissonant interval
+      const pOsc = this._createVoice();
+      const pSub = this._createVoice(); // Triton dissonant interval
       const pFilter = ctx.createBiquadFilter();
       const pGain = ctx.createGain();
 
@@ -1616,7 +1671,7 @@ export class SoundSystem {
 
     const ctx = this.ctx;
     const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
+    const osc = this._createVoice();
     const gain = ctx.createGain();
 
     osc.type = 'sine';
@@ -1641,7 +1696,7 @@ export class SoundSystem {
 
     const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
     notes.forEach((freq, idx) => {
-      this.resources.timeout(() => {
+      this._scheduleCue(() => {
         this._playTone(freq, 0.32, 'sine', 0.18);
       }, idx * 60);
     });
@@ -1658,7 +1713,7 @@ export class SoundSystem {
     // Procedural melancholic descending motif fallback
     const sequence = [440, 392, 349.23, 293.66, 220];
     sequence.forEach((freq, idx) => {
-      this.resources.timeout(() => {
+      this._scheduleCue(() => {
         this._playTone(freq, 0.45, 'sine', 0.24);
       }, idx * 180);
     });
@@ -1675,7 +1730,7 @@ export class SoundSystem {
     // Procedural start fanfare fallback
     const sequence = [392, 523.25, 659.25, 783.99];
     sequence.forEach((freq, idx) => {
-      this.resources.timeout(() => {
+      this._scheduleCue(() => {
         this._playTone(freq, 0.25, 'triangle', 0.22);
       }, idx * 90);
     });
@@ -1692,7 +1747,7 @@ export class SoundSystem {
     // Procedural victory chime fallback
     const sequence = [293.66, 369.99, 440.00, 587.33, 739.99, 880.00];
     sequence.forEach((freq, idx) => {
-      this.resources.timeout(() => {
+      this._scheduleCue(() => {
         this._playTone(freq, 0.35, 'triangle', 0.22);
       }, idx * 100);
     });
@@ -1707,7 +1762,7 @@ export class SoundSystem {
 
     const notes = [523.25, 659.25, 783.99, 1046.50];
     notes.forEach((freq, idx) => {
-      this.resources.timeout(() => {
+      this._scheduleCue(() => {
         this._playTone(freq, 0.3, 'triangle', 0.2);
       }, idx * 70);
     });
@@ -1721,7 +1776,7 @@ export class SoundSystem {
     if (!this._ensureReady()) return;
     const ctx = this.ctx;
     const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
+    const osc = this._createVoice();
     const gain = ctx.createGain();
 
     osc.type = type;
@@ -1746,7 +1801,7 @@ export class SoundSystem {
     const now = ctx.currentTime;
 
     // 1. High-frequency electric zap / static crackle
-    const zapOsc = ctx.createOscillator();
+    const zapOsc = this._createVoice();
     const zapGain = ctx.createGain();
     const zapFilter = ctx.createBiquadFilter();
 
@@ -1769,7 +1824,7 @@ export class SoundSystem {
     zapOsc.stop(now + 0.08);
 
     // 2. Heavy Thunderclap Pop & Transient
-    const clapOsc = ctx.createOscillator();
+    const clapOsc = this._createVoice();
     const clapGain = ctx.createGain();
     const clapFilter = ctx.createBiquadFilter();
 
@@ -1794,7 +1849,7 @@ export class SoundSystem {
     clapOsc.stop(now + 0.2);
 
     // 3. Sub-Bass Concussive Shockwave (Heavy chest thump)
-    const subOsc = ctx.createOscillator();
+    const subOsc = this._createVoice();
     const subGain = ctx.createGain();
     subOsc.type = 'sine';
     subOsc.frequency.setValueAtTime(160, now + 0.015);
@@ -1810,7 +1865,7 @@ export class SoundSystem {
     subOsc.stop(now + 0.6);
 
     // 4. Low Rumbling Rolling Thunder Tail (Echoes across the night sky)
-    const rumbleOsc = ctx.createOscillator();
+    const rumbleOsc = this._createVoice();
     const rumbleFilter = ctx.createBiquadFilter();
     const rumbleGain = ctx.createGain();
 
@@ -1846,7 +1901,7 @@ export class SoundSystem {
         for (let i = 0; i < bufLen; i++) {
           data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleRate * 0.12));
         }
-        const noiseSrc = ctx.createBufferSource();
+        const noiseSrc = this._createVoice('buffer');
         noiseSrc.buffer = buffer;
 
         const noiseFilter = ctx.createBiquadFilter();
@@ -1879,11 +1934,12 @@ export class SoundSystem {
   /**
    * Preload audio tracks for authentic Google Doodle Halloween 2016 audio
    */
-  preloadAudio(names = this._sceneTracks || []) {
+  preloadAudio(names = [...(this._sceneTracks || []), ...(this._nextTracks || [])]) {
     this._preloadRealCatAudio();
     if (this._destroyed || typeof window === 'undefined') return Promise.resolve([]);
     // Each file has a shared in-flight promise, including callers outside this chain.
-    const chain = names.reduce((pending, name) => pending.then(async results => {
+    const chain = [...new Set(names)].reduce((pending, name) => pending.then(async results => {
+      if (this._destroyed || (this._wantedTracks && !this._wantedTracks.has(name))) return results;
       results.push(await this._loadAudioTrack(name)); return results;
     }), Promise.resolve([]));
     this._preloadChain = chain;
@@ -1894,6 +1950,7 @@ export class SoundSystem {
 
   setAssetScene(names = []) {
     this._sceneTracks = names;
+    this._nextTracks = [];
     // Main is reused by spells, result jingles and restarts. Other sheets belong to their scene.
     this._wantedTracks = new Set(['main', ...names]);
     for (const [name, controller] of Object.entries(this._trackControllers || {})) {
@@ -1907,6 +1964,7 @@ export class SoundSystem {
       if (!this._wantedTracks.has(name)) delete this._audioBuffers[name];
     }
   }
+
 
   _cacheAudioTrack(name, buffer) {
     const bytes = b => (b.length || 0) * (b.numberOfChannels || 1) * 4;
@@ -1963,6 +2021,7 @@ export class SoundSystem {
    */
   async _loadAudioTrack(name) {
     if (this._destroyed || !TRACK_NAMES.has(name)) return null;
+    if (this._wantedTracks && !this._wantedTracks.has(name)) return null;
     this._loadAbort ||= typeof AbortController === 'function' ? new AbortController() : null;
     if (this._audioBuffers[name]) {
       const buffer = this._audioBuffers[name];
@@ -2049,7 +2108,7 @@ export class SoundSystem {
     }
 
     try {
-      const src = this.ctx.createBufferSource();
+      const src = this._createVoice('buffer');
       src.buffer = buf;
 
       const gain = this.ctx.createGain();
@@ -2091,7 +2150,7 @@ export class SoundSystem {
     }
 
     try {
-      const src = this.ctx.createBufferSource();
+      const src = this._createVoice('buffer');
       src.buffer = buf;
       src.connect(this.masterGain);
       src.start(0);
@@ -2488,7 +2547,7 @@ export class SoundSystem {
     const now = ctx.currentTime;
 
     // Glassy ice-crack click transient
-    const crackOsc = ctx.createOscillator();
+    const crackOsc = this._createVoice();
     const crackGain = ctx.createGain();
     crackOsc.type = 'square';
     crackOsc.frequency.setValueAtTime(3200, now);
@@ -2503,7 +2562,7 @@ export class SoundSystem {
     // Frost chimes arpeggio (C6, E6, G6, B6, D7)
     const frostFrequencies = [1046.5, 1318.5, 1567.9, 1975.5, 2349.3];
     frostFrequencies.forEach((freq, i) => {
-      const osc = ctx.createOscillator();
+      const osc = this._createVoice();
       const gain = ctx.createGain();
       const filter = ctx.createBiquadFilter();
 
@@ -2536,7 +2595,7 @@ export class SoundSystem {
     const now = ctx.currentTime;
 
     // Concussive sub-bass impact (180Hz downward pitch sweep)
-    const subOsc = ctx.createOscillator();
+    const subOsc = this._createVoice();
     const subGain = ctx.createGain();
     subOsc.type = 'sine';
     subOsc.frequency.setValueAtTime(180, now);
@@ -2551,7 +2610,7 @@ export class SoundSystem {
     subOsc.stop(now + 0.40);
 
     // Rushing gale wind whoosh
-    const windOsc = ctx.createOscillator();
+    const windOsc = this._createVoice();
     const windGain = ctx.createGain();
     const windFilter = ctx.createBiquadFilter();
 

@@ -36,6 +36,52 @@ try {
     await audio.destroy(); decoded({ retainedCat: true });
     assert.equal(audio._realCatBuffer, null);
   });
+  await check('mixed procedural and buffer bursts stay bounded and ended voices release slots', async () => {
+    const sources = [];
+    const makeSource = () => {
+      const source = { stopped: false, disconnected: false,
+        addEventListener(type, fn) { this.ended = fn; },
+        stop() { this.stopped = true; }, disconnect() { this.disconnected = true; } };
+      sources.push(source); return source;
+    };
+    const audio = new SoundSystem({ autoUnlock: false });
+    audio.ctx = { createOscillator: makeSource, createBufferSource: makeSource };
+    for (let i = 0; i < 200; i++) audio._createVoice(i % 2 ? 'buffer' : 'oscillator');
+    assert.equal(audio._voices.size, 48);
+    assert.equal(audio.getAudioStats().peak, 48);
+    assert.equal(audio.getAudioStats().stolen, 152);
+    assert.ok(sources.slice(0, 152).every(s => s.stopped && s.disconnected));
+    sources.at(-1).ended();
+    assert.equal(audio._voices.size, 47);
+    audio.stopOneShots();
+    assert.equal(audio._voices.size, 0);
+    assert.ok(sources.every(s => s.disconnected));
+    await audio.destroy();
+  });
+  await check('blocked autoplay creates no queued voices; a successful gesture removes all unlock listeners', async () => {
+    const listeners = new Map(); let unlock;
+    globalThis.window = { addEventListener: (type, fn) => listeners.set(type, fn), removeEventListener: type => listeners.delete(type) };
+    const audio = new SoundSystem();
+    audio.ctx = { state: 'suspended', resume: () => new Promise(resolve => { unlock = resolve; }), close: async () => {} };
+    audio.soundSpellSuccess('horizontal');
+    assert.equal(audio.getAudioStats().created, 0);
+    assert.equal(listeners.size, 4);
+    audio.ctx.state = 'running'; unlock(); await Promise.resolve();
+    assert.equal(audio._ensureReady(), true);
+    assert.equal(listeners.size, 0);
+    await audio.destroy();
+  });
+  await check('stopping one-shots invalidates delayed fanfare cues', async () => {
+    const audio = new SoundSystem({ autoUnlock: false });
+    const callbacks = []; let played = 0;
+    audio.resources.timeout = fn => callbacks.push(fn);
+    audio._scheduleCue(() => played++, 100);
+    audio.stopOneShots(); callbacks.shift()();
+    assert.equal(played, 0);
+    audio._scheduleCue(() => played++, 100); callbacks.shift()();
+    assert.equal(played, 1);
+    await audio.destroy();
+  });
 } finally {
   for (const [k, desc] of Object.entries(saved)) { if (desc) Object.defineProperty(globalThis, k, desc); else delete globalThis[k]; }
 }

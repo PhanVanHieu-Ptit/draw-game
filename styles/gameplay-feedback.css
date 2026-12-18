@@ -13,7 +13,7 @@
 .combo-time { color: #ddd3ed; font-size: 0.6rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .combo-container[data-urgent="true"] .combo-time { color: #ffe49c; }
 .combo-bar-wrap { width: 100%; min-width: 72px; height: 5px; }
-.combo-bar { transition: none; }
+.combo-bar { width: 100%; transform: scaleX(0); transform-origin: left; transition: none; }
 .combo-container[data-tier="1"] { --combo-accent: #c4b5fd; }
 .combo-container[data-tier="2"] { --combo-accent: #7dd3fc; }
 .combo-container[data-tier="3"] { --combo-accent: #f9a8d4; }
@@ -27,7 +27,7 @@
 .boss-status { flex: 1 1 150px; max-width: 380px; font-size: 0.65rem; font-weight: 700; color: #fecdd3; }
 .boss-status[data-visible="false"], .spell-cooldowns[data-visible="false"] { display: none; }
 .boss-meter { height: 5px; border-radius: 4px; background: #4c2948; overflow: hidden; margin-top: 3px; }
-#boss-fill { height: 100%; background: #fda4af; transition: width 120ms linear; }
+#boss-fill { width: 100%; height: 100%; transform: scaleX(0); transform-origin: left; background: #fda4af; transition: transform 120ms linear; }
 .threat-cue { font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
 .threat-cue[data-urgent="true"] { color: #fff1bd; }
 .combat-readout[data-urgent="true"] { border-color: #ffe49c; border-left-width: 4px; background: #302436; }

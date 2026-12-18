@@ -1619,7 +1619,7 @@ export class MetaUI {
     const fill = this.$('practice-meter-fill');
     const threshold = this.game.practice.getMastery().threshold * 100;
     if (fill && fill.style) {
-      fill.style.width = `${pct}%`;
+      fill.style.transform = `scaleX(${pct / 100})`;
       fill.className = `practice-meter-fill ${pct >= threshold ? 'high' : (pct >= 55 ? 'mid' : 'low')}`;
     }
     this._text('practice-meter-pct', `${pct}%`);

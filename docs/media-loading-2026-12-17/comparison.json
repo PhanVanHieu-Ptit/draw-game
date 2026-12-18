@@ -1,0 +1,133 @@
+{
+  "baselineCommit": "963f7e204147cb0a6f22ec5dcf78a9826c66e7c6",
+  "aggregation": "median of three trials per profile/variant; percent change = (after/before - 1) * 100",
+  "builds": {
+    "before": "22a7e6f0d673f9141f939378d2f0db7f0048780d45cac0cf4bd8ef72569c7ef3",
+    "after": "1df56145405e9488bbf5a47dd24f86972da828ea08100b3945545de249f6c19f"
+  },
+  "profiles": {
+    "desktop": {
+      "before": {
+        "startupMs": 374.1,
+        "menuAssetsReadyMs": 458.9,
+        "fightAssetsReadyMs": 1704.1,
+        "warmCastP95Ms": 0.2,
+        "firstCastScheduleMs": 1.5,
+        "baseLatencyMs": 5.3333,
+        "outputLatencyMs": 24,
+        "burstActiveVoices": 100,
+        "renderFps": 59.9,
+        "frameP95Ms": 18.3,
+        "frameP99Ms": 18.6,
+        "jsRenderMeanMs": 1.5564,
+        "jsRenderP95Ms": 2,
+        "canvasDrawsPerRender": 1402,
+        "canvasStateCallsPerRender": 836,
+        "rendererCpuPct": 18.6,
+        "layouts": 0
+      },
+      "after": {
+        "startupMs": 359.3,
+        "menuAssetsReadyMs": 447.2,
+        "fightAssetsReadyMs": 528.8,
+        "warmCastP95Ms": 0.2,
+        "firstCastScheduleMs": 0.1,
+        "baseLatencyMs": 5.3333,
+        "outputLatencyMs": 24,
+        "burstActiveVoices": 48,
+        "renderFps": 60,
+        "frameP95Ms": 18.2,
+        "frameP99Ms": 18.5,
+        "jsRenderMeanMs": 1.4725,
+        "jsRenderP95Ms": 2.1,
+        "canvasDrawsPerRender": 1036,
+        "canvasStateCallsPerRender": 596,
+        "rendererCpuPct": 21,
+        "layouts": 0
+      },
+      "changePct": {
+        "startupMs": -3.96,
+        "menuAssetsReadyMs": -2.55,
+        "fightAssetsReadyMs": -68.97,
+        "warmCastP95Ms": 0.0,
+        "firstCastScheduleMs": -93.33,
+        "baseLatencyMs": 0.0,
+        "outputLatencyMs": 0.0,
+        "burstActiveVoices": -52.0,
+        "renderFps": 0.17,
+        "frameP95Ms": -0.55,
+        "frameP99Ms": -0.54,
+        "jsRenderMeanMs": -5.39,
+        "jsRenderP95Ms": 5.0,
+        "canvasDrawsPerRender": -26.11,
+        "canvasStateCallsPerRender": -28.71,
+        "rendererCpuPct": 12.9,
+        "layouts": null
+      }
+    },
+    "mobile": {
+      "before": {
+        "startupMs": 547.7,
+        "menuAssetsReadyMs": 638.2,
+        "fightAssetsReadyMs": 1712.5,
+        "warmCastP95Ms": 0.2,
+        "firstCastScheduleMs": 4.1,
+        "baseLatencyMs": 5.3333,
+        "outputLatencyMs": 24,
+        "burstActiveVoices": 100,
+        "renderFps": 59.9,
+        "frameP95Ms": 18.2,
+        "frameP99Ms": 18.6,
+        "jsRenderMeanMs": 1.7946,
+        "jsRenderP95Ms": 2.8,
+        "canvasDrawsPerRender": 972,
+        "canvasStateCallsPerRender": 818.5,
+        "rendererCpuPct": 83.1,
+        "layouts": 0
+      },
+      "after": {
+        "startupMs": 557.7,
+        "menuAssetsReadyMs": 648.7,
+        "fightAssetsReadyMs": 524,
+        "warmCastP95Ms": 0.4,
+        "firstCastScheduleMs": 0.2,
+        "baseLatencyMs": 5.3333,
+        "outputLatencyMs": 24,
+        "burstActiveVoices": 48,
+        "renderFps": 59.9,
+        "frameP95Ms": 18.2,
+        "frameP99Ms": 18.7,
+        "jsRenderMeanMs": 1.505,
+        "jsRenderP95Ms": 2.8,
+        "canvasDrawsPerRender": 606,
+        "canvasStateCallsPerRender": 578.5,
+        "rendererCpuPct": 82.7,
+        "layouts": 0
+      },
+      "changePct": {
+        "startupMs": 1.83,
+        "menuAssetsReadyMs": 1.65,
+        "fightAssetsReadyMs": -69.4,
+        "warmCastP95Ms": 100.0,
+        "firstCastScheduleMs": -95.12,
+        "baseLatencyMs": 0.0,
+        "outputLatencyMs": 0.0,
+        "burstActiveVoices": -52.0,
+        "renderFps": 0.0,
+        "frameP95Ms": 0.0,
+        "frameP99Ms": 0.54,
+        "jsRenderMeanMs": -16.14,
+        "jsRenderP95Ms": 0.0,
+        "canvasDrawsPerRender": -37.65,
+        "canvasStateCallsPerRender": -29.32,
+        "rendererCpuPct": -0.48,
+        "layouts": null
+      }
+    }
+  },
+  "checks": {
+    "unitSuitesPassed": 49,
+    "quarantinedNotRun": 3,
+    "browserChecksPassed": 7
+  }
+}

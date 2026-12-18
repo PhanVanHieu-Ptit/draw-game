@@ -43,19 +43,23 @@ export class GameplayLayout {
     // when promoting it again so the decision cannot oscillate between two modes.
     this.headerBudget = Math.max(this.headerBudget || 620, headerWidth + 160);
     const choice = chooseGameplayLayout(width, height, this.headerBudget, root.dataset.compactHud === 'true');
-    root.dataset.playLayout = choice.layout;
-    root.dataset.sideRunes = String(choice.sideRunes && !this.pad.classList.contains('hidden'));
+    if (root.dataset.playLayout !== choice.layout) root.dataset.playLayout = choice.layout;
+    const sideRunes = String(choice.sideRunes && !this.pad.classList.contains('hidden'));
+    if (root.dataset.sideRunes !== sideRunes) root.dataset.sideRunes = sideRunes;
     if (!this.hud.classList.contains('active') && !root.querySelector('#pause-screen.active')) return;
     const set = (name, value) => {
       const next = `${Math.ceil(value)}px`;
       if (root.style.getPropertyValue(name) !== next) root.style.setProperty(name, next);
     };
-    set('--play-hud', this.dock.getBoundingClientRect().height + 7);
+    // Read all geometry before changing CSS variables; each write used to precede another layout read.
+    const dockHeight = this.dock.getBoundingClientRect().height;
     // Keep a stable cast slot, even between spells. Announcements use the same bounded rail.
     const readoutHeight = this.readout.getBoundingClientRect().height;
+    const footerHeight = this.footer.getBoundingClientRect().height;
     if (readoutHeight) this.lastReadoutHeight = readoutHeight;
+    set('--play-hud', dockHeight + 7);
     set('--play-notice', Math.max(28, this.lastReadoutHeight || 28) + 4);
-    set('--play-feedback', Math.max(28, this.footer.getBoundingClientRect().height) + 8);
+    set('--play-feedback', Math.max(28, footerHeight) + 8);
   }
 
   destroy() {
