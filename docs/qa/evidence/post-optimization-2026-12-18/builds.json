@@ -1,0 +1,24 @@
+{
+  "node": "v22.22.3",
+  "vite": "8.3.5",
+  "beforeRevision": "34e8de9f2075134c3df5f855c0c9fd60f4ca7fa9",
+  "afterRevision": "c6c9d1c5e593b2e5b9e3224bf2d185b142405e49",
+  "artifacts": [
+    {
+      "file": "test-results/post-optimization-before-dist/index.html",
+      "bytes": 906323,
+      "sha256": "22a7e6f0d673f9141f939378d2f0db7f0048780d45cac0cf4bd8ef72569c7ef3"
+    },
+    {
+      "file": "test-results/post-optimization-current-dist/index.html",
+      "bytes": 912662,
+      "sha256": "1df56145405e9488bbf5a47dd24f86972da828ea08100b3945545de249f6c19f"
+    },
+    {
+      "file": "test-results/post-export/arcane-paws-standalone.html",
+      "bytes": 912138,
+      "sha256": "a37577eaad9a70571057fb657db799269c7235c9122cc25b47f3311edc318a8e"
+    }
+  ],
+  "method": "Both revisions built with the same installed dependencies. Before source exported with git archive, dependency symlink, Vite production output in test-results/post-optimization-before-dist. Current Vite output in test-results/post-optimization-current-dist. Actual export-bundle.js run in isolated test-results/post-export. Tracked production artifacts unchanged."
+}

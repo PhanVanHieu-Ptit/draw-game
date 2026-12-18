@@ -1,5 +1,7 @@
 # Arcane Paws regression workflow
 
+For the post-optimization before/after benchmark, actual-render 1% low, latency definitions, expanded gameplay cases, physical-device matrix and human UX protocol, use [POST-OPTIMIZATION.md](POST-OPTIMIZATION.md). Run `npm run perf:post` against the two production builds; unavailable measurements remain null.
+
 The [latest verified results](RESULTS.md) include measurements, original failures, verified fixes, screenshots and the final quality assessment.
 
 Run from the repository root with Node 22.12+ and the existing dependencies:
